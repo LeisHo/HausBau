@@ -318,6 +318,20 @@ win condition exact and testable; lets the validator use the very same physics +
   - Audio is reworked to a quiet, organic, Ape Out-style score with no brass or woodwinds.
 - Usage budget is limited, so Sonnet runs most of the work and Opus only the generator and validator.
 
+### [03:07] Audio: Rev04 rework to a quiet reactive percussion-led score
+**Context:** Rev04 section 11 replaced the swing-jazz brief (tune, walking bass, horn leads) with a quiet, Ape Out-style reactive background without melody, brass, woodwinds, claps or snaps.
+**Decision:** Kept the working shell (state machine, rate limiter, swing clock, director API) and rebuilt the musical core. A seed picks a "feel" (tempo 64 to 86, swing, root, pitch set, percussion colour, keys and mallet voice). Each bar is drawn from a data bank of pattern fragments per layer (kit, perc, bass, keys, mallet), thinned by a smoothed intensity (0..1) that follows the game state plus decaying bumps from events. All instruments are rendered offline in JS as physically-inspired models: brushes and ride from filtered noise and a metal cluster, hand drums as modal membranes, double bass as Karplus-Strong with body resonances, vibes and marimba as modal bars, a soft FM Rhodes, a felted upright piano. Humanisation (timing, velocity, detune, ghost taps) is baked into deterministic events. Output: convolution room reverb (generated IR), per-state low-pass, limiting compressor, tanh soft clip; default output 0.33, sfx duck the music slightly. Events: select, move, rotate, drop, start, reset, collision (speed, colourHex), passage, success, fail, undo, transition, archive, archiveClose; old names (grab, drag, release, archiveOpen) are aliases. `audition()` added to the director for the lab.
+**Rationale:** Smoothing intensity and layer gains with time constants of 4 to 6 beats avoids cuts and jumps. Pure (seed, bar, intensity) generation keeps it testable and deterministic. Pitched material is isolated notes from a slowly drifting set, so no tune emerges.
+**Alternatives:** Tone.js or recorded samples (rejected: no new dependency, no assets). Keeping the 16-bar chord form (rejected: it implies a tune).
+**Status:** Done and tested: `npx vitest run tests/audio`: 29/29 pass; browser check on the dev server: all states and events ran with no console errors, master peak 0.068. Not verified by ear (the author cannot listen). Old Rev03 files are in `archive/audio-rev03/`. See `docs/AUDIO_GUIDE.md`.
+
+## 2026-12-12 runtime Rev04 pass
+Start toggle, per-level controls (no Reset/Redo), same-colour collision + frame clamp + ball-start rules, kinematic solids in physics/world.js (setSolidPose, setSolidGeometry, syncSolids), live movement from level 26, v2-tolerant adapter, reduced-motion cuts, docs/GAMEPLAY_RULES.md. Tests: runtimeRules, physicsKinematic added.
+### [03:25] Copy agent: Rev04 copy system
+- Re-cut the copy library into the section 7 sets (16 sets, short and long bands, all 6 languages) in `src/data/copy/sets-<lang>.json`. Drag, rotate and mix are 30 verbs x 6 frames each. Device variants (m/t) exist in press-start, undo, grid and live-movement.
+- `src/text/copy.js` rewritten: `assembleFinePrint`, `primarySecondaryText`, `paletteName`/`paletteCharacter`, `copySets`, `allCopyStrings`; editorial furniture kept as optional decoration. Plain-language palette names (32 characters x 6 languages) in `src/data/palette-names.json`, chosen from mean OKLCH lightness, chroma and hue sector/spread.
+- Rev03 files (old copy.js, per-language gameplay copy, vocabulary.json) archived in `archive/rev03-copy/`; difference/rail/pivot/separate copy removed. Grid cue guaranteed on a level in 3-5 derived from the session seed. ui.json gained `restart` and `watch`.
+- `makeCopyHook` now returns `primaryText` (not `primary`, which the composer reads as a string). Details in `working/agent-notes/copy.md`.
 ## Outstanding Issues
 
 - Exact mixing implementation depends on whether `spectral.js` supports N-colour mixing (colour agent decides).

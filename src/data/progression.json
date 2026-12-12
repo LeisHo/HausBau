@@ -1,0 +1,2081 @@
+{
+ "version": 2,
+ "source": "reference/2026-12-12_prompt-v2-rev04.md section 5 (authoritative table); levels above capLevel reuse the cap row with fresh generation",
+ "capLevel": 40,
+ "buttonCueSets": [ "pressStart", "playAgainReset", "undo", "archive" ],
+ "buttonCueLastLevel": 5,
+ "fineSets": [ "title", "objective", "pressStart", "playAgainReset", "undo", "archive", "drag", "rotate", "mix", "sameColourCollide", "differentPass", "mixPath", "mixExplicit", "palette", "platform", "live" ],
+ "levels": [
+  {
+   "level": 0,
+   "colours": [ 1, 5 ],
+   "collisionMode": "allSolid",
+   "family": "title",
+   "mechanics": [],
+   "newMechanics": [],
+   "require": {
+    "mixN": 0,
+    "pairs": 0,
+    "rotation": "none",
+    "palette": "none",
+    "platform": false,
+    "live": false,
+    "decoys": [ 0, 0 ],
+    "fixedSolids": false,
+    "mustMixN": null
+   },
+   "controls": {
+    "start": true,
+    "undo": false,
+    "archive": false,
+    "mute": false
+   },
+   "text": {
+    "primary": "title",
+    "secondaryWord": null
+   },
+   "fine": {
+    "maxLines": 4,
+    "mandatory": [ "objective", "pressStart" ],
+    "chance": {}
+   },
+   "difficulty": {
+    "rating": 0,
+    "columns": [ 3, 5 ],
+    "slack": 1.6,
+    "splitPieces": 1,
+    "decoyPieces": 0,
+    "timeWindow": 1.2
+   },
+   "familyPool": null
+  },
+  {
+   "level": 1,
+   "colours": [ 1, 1 ],
+   "collisionMode": "allSolid",
+   "family": "clear-trap",
+   "mechanics": [ "drag" ],
+   "newMechanics": [ "drag" ],
+   "require": {
+    "mixN": 0,
+    "pairs": 0,
+    "rotation": "none",
+    "palette": "none",
+    "platform": false,
+    "live": false,
+    "decoys": [ 0, 0 ],
+    "fixedSolids": false,
+    "mustMixN": null
+   },
+   "controls": {
+    "start": true,
+    "undo": false,
+    "archive": true,
+    "mute": true
+   },
+   "text": {
+    "primary": "levelOrWord",
+    "secondaryWord": "drag"
+   },
+   "fine": {
+    "maxLines": 4,
+    "mandatory": [ "objective", "drag", "sameColourCollide", "playAgainReset" ],
+    "chance": {
+     "pressStart": 0.6,
+     "archive": 0.25
+    }
+   },
+   "difficulty": {
+    "rating": 0.5,
+    "columns": [ 3, 5 ],
+    "slack": 1.57,
+    "splitPieces": 1,
+    "decoyPieces": 0,
+    "timeWindow": 1.2
+   },
+   "familyPool": null
+  },
+  {
+   "level": 2,
+   "colours": [ 2, 2 ],
+   "collisionMode": "allSolid",
+   "family": "field-clear",
+   "mechanics": [ "drag" ],
+   "newMechanics": [],
+   "require": {
+    "mixN": 0,
+    "pairs": 0,
+    "rotation": "none",
+    "palette": "none",
+    "platform": false,
+    "live": false,
+    "decoys": [ 0, 0 ],
+    "fixedSolids": false,
+    "mustMixN": null
+   },
+   "controls": {
+    "start": true,
+    "undo": false,
+    "archive": true,
+    "mute": true
+   },
+   "text": {
+    "primary": "levelOrWord",
+    "secondaryWord": "drag"
+   },
+   "fine": {
+    "maxLines": 4,
+    "mandatory": [ "drag", "sameColourCollide", "differentPass", "playAgainReset" ],
+    "chance": {
+     "objective": 0.6,
+     "pressStart": 0.6,
+     "archive": 0.25
+    }
+   },
+   "difficulty": {
+    "rating": 1,
+    "columns": [ 3, 5 ],
+    "slack": 1.54,
+    "splitPieces": 1,
+    "decoyPieces": 0,
+    "timeWindow": 1.2
+   },
+   "familyPool": null
+  },
+  {
+   "level": 3,
+   "colours": [ 2, 3 ],
+   "collisionMode": "allSolid",
+   "family": "field-clear",
+   "mechanics": [ "drag", "rotate" ],
+   "newMechanics": [ "rotate", "undo" ],
+   "require": {
+    "mixN": 0,
+    "pairs": 0,
+    "rotation": "natural",
+    "palette": "none",
+    "platform": false,
+    "live": false,
+    "decoys": [ 0, 0 ],
+    "fixedSolids": false,
+    "mustMixN": null
+   },
+   "controls": {
+    "start": true,
+    "undo": true,
+    "archive": true,
+    "mute": true
+   },
+   "text": {
+    "primary": "levelOrWord",
+    "secondaryWord": "rotate"
+   },
+   "fine": {
+    "maxLines": 4,
+    "mandatory": [ "rotate", "undo" ],
+    "chance": {
+     "pressStart": 0.6,
+     "playAgainReset": 0.4,
+     "archive": 0.4,
+     "differentPass": 0.3,
+     "objective": 0.3
+    }
+   },
+   "difficulty": {
+    "rating": 1.5,
+    "columns": [ 3, 5 ],
+    "slack": 1.51,
+    "splitPieces": 1,
+    "decoyPieces": 0,
+    "timeWindow": 1.2
+   },
+   "familyPool": null
+  },
+  {
+   "level": 4,
+   "colours": [ 2, 3 ],
+   "collisionMode": "allSolid",
+   "family": "field-clear",
+   "mechanics": [ "drag", "rotate" ],
+   "newMechanics": [],
+   "require": {
+    "mixN": 0,
+    "pairs": 0,
+    "rotation": "natural",
+    "palette": "none",
+    "platform": false,
+    "live": false,
+    "decoys": [ 0, 0 ],
+    "fixedSolids": false,
+    "mustMixN": null
+   },
+   "controls": {
+    "start": true,
+    "undo": true,
+    "archive": true,
+    "mute": true
+   },
+   "text": {
+    "primary": "levelOrWord",
+    "secondaryWord": "rotate"
+   },
+   "fine": {
+    "maxLines": 4,
+    "mandatory": [ "rotate", "undo", "archive" ],
+    "chance": {
+     "pressStart": 0.6,
+     "playAgainReset": 0.3,
+     "objective": 0.3,
+     "drag": 0.3
+    }
+   },
+   "difficulty": {
+    "rating": 2,
+    "columns": [ 3, 5 ],
+    "slack": 1.48,
+    "splitPieces": 2,
+    "decoyPieces": 0,
+    "timeWindow": 1.2
+   },
+   "familyPool": null
+  },
+  {
+   "level": 5,
+   "colours": [ 2, 2 ],
+   "collisionMode": "byColour",
+   "family": "field-mix",
+   "mechanics": [ "drag", "rotate", "mix" ],
+   "newMechanics": [ "mix" ],
+   "require": {
+    "mixN": 2,
+    "pairs": 0,
+    "rotation": "none",
+    "palette": "none",
+    "platform": false,
+    "live": false,
+    "decoys": [ 0, 0 ],
+    "fixedSolids": false,
+    "mustMixN": null
+   },
+   "controls": {
+    "start": true,
+    "undo": true,
+    "archive": true,
+    "mute": true
+   },
+   "text": {
+    "primary": "colourName",
+    "secondaryWord": "mix"
+   },
+   "fine": {
+    "maxLines": 4,
+    "mandatory": [ "mixExplicit", "mixPath", "undo" ],
+    "chance": {
+     "pressStart": 0.6,
+     "playAgainReset": 0.3,
+     "archive": 0.3
+    }
+   },
+   "difficulty": {
+    "rating": 3,
+    "columns": [ 3, 5 ],
+    "slack": 1.45,
+    "splitPieces": 1,
+    "decoyPieces": 0,
+    "timeWindow": 1.2
+   },
+   "familyPool": null
+  },
+  {
+   "level": 6,
+   "colours": [ 2, 2 ],
+   "collisionMode": "byColour",
+   "family": "field-mix",
+   "mechanics": [ "drag", "rotate", "mix" ],
+   "newMechanics": [],
+   "require": {
+    "mixN": 2,
+    "pairs": 0,
+    "rotation": "none",
+    "palette": "none",
+    "platform": false,
+    "live": false,
+    "decoys": [ 0, 0 ],
+    "fixedSolids": false,
+    "mustMixN": null
+   },
+   "controls": {
+    "start": true,
+    "undo": true,
+    "archive": true,
+    "mute": true
+   },
+   "text": {
+    "primary": "colourName",
+    "secondaryWord": "mix"
+   },
+   "fine": {
+    "maxLines": 4,
+    "mandatory": [ "mixPath" ],
+    "chance": {
+     "mixExplicit": 0.5,
+     "differentPass": 0.3,
+     "objective": 0.3
+    }
+   },
+   "difficulty": {
+    "rating": 3.2,
+    "columns": [ 3, 5 ],
+    "slack": 1.42,
+    "splitPieces": 1,
+    "decoyPieces": 0,
+    "timeWindow": 1.2
+   },
+   "familyPool": null
+  },
+  {
+   "level": 7,
+   "colours": [ 2, 2 ],
+   "collisionMode": "byColour",
+   "family": "field-mix",
+   "mechanics": [ "drag", "rotate", "mix" ],
+   "newMechanics": [],
+   "require": {
+    "mixN": 2,
+    "pairs": 0,
+    "rotation": "none",
+    "palette": "none",
+    "platform": false,
+    "live": false,
+    "decoys": [ 0, 0 ],
+    "fixedSolids": false,
+    "mustMixN": null
+   },
+   "controls": {
+    "start": true,
+    "undo": true,
+    "archive": true,
+    "mute": true
+   },
+   "text": {
+    "primary": "colourName",
+    "secondaryWord": "mix"
+   },
+   "fine": {
+    "maxLines": 4,
+    "mandatory": [ "mixPath" ],
+    "chance": {
+     "mixExplicit": 0.5,
+     "differentPass": 0.3,
+     "objective": 0.3
+    }
+   },
+   "difficulty": {
+    "rating": 3.4,
+    "columns": [ 3, 5 ],
+    "slack": 1.39,
+    "splitPieces": 1,
+    "decoyPieces": 0,
+    "timeWindow": 1.2
+   },
+   "familyPool": null
+  },
+  {
+   "level": 8,
+   "colours": [ 2, 2 ],
+   "collisionMode": "byColour",
+   "family": "field-mix",
+   "mechanics": [ "drag", "rotate", "mix" ],
+   "newMechanics": [],
+   "require": {
+    "mixN": 2,
+    "pairs": 0,
+    "rotation": "none",
+    "palette": "none",
+    "platform": false,
+    "live": false,
+    "decoys": [ 0, 0 ],
+    "fixedSolids": false,
+    "mustMixN": null
+   },
+   "controls": {
+    "start": true,
+    "undo": true,
+    "archive": true,
+    "mute": true
+   },
+   "text": {
+    "primary": "colourName",
+    "secondaryWord": "mix"
+   },
+   "fine": {
+    "maxLines": 4,
+    "mandatory": [ "mixPath" ],
+    "chance": {
+     "mixExplicit": 0.5,
+     "differentPass": 0.3,
+     "objective": 0.3
+    }
+   },
+   "difficulty": {
+    "rating": 3.6,
+    "columns": [ 3, 5 ],
+    "slack": 1.36,
+    "splitPieces": 2,
+    "decoyPieces": 0,
+    "timeWindow": 1.2
+   },
+   "familyPool": null
+  },
+  {
+   "level": 9,
+   "colours": [ 3, 3 ],
+   "collisionMode": "byColour",
+   "family": "field-pairs",
+   "mechanics": [ "drag", "rotate", "mix" ],
+   "newMechanics": [ "twoPairs" ],
+   "require": {
+    "mixN": 2,
+    "pairs": 2,
+    "rotation": "none",
+    "palette": "none",
+    "platform": false,
+    "live": false,
+    "decoys": [ 0, 0 ],
+    "fixedSolids": false,
+    "mustMixN": null
+   },
+   "controls": {
+    "start": true,
+    "undo": true,
+    "archive": true,
+    "mute": true
+   },
+   "text": {
+    "primary": "colourOrLevel",
+    "secondaryWord": null
+   },
+   "fine": {
+    "maxLines": 6,
+    "mandatory": [
+     [ "mixPath", "mixExplicit" ] ],
+    "chance": {
+     "mixExplicit": 0.4,
+     "mixPath": 0.4,
+     "mix": 0.4,
+     "objective": 0.3,
+     "differentPass": 0.3,
+     "sameColourCollide": 0.2
+    }
+   },
+   "difficulty": {
+    "rating": 3.8,
+    "columns": [ 3, 5 ],
+    "slack": 1.33,
+    "splitPieces": 1,
+    "decoyPieces": 0,
+    "timeWindow": 1.2
+   },
+   "familyPool": null
+  },
+  {
+   "level": 10,
+   "colours": [ 3, 3 ],
+   "collisionMode": "byColour",
+   "family": "field-pairs",
+   "mechanics": [ "drag", "rotate", "mix" ],
+   "newMechanics": [],
+   "require": {
+    "mixN": 2,
+    "pairs": 2,
+    "rotation": "none",
+    "palette": "none",
+    "platform": false,
+    "live": false,
+    "decoys": [ 0, 0 ],
+    "fixedSolids": false,
+    "mustMixN": null
+   },
+   "controls": {
+    "start": true,
+    "undo": true,
+    "archive": true,
+    "mute": true
+   },
+   "text": {
+    "primary": "colourOrLevel",
+    "secondaryWord": null
+   },
+   "fine": {
+    "maxLines": 6,
+    "mandatory": [],
+    "chance": {
+     "mixExplicit": 0.4,
+     "mixPath": 0.4,
+     "mix": 0.4,
+     "objective": 0.3,
+     "differentPass": 0.3,
+     "sameColourCollide": 0.2
+    }
+   },
+   "difficulty": {
+    "rating": 4,
+    "columns": [ 4, 6 ],
+    "slack": 1.3,
+    "splitPieces": 1,
+    "decoyPieces": 0,
+    "timeWindow": 1.2
+   },
+   "familyPool": null
+  },
+  {
+   "level": 11,
+   "colours": [ 3, 3 ],
+   "collisionMode": "byColour",
+   "family": "field-pairs",
+   "mechanics": [ "drag", "rotate", "mix" ],
+   "newMechanics": [],
+   "require": {
+    "mixN": 2,
+    "pairs": 0,
+    "rotation": "some",
+    "palette": "none",
+    "platform": false,
+    "live": false,
+    "decoys": [ 0, 0 ],
+    "fixedSolids": false,
+    "mustMixN": null
+   },
+   "controls": {
+    "start": true,
+    "undo": true,
+    "archive": true,
+    "mute": true
+   },
+   "text": {
+    "primary": "colourOrLevel",
+    "secondaryWord": null
+   },
+   "fine": {
+    "maxLines": 6,
+    "mandatory": [],
+    "chance": {
+     "mix": 0.4,
+     "rotate": 0.3,
+     "objective": 0.3,
+     "differentPass": 0.25,
+     "sameColourCollide": 0.2,
+     "mixExplicit": 0.2
+    }
+   },
+   "difficulty": {
+    "rating": 4.2,
+    "columns": [ 4, 6 ],
+    "slack": 1.27,
+    "splitPieces": 1,
+    "decoyPieces": 0,
+    "timeWindow": 1.2
+   },
+   "familyPool": null
+  },
+  {
+   "level": 12,
+   "colours": [ 3, 3 ],
+   "collisionMode": "byColour",
+   "family": "field-mix",
+   "mechanics": [ "drag", "rotate", "mix" ],
+   "newMechanics": [],
+   "require": {
+    "mixN": 2,
+    "pairs": 0,
+    "rotation": "some",
+    "palette": "none",
+    "platform": false,
+    "live": false,
+    "decoys": [ 0, 1 ],
+    "fixedSolids": false,
+    "mustMixN": null
+   },
+   "controls": {
+    "start": true,
+    "undo": true,
+    "archive": true,
+    "mute": true
+   },
+   "text": {
+    "primary": "colourOrLevel",
+    "secondaryWord": null
+   },
+   "fine": {
+    "maxLines": 6,
+    "mandatory": [],
+    "chance": {
+     "mix": 0.4,
+     "rotate": 0.3,
+     "objective": 0.3,
+     "differentPass": 0.25,
+     "sameColourCollide": 0.2,
+     "mixExplicit": 0.2
+    }
+   },
+   "difficulty": {
+    "rating": 4.4,
+    "columns": [ 4, 6 ],
+    "slack": 1.24,
+    "splitPieces": 1,
+    "decoyPieces": 1,
+    "timeWindow": 1.2
+   },
+   "familyPool": {
+    "field-mix": 2,
+    "field-pairs": 1
+   }
+  },
+  {
+   "level": 13,
+   "colours": [ 3, 4 ],
+   "collisionMode": "byColour",
+   "family": "field-mix",
+   "mechanics": [ "drag", "rotate", "mix" ],
+   "newMechanics": [ "fourColours" ],
+   "require": {
+    "mixN": 2,
+    "pairs": 0,
+    "rotation": "some",
+    "palette": "none",
+    "platform": false,
+    "live": false,
+    "decoys": [ 0, 2 ],
+    "fixedSolids": false,
+    "mustMixN": null
+   },
+   "controls": {
+    "start": true,
+    "undo": true,
+    "archive": true,
+    "mute": true
+   },
+   "text": {
+    "primary": "colourOrLevel",
+    "secondaryWord": null
+   },
+   "fine": {
+    "maxLines": 6,
+    "mandatory": [],
+    "chance": {
+     "mix": 0.4,
+     "rotate": 0.3,
+     "objective": 0.3,
+     "differentPass": 0.25,
+     "sameColourCollide": 0.2,
+     "mixExplicit": 0.2
+    }
+   },
+   "difficulty": {
+    "rating": 4.6,
+    "columns": [ 4, 6 ],
+    "slack": 1.21,
+    "splitPieces": 1,
+    "decoyPieces": 2,
+    "timeWindow": 1.2
+   },
+   "familyPool": {
+    "field-mix": 2,
+    "field-pairs": 1
+   }
+  },
+  {
+   "level": 14,
+   "colours": [ 3, 4 ],
+   "collisionMode": "byColour",
+   "family": "field-mix",
+   "mechanics": [ "drag", "rotate", "mix" ],
+   "newMechanics": [],
+   "require": {
+    "mixN": 2,
+    "pairs": 0,
+    "rotation": "some",
+    "palette": "none",
+    "platform": false,
+    "live": false,
+    "decoys": [ 0, 2 ],
+    "fixedSolids": false,
+    "mustMixN": null
+   },
+   "controls": {
+    "start": true,
+    "undo": true,
+    "archive": true,
+    "mute": true
+   },
+   "text": {
+    "primary": "colourOrLevel",
+    "secondaryWord": null
+   },
+   "fine": {
+    "maxLines": 6,
+    "mandatory": [],
+    "chance": {
+     "mix": 0.4,
+     "rotate": 0.3,
+     "objective": 0.3,
+     "differentPass": 0.25,
+     "sameColourCollide": 0.2,
+     "mixExplicit": 0.2
+    }
+   },
+   "difficulty": {
+    "rating": 4.8,
+    "columns": [ 4, 6 ],
+    "slack": 1.18,
+    "splitPieces": 1,
+    "decoyPieces": 2,
+    "timeWindow": 1.2
+   },
+   "familyPool": {
+    "field-mix": 2,
+    "field-pairs": 1
+   }
+  },
+  {
+   "level": 15,
+   "colours": [ 3, 4 ],
+   "collisionMode": "byColour",
+   "family": "field-mix",
+   "mechanics": [ "drag", "rotate", "mix" ],
+   "newMechanics": [ "rotationRequired" ],
+   "require": {
+    "mixN": 2,
+    "pairs": 0,
+    "rotation": "always",
+    "palette": "none",
+    "platform": false,
+    "live": false,
+    "decoys": [ 0, 2 ],
+    "fixedSolids": false,
+    "mustMixN": null
+   },
+   "controls": {
+    "start": true,
+    "undo": true,
+    "archive": true,
+    "mute": true
+   },
+   "text": {
+    "primary": "colourOrLevel",
+    "secondaryWord": "rotate"
+   },
+   "fine": {
+    "maxLines": 6,
+    "mandatory": [ "rotate" ],
+    "chance": {
+     "mix": 0.4,
+     "rotate": 0.3,
+     "objective": 0.3,
+     "differentPass": 0.25,
+     "sameColourCollide": 0.2,
+     "mixExplicit": 0.2
+    }
+   },
+   "difficulty": {
+    "rating": 5,
+    "columns": [ 4, 6 ],
+    "slack": 1.15,
+    "splitPieces": 1,
+    "decoyPieces": 2,
+    "timeWindow": 1.2
+   },
+   "familyPool": {
+    "field-mix": 2,
+    "field-pairs": 1
+   }
+  },
+  {
+   "level": 16,
+   "colours": [ 3, 4 ],
+   "collisionMode": "byColour",
+   "family": "field-mix",
+   "mechanics": [ "drag", "rotate", "mix" ],
+   "newMechanics": [],
+   "require": {
+    "mixN": 2,
+    "pairs": 0,
+    "rotation": "always",
+    "palette": "none",
+    "platform": false,
+    "live": false,
+    "decoys": [ 0, 2 ],
+    "fixedSolids": false,
+    "mustMixN": null
+   },
+   "controls": {
+    "start": true,
+    "undo": true,
+    "archive": true,
+    "mute": true
+   },
+   "text": {
+    "primary": "colourOrLevel",
+    "secondaryWord": null
+   },
+   "fine": {
+    "maxLines": 6,
+    "mandatory": [],
+    "chance": {
+     "mix": 0.4,
+     "rotate": 0.3,
+     "objective": 0.3,
+     "differentPass": 0.25,
+     "sameColourCollide": 0.2,
+     "mixExplicit": 0.2
+    }
+   },
+   "difficulty": {
+    "rating": 5.2,
+    "columns": [ 4, 6 ],
+    "slack": 1.12,
+    "splitPieces": 1,
+    "decoyPieces": 2,
+    "timeWindow": 1.2
+   },
+   "familyPool": {
+    "field-mix": 2,
+    "field-pairs": 1
+   }
+  },
+  {
+   "level": 17,
+   "colours": [ 3, 4 ],
+   "collisionMode": "byColour",
+   "family": "field-mixN",
+   "mechanics": [ "drag", "rotate", "mix" ],
+   "newMechanics": [ "threeMix" ],
+   "require": {
+    "mixN": 3,
+    "pairs": 0,
+    "rotation": "always",
+    "palette": "none",
+    "platform": false,
+    "live": false,
+    "decoys": [ 0, 1 ],
+    "fixedSolids": false,
+    "mustMixN": null
+   },
+   "controls": {
+    "start": true,
+    "undo": true,
+    "archive": true,
+    "mute": true
+   },
+   "text": {
+    "primary": "colourOrLevel",
+    "secondaryWord": "mix"
+   },
+   "fine": {
+    "maxLines": 6,
+    "mandatory": [ "mix" ],
+    "chance": {
+     "mixExplicit": 0.4,
+     "rotate": 0.3,
+     "objective": 0.3
+    }
+   },
+   "difficulty": {
+    "rating": 5.4,
+    "columns": [ 4, 6 ],
+    "slack": 1.09,
+    "splitPieces": 1,
+    "decoyPieces": 1,
+    "timeWindow": 1.2
+   },
+   "familyPool": null
+  },
+  {
+   "level": 18,
+   "colours": [ 3, 4 ],
+   "collisionMode": "byColour",
+   "family": "field-mixN",
+   "mechanics": [ "drag", "rotate", "mix" ],
+   "newMechanics": [ "mustMixN" ],
+   "require": {
+    "mixN": 0,
+    "pairs": 0,
+    "rotation": "always",
+    "palette": "none",
+    "platform": false,
+    "live": false,
+    "decoys": [ 0, 1 ],
+    "fixedSolids": false,
+    "mustMixN": [ 2, 4 ]
+   },
+   "controls": {
+    "start": true,
+    "undo": true,
+    "archive": true,
+    "mute": true
+   },
+   "text": {
+    "primary": "colourOrLevel",
+    "secondaryWord": "mix"
+   },
+   "fine": {
+    "maxLines": 6,
+    "mandatory": [ "mix" ],
+    "chance": {
+     "mixExplicit": 0.4,
+     "mix": 0.3,
+     "rotate": 0.3,
+     "objective": 0.3
+    }
+   },
+   "difficulty": {
+    "rating": 5.6,
+    "columns": [ 4, 6 ],
+    "slack": 1.06,
+    "splitPieces": 1,
+    "decoyPieces": 1,
+    "timeWindow": 1.2
+   },
+   "familyPool": null
+  },
+  {
+   "level": 19,
+   "colours": [ 3, 4 ],
+   "collisionMode": "byColour",
+   "family": "field-mixN",
+   "mechanics": [ "drag", "rotate", "mix" ],
+   "newMechanics": [],
+   "require": {
+    "mixN": 0,
+    "pairs": 0,
+    "rotation": "always",
+    "palette": "none",
+    "platform": false,
+    "live": false,
+    "decoys": [ 0, 1 ],
+    "fixedSolids": false,
+    "mustMixN": [ 2, 4 ]
+   },
+   "controls": {
+    "start": true,
+    "undo": true,
+    "archive": true,
+    "mute": true
+   },
+   "text": {
+    "primary": "colourOrLevel",
+    "secondaryWord": null
+   },
+   "fine": {
+    "maxLines": 6,
+    "mandatory": [],
+    "chance": {
+     "mixExplicit": 0.4,
+     "mix": 0.3,
+     "rotate": 0.3,
+     "objective": 0.3
+    }
+   },
+   "difficulty": {
+    "rating": 5.8,
+    "columns": [ 4, 6 ],
+    "slack": 1.03,
+    "splitPieces": 1,
+    "decoyPieces": 1,
+    "timeWindow": 1.2
+   },
+   "familyPool": null
+  },
+  {
+   "level": 20,
+   "colours": [ 5, 5 ],
+   "collisionMode": "byColour",
+   "family": "field-palette",
+   "mechanics": [ "drag", "rotate", "mix", "palette" ],
+   "newMechanics": [ "palette", "fifthColour" ],
+   "require": {
+    "mixN": 2,
+    "pairs": 0,
+    "rotation": "always",
+    "palette": "required",
+    "platform": false,
+    "live": false,
+    "decoys": [ 0, 2 ],
+    "fixedSolids": false,
+    "mustMixN": null
+   },
+   "controls": {
+    "start": true,
+    "undo": true,
+    "archive": true,
+    "mute": true
+   },
+   "text": {
+    "primary": "colourOrLevel",
+    "secondaryWord": "palette"
+   },
+   "fine": {
+    "maxLines": 6,
+    "mandatory": [ "palette" ],
+    "chance": {
+     "mix": 0.3,
+     "rotate": 0.3,
+     "objective": 0.3
+    }
+   },
+   "difficulty": {
+    "rating": 6,
+    "columns": [ 4, 6 ],
+    "slack": 1,
+    "splitPieces": 1,
+    "decoyPieces": 2,
+    "timeWindow": 1.2
+   },
+   "familyPool": null
+  },
+  {
+   "level": 21,
+   "colours": [ 3, 5 ],
+   "collisionMode": "byColour",
+   "family": "platform",
+   "mechanics": [ "drag", "rotate", "mix", "palette", "platform" ],
+   "newMechanics": [ "platform" ],
+   "require": {
+    "mixN": 0,
+    "pairs": 0,
+    "rotation": "always",
+    "palette": "none",
+    "platform": true,
+    "live": false,
+    "decoys": [ 0, 1 ],
+    "fixedSolids": true,
+    "mustMixN": null
+   },
+   "controls": {
+    "start": true,
+    "undo": true,
+    "archive": true,
+    "mute": true
+   },
+   "text": {
+    "primary": "colourOrLevel",
+    "secondaryWord": "platform"
+   },
+   "fine": {
+    "maxLines": 6,
+    "mandatory": [ "platform" ],
+    "chance": {
+     "platform": 0.5,
+     "palette": 0.3,
+     "mix": 0.3,
+     "rotate": 0.2
+    }
+   },
+   "difficulty": {
+    "rating": 6.2,
+    "columns": [ 4, 6 ],
+    "slack": 0.97,
+    "splitPieces": 1,
+    "decoyPieces": 1,
+    "timeWindow": 1.2
+   },
+   "familyPool": null,
+   "targetKind": "palette"
+  },
+  {
+   "level": 22,
+   "colours": [ 3, 5 ],
+   "collisionMode": "byColour",
+   "family": "platform",
+   "mechanics": [ "drag", "rotate", "mix", "palette", "platform" ],
+   "newMechanics": [],
+   "require": {
+    "mixN": 0,
+    "pairs": 0,
+    "rotation": "always",
+    "palette": "none",
+    "platform": true,
+    "live": false,
+    "decoys": [ 0, 1 ],
+    "fixedSolids": true,
+    "mustMixN": null
+   },
+   "controls": {
+    "start": true,
+    "undo": true,
+    "archive": true,
+    "mute": true
+   },
+   "text": {
+    "primary": "colourOrLevel",
+    "secondaryWord": null
+   },
+   "fine": {
+    "maxLines": 6,
+    "mandatory": [],
+    "chance": {
+     "platform": 0.5,
+     "palette": 0.3,
+     "mix": 0.3,
+     "rotate": 0.2
+    }
+   },
+   "difficulty": {
+    "rating": 6.4,
+    "columns": [ 4, 6 ],
+    "slack": 0.94,
+    "splitPieces": 1,
+    "decoyPieces": 1,
+    "timeWindow": 1.2
+   },
+   "familyPool": null,
+   "targetKind": "palette"
+  },
+  {
+   "level": 23,
+   "colours": [ 3, 5 ],
+   "collisionMode": "byColour",
+   "family": "platform",
+   "mechanics": [ "drag", "rotate", "mix", "palette", "platform" ],
+   "newMechanics": [],
+   "require": {
+    "mixN": 0,
+    "pairs": 0,
+    "rotation": "always",
+    "palette": "none",
+    "platform": true,
+    "live": false,
+    "decoys": [ 0, 1 ],
+    "fixedSolids": true,
+    "mustMixN": null
+   },
+   "controls": {
+    "start": true,
+    "undo": true,
+    "archive": true,
+    "mute": true
+   },
+   "text": {
+    "primary": "colourOrLevel",
+    "secondaryWord": null
+   },
+   "fine": {
+    "maxLines": 6,
+    "mandatory": [],
+    "chance": {
+     "platform": 0.5,
+     "palette": 0.3,
+     "mix": 0.3,
+     "rotate": 0.2
+    }
+   },
+   "difficulty": {
+    "rating": 6.6,
+    "columns": [ 4, 6 ],
+    "slack": 0.91,
+    "splitPieces": 1,
+    "decoyPieces": 1,
+    "timeWindow": 1.2
+   },
+   "familyPool": null,
+   "targetKind": "palette"
+  },
+  {
+   "level": 24,
+   "colours": [ 3, 5 ],
+   "collisionMode": "byColour",
+   "family": "platform",
+   "mechanics": [ "drag", "rotate", "mix", "palette", "platform" ],
+   "newMechanics": [],
+   "require": {
+    "mixN": 0,
+    "pairs": 0,
+    "rotation": "always",
+    "palette": "none",
+    "platform": true,
+    "live": false,
+    "decoys": [ 0, 1 ],
+    "fixedSolids": true,
+    "mustMixN": null
+   },
+   "controls": {
+    "start": true,
+    "undo": true,
+    "archive": true,
+    "mute": true
+   },
+   "text": {
+    "primary": "colourOrLevel",
+    "secondaryWord": null
+   },
+   "fine": {
+    "maxLines": 6,
+    "mandatory": [],
+    "chance": {
+     "platform": 0.5,
+     "palette": 0.3,
+     "mix": 0.3,
+     "rotate": 0.2
+    }
+   },
+   "difficulty": {
+    "rating": 6.8,
+    "columns": [ 4, 6 ],
+    "slack": 0.88,
+    "splitPieces": 1,
+    "decoyPieces": 1,
+    "timeWindow": 1.2
+   },
+   "familyPool": null,
+   "targetKind": "palette"
+  },
+  {
+   "level": 25,
+   "colours": [ 3, 5 ],
+   "collisionMode": "byColour",
+   "family": "platform",
+   "mechanics": [ "drag", "rotate", "mix", "palette", "platform" ],
+   "newMechanics": [],
+   "require": {
+    "mixN": 0,
+    "pairs": 0,
+    "rotation": "always",
+    "palette": "none",
+    "platform": true,
+    "live": false,
+    "decoys": [ 0, 1 ],
+    "fixedSolids": true,
+    "mustMixN": null
+   },
+   "controls": {
+    "start": true,
+    "undo": true,
+    "archive": true,
+    "mute": true
+   },
+   "text": {
+    "primary": "colourOrLevel",
+    "secondaryWord": null
+   },
+   "fine": {
+    "maxLines": 6,
+    "mandatory": [],
+    "chance": {
+     "platform": 0.5,
+     "palette": 0.3,
+     "mix": 0.3,
+     "rotate": 0.2
+    }
+   },
+   "difficulty": {
+    "rating": 7,
+    "columns": [ 5, 7 ],
+    "slack": 0.85,
+    "splitPieces": 1,
+    "decoyPieces": 1,
+    "timeWindow": 1.2
+   },
+   "familyPool": null,
+   "targetKind": "palette"
+  },
+  {
+   "level": 26,
+   "colours": [ 2, 5 ],
+   "collisionMode": "byColour",
+   "family": "live",
+   "mechanics": [ "drag", "rotate", "live" ],
+   "newMechanics": [ "live" ],
+   "require": {
+    "mixN": 0,
+    "pairs": 0,
+    "rotation": "always",
+    "palette": "none",
+    "platform": false,
+    "live": true,
+    "decoys": [ 0, 1 ],
+    "fixedSolids": true,
+    "mustMixN": null
+   },
+   "controls": {
+    "start": true,
+    "undo": true,
+    "archive": true,
+    "mute": true
+   },
+   "text": {
+    "primary": "colourOrLevel",
+    "secondaryWord": "live"
+   },
+   "fine": {
+    "maxLines": 6,
+    "mandatory": [ "live" ],
+    "chance": {
+     "rotate": 0.3,
+     "objective": 0.3
+    }
+   },
+   "difficulty": {
+    "rating": 7.2,
+    "columns": [ 5, 7 ],
+    "slack": 0.82,
+    "splitPieces": 1,
+    "decoyPieces": 0,
+    "timeWindow": 1.6
+   },
+   "familyPool": null
+  },
+  {
+   "level": 27,
+   "colours": [ 2, 5 ],
+   "collisionMode": "byColour",
+   "family": "live",
+   "mechanics": [ "drag", "rotate", "live" ],
+   "newMechanics": [],
+   "require": {
+    "mixN": 0,
+    "pairs": 0,
+    "rotation": "always",
+    "palette": "none",
+    "platform": false,
+    "live": true,
+    "decoys": [ 0, 1 ],
+    "fixedSolids": true,
+    "mustMixN": null
+   },
+   "controls": {
+    "start": true,
+    "undo": true,
+    "archive": true,
+    "mute": true
+   },
+   "text": {
+    "primary": "colourOrLevel",
+    "secondaryWord": null
+   },
+   "fine": {
+    "maxLines": 6,
+    "mandatory": [ "live" ],
+    "chance": {
+     "rotate": 0.3,
+     "objective": 0.3
+    }
+   },
+   "difficulty": {
+    "rating": 7.4,
+    "columns": [ 5, 7 ],
+    "slack": 0.79,
+    "splitPieces": 1,
+    "decoyPieces": 0,
+    "timeWindow": 1.45
+   },
+   "familyPool": null
+  },
+  {
+   "level": 28,
+   "colours": [ 2, 5 ],
+   "collisionMode": "byColour",
+   "family": "live",
+   "mechanics": [ "drag", "rotate", "live" ],
+   "newMechanics": [],
+   "require": {
+    "mixN": 0,
+    "pairs": 0,
+    "rotation": "always",
+    "palette": "none",
+    "platform": false,
+    "live": true,
+    "decoys": [ 0, 1 ],
+    "fixedSolids": true,
+    "mustMixN": null
+   },
+   "controls": {
+    "start": true,
+    "undo": true,
+    "archive": true,
+    "mute": true
+   },
+   "text": {
+    "primary": "colourOrLevel",
+    "secondaryWord": null
+   },
+   "fine": {
+    "maxLines": 6,
+    "mandatory": [ "live" ],
+    "chance": {
+     "rotate": 0.3,
+     "objective": 0.3
+    }
+   },
+   "difficulty": {
+    "rating": 7.6,
+    "columns": [ 5, 7 ],
+    "slack": 0.76,
+    "splitPieces": 1,
+    "decoyPieces": 0,
+    "timeWindow": 1.3
+   },
+   "familyPool": null
+  },
+  {
+   "level": 29,
+   "colours": [ 2, 5 ],
+   "collisionMode": "byColour",
+   "family": "live",
+   "mechanics": [ "drag", "rotate", "live" ],
+   "newMechanics": [],
+   "require": {
+    "mixN": 0,
+    "pairs": 0,
+    "rotation": "always",
+    "palette": "none",
+    "platform": false,
+    "live": true,
+    "decoys": [ 0, 1 ],
+    "fixedSolids": true,
+    "mustMixN": null
+   },
+   "controls": {
+    "start": true,
+    "undo": true,
+    "archive": true,
+    "mute": true
+   },
+   "text": {
+    "primary": "colourOrLevel",
+    "secondaryWord": null
+   },
+   "fine": {
+    "maxLines": 6,
+    "mandatory": [ "live" ],
+    "chance": {
+     "rotate": 0.3,
+     "objective": 0.3
+    }
+   },
+   "difficulty": {
+    "rating": 7.8,
+    "columns": [ 5, 7 ],
+    "slack": 0.73,
+    "splitPieces": 1,
+    "decoyPieces": 0,
+    "timeWindow": 1.15
+   },
+   "familyPool": null
+  },
+  {
+   "level": 30,
+   "colours": [ 2, 5 ],
+   "collisionMode": "byColour",
+   "family": "field-mix",
+   "mechanics": [ "drag", "rotate", "mix", "palette", "platform" ],
+   "newMechanics": [],
+   "require": {
+    "mixN": 2,
+    "pairs": 0,
+    "rotation": "always",
+    "palette": "optional",
+    "platform": false,
+    "live": false,
+    "decoys": [ 0, 2 ],
+    "fixedSolids": true,
+    "mustMixN": [ 2, 4 ]
+   },
+   "controls": {
+    "start": true,
+    "undo": true,
+    "archive": true,
+    "mute": true
+   },
+   "text": {
+    "primary": "colourOrLevel",
+    "secondaryWord": null
+   },
+   "fine": {
+    "maxLines": 6,
+    "mandatory": [],
+    "chance": {
+     "mix": 0.25,
+     "rotate": 0.25,
+     "objective": 0.3,
+     "palette": 0.2,
+     "platform": 0.2,
+     "mixExplicit": 0.2
+    }
+   },
+   "difficulty": {
+    "rating": 8,
+    "columns": [ 5, 7 ],
+    "slack": 0.7,
+    "splitPieces": 1,
+    "decoyPieces": 2,
+    "timeWindow": 1.2
+   },
+   "familyPool": {
+    "field-mix": 1,
+    "field-pairs": 1,
+    "field-mixN": 1.2,
+    "field-palette": 1,
+    "platform": 1
+   }
+  },
+  {
+   "level": 31,
+   "colours": [ 2, 5 ],
+   "collisionMode": "byColour",
+   "family": "field-mix",
+   "mechanics": [ "drag", "rotate", "mix", "palette", "platform" ],
+   "newMechanics": [],
+   "require": {
+    "mixN": 2,
+    "pairs": 0,
+    "rotation": "always",
+    "palette": "optional",
+    "platform": false,
+    "live": false,
+    "decoys": [ 0, 2 ],
+    "fixedSolids": true,
+    "mustMixN": [ 2, 4 ]
+   },
+   "controls": {
+    "start": true,
+    "undo": true,
+    "archive": true,
+    "mute": true
+   },
+   "text": {
+    "primary": "colourOrLevel",
+    "secondaryWord": null
+   },
+   "fine": {
+    "maxLines": 6,
+    "mandatory": [],
+    "chance": {
+     "mix": 0.25,
+     "rotate": 0.25,
+     "objective": 0.3,
+     "palette": 0.2,
+     "platform": 0.2,
+     "mixExplicit": 0.2
+    }
+   },
+   "difficulty": {
+    "rating": 8.2,
+    "columns": [ 5, 7 ],
+    "slack": 0.67,
+    "splitPieces": 1,
+    "decoyPieces": 2,
+    "timeWindow": 1.2
+   },
+   "familyPool": {
+    "field-mix": 1,
+    "field-pairs": 1,
+    "field-mixN": 1.2,
+    "field-palette": 1,
+    "platform": 1
+   }
+  },
+  {
+   "level": 32,
+   "colours": [ 2, 5 ],
+   "collisionMode": "byColour",
+   "family": "field-mix",
+   "mechanics": [ "drag", "rotate", "mix", "palette", "platform" ],
+   "newMechanics": [],
+   "require": {
+    "mixN": 2,
+    "pairs": 0,
+    "rotation": "always",
+    "palette": "optional",
+    "platform": false,
+    "live": false,
+    "decoys": [ 0, 2 ],
+    "fixedSolids": true,
+    "mustMixN": [ 2, 4 ]
+   },
+   "controls": {
+    "start": true,
+    "undo": true,
+    "archive": true,
+    "mute": true
+   },
+   "text": {
+    "primary": "colourOrLevel",
+    "secondaryWord": null
+   },
+   "fine": {
+    "maxLines": 6,
+    "mandatory": [],
+    "chance": {
+     "mix": 0.25,
+     "rotate": 0.25,
+     "objective": 0.3,
+     "palette": 0.2,
+     "platform": 0.2,
+     "mixExplicit": 0.2
+    }
+   },
+   "difficulty": {
+    "rating": 8.4,
+    "columns": [ 5, 7 ],
+    "slack": 0.64,
+    "splitPieces": 1,
+    "decoyPieces": 2,
+    "timeWindow": 1.2
+   },
+   "familyPool": {
+    "field-mix": 1,
+    "field-pairs": 1,
+    "field-mixN": 1.2,
+    "field-palette": 1,
+    "platform": 1
+   }
+  },
+  {
+   "level": 33,
+   "colours": [ 2, 5 ],
+   "collisionMode": "byColour",
+   "family": "field-mix",
+   "mechanics": [ "drag", "rotate", "mix", "palette", "platform" ],
+   "newMechanics": [],
+   "require": {
+    "mixN": 2,
+    "pairs": 0,
+    "rotation": "always",
+    "palette": "optional",
+    "platform": false,
+    "live": false,
+    "decoys": [ 0, 2 ],
+    "fixedSolids": true,
+    "mustMixN": [ 2, 4 ]
+   },
+   "controls": {
+    "start": true,
+    "undo": true,
+    "archive": true,
+    "mute": true
+   },
+   "text": {
+    "primary": "colourOrLevel",
+    "secondaryWord": null
+   },
+   "fine": {
+    "maxLines": 6,
+    "mandatory": [],
+    "chance": {
+     "mix": 0.25,
+     "rotate": 0.25,
+     "objective": 0.3,
+     "palette": 0.2,
+     "platform": 0.2,
+     "mixExplicit": 0.2
+    }
+   },
+   "difficulty": {
+    "rating": 8.6,
+    "columns": [ 5, 7 ],
+    "slack": 0.61,
+    "splitPieces": 1,
+    "decoyPieces": 2,
+    "timeWindow": 1.2
+   },
+   "familyPool": {
+    "field-mix": 1,
+    "field-pairs": 1,
+    "field-mixN": 1.2,
+    "field-palette": 1,
+    "platform": 1
+   }
+  },
+  {
+   "level": 34,
+   "colours": [ 2, 5 ],
+   "collisionMode": "byColour",
+   "family": "field-mix",
+   "mechanics": [ "drag", "rotate", "mix", "palette", "platform" ],
+   "newMechanics": [],
+   "require": {
+    "mixN": 2,
+    "pairs": 0,
+    "rotation": "always",
+    "palette": "optional",
+    "platform": false,
+    "live": false,
+    "decoys": [ 0, 2 ],
+    "fixedSolids": true,
+    "mustMixN": [ 2, 4 ]
+   },
+   "controls": {
+    "start": true,
+    "undo": true,
+    "archive": true,
+    "mute": true
+   },
+   "text": {
+    "primary": "colourOrLevel",
+    "secondaryWord": null
+   },
+   "fine": {
+    "maxLines": 6,
+    "mandatory": [],
+    "chance": {
+     "mix": 0.25,
+     "rotate": 0.25,
+     "objective": 0.3,
+     "palette": 0.2,
+     "platform": 0.2,
+     "mixExplicit": 0.2
+    }
+   },
+   "difficulty": {
+    "rating": 8.8,
+    "columns": [ 5, 7 ],
+    "slack": 0.58,
+    "splitPieces": 1,
+    "decoyPieces": 2,
+    "timeWindow": 1.2
+   },
+   "familyPool": {
+    "field-mix": 1,
+    "field-pairs": 1,
+    "field-mixN": 1.2,
+    "field-palette": 1,
+    "platform": 1
+   }
+  },
+  {
+   "level": 35,
+   "colours": [ 2, 5 ],
+   "collisionMode": "byColour",
+   "family": "field-mix",
+   "mechanics": [ "drag", "rotate", "mix", "palette", "platform" ],
+   "newMechanics": [],
+   "require": {
+    "mixN": 2,
+    "pairs": 0,
+    "rotation": "always",
+    "palette": "optional",
+    "platform": false,
+    "live": false,
+    "decoys": [ 0, 2 ],
+    "fixedSolids": true,
+    "mustMixN": [ 2, 4 ]
+   },
+   "controls": {
+    "start": true,
+    "undo": true,
+    "archive": true,
+    "mute": true
+   },
+   "text": {
+    "primary": "colourOrLevel",
+    "secondaryWord": null
+   },
+   "fine": {
+    "maxLines": 6,
+    "mandatory": [],
+    "chance": {
+     "mix": 0.25,
+     "rotate": 0.25,
+     "objective": 0.3,
+     "palette": 0.2,
+     "platform": 0.2,
+     "mixExplicit": 0.2
+    }
+   },
+   "difficulty": {
+    "rating": 9,
+    "columns": [ 5, 7 ],
+    "slack": 0.55,
+    "splitPieces": 1,
+    "decoyPieces": 2,
+    "timeWindow": 1.2
+   },
+   "familyPool": {
+    "field-mix": 1,
+    "field-pairs": 1,
+    "field-mixN": 1.2,
+    "field-palette": 1,
+    "platform": 1
+   }
+  },
+  {
+   "level": 36,
+   "colours": [ 2, 5 ],
+   "collisionMode": "byColour",
+   "family": "field-mix",
+   "mechanics": [ "drag", "rotate", "mix", "palette", "platform" ],
+   "newMechanics": [],
+   "require": {
+    "mixN": 2,
+    "pairs": 0,
+    "rotation": "always",
+    "palette": "optional",
+    "platform": false,
+    "live": false,
+    "decoys": [ 0, 2 ],
+    "fixedSolids": true,
+    "mustMixN": [ 2, 4 ]
+   },
+   "controls": {
+    "start": true,
+    "undo": true,
+    "archive": true,
+    "mute": true
+   },
+   "text": {
+    "primary": "colourOrLevel",
+    "secondaryWord": null
+   },
+   "fine": {
+    "maxLines": 6,
+    "mandatory": [],
+    "chance": {
+     "mix": 0.25,
+     "rotate": 0.25,
+     "objective": 0.3,
+     "palette": 0.2,
+     "platform": 0.2,
+     "mixExplicit": 0.2
+    }
+   },
+   "difficulty": {
+    "rating": 9.2,
+    "columns": [ 5, 7 ],
+    "slack": 0.52,
+    "splitPieces": 1,
+    "decoyPieces": 2,
+    "timeWindow": 1.2
+   },
+   "familyPool": {
+    "field-mix": 1,
+    "field-pairs": 1,
+    "field-mixN": 1.2,
+    "field-palette": 1,
+    "platform": 1
+   }
+  },
+  {
+   "level": 37,
+   "colours": [ 2, 5 ],
+   "collisionMode": "byColour",
+   "family": "field-mix",
+   "mechanics": [ "drag", "rotate", "mix", "palette", "platform" ],
+   "newMechanics": [],
+   "require": {
+    "mixN": 2,
+    "pairs": 0,
+    "rotation": "always",
+    "palette": "optional",
+    "platform": false,
+    "live": false,
+    "decoys": [ 0, 2 ],
+    "fixedSolids": true,
+    "mustMixN": [ 2, 4 ]
+   },
+   "controls": {
+    "start": true,
+    "undo": true,
+    "archive": true,
+    "mute": true
+   },
+   "text": {
+    "primary": "colourOrLevel",
+    "secondaryWord": null
+   },
+   "fine": {
+    "maxLines": 6,
+    "mandatory": [],
+    "chance": {
+     "mix": 0.25,
+     "rotate": 0.25,
+     "objective": 0.3,
+     "palette": 0.2,
+     "platform": 0.2,
+     "mixExplicit": 0.2
+    }
+   },
+   "difficulty": {
+    "rating": 9.4,
+    "columns": [ 5, 7 ],
+    "slack": 0.49,
+    "splitPieces": 1,
+    "decoyPieces": 2,
+    "timeWindow": 1.2
+   },
+   "familyPool": {
+    "field-mix": 1,
+    "field-pairs": 1,
+    "field-mixN": 1.2,
+    "field-palette": 1,
+    "platform": 1
+   }
+  },
+  {
+   "level": 38,
+   "colours": [ 2, 5 ],
+   "collisionMode": "byColour",
+   "family": "field-mix",
+   "mechanics": [ "drag", "rotate", "mix", "palette", "platform" ],
+   "newMechanics": [],
+   "require": {
+    "mixN": 2,
+    "pairs": 0,
+    "rotation": "always",
+    "palette": "optional",
+    "platform": false,
+    "live": false,
+    "decoys": [ 0, 2 ],
+    "fixedSolids": true,
+    "mustMixN": [ 2, 4 ]
+   },
+   "controls": {
+    "start": true,
+    "undo": true,
+    "archive": true,
+    "mute": true
+   },
+   "text": {
+    "primary": "colourOrLevel",
+    "secondaryWord": null
+   },
+   "fine": {
+    "maxLines": 6,
+    "mandatory": [],
+    "chance": {
+     "mix": 0.25,
+     "rotate": 0.25,
+     "objective": 0.3,
+     "palette": 0.2,
+     "platform": 0.2,
+     "mixExplicit": 0.2
+    }
+   },
+   "difficulty": {
+    "rating": 9.6,
+    "columns": [ 5, 7 ],
+    "slack": 0.46,
+    "splitPieces": 1,
+    "decoyPieces": 2,
+    "timeWindow": 1.2
+   },
+   "familyPool": {
+    "field-mix": 1,
+    "field-pairs": 1,
+    "field-mixN": 1.2,
+    "field-palette": 1,
+    "platform": 1
+   }
+  },
+  {
+   "level": 39,
+   "colours": [ 2, 5 ],
+   "collisionMode": "byColour",
+   "family": "field-mix",
+   "mechanics": [ "drag", "rotate", "mix", "palette", "platform" ],
+   "newMechanics": [],
+   "require": {
+    "mixN": 2,
+    "pairs": 0,
+    "rotation": "always",
+    "palette": "optional",
+    "platform": false,
+    "live": false,
+    "decoys": [ 0, 2 ],
+    "fixedSolids": true,
+    "mustMixN": [ 2, 4 ]
+   },
+   "controls": {
+    "start": true,
+    "undo": true,
+    "archive": true,
+    "mute": true
+   },
+   "text": {
+    "primary": "colourOrLevel",
+    "secondaryWord": null
+   },
+   "fine": {
+    "maxLines": 6,
+    "mandatory": [],
+    "chance": {
+     "mix": 0.25,
+     "rotate": 0.25,
+     "objective": 0.3,
+     "palette": 0.2,
+     "platform": 0.2,
+     "mixExplicit": 0.2
+    }
+   },
+   "difficulty": {
+    "rating": 9.8,
+    "columns": [ 5, 7 ],
+    "slack": 0.43,
+    "splitPieces": 1,
+    "decoyPieces": 2,
+    "timeWindow": 1.2
+   },
+   "familyPool": {
+    "field-mix": 1,
+    "field-pairs": 1,
+    "field-mixN": 1.2,
+    "field-palette": 1,
+    "platform": 1
+   }
+  },
+  {
+   "level": 40,
+   "colours": [ 2, 5 ],
+   "collisionMode": "byColour",
+   "family": "field-mix",
+   "mechanics": [ "drag", "rotate", "mix", "palette", "platform" ],
+   "newMechanics": [],
+   "require": {
+    "mixN": 2,
+    "pairs": 0,
+    "rotation": "always",
+    "palette": "optional",
+    "platform": false,
+    "live": false,
+    "decoys": [ 0, 2 ],
+    "fixedSolids": true,
+    "mustMixN": [ 2, 4 ]
+   },
+   "controls": {
+    "start": true,
+    "undo": true,
+    "archive": true,
+    "mute": true
+   },
+   "text": {
+    "primary": "colourOrLevel",
+    "secondaryWord": null
+   },
+   "fine": {
+    "maxLines": 6,
+    "mandatory": [],
+    "chance": {
+     "mix": 0.25,
+     "rotate": 0.25,
+     "objective": 0.3,
+     "palette": 0.2,
+     "platform": 0.2,
+     "mixExplicit": 0.2
+    }
+   },
+   "difficulty": {
+    "rating": 10,
+    "columns": [ 5, 7 ],
+    "slack": 0.4,
+    "splitPieces": 1,
+    "decoyPieces": 2,
+    "timeWindow": 1.2
+   },
+   "familyPool": {
+    "field-mix": 1,
+    "field-pairs": 1,
+    "field-mixN": 1.2,
+    "field-palette": 1,
+    "platform": 1
+   }
+  } ]
+}

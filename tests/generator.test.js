@@ -1,5 +1,5 @@
 // @ts-check
-// Composition, style and difficulty tests (puzzle generation/validation is on hold pending the objective).
+// Composition, style and difficulty tests.
 import { describe, it, expect } from 'vitest';
 import { createRng } from '../src/core/rng.js';
 import { STYLE_FAMILIES, chooseStyle } from '../src/style/styles.js';
@@ -40,18 +40,19 @@ describe('styles', () => {
 });
 
 describe('difficulty', () => {
-  it('onboarding teaches drag then rotate', () => {
+  it('onboarding teaches drag then rotate (progression table)', () => {
     expect(difficultyFor(1).newMechanics).toEqual(['drag']);
-    expect(difficultyFor(3).newMechanics).toEqual(['rotate']);
+    expect(difficultyFor(3).newMechanics).toContain('rotate');
     expect(difficultyFor(4).tier).toBe('onboarding');
   });
-  it('milestones every five levels; colour counts stay within tier caps', () => {
-    for (let l = 5; l <= 120; l++) {
+  it('colour counts stay within the table range and the cap of 5', () => {
+    for (let l = 0; l <= 120; l++) {
       const d = difficultyFor(l);
-      expect(d.isMilestone).toBe(l % GENERATION.milestones.every === 0);
-      expect(d.params.activeColours).toBeGreaterThanOrEqual(d.params.colourRange[0]);
-      expect(d.params.activeColours).toBeLessThanOrEqual(Math.min(5, d.params.colourRange[1]));
+      expect(d.params.colourRange[0]).toBeGreaterThanOrEqual(1);
+      expect(d.params.colourRange[1]).toBeLessThanOrEqual(5);
+      expect(d.params.colourRange[0]).toBeLessThanOrEqual(d.params.colourRange[1]);
     }
+    expect(GENERATION.version).toBe(2);
   });
   it('rating trends upward across tiers', () => {
     const avg = (a, b) => { let s = 0; for (let l = a; l <= b; l++) s += difficultyFor(l).rating; return s / (b - a + 1); };

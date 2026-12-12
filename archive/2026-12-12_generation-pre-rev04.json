@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "status": "PROVISIONAL (rev03): tier/colour-count/dimension scaffolding is stable; the mechanic schedule and objective-specific parameters may change when the objective is finalised.",
+  "poster": { "landscape": { "width": 1200, "height": 800 }, "portrait": { "width": 800, "height": 1200 } },
+  "onboarding": {
+    "levels": 4,
+    "schedule": [
+      { "level": 1, "mechanics": ["drag"], "new": ["drag"], "objects": 1, "colours": 2, "instruction": "explicit" },
+      { "level": 2, "mechanics": ["drag"], "new": [], "objects": 2, "colours": 2, "instruction": "explicit" },
+      { "level": 3, "mechanics": ["drag", "rotate"], "new": ["rotate"], "objects": 2, "colours": 2, "instruction": "explicit" },
+      { "level": 4, "mechanics": ["drag", "rotate"], "new": [], "objects": 3, "colours": 2, "instruction": "reminder" }
+    ]
+  },
+  "tiers": [
+    { "id": "beginner", "from": 5, "to": 9, "colours": [2, 2], "objects": [2, 4], "recipe": [2, 2], "deflections": [0, 1], "decoys": [0, 0], "precision": 0.9, "robustness": 0.8, "instruction": "explicit-new" },
+    { "id": "easy", "from": 10, "to": 14, "colours": [2, 3], "objects": [3, 5], "recipe": [2, 2], "deflections": [1, 2], "decoys": [0, 1], "precision": 0.8, "robustness": 0.75, "instruction": "explicit-new" },
+    { "id": "intermediate", "from": 15, "to": 24, "colours": [3, 3], "objects": [4, 6], "recipe": [2, 3], "deflections": [1, 3], "decoys": [1, 1], "precision": 0.7, "robustness": 0.7, "instruction": "new-only" },
+    { "id": "advanced", "from": 25, "to": 39, "colours": [3, 4], "objects": [5, 7], "recipe": [2, 3], "deflections": [2, 4], "decoys": [1, 2], "precision": 0.6, "robustness": 0.65, "instruction": "visual" },
+    { "id": "expert", "from": 40, "to": null, "colours": [4, 5], "objects": [6, 8], "recipe": [3, 4], "deflections": [3, 5], "decoys": [1, 2], "precision": 0.5, "robustness": 0.6, "instruction": "rare" }
+  ],
+  "milestones": {
+    "every": 5,
+    "introduce": {
+      "5": { "mechanics": ["mix"], "note": "overlap ingredient pieces so their mixed region shows the target colour and becomes passable" },
+      "10": { "mechanics": ["decoy"], "note": "pieces whose colours do not help" },
+      "15": { "mechanics": ["rail"], "note": "pieces constrained to a track" },
+      "20": { "mechanics": ["pivot"], "note": "rotate-only pieces" },
+      "25": { "mechanics": ["difference"], "note": "difference compositing as a second way to reach a colour" },
+      "30": { "mechanics": ["separate"], "note": "a wrong overlap must be pulled apart" },
+      "35": { "mechanics": [], "escalate": { "recipe": 1 }, "note": "longer recipes" },
+      "40": { "mechanics": [], "escalate": { "deflections": 1, "objects": 1 }, "note": "expert tier" }
+    },
+    "endless": { "every": 5, "escalate": ["objects", "deflections", "decoys", "precision"], "caps": { "colours": 5, "objects": 9, "recipe": 4, "deflections": 6, "decoys": 3, "precisionFloor": 0.45, "robustnessFloor": 0.55 } }
+  },
+  "variation": {
+    "note": "between milestones: small deterministic steps so consecutive levels differ without a new mechanic",
+    "perLevel": { "objects": 0.4, "deflections": 0.25 }
+  },
+  "instructionLevels": ["explicit", "reminder", "explicit-new", "new-only", "visual", "rare"],
+  "composition": { "candidates": 7, "routeMinWidthFrac": 0.28, "parkingMinFrac": 0.15 }
+}

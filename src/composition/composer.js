@@ -381,7 +381,15 @@ function typesetAll(plan, rng, texts, bAreas) {
 
   /** @type {{id:string, tier:string, role:string, text:string}[]} */
   const items = [];
-  if (primary === 'both') {
+  if (texts.primaryText) {
+    // §3.5 explicit primary/secondary (copy module); level number / colour name drop to tertiary when absent.
+    primary = texts.primaryText.kind === 'colour' ? 'colour' : texts.primaryText.kind === 'level' ? 'level' : 'other';
+    items.push({ id: 'primary', tier: 'primary', role: texts.primaryText.kind || 'title', text: texts.primaryText.text });
+    const shown = [texts.primaryText.kind];
+    if (texts.secondary) { items.push({ id: 'secondary', tier: 'secondary', role: texts.secondary.role || 'word', text: texts.secondary.text }); shown.push(texts.secondary.role); }
+    if (texts.level && !shown.includes('level') && texts.showLevel !== false) items.push({ id: 'level', tier: 'tertiary', role: 'level', text: texts.level.text });
+    if (texts.colour && texts.showColour && !shown.includes('colour') && !shown.includes('palette')) items.push({ id: 'colour', tier: 'tertiary', role: 'colour', text: texts.colour.text });
+  } else if (primary === 'both') {
     items.push({ id: 'colour', tier: 'primary', role: 'colour', text: texts.colour.text });
     items.push({ id: 'level', tier: 'primary', role: 'level', text: texts.level.text });
     if (texts.secondary) items.push({ id: 'secondary', tier: 'secondary', role: texts.secondary.role || 'title', text: texts.secondary.text });
@@ -452,7 +460,7 @@ function typesetAll(plan, rng, texts, bAreas) {
     seen.add(area);
     const list = byArea.get(area);
     if (!list || !list.length) continue;
-    const res = stackInArea(plan, area, list, { sizeOf, weights, lineH, ls, upperAll, caseText, lang: texts.lang, fontId: texts.fontId, md, primaryMode: primary });
+    const res = stackInArea(plan, area, list, { sizeOf, weights, lineH, ls, upperAll, caseText, lang: texts.lang, fontId: texts.fontId, md, primaryMode: primary, fineMaxLines: texts.fineMaxLines });
     if (!res) {
       const required = list.filter((i) => i.tier === 'primary' || i.tier === 'secondary');
       if (required.length) { typesetAll.lastFail = `${area.use}${area.side ? '-' + area.side : ''}:${list.map((i) => i.tier[0] + ':' + i.text.length).join(',')}:${Math.round(area.rect.w)}x${Math.round(area.rect.h)}@${Math.round((area.rotation || 0) * 57)} ${stackFit.fail}`; return null; }
@@ -462,6 +470,7 @@ function typesetAll(plan, rng, texts, bAreas) {
     blocks.push(...res.blocks);
     if (res.dropped.length) issues.push(`dropped ${res.dropped.join(',')}`);
   }
+  if (texts.fineRequired && texts.fine && !blocks.some((b) => b.id === 'fine')) { typesetAll.lastFail = 'fine-dropped'; return null; }
   return { blocks, primary, issues };
 }
 
@@ -541,7 +550,8 @@ function stackFit(plan, area, list, aw, ah, o) {
     } else {
       maxS = Math.min(tSize ? tSize * 0.78 : md * 0.022, md * 0.022);
       minS = md * 0.0125;
-      maxLines = edge ? 1 : 5;
+      maxLines = edge ? 1 : (o.fineMaxLines ?? 5);
+      if (o.fineMaxLines && !edge) maxS = Math.min(maxS, md * (0.026 - 0.002 * o.fineMaxLines));
     }
     if (maxS < minS) maxS = minS;
     if (edge) {
