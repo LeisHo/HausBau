@@ -79,7 +79,7 @@ export function createControls(o) {
     orientation = c.orientation === 'column' ? 'column' : 'row';
     style = c.iconStyle || level.style?.iconStyle || 'solid';
     fg = c.colour || '#111111';
-    bg = c.bg || bgHex || '#ffffff';
+    bg = c.bg || c.localBg || bgHex || '#ffffff';
     if (contrastHex(fg, bg) < 3) fg = contrastHex('#111111', bg) > contrastHex('#f6f4ef', bg) ? '#111111' : '#f6f4ef';
     root.style.setProperty('--hb-fg', fg);
     root.style.setProperty('--hb-bg', bg);

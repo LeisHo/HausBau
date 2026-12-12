@@ -368,6 +368,13 @@ Start toggle, per-level controls (no Reset/Redo), same-colour collision + frame 
 - Level 0 title "Settle" replaced in en/es/fr/hi/ko with falling words (Downfall, Derrumbe, Affaissement, pa-tan, jeon-rak); ja kept (the entry is already "landing").
 - Tests: 14 files, 219 passed; eslint clean; vite build ok. Before/after screenshots in `working/screenshots/quality/` (seeded fixed RNG; levels 0,1,2,5,9,20,21,26 landscape, 0,5,9,21 portrait 375x812).
 
+## 2026-12-12 Fix pass: control icon contrast and fine-print size
+
+- Control colour: `src/colour/controlColour.js` (`pickControlColour`, `dimmedContrast`) picks the palette colour with the best worst-case WCAG contrast over every colour sampled under the controls slot (centre plus four inset corners), falling back to near-black or near-white. The composer previously sampled only the slot centre and, on a border with no artwork, used the palette background instead of the border colour; that is why the icons were cream on cream. A free slot is accepted at 4.5:1 (so the disabled state stays near 2:1); otherwise the best slot seen is used, and if that is still under 3:1 the glyph is drawn on a solid disc (`controls.plated`). `controls.localBg` carries the real background to `controls.js`; disabled opacity 0.32 to 0.5.
+- Fine print: minimum size is `md * 9/375` (9 CSS px at a 375 px portrait phone, same fraction in landscape). `fitText` no longer returns sizes below `minSize` when `maxSize < minSize` (a bug that made a 1-line edge render 8.3 px). The fine home must be able to hold the text at that size; larger tiers reserve its height; a band holding fine print stacks instead of using the one-line edge layout. If it still does not fit, optional lines are dropped (mandatory lines never are) and, failing that, the candidate is rebuilt with a taller bottom border (`chooseBorder` `minBottom`).
+- Tests: `tests/controlColour.test.js` (5), plus generator-levels now asserts fine size >= 9 px at 375 px and controls contrast >= 3.
+- Known: in 2 of 24 sampled posters (seed `dead...`, level 5 portrait, level 9 landscape) the fine print sits near the top of the frame because a taller bottom band could not be built.
+
 ## Outstanding Issues
 
 (Updated 2026-12-12, final documentation pass.)

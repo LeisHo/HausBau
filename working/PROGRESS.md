@@ -45,3 +45,11 @@ Live logs the person can read during the build:
 - 2026-12-12 02:51 — REV04 (prompt v2, final) received; plan in working/REV04_PLAN.md; spawning gen (Opus), copy, audio, runtime (Sonnet).
 - 2026-12-12 03:04 — pushed to github.com/LeisHo/HausBau (local master → remote main). Push again after each phase commit: git push origin master:main
 - 2026-12-12 03:05 — Leis: NO interim pushes. Push to origin (master:main) only once, when the game is usable and Vercel-ready.
+- 2026-12-12 03:07 — audio Rev04 done (29 tests); committed. Old audio files in archive/audio-rev03.
+- 2026-12-12 03:11 — runtime Rev04 done (64 runtime/physics tests); committed. Waiting: gen (judge/generator), copy.
+- 2026-12-12 03:16 — copy Rev04 done (55 tests); committed. Only gen still running.
+- 2026-12-12 04:00 — Claude restarted; gen agent interrupted. WIP generator/judge/validator committed as checkpoint; resuming gen agent.
+- 2026-12-12 04:27 — gen done (suite 214/214, lint, build OK); committed. Next: integration (worker generation + prefetch, judge in runtime, syncKinematic, palette swatch, browser pass) then docs + push.
+- 2026-12-12 04:45 — integration done (219 tests, lint, build OK; browser play-through OK); committed. Next: composition fixes (fine print under shapes, L0 headline clip), docs, push.
+- 2026-12-12 04:49 — docs done; committed (PROJECT_LOG staged later with quality agent's entry).
+- 2026-12-12 05:11 — quality pass done (219 tests); committed. Last: control contrast + portrait fine-print size, then push.

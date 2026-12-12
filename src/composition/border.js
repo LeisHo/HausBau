@@ -24,9 +24,10 @@ const KINDS = {
  * @param {{width:number,height:number}} poster
  * @param {any} style  StyleSpec (optional `borders` weights)
  * @param {any} palette
+ * @param {number} [minBottom] least bottom band height, for fine print that needs room
  * @returns {Border}
  */
-export function chooseBorder(rng, poster, style, palette) {
+export function chooseBorder(rng, poster, style, palette, minBottom = 0) {
   const W = poster.width, H = poster.height, md = Math.min(W, H);
   const land = W >= H;
   const weights = { ...KINDS, ...(style.borders || {}) };
@@ -39,6 +40,7 @@ export function chooseBorder(rng, poster, style, palette) {
   if (kind === 'masthead') b.top = H * rng.pick([0.13, 0.16, 0.19]);
   if (kind === 'side-column') b[rng.pick(['left', 'right'])] = W * rng.pick([0.2, 0.24, 0.28]);
   if (kind === 'offset') { b.bottom = md * rng.pick([0.08, 0.1]); b.top = thin * 1.3; }
+  if (b.bottom < minBottom) b.bottom = minBottom;
   for (const k of Object.keys(b)) b[k] = r2(b[k]);
 
   const p = palette;

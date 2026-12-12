@@ -106,7 +106,7 @@ export function fitText(text, areaW, areaH, o) {
     return { size, lines, w: Math.max(...lines.map(widthOf)), h };
   };
   const search = (maxLines) => {
-    let lo = o.minSize, hi = o.maxSize, best = null;
+    let lo = o.minSize, hi = Math.max(o.maxSize, o.minSize), best = null;
     if (!tryAt(lo, maxLines)) return null;
     for (let i = 0; i < 22; i++) {
       const mid = (lo + hi) / 2;

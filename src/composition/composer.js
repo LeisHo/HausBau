@@ -8,7 +8,8 @@ import { scoreComposition } from './scoring.js';
 import { chooseBorder, borderTextAreas } from './border.js';
 import { rect, r2, rotatedBox, maxRotatedBox, rectPoly, polyBounds } from './framework.js';
 import { getColour } from '../colour/colourIndex.js';
-import { contrastRatio } from '../colour/colourMath.js';
+import { contrastRatio, hexToRgb } from '../colour/colourMath.js';
+import { pickControlColour, dimmedContrast, ICON_MIN_CONTRAST, PREFERRED_CONTRAST } from '../colour/controlColour.js';
 import { overlapArea, circlePolygon, clipIntersection, clipDifference, pointInPolygon, pointPolygonDistance, polygonArea } from '../core/geometry.js';
 
 /**
@@ -69,7 +70,9 @@ export function passableIds(palette) {
 export function compose(rng, input) {
   const list = composeCandidates(rng, input);
   if (!list.length) return null;
-  return selectCandidate(rng.fork('select'), list, input.history);
+  const sel = selectCandidate(rng.fork('select'), list, input.history);
+  if (sel?.fineTrim) input.texts.fine = sel.fineTrim;
+  return sel;
 }
 
 /** All scored, valid candidates. */
@@ -134,6 +137,27 @@ const geomPoly = (shape) => (shape.type === 'circle' ? circlePolygon(shape.cx, s
  * @param {string} structural
  */
 export function buildCandidate(rng, input, structural) {
+  const first = buildCandidateWith(rng, input, structural, 0);
+  const bottomBlock = (spec) => { const b = spec?.textSlots.find((t) => t.id === 'fine'); return !!b && b.box.y + b.box.h / 2 > input.poster.height * 0.8; };
+  if (first ? bottomBlock(first) : !lastReject.startsWith('typography fine-dropped')) return first;
+  // The fine print is the bottom block at its legible minimum size: if it cannot sit there, retry with a taller bottom border sized to hold it.
+  const need = fineBlockHeight(input);
+  const taller = need ? buildCandidateWith(rng, input, structural, need) : null;
+  return taller || first;
+}
+
+/** Height of the mandatory fine print set at its minimum size across the poster width, plus band padding. */
+function fineBlockHeight(input) {
+  const { poster, style, texts } = input;
+  const f = mandatoryFineOnly(texts) || texts.fine;
+  if (!f?.text) return 0;
+  const md = Math.min(poster.width, poster.height);
+  const size = md * FINE_MIN_FRAC;
+  const fit = fitText(f.text, poster.width * 0.84, 1e6, { fontId: texts.fontId, lang: texts.lang, weight: 400, letterSpacing: 0.03, upper: style.typeCase === 'upper', lineHeight: 1.3, maxLines: 14, minSize: size, maxSize: size });
+  return fit ? r2(fit.h / 0.64 + md * 0.012) : 0;
+}
+
+function buildCandidateWith(rng, input, structural, minBottom) {
   const { poster, style, palette, texts } = input;
   const W = poster.width, H = poster.height;
   const md = Math.min(W, H);
@@ -141,7 +165,7 @@ export function buildCandidate(rng, input, structural) {
   const pass = passableIds(palette);
   const notes = [];
 
-  const border = chooseBorder(rng.fork('border'), poster, style, palette);
+  const border = chooseBorder(rng.fork('border'), poster, style, palette, minBottom);
   const F = border.frame;
   const fmd = Math.min(F.w, F.h);
 
@@ -175,7 +199,14 @@ export function buildCandidate(rng, input, structural) {
 
   // Text areas: strategy areas (in frame) plus border bands and edges.
   const bAreas = borderTextAreas(border, poster, needs.iconSize);
-  const typo = typesetAll(plan, rng.fork('type'), texts, bAreas);
+  let typo = typesetAll(plan, rng.fork('type'), texts, bAreas);
+  let fineTrim = null;
+  if (!typo && typesetAll.lastFail === 'fine-dropped') {
+    // The fine print cannot be set at its minimum legible size: drop optional lines, never mandatory ones.
+    fineTrim = mandatoryFineOnly(texts);
+    if (fineTrim) typo = typesetAll(plan, rng.fork('type'), { ...texts, fine: fineTrim }, bAreas);
+    if (!typo) fineTrim = null;
+  }
   if (!typo) return reject(input, structural, `typography ${typesetAll.lastFail ?? 'no-main'}`);
   assignTextColours(plan, typo.blocks, borderArt);
 
@@ -200,7 +231,7 @@ export function buildCandidate(rng, input, structural) {
 
   const swatchSlot = needs.swatch ? placeSwatch(plan, rng.fork('swatch'), typo.blocks, zones, bAreas) : null;
   if (swatchSlot) zones.protected.push({ poly: rectPoly(swatchSlot), source: 'swatch' });
-  const controls = placeControls(plan, rng.fork('controls'), zones, swatchSlot, bAreas, borderArt);
+  const controls = placeControls(plan, rng.fork('controls'), zones, swatchSlot, bAreas, borderArt, border.colour);
   if (!controls) return reject(input, structural, 'controls');
   zones.protected.push({ poly: rectPoly(controls.slot), source: 'controls' });
 
@@ -239,6 +270,7 @@ export function buildCandidate(rng, input, structural) {
     decor: decorAll,
     fixedGeometry: plan.decor.map((d) => d.id),
     borderArt: borderArt.map((d) => d.id),
+    fineTrim,
     textSlots: typo.blocks.map(stripPrivate),
     primary: typo.primary,
     zones,
@@ -260,7 +292,9 @@ export function buildCandidate(rng, input, structural) {
 }
 
 /** Record why a candidate was dropped (input.rejections, when provided). */
+let lastReject = '';
 function reject(input, structural, reason) {
+  lastReject = reason;
   if (input.rejections) input.rejections.push(`${structural}:${reason}`);
   return null;
 }
@@ -437,8 +471,17 @@ function typesetAll(plan, rng, texts, bAreas) {
   /** @type {Map<any, typeof items>} */
   const byArea = new Map();
   // Fine print is the bottom text block (prompt §3.4): the lowest upright area wide enough to hold a line, border bottom first.
-  const fineHome = [main, alt, ...auxes, ...bands, ...edges].filter((a) => a && Math.abs(a.rotation || 0) < 1e-6 && a.rect.w >= md * 0.35)
-    .sort((a, b) => ((b.side === 'bottom' ? md : 0) + b.rect.y + b.rect.h) - ((a.side === 'bottom' ? md : 0) + a.rect.y + a.rect.h))[0] || null;
+  // It must also be able to hold the fine print at its legible minimum size (one line in a thin edge, else a stacked block).
+  const fineItem = items.find((i) => i.role === 'fine');
+  const holdsFine = (a) => {
+    if (!fineItem) return true;
+    const isEdge = a.use === 'edge';
+    const f = fitText(caseText(fineItem.text, 'fine'), a.rect.w, isEdge ? a.rect.h : 1e6, { fontId: texts.fontId, lang: texts.lang, weight: weights.fine, letterSpacing: ls.fine, upper: false, lineHeight: lineH.fine, maxLines: isEdge ? 1 : FINE_MAX_LINES_HARD, minSize: md * FINE_MIN_FRAC, maxSize: md * FINE_MIN_FRAC });
+    return !!f && (isEdge || f.h <= a.rect.h * 0.8);
+  };
+  const lowest = (a, b) => ((b.side === 'bottom' ? md : 0) + b.rect.y + b.rect.h) - ((a.side === 'bottom' ? md : 0) + a.rect.y + a.rect.h);
+  const fineCands = [main, alt, ...auxes, ...bands, ...edges].filter((a) => a && Math.abs(a.rotation || 0) < 1e-6 && a.rect.w >= md * 0.35).sort(lowest);
+  const fineHome = fineCands.find(holdsFine) || fineCands[0] || null;
   const put = (area, it) => { if (!byArea.has(area)) byArea.set(area, []); byArea.get(area).push(it); };
   const edgeQueue = rng.shuffle(edges);
   for (const it of items) {
@@ -483,6 +526,19 @@ function typesetAll(plan, rng, texts, bAreas) {
   return { blocks, primary, issues };
 }
 
+/** The fine print reduced to its mandatory lines, or null when nothing would change. */
+function mandatoryFineOnly(texts) {
+  const f = texts.fine;
+  if (!f?.lines?.length || !f.mandatorySetIds?.length) return null;
+  const lines = f.lines.filter((l) => f.mandatorySetIds.includes(l.setId));
+  if (!lines.length || lines.length === f.lines.length) return null;
+  return { ...f, lines, text: lines.map((l) => l.text).join(texts.lang === 'ja' ? '' : ' ') };
+}
+
+/** Smallest fine-print size as a fraction of the poster short side: 9 CSS px on a 375 px wide portrait phone. */
+const FINE_MIN_FRAC = 9 / 375;
+const FINE_MAX_LINES_HARD = 9;
+
 /** Stack several items in one area (local frame along the area's rotation), sizes descending by tier. */
 function stackInArea(plan, area, list, o) {
   const rot = area.rotation || 0;
@@ -526,17 +582,22 @@ function stackFit(plan, area, list, aw, ah, o) {
   const dropped = [];
   let usedH = 0;
   const gapFor = (size) => Math.max(md * 0.012, Math.min(size * 0.3, md * 0.045));
-  const edge = area.use === 'edge' || (area.use === 'band' && aw / ah > 4);
+  const edge = area.use === 'edge' || (area.use === 'band' && aw / ah > 4 && !list.some((i) => i.role === 'fine'));
   const rowW = { primary: 3, secondary: 1.7, tertiary: 1.3, fine: 1 };
   const rowSum = items.slice(0, 3).reduce((s2, it) => s2 + rowW[it.tier], 0);
   let rowU = 0;
+  /** Height the fine print needs at its legible minimum size, so larger tiers leave room for it. */
+  const fineNeed = (r) => {
+    const f = fitText(o.caseText(r.text, 'fine'), aw, 1e6, { fontId: o.fontId, lang: o.lang, weight: o.weights.fine, letterSpacing: o.ls.fine, upper: false, lineHeight: o.lineH.fine, maxLines: FINE_MAX_LINES_HARD, minSize: md * FINE_MIN_FRAC, maxSize: md * FINE_MIN_FRAC });
+    return f ? f.h + md * 0.012 : 0;
+  };
   for (let k = 0; k < items.length; k++) {
     const it = items[k];
     const tier = it.tier;
     const text = o.caseText(it.text, tier);
     const upper = (o.upperAll && tier !== 'fine' && !['ja', 'ko', 'hi'].includes(o.lang)) || (edge && /^[\x20-\x7e]*$/.test(text) && st.typeCase === 'upper');
     const rest = items.slice(k + 1);
-    const reserve = rest.reduce((s, r) => s + md * 0.045 + (r.tier === 'secondary' ? md * 0.03 : r.tier === 'tertiary' ? md * 0.022 : r.tier === 'primary' ? ah * 0.3 : md * 0.015), 0);
+    const reserve = rest.reduce((s, r) => s + Math.max(md * 0.045 + (r.tier === 'secondary' ? md * 0.03 : r.tier === 'tertiary' ? md * 0.022 : r.tier === 'primary' ? ah * 0.3 : md * 0.015), r.tier === 'fine' && !edge ? fineNeed(r) : 0), 0);
     const gap = placed.length ? gapFor(placed[placed.length - 1].size) : 0;
     const avail = edge ? ah : ah - usedH - gap - reserve;
     if (avail <= 0) { if (tier === 'fine' || tier === 'tertiary') { dropped.push(it.id); continue; } stackFit.fail = `${tier} avail${Math.round(avail)}`; return null; }
@@ -558,8 +619,8 @@ function stackFit(plan, area, list, aw, ah, o) {
       maxLines = 3;
     } else {
       maxS = Math.min(tSize ? tSize * 0.78 : md * 0.022, md * 0.022);
-      minS = md * 0.0125;
-      maxLines = edge ? 1 : (o.fineMaxLines ?? 5);
+      minS = md * FINE_MIN_FRAC;
+      maxLines = edge ? 1 : Math.max(o.fineMaxLines ?? 5, FINE_MAX_LINES_HARD);
       if (o.fineMaxLines && !edge) maxS = Math.min(maxS, md * (0.026 - 0.002 * o.fineMaxLines));
     }
     if (maxS < minS) maxS = minS;
@@ -763,7 +824,7 @@ function placeSwatch(plan, rng, blocks, zones, bAreas) {
 }
 
 /** Controls: icon-only row/column in a thick border band, near the swatch, at a strategy hint, or a frame corner. */
-function placeControls(plan, rng, zones, swatch, bAreas, borderArt) {
+function placeControls(plan, rng, zones, swatch, bAreas, borderArt, borderColour) {
   const s = plan.needs.iconSize;
   const nCtl = plan.needs.controlCount ?? 4;
   const gap = r2(s * 0.3);
@@ -796,22 +857,50 @@ function placeControls(plan, rng, zones, swatch, bAreas, borderArt) {
     tries.push({ r: rect(cx ? F.x + F.w - m - len : F.x + m, cy ? F.y + F.h - m - s : F.y + m, len, s), o: 'row', near: 'corner' });
     tries.push({ r: rect(cx ? F.x + F.w - m - s : F.x + m, cy ? F.y + F.h - m - len : F.y + m, s, len), o: 'column', near: 'corner' });
   }
+  let fallback = null;
   for (const t of tries) {
     if (!slotFree(plan, t.r, zones, plan.md * 0.006)) continue;
     const layer = inFrame(plan, t.r) ? 'frame' : 'border';
-    const under = underColour(layer === 'frame' ? plan.decor : borderArt, t.r, plan.palette.background);
+    const base = layer === 'frame' ? plan.palette.background : borderColour;
+    const layerShapes = layer === 'frame' ? plan.decor : borderArt;
+    const under = underColour(layerShapes, t.r, base);
+    const unders = underColours(layerShapes, t.r, base);
     const p = plan.palette;
-    const cands = [p.ink, p.paper, p.accent, ...(p.active || [])].filter((id, i, a) => id && a.indexOf(id) === i && id !== under);
-    const best = cands.map((id) => ({ id, c: contrastRatio(rgbOf(id), rgbOf(under)) })).sort((a, b) => b.c - a.c)[0];
+    const ids = [p.ink, p.paper, p.accent, ...(p.active || [])].filter((id, i, arr) => id && arr.indexOf(id) === i && !unders.includes(id));
+    const pick = pickControlColour(unders.map(hexOf), ids.map(hexOf));
+    const best = { id: ids.find((id) => hexOf(id) === pick.hex) ?? null, hex: pick.hex, c: pick.contrast };
     const iconStyle = plan.style.iconStyle;
     const bgChip = iconStyle === 'block' || iconStyle === 'cutout';
-    return {
+    const res = {
       slot: t.r, orientation: t.o, iconStyle, iconSize: s, gap, placement: t.near, layer,
-      colour: hexOf(bgChip ? under : best.id), colourId: bgChip ? under : best.id,
-      bg: bgChip ? hexOf(best.id) : null, bgId: bgChip ? best.id : null, contrast: r2(best.c),
+      colour: bgChip ? hexOf(under) : best.hex, colourId: bgChip ? under : best.id,
+      bg: bgChip ? best.hex : null, bgId: bgChip ? best.id : null, localBg: hexOf(under), pickHex: best.hex, contrast: r2(best.c), dimmedContrast: r2(pick.dimmed),
     };
+    // First free slot whose icons reach 4.5:1 (their disabled state then stays near 2:1) against everything under them; else the best one seen.
+    if (pick.contrast >= PREFERRED_CONTRAST) { const { pickHex: _p, ...out } = res; return out; }
+    if (!fallback || res.contrast > fallback.contrast) fallback = res;
   }
-  return null;
+  if (!fallback) return null;
+  if (fallback.contrast < ICON_MIN_CONTRAST) return platedControls(fallback);
+  const { pickHex: _p, ...out } = fallback;
+  return out;
+}
+
+/** No free slot gives 3:1 against a mixed background: draw the glyph on a solid disc so its contrast is guaranteed. */
+function platedControls(c) {
+  const { pickHex: chip, ...rest } = c;
+  const glyph = ['#111111', '#f6f4ef'].sort((a, b) => contrastRatio(hexToRgb(chip), hexToRgb(b)) - contrastRatio(hexToRgb(chip), hexToRgb(a)))[0];
+  const k = r2(contrastRatio(hexToRgb(chip), hexToRgb(glyph)));
+  return { ...rest, iconStyle: 'cutout', colour: chip, colourId: null, bg: glyph, bgId: null, plated: true, contrast: k, dimmedContrast: r2(dimmedContrast(glyph, chip)) };
+}
+
+/** Every distinct topmost colour at the centre and four inset corners of a rect. */
+function underColours(layer, r, fallback) {
+  const out = new Set();
+  for (const [fx, fy] of [[0.5, 0.5], [0.12, 0.12], [0.88, 0.12], [0.12, 0.88], [0.88, 0.88]]) {
+    out.add(underColour(layer, rect(r.x + r.w * fx, r.y + r.h * fy, 0, 0), fallback));
+  }
+  return [...out];
 }
 
 /** Topmost shape colour under a rect centre. */

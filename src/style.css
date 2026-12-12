@@ -68,7 +68,7 @@ html, body {
 .hb-btn svg { display: block; transition: transform 160ms cubic-bezier(.3, .7, .2, 1); }
 .hb-btn:hover:not(:disabled) svg { transform: scale(1.06); }
 .hb-btn:active:not(:disabled) svg { transform: scale(0.92); }
-.hb-btn:disabled { opacity: 0.32; cursor: default; }
+.hb-btn:disabled { opacity: 0.5; cursor: default; }
 .hb-btn:focus { outline: none; }
 .hb-btn:focus-visible {
   outline: 3px solid var(--hb-fg, var(--ink));

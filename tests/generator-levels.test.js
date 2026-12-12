@@ -67,6 +67,10 @@ describe('generation (sampled seeds x levels 0-60)', () => {
       const mand = d.fine.mandatorySetIds;
       for (const id of mand) expect(d.fine.lines.some((ln) => ln.setId === id)).toBe(true);
       expect(d.texts.some((t) => t.id === 'fine')).toBe(true);
+      // Fine print stays legible on a 375 px wide phone (>= 9 CSS px) and controls contrast with what is under them.
+      const md = Math.min(d.poster.width, d.poster.height);
+      for (const t of d.texts.filter((x) => x.role === 'fine')) expect(t.size / md * 375, `${level} fine size`).toBeGreaterThanOrEqual(8.95);
+      expect(d.controls.contrast, `${level} controls contrast`).toBeGreaterThanOrEqual(3);
       // Target colour or palette shown in the poster from level 5.
       if (level >= 5) expect(!!d.composition.swatchSlot || d.texts.some((t) => t.role === 'colour' || t.role === 'palette')).toBe(true);
     }
