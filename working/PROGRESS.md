@@ -44,3 +44,4 @@ Live logs the person can read during the build:
 - 2026-12-12 02:27 — devpanel agent done; text→posterPlan wiring (src/text/posterText.js) added + tested; committed. All objective-independent modules done; generator puzzle stage awaits Leis's final objective.
 - 2026-12-12 02:51 — REV04 (prompt v2, final) received; plan in working/REV04_PLAN.md; spawning gen (Opus), copy, audio, runtime (Sonnet).
 - 2026-12-12 03:04 — pushed to github.com/LeisHo/HausBau (local master → remote main). Push again after each phase commit: git push origin master:main
+- 2026-12-12 03:05 — Leis: NO interim pushes. Push to origin (master:main) only once, when the game is usable and Vercel-ready.
