@@ -54,3 +54,4 @@ Live logs the person can read during the build:
 - 2026-12-12 04:49 — docs done; committed (PROJECT_LOG staged later with quality agent's entry).
 - 2026-12-12 05:11 — quality pass done (219 tests); committed. Last: control contrast + portrait fine-print size, then push.
 - 2026-12-12 05:46 — FINAL: 224/224 tests, lint, build OK; pushed to origin main. Build complete.
+- 2026-12-12 05:59 — Leis feedback round → game version 1 (?ver=1 default, ?ver=0 = tag deliverable-v0). Plan: working/VER1_PLAN.md. Agents: plumbing (Sonnet), ver1 generator (Opus).
