@@ -57,3 +57,9 @@ Live logs the person can read during the build:
 - 2026-12-12 05:59 — Leis feedback round → game version 1 (?ver=1 default, ?ver=0 = tag deliverable-v0). Plan: working/VER1_PLAN.md. Agents: plumbing (Sonnet), ver1 generator (Opus).
 - 2026-12-12 06:07 — usage limit hit (resets 6:20am ET). ver1 generator agent stopped early (notes: working/agent-notes/ver1-gen.md). Plumbing agent queue also has: text re-render on later posters, always-on visible texture, version selector button, Bauhaus icons, varied button sizes, fixed faint mute bottom-right. Resume both agents after reset; single push at end.
 - 2026-12-12 07:40 — INTERIM pushed to origin/main = c926559 (branch interim-v1, built from checkpoint 5d0a5fc in scratchpad worktree): ver-1 UI/render with generation forced to version 0 (3 lines: levelWorkerCore.js, main.js generate fallback, posterView v1 flag uses getGameVersion). FINAL PUSH: merge interim-v1 into master and undo those 3 lines; bump the ver-1 IndexedDB name so ver-0-generated levels cached under v1 are not reused; then push.
+
+## 2026-12-12 final push (188ee64 on origin/main)
+- Version 1 complete: new generator (shapes, rotation, rolling routes), collision rule (background-coloured shapes solid in ver 1), split/border buttons with per-backdrop contrast, global reset button. Interim lines undone; ver-1 IndexedDB renamed (`-v1b`) so ver-1 progress resets once.
+- Checks: vitest 249/249 (276.59 s), eslint clean, vite build OK, preview boots ver 0 and ver 1 with no console errors.
+- Open risk: polygon-clipping can hang on some piece arrangements (repro `working/agent-notes/clip-hang-repro.json`); not fixed, pre-existing in ver 0 too.
+- Open gaps: row-end pan fix not verified live; concave shapes never generated; "transparent look" cause not found.
