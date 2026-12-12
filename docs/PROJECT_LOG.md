@@ -345,6 +345,15 @@ Start toggle, per-level controls (no Reset/Redo), same-colour collision + frame 
 - Composer: explicit §3.5 primary from `texts.primaryText`, required fine print, and a fine line cap.
 - Tests: `tests/rules-judge.test.js` (8) and `tests/generator-levels.test.js` (sampled seeds × levels 0-60, both orientations), plus the fixture `tests/fixtures/sample-level-v2.json` (seed a1b2…, level 9).
 - Debug scripts are in `archive/gen-scratch/`. Resume notes are in `working/agent-notes/gen.md`.
+## 2026-12-12 Integration pass (real generation end to end)
+
+- Generation moved off the UI thread: `src/level/levelWorker.js` (module worker) + `src/level/levelWorkerCore.js` (request/response protocol, `createLevelClient`, deterministic `languageFor`). Main thread measured max timer gap 15 ms while a level generated (1995 ms). Falls back to a main-thread import if Workers are unavailable. `tests/levelWorker.test.js` covers the protocol (4 tests).
+- Next level is prefetched when a poster is bound for play; the record is persisted to IndexedDB but kept off the wall (`prefetched`) until reached. A transparent bottom-centre mark (`.hb-loading.is-wait`) shows only if the next poster is still generating when the player advances.
+- Live levels (26+) now sync through `judge.syncKinematic`. Browser-verified: level 26 solution (place deflector, release, move it at 1.3 s) wins in the live game.
+- Palette targets render as one swatch stripe per colour (`posterView`).
+- Fine print: the grid cue is no longer force-added past `maxLines`; `overflow` now reflects mandatory copy only (test added).
+- Fixed a blurry-text race: font-load callback re-rendered text at thumbnail resolution over the focused poster.
+- DEV helpers: `?level=N`, `?fixture=1`, `__haubau.goto(level0)`, `__haubau.pose(id, t)`.
 ## Outstanding Issues
 
 - Exact mixing implementation depends on whether `spectral.js` supports N-colour mixing (colour agent decides).

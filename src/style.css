@@ -113,6 +113,7 @@ html, body {
   transition: opacity 300ms ease;
 }
 .hb-loading[hidden] { display: none; }
+.hb-loading.is-wait { background: transparent; pointer-events: none; place-items: end center; padding-bottom: 28px; }
 .hb-loading-mark {
   width: 22px;
   height: 22px;

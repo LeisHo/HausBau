@@ -247,8 +247,10 @@ function assembleOnce(rng, opts, recentIds) {
   const FRESH_SET = { rotate: 'rotate', mix: 'explicitMix', palette: 'palette', platform: 'platform', live: 'live' };
   if (lvl > 0) for (const m of fresh) { const s = FRESH_SET[m]; if (s && !mandatory.includes(s)) mandatory.push(s); }
   for (const s of opts.mustInclude || []) if (!mandatory.includes(s)) mandatory.push(s);
-  if (lvl >= 1 && lvl <= 5 && gridCueLevel(opts.sessionSeed || '') === lvl && !mandatory.includes('grid')) mandatory.push('grid');
+  // the grid cue is a once-per-session hint: placed right after the mandatory copy, but never beyond maxLines
+  const gridCue = lvl >= 1 && lvl <= 5 && gridCueLevel(opts.sessionSeed || '') === lvl && !mandatory.includes('grid');
   for (const s of mandatory) avail.add(s);
+  if (gridCue) avail.add('grid');
 
   const colourOk = !!opts.targetDisplay && opts.targetDisplay.mode === 'name';
   const vals = { colour: opts.targetDisplay?.text, palette: opts.paletteDisplay || undefined };
@@ -286,6 +288,7 @@ function assembleOnce(rng, opts, recentIds) {
 
   const mandatoryDone = [];
   for (const s of mandatory) if (add(s, true)) mandatoryDone.push(s);
+  if (gridCue) add('grid', false);
 
   // optional lines, in a random order, each only if its set is available on this level and the block still fits
   const optional = rng.shuffle(Object.keys(plan.chance)).filter((s) => avail.has(s) && !mandatory.includes(s));
@@ -305,7 +308,7 @@ function assembleOnce(rng, opts, recentIds) {
   const lines = chosen.map((c) => ({ text: c.texts[c.band], setId: c.setId, band: c.band, entryId: c.entry.id }));
   const text = lines.map((l) => l.text).join(joiner);
   const lineCount = lines.length ? measure(text) : 0;
-  return { lines, mandatorySetIds: mandatoryDone, comboKey: lines.map((l) => l.entryId).join('|'), overflow: lineCount > maxLines, text, lineCount };
+  return { lines, mandatorySetIds: mandatoryDone, comboKey: lines.map((l) => l.entryId).join('|'), overflow: linesOf(chosen.filter((c) => mandatoryDone.includes(c.setId))) > maxLines, text, lineCount };
 }
 
 // ---- primary and secondary text (3.5) ----------------------------------------------------------------

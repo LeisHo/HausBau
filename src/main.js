@@ -19,15 +19,27 @@ import { textResolution } from './render/textCanvas.js';
 import { loadFontCss, cssForLevel, createFontResolver } from './render/fontLoader.js';
 import { createControls, createArchiveChrome } from './ui/controls.js';
 import { TUNABLES } from './devpanel/tunables.js';
+import * as judgeMod from './rules/judge.js';
+import { createLevelClient, languageFor } from './level/levelWorkerCore.js';
 
 // Modules owned by other build agents are loaded optionally so the shell runs while they are in progress.
-const OPTIONAL = import.meta.glob(['./level/generator.js', './rules/judge.js', './text/fonts.js', './audio/index.js'], { eager: true });
+const OPTIONAL = import.meta.glob(['./text/fonts.js', './audio/index.js'], { eager: true });
 const opt = (p) => /** @type {any} */ (OPTIONAL[p]) || null;
-const generatorMod = opt('./level/generator.js');
-const judgeMod = opt('./rules/judge.js');
 const fontsMod = opt('./text/fonts.js');
 const audioMod = opt('./audio/index.js');
 const DEV_FIXTURES = import.meta.env.DEV ? import.meta.glob('../tests/fixtures/*.json', { eager: true, import: 'default' }) : {};
+const USE_FIXTURE = import.meta.env.DEV && new URLSearchParams(location.search).get('fixture') === '1';
+
+// Generation runs in a worker (validation takes seconds); falls back to the main thread when Workers are unavailable.
+const levelClient = (() => {
+  try {
+    if (typeof Worker === 'undefined') throw new Error('no Worker');
+    return createLevelClient(new Worker(new URL('./level/levelWorker.js', import.meta.url), { type: 'module' }));
+  } catch (e) {
+    console.warn('level worker unavailable, generating on the main thread', e);
+    return { generate: async (a) => (await import('./level/generator.js')).generateLevel(a.sessionSeed, a.level, { orientation: a.orientation, lang: a.lang }) };
+  }
+})();
 
 const WALL = '#e8e5de';
 
@@ -81,6 +93,10 @@ let mode = 'play';
 let game = null;
 /** @type {Promise<any>|null} */
 let nextGen = null;
+/** level -> poster record generated ahead of time; kept off the wall until the player gets there. */
+const prefetched = new Map();
+/** level -> in-flight generation promise */
+const building = new Map();
 let prefs = store.loadPrefs();
 let lastContactAt = 0;
 /** @type {Map<number, {x:number,y:number}>} */
@@ -148,17 +164,45 @@ const wallCount = () => Math.max(session.currentLevel, ...[...posters.keys()]);
 async function ensureRecord(level) {
   const have = posters.get(level);
   if (have && have.levelData) return have;
-  const levelData = await generate(level);
-  const rec = createPosterRecord({ sessionId: session.sessionId, level, levelData });
+  const early = prefetched.get(level);
+  if (early) {
+    prefetched.delete(level);
+    posters.set(level, early);
+    return early;
+  }
+  const rec = await buildRecord(level);
   posters.set(level, rec);
-  store.savePoster(rec);
   return rec;
 }
 
+/** Generate (worker) and persist a record without exposing it on the wall. De-duplicated per level. */
+function buildRecord(level) {
+  let p = building.get(level);
+  if (p) return p;
+  const key = session.sessionId;
+  p = generate(level).then((levelData) => {
+    const rec = createPosterRecord({ sessionId: key, level, levelData });
+    if (session.sessionId === key) store.savePoster(rec);
+    return rec;
+  }).finally(() => building.delete(level));
+  building.set(level, p);
+  return p;
+}
+
+/** Start generating the next poster in the background; the finished record waits in `prefetched` (and in IndexedDB). */
+function prefetchNext(level) {
+  const next = level + 1;
+  if (posters.has(next) || prefetched.has(next) || building.has(next)) return;
+  const key = session.sessionId;
+  buildRecord(next).then((rec) => {
+    if (session.sessionId !== key || posters.has(next)) return;
+    prefetched.set(next, rec);
+  }).catch((e) => console.warn('prefetch failed', e));
+}
+
 async function generate(level) {
-  if (generatorMod && generatorMod.generateLevel) {
-    const history = [...posters.values()].filter((p) => p.level < level).sort((a, b) => a.level - b.level).map((p) => p.levelData);
-    return generatorMod.generateLevel({ sessionSeed: session.seed, level: levelNoOf(level), poster: { orientation: session.posterOrientation }, history });
+  if (!USE_FIXTURE) {
+    return levelClient.generate({ sessionSeed: session.seed, level: levelNoOf(level), orientation: session.posterOrientation, lang: languageFor(session.seed, levelNoOf(level)) });
   }
   const fixtures = Object.values(DEV_FIXTURES);
   if (import.meta.env.DEV && fixtures.length) {
@@ -185,7 +229,7 @@ function ensureView(level) {
   views.set(level, v);
   showRestingState(level);
   void loadFontCss(cssForLevel(rec.levelData, fontsMod))
-    .then(() => v && v.renderText(textPxFor(level, false)));
+    .then(() => v && v.renderText(textPxFor(level, !!game && game.level === level && mode !== 'archive')));
   return v;
 }
 
@@ -288,6 +332,7 @@ function bindGame(level, as) {
   audio.setLevelContext({ level, seed: rec.levelData.seed, style: rec.levelData.style, difficulty: rec.levelData.difficulty, mechanics: rec.levelData.mechanics, replay: as === 'replay' });
   refreshControls();
   void view.renderText(textPxFor(level, true));
+  if (as === 'play') prefetchNext(level);
 }
 
 function unbindGame() {
@@ -371,8 +416,11 @@ function completeLevel() {
 async function advance() {
   if (!game || !nextGen) return;
   const from = game.level;
+  const waiting = !posters.has(from + 1) || !(posters.get(from + 1)?.levelData);
+  if (waiting) showLoading(true, true);
   const rec = await nextGen.catch(() => null);
   nextGen = null;
+  showLoading(false);
   if (!rec) return;
   const to = from + 1;
   session.currentLevel = to;
@@ -444,6 +492,8 @@ async function doResetProgress() {
   for (const v of views.values()) v.dispose();
   views.clear();
   restPoses.clear();
+  prefetched.clear();
+  building.clear();
   showLoading(true);
   const res = await store.resetProgress({ orientation: orientationNow() });
   await start(res);
@@ -537,7 +587,7 @@ store.installAutoFlush();
 window.addEventListener('wheel', (e) => { if ((e.ctrlKey || mode !== 'archive') && e.target === canvas) e.preventDefault(); }, { passive: false });
 for (const ev of ['gesturestart', 'gesturechange', 'gestureend']) document.addEventListener(ev, (e) => e.preventDefault());
 
-function showLoading(on) { loading.hidden = !on; }
+function showLoading(on, overlay = false) { loading.hidden = !on; loading.classList.toggle('is-wait', on && overlay); }
 function showError(e) {
   console.error(e);
   loading.hidden = false;
@@ -549,6 +599,8 @@ function showError(e) {
 async function start(result) {
   session = result.session;
   posters = result.posters;
+  prefetched.clear();
+  for (const [l, r] of [...posters]) if (l > session.currentLevel && !r.completed) { prefetched.set(l, r); posters.delete(l); }
   if (fontsMod && Array.isArray(fontsMod.cssImports) && fontsMod.cssImports.length) void loadFontCss(fontsMod.cssImports);
   const rec = await ensureRecord(session.currentLevel);
   relayout();
@@ -565,6 +617,8 @@ async function boot() {
   try {
     const res = await store.loadOrCreateSession({ orientation: orientationNow() });
     await start(res);
+    const jump = import.meta.env.DEV ? Number(new URLSearchParams(location.search).get('level')) : NaN;
+    if (Number.isFinite(jump) && jump >= 0) await /** @type {any} */ (window).__haubau.goto(jump);
   } catch (e) {
     showError(e);
   }
@@ -587,11 +641,29 @@ if (import.meta.env.DEV) {
       game.ls.commit();
       return true;
     },
+    /** Dev: place one shape as a player drag would (works while running on live levels). */
+    pose: (id, t) => { if (!game) return false; game.ls.begin('dev', [id]); game.ls.setLive(id, t); game.ls.commit(); return true; },
     start: () => onAction('start'),
     undo: () => onAction('undo'),
     reset: () => onAction('start'),
     openArchive: () => openArchive(),
     focusLevel: (n) => focusLevel(n),
+    /** Jump to a (1-based key = level0+1) poster, generating it if needed; for browser testing only. */
+    goto: async (level0) => {
+      const key = level0 + 1;
+      unbindGame();
+      if (mode === 'archive') leaveArchive();
+      const rec = await ensureRecord(key);
+      session.currentLevel = key;
+      session.camera.focusLevel = key;
+      session.camera.mode = 'play';
+      store.saveSession(session);
+      relayout();
+      ensureView(key);
+      cam.set(posterFit(key));
+      bindGame(key, 'play');
+      return rec.levelData.level;
+    },
     select: (id) => interaction.select(id),
     // --- dev panel hooks (src/devpanel/haubauPanel.js) ---
     setVolume: (v) => audio.setVolume(v),
@@ -611,6 +683,7 @@ if (import.meta.env.DEV) {
       const old = views.get(level);
       if (old) { app.scene.remove(old.group); old.dispose(); views.delete(level); }
       posters.delete(level);
+      prefetched.clear();
       restPoses.delete(level);
       const keep = session.seed;
       session.seed = `${keep}~dev${salt}`;

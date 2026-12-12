@@ -141,7 +141,7 @@ export function createRules({ physics, judge, colour }) {
   return {
     dt: physics.PHYSICS.dt,
     provisional: !hasJudge || !resolve,
-    buildWorld: hasJudge ? (level, tr) => judge.buildWorldForLevel(level, tr) : (level, tr) => fallbackBuildWorld(physics, level, tr),
+    buildWorld: hasJudge ? (level, tr) => { const w = judge.buildWorldForLevel(level, tr); w.builtFrom = tr; return w; } : (level, tr) => fallbackBuildWorld(physics, level, tr),
     createRun: (world) => {
       if (Object.keys(TUNABLES.physics).length) world.params = { ...(world.params || physics.PHYSICS), ...TUNABLES.physics };
       return createLiveRun(physics, world);
@@ -162,6 +162,12 @@ export function createRules({ physics, judge, colour }) {
     ballColour: () => null,
     kinematic: { speed: physics.PHYSICS.kinematicMaxSpeed, omega: physics.PHYSICS.kinematicMaxOmega },
     syncLive: (run, level, transforms, dt) => {
+      if (hasJudge && judge.syncKinematic && judge.solidInputs) {
+        const w = run.world;
+        const prev = w.kinPrev || judge.solidInputs(level, w.builtFrom || {});
+        w.kinPrev = judge.syncKinematic(w, judge.solidInputs(level, transforms), prev, dt);
+        return;
+      }
       if (!physics.syncSolids) return;
       const built = hasJudge ? judge.buildWorldForLevel(level, transforms) : fallbackBuildWorld(physics, level, transforms);
       physics.syncSolids(run.world, built.solidInputs || [], dt);

@@ -258,6 +258,12 @@ describe('assembleFinePrint', () => {
       expect(fine(l, lang, `ov${i}`, { measure, maxLines: 4, sessionSeed: `w${i}` }).overflow, `${lang} L${l}`).toBe(false);
     }
   });
+  it('optional lines (including the grid cue) never push the block past maxLines; overflow reflects mandatory copy only', () => {
+    for (const lang of LANGS) for (let i = 0; i < 30; i++) for (let l = 1; l <= 8; l++) {
+      const r = fine(l, lang, `gc${i}`, { maxLines: 4, sessionSeed: `g${i}` });
+      if (!r.overflow) expect(r.lineCount, `${lang} L${l} #${i}`).toBeLessThanOrEqual(4);
+    }
+  });
   it('never leaks placeholders and respects device wording', () => {
     for (const lang of LANGS) for (let l = 0; l <= 40; l += 1) {
       for (const device of ['mouse', 'touch']) {

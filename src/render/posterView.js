@@ -239,13 +239,18 @@ export function createPosterView(o) {
     }
   }
   const swatchSlot = level.composition?.swatchSlot;
-  if (swatchSlot && level.target?.colourId) {
+  const targetIds = level.target?.colourIds?.length ? level.target.colourIds : level.target?.colourId ? [level.target.colourId] : [];
+  if (swatchSlot && targetIds.length) {
     const s = swatchSlot;
-    const tHex = o.hex(level.target.colourId);
-    const sw = new THREE.Mesh(polyGeometry([[s.x, s.y], [s.x + s.w, s.y], [s.x + s.w, s.y + s.h], [s.x, s.y + s.h]]), flatMat(tHex));
-    sw.renderOrder = Z.swatch;
-    group.add(sw);
-    if (contrastHex(tHex, bgHex) < 1.4) {
+    // a palette target is shown as one stripe per palette colour
+    const stripeW = s.w / targetIds.length;
+    targetIds.forEach((cid, i) => {
+      const x0 = s.x + stripeW * i;
+      const sw = new THREE.Mesh(polyGeometry([[x0, s.y], [x0 + stripeW, s.y], [x0 + stripeW, s.y + s.h], [x0, s.y + s.h]]), flatMat(o.hex(cid)));
+      sw.renderOrder = Z.swatch;
+      group.add(sw);
+    });
+    if (targetIds.some((cid) => contrastHex(o.hex(cid), bgHex) < 1.4)) {
       const k = Math.max(Math.min(s.w, s.h) * 0.04, 1);
       const frame = new THREE.Mesh(multiPolygonGeometry([[rectRing(s.x - k, s.y - k, s.w + 2 * k, s.h + 2 * k), rectRing(s.x, s.y, s.w, s.h)]]), flatMat(o.hex(pal.ink)));
       frame.renderOrder = Z.swatch;
