@@ -1,0 +1,480 @@
+{
+ "schema": 1,
+ "level": 1,
+ "seed": "0123456789abcdef0123456789abcdef",
+ "difficulty": {
+  "tier": "onboarding",
+  "rating": 0.1,
+  "milestone": null,
+  "isMilestone": false
+ },
+ "mechanics": [
+  "drag",
+  "rotate",
+  "rail"
+ ],
+ "newMechanics": [
+  "drag"
+ ],
+ "poster": {
+  "width": 1200,
+  "height": 850,
+  "orientation": "landscape"
+ },
+ "frame": {
+  "x": 60,
+  "y": 60,
+  "w": 1080,
+  "h": 700
+ },
+ "style": {
+  "familyId": "bauhaus",
+  "fontId": "archivo",
+  "companionFontId": null,
+  "texture": "grain",
+  "iconStyle": "block",
+  "ballStyle": "ring-dot",
+  "outline": {
+   "width": 3,
+   "dash": null
+  }
+ },
+ "palette": {
+  "strategy": "complementary",
+  "background": "paper-white",
+  "ink": "licorice",
+  "paper": "paper-white",
+  "active": [
+   "red",
+   "blue",
+   "mustard"
+  ],
+  "accent": "red",
+  "roles": {
+   "mustard": "target",
+   "red": "structure",
+   "blue": "structure"
+  }
+ },
+ "composition": {
+  "strategyIds": [
+   "diagonal"
+  ],
+  "decor": [
+   {
+    "id": "d0",
+    "shape": {
+     "type": "polygon",
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       1200,
+       0
+      ],
+      [
+       1200,
+       850
+      ],
+      [
+       0,
+       850
+      ]
+     ],
+     "holes": [
+      [
+       [
+        60,
+        60
+       ],
+       [
+        1140,
+        60
+       ],
+       [
+        1140,
+        760
+       ],
+       [
+        60,
+        760
+       ]
+      ]
+     ]
+    },
+    "colour": "licorice",
+    "z": 0,
+    "role": "frame",
+    "texture": null
+   },
+   {
+    "id": "d1",
+    "shape": {
+     "type": "circle",
+     "cx": 1040,
+     "cy": 60,
+     "r": 38
+    },
+    "colour": "red",
+    "z": 1,
+    "role": "motif",
+    "texture": null
+   }
+  ],
+  "swatchSlot": {
+   "x": 70,
+   "y": 776,
+   "w": 46,
+   "h": 46
+  },
+  "controlSlot": {
+   "x": 700,
+   "y": 772,
+   "w": 440,
+   "h": 58
+  }
+ },
+ "texts": [
+  {
+   "id": "t0",
+   "tier": "primary",
+   "role": "colour",
+   "text": "Mustard",
+   "lang": "en",
+   "box": {
+    "x": 640,
+    "y": 84,
+    "w": 470,
+    "h": 130
+   },
+   "rotation": 0,
+   "fontId": "archivo",
+   "weight": 800,
+   "italic": false,
+   "size": 118,
+   "lineHeight": 1,
+   "letterSpacing": -0.02,
+   "upper": true,
+   "align": "right",
+   "vAlign": "top",
+   "colour": "#1A1110",
+   "protection": "protected",
+   "maxLines": 1
+  },
+  {
+   "id": "t1",
+   "tier": "secondary",
+   "role": "level",
+   "text": "No. 01",
+   "lang": "en",
+   "box": {
+    "x": 130,
+    "y": 776,
+    "w": 300,
+    "h": 46
+   },
+   "rotation": 0,
+   "fontId": "archivo",
+   "weight": 600,
+   "italic": false,
+   "size": 34,
+   "lineHeight": 1,
+   "letterSpacing": 0.04,
+   "upper": true,
+   "align": "left",
+   "vAlign": "middle",
+   "colour": "#F4F1E8",
+   "protection": "protected",
+   "maxLines": 1
+  },
+  {
+   "id": "t2",
+   "tier": "tertiary",
+   "role": "instruction",
+   "text": "Drag the red bar out of the way",
+   "lang": "en",
+   "box": {
+    "x": 760,
+    "y": 220,
+    "w": 350,
+    "h": 70
+   },
+   "rotation": 0,
+   "fontId": "archivo",
+   "weight": 500,
+   "italic": false,
+   "size": 26,
+   "lineHeight": 1.15,
+   "letterSpacing": 0,
+   "upper": false,
+   "align": "right",
+   "vAlign": "top",
+   "colour": "#1A1110",
+   "protection": "restricted",
+   "maxLines": 2
+  },
+  {
+   "id": "t3",
+   "tier": "fine",
+   "role": "fine",
+   "text": "Edition of one. Printed in light.",
+   "lang": "en",
+   "box": {
+    "x": 90,
+    "y": 60,
+    "w": 40,
+    "h": 420
+   },
+   "rotation": -1.5707963267948966,
+   "fontId": "archivo",
+   "weight": 400,
+   "italic": false,
+   "size": 16,
+   "lineHeight": 1,
+   "letterSpacing": 0.1,
+   "upper": true,
+   "align": "left",
+   "vAlign": "middle",
+   "colour": "#1A1110",
+   "protection": "restricted",
+   "maxLines": 1
+  }
+ ],
+ "objects": [
+  {
+   "id": "o1",
+   "kind": "shape",
+   "shape": {
+    "type": "polygon",
+    "points": [
+     [
+      -165,
+      -30
+     ],
+     [
+      165,
+      -30
+     ],
+     [
+      165,
+      30
+     ],
+     [
+      -165,
+      30
+     ]
+    ]
+   },
+   "x": 370,
+   "y": 300,
+   "rot": 0,
+   "colourId": "red",
+   "blend": null,
+   "movable": true,
+   "rotatable": false,
+   "interactive": true,
+   "rail": null,
+   "pivot": false,
+   "role": "obstacle",
+   "designRole": "anchor"
+  },
+  {
+   "id": "o2",
+   "kind": "shape",
+   "shape": {
+    "type": "circle",
+    "r": 120
+   },
+   "x": 860,
+   "y": 470,
+   "rot": 0,
+   "colourId": "blue",
+   "blend": null,
+   "movable": false,
+   "rotatable": false,
+   "interactive": false,
+   "rail": null,
+   "pivot": false,
+   "role": "fixed",
+   "designRole": "counterweight"
+  },
+  {
+   "id": "o3",
+   "kind": "shape",
+   "shape": {
+    "type": "polygon",
+    "points": [
+     [
+      -160,
+      -65
+     ],
+     [
+      160,
+      -65
+     ],
+     [
+      160,
+      65
+     ],
+     [
+      -160,
+      65
+     ]
+    ]
+   },
+   "x": 640,
+   "y": 610,
+   "rot": 0,
+   "colourId": "mustard",
+   "blend": null,
+   "movable": false,
+   "rotatable": false,
+   "interactive": false,
+   "rail": null,
+   "pivot": false,
+   "role": "fixed",
+   "designRole": "focal"
+  },
+  {
+   "id": "o4",
+   "kind": "shape",
+   "shape": {
+    "type": "polygon",
+    "points": [
+     [
+      -140,
+      -17
+     ],
+     [
+      140,
+      -17
+     ],
+     [
+      140,
+      17
+     ],
+     [
+      -140,
+      17
+     ]
+    ]
+   },
+   "x": 400,
+   "y": 540,
+   "rot": 0.38,
+   "colourId": "blue",
+   "blend": null,
+   "movable": false,
+   "rotatable": true,
+   "interactive": true,
+   "rail": null,
+   "pivot": true,
+   "role": "beam",
+   "designRole": "directional"
+  },
+  {
+   "id": "o5",
+   "kind": "shape",
+   "shape": {
+    "type": "polygon",
+    "points": [
+     [
+      -75,
+      -75
+     ],
+     [
+      75,
+      -75
+     ],
+     [
+      75,
+      75
+     ],
+     [
+      -75,
+      75
+     ]
+    ]
+   },
+   "x": 220,
+   "y": 430,
+   "rot": 0,
+   "colourId": "red",
+   "blend": null,
+   "movable": true,
+   "rotatable": false,
+   "interactive": true,
+   "rail": {
+    "ax": 1,
+    "ay": 0,
+    "min": -80,
+    "max": 120
+   },
+   "pivot": false,
+   "role": "obstacle",
+   "designRole": "motif"
+  }
+ ],
+ "ball": {
+  "x": 450,
+  "y": 130,
+  "r": 34,
+  "styleId": "ring-dot"
+ },
+ "destination": {
+  "kind": "floor",
+  "x0": 60,
+  "x1": 1140
+ },
+ "target": {
+  "colourId": "mustard",
+  "recipe": {
+   "mix": [
+    "mustard"
+   ],
+   "difference": []
+  },
+  "display": {
+   "mode": "name",
+   "text": "Mustard"
+  }
+ },
+ "solution": {
+  "transforms": {
+   "o1": {
+    "x": 900,
+    "y": 200,
+    "rot": 0
+   }
+  }
+ },
+ "validation": {
+  "solved": true,
+  "startUnsolved": true,
+  "robustness": 1,
+  "perturbTrials": 0,
+  "trajectory": [],
+  "simSteps": 0
+ },
+ "controls": {
+  "slot": {
+   "x": 700,
+   "y": 772,
+   "w": 440,
+   "h": 58
+  },
+  "orientation": "row",
+  "iconStyle": "block",
+  "colour": "#F4F1E8",
+  "bg": "#1A1110"
+ },
+ "scores": {
+  "design": 0,
+  "gameplay": 0,
+  "total": 0,
+  "candidates": 1
+ },
+ "_fixture": "hand-written dev fixture (runtime agent); not generator output"
+}

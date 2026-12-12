@@ -181,6 +181,14 @@ win condition exact and testable; lets the validator use the very same physics +
 
 **Status:** Implemented; translations are machine-authored, not native-speaker reviewed.
 
+#### [02:09] Runtime: rules seam, region-based poster rendering, bootstrap
+
+- **Context:** Objective is provisional (Revision 03). The runtime must run now and swap rules later.
+- **Decision:** All objective-specific logic sits in `src/game/rulesAdapter.js` (buildWorld, judge, regionShapes, regionColour, classify, ballColour), deferring to `src/rules/judge.js` when it exists. Every in-frame object is rendered through one overlap arrangement coloured by the injected regionColour. The live run steps physics with the same end conditions as `runToRest`. main.js loads generator/judge/fonts/audio optionally via `import.meta.glob`; DEV falls back to tests/fixtures/sample-level.json.
+- **Rationale:** Rules can change without touching rendering, interaction or the controller; the player sees exactly what the validator judged.
+- **Alternatives:** Hard-wiring gel colour pickup (rejected by the hold); separate solid/gel meshes (dropped for rev03).
+- **Status:** Done. 18 runtime tests pass, lint clean, vite build succeeds, browser-checked with the fixture. Waiting on generator, judge, fonts.js and audio index.
+
 ## Outstanding Issues
 
 - Exact mixing implementation depends on whether `spectral.js` supports N-colour mixing (colour agent decides).
