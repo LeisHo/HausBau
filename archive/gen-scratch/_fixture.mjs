@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+import { generateLevel } from '../src/level/generator.js';
+const d = generateLevel('a1b2c3d4e5f60718293a4b5c6d7e8f90', 9, { orientation: 'landscape' });
+fs.writeFileSync('tests/fixtures/sample-level-v2.json', JSON.stringify(d, null, 1) + '\n');
+console.log(Object.keys(d).join(','));
+console.log('fine', JSON.stringify(d.fine).slice(0, 300));
+console.log('req', JSON.stringify(d.requirements).slice(0, 300));
+console.log('style', d.style && Object.keys(d.style).join(','), 'val', Object.keys(d.validation).join(','));
+console.log('texts', d.texts.map((t) => t.id + ':' + t.role).join(' '));
+console.log('controls', JSON.stringify(d.controls), 'swatch', !!d.composition.swatchSlot);

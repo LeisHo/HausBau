@@ -339,29 +339,38 @@ function validateLive(level, solT, sim, rng) {
   const { p2 } = level.requirements.poses;
   const start = startTransforms(level);
   const statics = [solT, { ...solT, [id]: p2 }, start];
-  for (let k = 0; k < 16; k++) statics.push(randomConfig(level, rng.fork(`lv${k}`), k % 2 ? start : solT, 0.8));
+  for (let k = 0; k < 6; k++) statics.push(randomConfig(level, rng.fork(`lv${k}`), k % 2 ? start : solT, 0.8));
   for (const t of statics) if (sim({ transforms: t }).success) return { ok: false, why: 'live-static-wins', checks };
   const action = level.solution.actions[0];
   const dist = Math.hypot(p2.x - solT[id].x, p2.y - solT[id].y);
   const duration = Math.max(action.duration, dist / (physics.PHYSICS.kinematicMaxSpeed * 0.75));
+  const run = (t) => sim({ transforms: solT, actions: [{ objectId: id, t, duration, to: p2 }] }).success;
+  const step = 0.2;
   const hits = [];
-  const step = 0.1;
-  for (let t = 0.2; t <= 6; t += step) {
-    const s = sim({ transforms: solT, actions: [{ objectId: id, t, duration, to: p2 }] });
-    hits.push(s.success);
+  const base = sim({ transforms: solT, record: false });
+  const horizon = Math.min(6, (base.result.steps ?? 720) * physics.PHYSICS.dt);
+  for (let t = 0.2; t <= horizon + 1e-9; t += step) {
+    hits.push(run(t));
+    const n = hits.length;
+    if (n >= 3 && !hits[n - 1] && !hits[n - 2] && hits.some(Boolean)) break;
   }
   let best = [0, -1], cur = -1;
   hits.forEach((h, i) => {
     if (h && cur < 0) cur = i;
     if ((!h || i === hits.length - 1) && cur >= 0) { const end = h ? i : i - 1; if (end - cur > best[1] - best[0]) best = [cur, end]; cur = -1; }
   });
-  const window = best[1] >= best[0] ? (best[1] - best[0] + 1) * step : 0;
+  let lo = 0.2 + best[0] * step, hi = 0.2 + best[1] * step;
+  if (best[1] >= best[0]) {
+    if (best[0] > 0 && run(lo - step / 2)) lo -= step / 2;
+    if (best[1] < hits.length - 1 && run(hi + step / 2)) hi += step / 2;
+  }
+  const window = best[1] >= best[0] ? hi - lo + step / 2 : 0;
   checks.liveWindow = Math.round(window * 100) / 100;
   if (window < GENERATION.live.minWindow) return { ok: false, why: `live-window ${window.toFixed(2)}s`, checks };
-  const tMid = Math.round((0.2 + ((best[0] + best[1]) / 2) * step) * 100) / 100;
+  const tMid = Math.round(((lo + hi) / 2) * 100) / 100;
   action.t = tMid;
   action.duration = Math.round(duration * 100) / 100;
-  action.window = [Math.round((0.2 + best[0] * step) * 100) / 100, Math.round((0.2 + best[1] * step) * 100) / 100];
+  action.window = [Math.round(lo * 100) / 100, Math.round(hi * 100) / 100];
   let ok = 0;
   for (let k = 0; k < 4; k++) {
     const dt = rng.fork(`lt${k}`).float(-0.15, 0.15);

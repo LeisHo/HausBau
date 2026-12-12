@@ -65,8 +65,8 @@
   },
   "live": {
     "shelfAngleDeg": [
-      10,
-      16
+      20,
+      25
     ],
     "actionSeconds": 0.45,
     "minWindow": 0.8

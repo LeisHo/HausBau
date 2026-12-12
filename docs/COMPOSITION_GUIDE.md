@@ -1,6 +1,6 @@
 # Composition Guide
 
-How a HAUBAU poster is laid out. This describes what `src/composition/*` does as of 2026-12-12, following the Revision 03 frame model. Puzzle placement (route, interactive objects, solver) is not built yet: it is on hold until the game objective is final.
+How a HAUBAU poster is laid out. This describes what `src/composition/*` does as of 2026-12-12, following the Revision 03 frame model, with the Rev04 text and gameplay changes listed below. Puzzle construction and validation live in `src/level/generator.js` and `src/level/validator.js` (see `GENERATION_RULES.md`).
 
 ## Output: the composition spec
 
@@ -33,7 +33,23 @@ How a HAUBAU poster is laid out. This describes what `src/composition/*` does as
   - `collision: 'solid'` otherwise.
   - `colourRole` is `background`, `target` or `structure`.
 
-All composition geometry is fixed. Interactive pieces are added later, by the puzzle step.
+All composition geometry is fixed. Interactive pieces are added later, by the puzzle step. On game levels (1 and up), `assemble` keeps only the border decor and removes `composition.zones` from the output.
+
+## Rev04 changes (2026-12-12)
+
+**Copy input.** The generator passes `textsFor` into `planPoster`, built on the copy agent's `makeCopyHook`. The composer reads these fields:
+- `texts.primaryText`: `{text, kind}`, the explicit §3.5 primary. When it is present, it becomes the primary item, and `texts.secondary` the secondary.
+- The level number drops to tertiary when the primary does not show it, unless `showLevel: false`.
+- The colour name drops to tertiary when `texts.showColour` is set and the primary does not show it.
+
+**Fine print.**
+- `texts.fineMaxLines` caps the fine block at 4 lines through level 8 and 6 after.
+- The maximum font size shrinks as the cap grows: `md·(0.026 − 0.002·fineMaxLines)`.
+- When `texts.fineRequired` is set, a candidate that drops the fine block fails (`lastFail: 'fine-dropped'`).
+
+**Target.** From level 5 a swatch slot is requested, so the target colour or palette is always visible.
+
+**Controls.** Per-level controls come from `progression.json`. Level 0 has Start only, Archive appears from 1 and Undo from 3. They are carried in LevelData `controls` for the runtime.
 
 ## Pipeline (one candidate)
 

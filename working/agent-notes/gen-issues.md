@@ -1,0 +1,3 @@
+- Generation time: field families (5-20, 30+) take about 2.5-7.3 s per level, against the ~2 s target. Validation dominates: the move-only search and the fuzz drag pieces through `levelState.constrain`, about 5-12 ms per configuration. Options: run validation in a worker, cache levels, or a cheaper validation-only constrain (gen).
+- Live levels 26-29 use one design: the deflector moves from above cup A to a lid over cup B. The "recolour while moving" variant is not generated (gen).
+- Levels 3-4: lowering and rotating a lid is a valid solution, but rotation is not strictly the only one (gen).

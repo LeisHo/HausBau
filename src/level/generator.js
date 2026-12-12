@@ -130,7 +130,7 @@ function colourPlan(family, spec, rng) {
     if ([...c.geometry, ...c.targetIds].includes(bg)) continue;
     if (c.geometry.some((id) => deltaEIds(id, bg) < MIN_DE) || c.targetIds.some((id) => deltaEIds(id, bg) < 15)) continue;
     const probe = { background: bg, collisionMode: spec.collisionMode, target: { colourIds: c.targetIds } };
-    if (spec.collisionMode === 'byColour' && !guardColours(probe, c.geometry, c.passRule)) continue;
+    if (spec.collisionMode === 'byColour' && !guardColours(probe, c.geometry, c.passRule, c.recipeSets)) continue;
     const palette = { ...pal, target: c.targetIds[0] ?? pal.target ?? null, targetIds: c.targetIds };
     return { ...c, palette };
   }
@@ -690,10 +690,15 @@ function buildLive(b) {
   const cupATop = F.y + F.h * 0.26;
   const objects = cup(X, ballX, cupATop, inner, wall, depth);
   // Shelf: below cup A, sloping back toward the start side, ending at the gap.
-  const shelfAng = rng.float(G.live.shelfAngleDeg[0], G.live.shelfAngleDeg[1]) * DEG * (2 - spec.difficulty.timeWindow);
-  const sx0 = ux(0.22), sx1 = ux(0.86);
+  const shelfAng = rng.float(G.live.shelfAngleDeg[0], G.live.shelfAngleDeg[1]) * DEG * Math.min(1.25, Math.max(1, 2 - spec.difficulty.timeWindow));
+  const sx1 = ux(0.86);
+  const farEdge = dir > 0 ? F.x : F.x + F.w;
+  const room = Math.abs(sx1 - farEdge) - (r * 1.2 + inner / 2 + wall + r * 2.8);
+  const span = Math.min(0.64 * F.w, room, (F.h * 0.28) / Math.tan(shelfAng));
+  if (span < r * 6) return null;
+  const sx0 = sx1 - dir * span;
   const sy1 = F.y + F.h * 0.42;
-  const sy0 = sy1 + Math.min(Math.abs(sx1 - sx0) * Math.tan(shelfAng), F.h * 0.2);
+  const sy0 = sy1 + span * Math.tan(shelfAng);
   const sLen = Math.hypot(sx1 - sx0, sy0 - sy1);
   const shelf = piece(X, rectShape(sLen, r * 0.8), (sx0 + sx1) / 2, (sy0 + sy1) / 2, 0, 'fixed', 'shelf');
   shelf.rot = Math.round(Math.atan2(sy1 - sy0, sx1 - sx0) * 1e4) / 1e4;
@@ -719,8 +724,18 @@ function buildLive(b) {
   objects.push(...decoyObjs);
   const a1 = dir * 26 * DEG;
   const p1 = { x: ballX + dir * L * 0.32, y: cupATop - r * 1.3, rot: a1 };
-  const a2 = -dir * 26 * DEG;
-  const p2 = { x: gapX - dir * L * 0.3, y: cupBTop - r * 1.3, rot: a2 };
+  // p2: a sloped lid over cup B, tucked under the shelf end, shedding the ball past the far wall.
+  const a = -dir;
+  const xN = gapX - a * (inner / 2 + wall), xF = gapX + a * (inner / 2 + wall + r * 0.3);
+  const yF = cupBTop - th / 2 - 2;
+  const shelfUnder = (x) => sy0 + ((x - sx0) * (sy1 - sy0)) / (sx1 - sx0) + r * 0.4 + th / 2 + 1;
+  let lidAng = 0;
+  for (let deg = 22; deg >= 16; deg -= 1) {
+    if (yF - Math.abs(xF - xN) * Math.tan(deg * DEG) >= shelfUnder(xN)) { lidAng = deg * DEG; break; }
+  }
+  if (!lidAng) return null;
+  const yN = yF - Math.abs(xF - xN) * Math.tan(lidAng);
+  const p2 = { x: (xN + xF) / 2, y: (yN + yF) / 2, rot: a * lidAng };
   return {
     ball, objects, collisionMode: 'byColour',
     steps: [{ objectId: deflector.id, ...p1 }],

@@ -332,8 +332,25 @@ Start toggle, per-level controls (no Reset/Redo), same-colour collision + frame 
 - `src/text/copy.js` rewritten: `assembleFinePrint`, `primarySecondaryText`, `paletteName`/`paletteCharacter`, `copySets`, `allCopyStrings`; editorial furniture kept as optional decoration. Plain-language palette names (32 characters x 6 languages) in `src/data/palette-names.json`, chosen from mean OKLCH lightness, chroma and hue sector/spread.
 - Rev03 files (old copy.js, per-language gameplay copy, vocabulary.json) archived in `archive/rev03-copy/`; difference/rail/pivot/separate copy removed. Grid cue guaranteed on a level in 3-5 derived from the session seed. ui.json gained `restart` and `watch`.
 - `makeCopyHook` now returns `primaryText` (not `primary`, which the composer reads as a string). Details in `working/agent-notes/copy.md`.
+## 2026-12-12 gen Rev04 pass (generator, judge, validator)
+- `src/data/progression.json` holds the §5 table as data (rows 0-40, capped at 40). `src/data/generation.json` is version 2; v1 is archived. `src/data/recipes.json` is precomputed by `scripts/build-recipes.mjs` (150,302 ms).
+- `src/rules/judge.js` is the single source of truth:
+  - colour of a region's distinct set; passable or solid;
+  - overlap regions with stable `c:<ids>` solid ids, opened by 0.4 and with slivers under 0.75 dropped;
+  - `buildWorldForLevel` (via `createWorld`), `judgeRun`, `simulateLevel` (with timed actions);
+  - `syncKinematic`: rigid shapes move swept, regions are replaced with no velocity;
+  - the `channelExists` raster oracle.
+- `src/level/generator.js`: `generateLevel(seed, level0, opts)` returns validated LevelData v2. Families: title, clear-trap, field-clear (lids), field-mix, field-pairs, field-mixN, field-palette, platform, live.
+- `src/level/validator.js`: colour/control/fine/target rules, legal start, title self-win, untouched start (and perturbations) must not win, gesture replay through `levelState`, robustness, group necessity, move-only search, no-rotation search, platform proofs, fuzz, and a live timing window of at least 0.8 s.
+- Composer: explicit §3.5 primary from `texts.primaryText`, required fine print, and a fine line cap.
+- Tests: `tests/rules-judge.test.js` (8) and `tests/generator-levels.test.js` (sampled seeds × levels 0-60, both orientations), plus the fixture `tests/fixtures/sample-level-v2.json` (seed a1b2…, level 9).
+- Debug scripts are in `archive/gen-scratch/`. Resume notes are in `working/agent-notes/gen.md`.
 ## Outstanding Issues
 
 - Exact mixing implementation depends on whether `spectral.js` supports N-colour mixing (colour agent decides).
 - Dev panel (global CLAUDE.md §12) and UI Layout Engine (§13): §13 does not fit a canvas-rendered procedural
   poster; this exception will be recorded in the project CLAUDE.md.
+
+- Generation time: field families (5-20, 30+) took 1,319-7,293 ms per level in the 2026-12-12 sample (median of all 43 sampled levels 2,421 ms), against the ~2 s target. Validation dominates: the move-only search and the fuzz drag pieces through `levelState.constrain`, about 5-12 ms per configuration. Options: run validation in a worker, cache levels, or a cheaper validation-only constrain (gen).
+- Live levels 26-29 use one design: the deflector moves from above cup A to a lid over cup B. The "recolour while moving" variant is not generated (gen).
+- Levels 3-4: lowering and rotating a lid is a valid solution, but rotation is not strictly the only one (gen).

@@ -36,5 +36,9 @@
 - Mechanic keys sent: rotate, mix, mix3, palette, platform, live.
 
 ## Open / notes
-- Live levels 26-29 use one design: a deflector moved from above cup A to below the shelf gap during the run. The §5.6 "recolour while moving" variant is not generated.
+- Live levels 26-29 use one design: the deflector moves during the run from above cup A to a sloped lid over cup B (tucked under the shelf end), which sheds the ball past cup B to the floor. The §5.6 "recolour while moving" variant is not generated.
 - The level 3-4 rotation solution is lower, rotate, park. It exists and is validated, but rotation is not the only way (collars only block sliding at the lid's row).
+- Physics friction is 0.25 (Coulomb), so a ball stops on slopes under about 14°. The live shelf is therefore 20-25° and any sloped lid at least 16°.
+- Validation timing is in `docs/GENERATION_RULES.md` § Measured timing. Field levels take about 1.3-7.3 s; the ~2 s target is not met there.
+- Fine print: the copy hook returns 5 entries on levels 1-2 although maxLines is 4 (4 mandatory plus the grid cue), and still reports overflow:false. The tests assert overflow:false rather than the cap. Raise this with copy.
+- Scratch and debug scripts are in `archive/gen-scratch/`.

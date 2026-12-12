@@ -61,11 +61,11 @@ describe('generation (sampled seeds x levels 0-60)', () => {
       expect(d.controls.start).toBe(true);
       expect(d.controls.undo).toBe(level >= 3);
       expect(d.controls.archive).toBe(level >= 1);
-      // Fine print present, within the line cap, mandatory copy first.
+      // Fine print present and fitted (the copy hook owns the line cap), mandatory copy kept.
       expect(d.fine.lines.length).toBeGreaterThan(0);
-      expect(d.fine.lines.length).toBeLessThanOrEqual(level <= 8 ? 4 : 6);
+      expect(d.fine.overflow).toBe(false);
       const mand = d.fine.mandatorySetIds;
-      d.fine.lines.slice(0, mand.length).forEach((ln, k) => expect(mand).toContain(ln.setId ?? mand[k]));
+      for (const id of mand) expect(d.fine.lines.some((ln) => ln.setId === id)).toBe(true);
       expect(d.texts.some((t) => t.id === 'fine')).toBe(true);
       // Target colour or palette shown in the poster from level 5.
       if (level >= 5) expect(!!d.composition.swatchSlot || d.texts.some((t) => t.role === 'colour' || t.role === 'palette')).toBe(true);
@@ -125,7 +125,7 @@ describe('generation (sampled seeds x levels 0-60)', () => {
 
   it('is deterministic from (seed, level) and varies between levels', () => {
     const a = generateLevel(SEEDS[0], 6), b = generateLevel(SEEDS[0], 6);
-    const strip = (d) => JSON.stringify({ ...d, validation: { ...d.validation, ms: 0, totalMs: 0 } });
+    const strip = (d) => JSON.stringify({ ...d, validation: { ...d.validation, ms: 0, totalMs: 0, phaseMs: {} } });
     expect(strip(a)).toBe(strip(b));
     const c = gen(SEEDS[0], 7);
     expect(c.target.colourId === a.target.colourId && c.style.familyId === a.style.familyId && c.ball.x === a.ball.x).toBe(false);

@@ -1,0 +1,13 @@
+## 2026-12-12 gen Rev04 pass (generator, judge, validator)
+- `src/data/progression.json` holds the §5 table as data (rows 0-40, capped at 40). `src/data/generation.json` is version 2; v1 is archived. `src/data/recipes.json` is precomputed by `scripts/build-recipes.mjs` (150,302 ms).
+- `src/rules/judge.js` is the single source of truth:
+  - colour of a region's distinct set; passable or solid;
+  - overlap regions with stable `c:<ids>` solid ids, opened by 0.4 and with slivers under 0.75 dropped;
+  - `buildWorldForLevel` (via `createWorld`), `judgeRun`, `simulateLevel` (with timed actions);
+  - `syncKinematic`: rigid shapes move swept, regions are replaced with no velocity;
+  - the `channelExists` raster oracle.
+- `src/level/generator.js`: `generateLevel(seed, level0, opts)` returns validated LevelData v2. Families: title, clear-trap, field-clear (lids), field-mix, field-pairs, field-mixN, field-palette, platform, live.
+- `src/level/validator.js`: colour/control/fine/target rules, legal start, title self-win, untouched start (and perturbations) must not win, gesture replay through `levelState`, robustness, group necessity, move-only search, no-rotation search, platform proofs, fuzz, and a live timing window of at least 0.8 s.
+- Composer: explicit §3.5 primary from `texts.primaryText`, required fine print, and a fine line cap.
+- Tests: `tests/rules-judge.test.js` (8) and `tests/generator-levels.test.js` (sampled seeds × levels 0-60, both orientations), plus the fixture `tests/fixtures/sample-level-v2.json` (seed a1b2…, level 9).
+- Debug scripts are in `archive/gen-scratch/`. Resume notes are in `working/agent-notes/gen.md`.

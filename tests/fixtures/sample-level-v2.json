@@ -1,0 +1,1946 @@
+{
+ "schema": 2,
+ "level": 9,
+ "seed": "735ee4e1de96ebb7aad2eed29230a21c",
+ "sessionSeed": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+ "spec": {
+  "family": "field-pairs",
+  "colours": [
+   3,
+   3
+  ],
+  "collisionMode": "byColour",
+  "require": {
+   "mixN": 2,
+   "pairs": 2,
+   "rotation": "none",
+   "palette": "none",
+   "platform": false,
+   "live": false,
+   "decoys": [
+    0,
+    0
+   ],
+   "fixedSolids": false,
+   "mustMixN": null
+  },
+  "capped": false,
+  "difficulty": {
+   "rating": 3.8,
+   "columns": [
+    3,
+    5
+   ],
+   "slack": 1.33,
+   "splitPieces": 1,
+   "decoyPieces": 0,
+   "timeWindow": 1.2
+  }
+ },
+ "difficulty": {
+  "tier": "beginner",
+  "rating": 3.8,
+  "capped": false,
+  "mechanics": [
+   "drag",
+   "rotate",
+   "mix"
+  ],
+  "newMechanics": [
+   "twoPairs"
+  ],
+  "params": {
+   "activeColours": 3,
+   "colourRange": [
+    3,
+    3
+   ],
+   "objects": 6,
+   "rating": 3.8,
+   "columns": [
+    3,
+    5
+   ],
+   "slack": 1.33,
+   "splitPieces": 1,
+   "decoyPieces": 0,
+   "timeWindow": 1.2
+  }
+ },
+ "mechanics": [
+  "drag",
+  "rotate",
+  "mix"
+ ],
+ "newMechanics": [
+  "twoPairs"
+ ],
+ "poster": {
+  "width": 1200,
+  "height": 800
+ },
+ "frame": {
+  "x": 25.6,
+  "y": 25.6,
+  "w": 1148.8,
+  "h": 748.8
+ },
+ "destination": {
+  "kind": "frame-bottom",
+  "y": 774.4,
+  "x0": 25.6,
+  "x1": 1174.4
+ },
+ "background": "aubergine",
+ "style": {
+  "familyId": "bauhaus",
+  "fontId": "archivo",
+  "companionFontId": null,
+  "texture": "halftone",
+  "iconStyle": "block",
+  "ballStyle": "ring-dot",
+  "typeCase": "upper",
+  "typeScale": 2.435,
+  "primaryWeight": 800,
+  "letterSpacing": -0.018,
+  "textRotation": {
+   "none": 0.6,
+   "vertical": 0.4,
+   "diagonal": 0
+  },
+  "structural": [
+   "asym-grid",
+   "circle-bar",
+   "split-field",
+   "overlap-regions",
+   "radial"
+  ],
+  "modifiers": [
+   "big-numeral",
+   "corner-anchor",
+   "rhythm"
+  ],
+  "paletteStrategies": [
+   "bauhaus",
+   "complementary",
+   "warm-cool",
+   "industrial"
+  ],
+  "decor": [
+   "disc",
+   "bar-stack",
+   "quarter-disc",
+   "half-disc",
+   "rule-lines",
+   "triangle"
+  ],
+  "decorDensity": 0.645,
+  "margin": 0.0504,
+  "negativeSpace": 0.485,
+  "outline": {
+   "width": 3,
+   "dash": null
+  },
+  "borders": {
+   "base-band": 1.3,
+   "keyline": 1.2,
+   "side-column": 1
+  }
+ },
+ "palette": {
+  "strategy": "analogous",
+  "strategies": [
+   "analogous"
+  ],
+  "background": "aubergine",
+  "ink": "vanilla",
+  "paper": "paper-white",
+  "paperInk": "aubergine",
+  "active": [
+   "pastel-orange",
+   "raw-umber",
+   "straw"
+  ],
+  "accent": "cyan",
+  "target": "antique-gold",
+  "roles": {
+   "pastel-orange": "decor",
+   "raw-umber": "decor",
+   "straw": "decor",
+   "antique-gold": "target",
+   "aubergine": "background",
+   "paper-white": "paper",
+   "vanilla": "structure",
+   "cyan": "accent"
+  },
+  "report": {
+   "anchorHue": 72.1,
+   "attempts": 10,
+   "evaluation": {
+    "ok": true,
+    "distinctCount": 2,
+    "required": 2,
+    "minPairDeltaE": 18.81387473010594,
+    "gameplayMinDeltaE": null,
+    "inkContrast": 12.868834180281421,
+    "paperInkContrast": 14.408796903682662,
+    "inkLargeTextOk": true,
+    "minBackgroundDeltaE": 38.782108049149116,
+    "warmCool": {
+     "warm": 3,
+     "cool": 0,
+     "neutral": 0
+    },
+    "valueRange": 0.34299999999999997,
+    "proportion": null,
+    "issues": [],
+    "warnings": []
+   },
+   "score": 0.7436195467337866
+  },
+  "targetIds": [
+   "antique-gold"
+  ]
+ },
+ "composition": {
+  "strategyIds": [
+   "circle-bar",
+   "big-numeral"
+  ],
+  "framework": {
+   "kind": "circle-bar",
+   "grid": {
+    "cols": 8,
+    "rows": 8,
+    "gutter": 8.49,
+    "margin": 28.3,
+    "colW": 129.1,
+    "rowH": 79.1,
+    "xs": [
+     53.9,
+     191.49,
+     329.07,
+     466.66,
+     604.25,
+     741.83,
+     879.42,
+     1017
+    ],
+    "ys": [
+     53.9,
+     141.49,
+     229.07,
+     316.66,
+     404.25,
+     491.83,
+     579.42,
+     667
+    ],
+    "offset": [
+     25.6,
+     25.6
+    ]
+   },
+   "axes": [
+    {
+     "x1": 25.6,
+     "y1": 362.56,
+     "x2": 1174.4,
+     "y2": 362.56
+    }
+   ],
+   "angle": 0,
+   "centre": [
+    943.97,
+    362.56
+   ]
+  },
+  "border": {
+   "kind": "keyline",
+   "bands": {
+    "top": 25.6,
+    "right": 25.6,
+    "bottom": 25.6,
+    "left": 25.6
+   },
+   "colour": "vanilla",
+   "rule": null,
+   "ruleWidth": 2.4
+  },
+  "frame": {
+   "x": 25.6,
+   "y": 25.6,
+   "w": 1148.8,
+   "h": 748.8
+  },
+  "background": "aubergine",
+  "passable": {
+   "background": "aubergine",
+   "target": "antique-gold"
+  },
+  "decor": [
+   {
+    "id": "b0",
+    "shape": {
+     "type": "polygon",
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       1200,
+       0
+      ],
+      [
+       1200,
+       25.6
+      ],
+      [
+       0,
+       25.6
+      ]
+     ]
+    },
+    "colour": "vanilla",
+    "z": 20,
+    "role": "border",
+    "texture": null,
+    "layer": "border",
+    "interactive": false,
+    "collision": "none"
+   },
+   {
+    "id": "b1",
+    "shape": {
+     "type": "polygon",
+     "points": [
+      [
+       1174.4,
+       0
+      ],
+      [
+       1200,
+       0
+      ],
+      [
+       1200,
+       800
+      ],
+      [
+       1174.4,
+       800
+      ]
+     ]
+    },
+    "colour": "vanilla",
+    "z": 20,
+    "role": "border",
+    "texture": null,
+    "layer": "border",
+    "interactive": false,
+    "collision": "none"
+   },
+   {
+    "id": "b2",
+    "shape": {
+     "type": "polygon",
+     "points": [
+      [
+       0,
+       774.4
+      ],
+      [
+       1200,
+       774.4
+      ],
+      [
+       1200,
+       800
+      ],
+      [
+       0,
+       800
+      ]
+     ]
+    },
+    "colour": "vanilla",
+    "z": 20,
+    "role": "border",
+    "texture": null,
+    "layer": "border",
+    "interactive": false,
+    "collision": "none"
+   },
+   {
+    "id": "b3",
+    "shape": {
+     "type": "polygon",
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       25.6,
+       0
+      ],
+      [
+       25.6,
+       800
+      ],
+      [
+       0,
+       800
+      ]
+     ]
+    },
+    "colour": "vanilla",
+    "z": 20,
+    "role": "border",
+    "texture": null,
+    "layer": "border",
+    "interactive": false,
+    "collision": "none"
+   }
+  ],
+  "fixedGeometry": [],
+  "borderArt": [
+   "b0",
+   "b1",
+   "b2",
+   "b3"
+  ],
+  "textSlots": [
+   {
+    "id": "primary",
+    "tier": "primary",
+    "role": "colour",
+    "text": "antique gold",
+    "lang": "en",
+    "box": {
+     "x": 53.9,
+     "y": 460.3,
+     "w": 425.11,
+     "h": 53.82
+    },
+    "rotation": 0,
+    "fontId": "archivo",
+    "weight": 800,
+    "italic": false,
+    "size": 53.82,
+    "lineHeight": 0.92,
+    "letterSpacing": -0.018,
+    "upper": true,
+    "align": "left",
+    "vAlign": "middle",
+    "colour": "#3D0C2E",
+    "protection": "protected",
+    "maxLines": 1,
+    "lines": [
+     "antique gold"
+    ],
+    "layer": "frame",
+    "colourId": "aubergine",
+    "underColours": 1,
+    "contrast": 14.41
+   },
+   {
+    "id": "secondary",
+    "tier": "secondary",
+    "role": "word",
+    "text": "Combine",
+    "lang": "en",
+    "box": {
+     "x": 53.9,
+     "y": 530.26,
+     "w": 104.1,
+     "h": 22.1
+    },
+    "rotation": 0,
+    "fontId": "archivo",
+    "weight": 600,
+    "italic": false,
+    "size": 22.1,
+    "lineHeight": 1.05,
+    "letterSpacing": 0.002,
+    "upper": true,
+    "align": "left",
+    "vAlign": "middle",
+    "colour": "#826644",
+    "protection": "protected",
+    "maxLines": 1,
+    "lines": [
+     "Combine"
+    ],
+    "layer": "frame",
+    "colourId": "raw-umber",
+    "underColours": 1,
+    "contrast": 4.73
+   },
+   {
+    "id": "level",
+    "tier": "tertiary",
+    "role": "level",
+    "text": "----.",
+    "lang": "en",
+    "box": {
+     "x": 53.9,
+     "y": 53.9,
+     "w": 50.71,
+     "h": 18.12
+    },
+    "rotation": 0,
+    "fontId": "archivo",
+    "weight": 500,
+    "italic": false,
+    "size": 18.12,
+    "lineHeight": 1.2,
+    "letterSpacing": 0.06,
+    "upper": true,
+    "align": "left",
+    "vAlign": "top",
+    "colour": "#F3E5AB",
+    "protection": "restricted",
+    "maxLines": 1,
+    "lines": [
+     "----."
+    ],
+    "layer": "frame",
+    "colourId": "vanilla",
+    "underColours": 1,
+    "contrast": 12.87
+   },
+   {
+    "id": "fine",
+    "tier": "fine",
+    "role": "fine",
+    "text": "Make the right colour and the ball can pass through it. Find antique gold in the overlap. Weave shapes to change a colour and open a way.",
+    "lang": "en",
+    "box": {
+     "x": 30.21,
+     "y": 781.47,
+     "w": 920.83,
+     "h": 11.47
+    },
+    "rotation": 0,
+    "fontId": "archivo",
+    "weight": 400,
+    "italic": false,
+    "size": 11.47,
+    "lineHeight": 1.3,
+    "letterSpacing": 0.03,
+    "upper": true,
+    "align": "left",
+    "vAlign": "bottom",
+    "colour": "#826644",
+    "protection": "restricted",
+    "maxLines": 1,
+    "lines": [
+     "Make the right colour and the ball can pass through it. Find antique gold in the overlap. Weave shapes to change a colour and open a way."
+    ],
+    "layer": "border",
+    "colourId": "raw-umber",
+    "underColours": 1,
+    "contrast": 4.22
+   }
+  ],
+  "primary": "colour",
+  "ball": {
+   "x": 814.28,
+   "y": 64.24,
+   "r": 33.6,
+   "colour": "vanilla",
+   "hex": "#F3E5AB",
+   "styleId": "ring-dot"
+  },
+  "destination": {
+   "kind": "frame-bottom",
+   "y": 774.4,
+   "x0": 25.6,
+   "x1": 1174.4
+  },
+  "gameplayRegions": {
+   "route": {
+    "x": 737.59,
+    "y": 25.6,
+    "w": 412.76,
+    "h": 748.8
+   },
+   "routeSide": "right",
+   "parking": [
+    {
+     "x": 200,
+     "y": 50,
+     "w": 533.33,
+     "h": 383.33
+    },
+    {
+     "x": 500,
+     "y": 433.33,
+     "w": 233.33,
+     "h": 250
+    },
+    {
+     "x": 183.33,
+     "y": 533.33,
+     "w": 200,
+     "h": 200
+    },
+    {
+     "x": 50,
+     "y": 100,
+     "w": 150,
+     "h": 333.33
+    }
+   ],
+   "anchors": [
+    {
+     "x": 943.97,
+     "y": 362.56,
+     "size": 239.61599999999999,
+     "angle": 0,
+     "designRole": "focal"
+    },
+    {
+     "x": 943.97,
+     "y": 506.33,
+     "size": 149.76,
+     "angle": 0,
+     "designRole": "connector"
+    }
+   ],
+   "angles": [
+    0,
+    0.43633,
+    -0.43633
+   ],
+   "routeClear": 0.96
+  },
+  "controlSlot": {
+   "x": 45.6,
+   "y": 45.6,
+   "w": 148,
+   "h": 40
+  },
+  "controls": {
+   "slot": {
+    "x": 45.6,
+    "y": 45.6,
+    "w": 148,
+    "h": 40
+   },
+   "orientation": "row",
+   "iconStyle": "block",
+   "iconSize": 40,
+   "gap": 14,
+   "placement": "corner",
+   "layer": "frame",
+   "colour": "#3D0C2E",
+   "colourId": "aubergine",
+   "bg": "#F4F1E8",
+   "bgId": "paper-white",
+   "contrast": 14.41
+  },
+  "swatchSlot": {
+   "x": 49.6,
+   "y": 662.4,
+   "w": 88,
+   "h": 88,
+   "shape": "circle",
+   "layer": "frame"
+  },
+  "metrics": {
+   "freeFraction": 0.69,
+   "typeIssues": [],
+   "passRepairs": 2,
+   "balance": 1,
+   "centroidOffset": 0.157,
+   "negativeSpace": 0.754,
+   "negScore": 0.408,
+   "hierarchy": 1,
+   "legibility": 0.984,
+   "alignment": 0.909,
+   "scaleContrast": 1,
+   "rhythm": 0.5,
+   "presence": 0.481,
+   "routeClear": 0.96,
+   "parking": 4,
+   "figInRoute": 0.538,
+   "clutter": 0.867
+  },
+  "scores": {
+   "design": 0.851,
+   "gameplay": 0.973,
+   "total": 0.899,
+   "candidates": 1
+  },
+  "notes": [
+   "knockout around ball start cut d0",
+   "fixed d0 recoloured passable (target) to keep the frame traversable",
+   "fixed d1 removed to keep the frame traversable"
+  ]
+ },
+ "texts": [
+  {
+   "id": "primary",
+   "tier": "primary",
+   "role": "colour",
+   "text": "antique gold",
+   "lang": "en",
+   "box": {
+    "x": 53.9,
+    "y": 460.3,
+    "w": 425.11,
+    "h": 53.82
+   },
+   "rotation": 0,
+   "fontId": "archivo",
+   "weight": 800,
+   "italic": false,
+   "size": 53.82,
+   "lineHeight": 0.92,
+   "letterSpacing": -0.018,
+   "upper": true,
+   "align": "left",
+   "vAlign": "middle",
+   "colour": "#3D0C2E",
+   "protection": "protected",
+   "maxLines": 1,
+   "lines": [
+    "antique gold"
+   ],
+   "layer": "frame",
+   "colourId": "aubergine",
+   "underColours": 1,
+   "contrast": 14.41
+  },
+  {
+   "id": "secondary",
+   "tier": "secondary",
+   "role": "word",
+   "text": "Combine",
+   "lang": "en",
+   "box": {
+    "x": 53.9,
+    "y": 530.26,
+    "w": 104.1,
+    "h": 22.1
+   },
+   "rotation": 0,
+   "fontId": "archivo",
+   "weight": 600,
+   "italic": false,
+   "size": 22.1,
+   "lineHeight": 1.05,
+   "letterSpacing": 0.002,
+   "upper": true,
+   "align": "left",
+   "vAlign": "middle",
+   "colour": "#826644",
+   "protection": "protected",
+   "maxLines": 1,
+   "lines": [
+    "Combine"
+   ],
+   "layer": "frame",
+   "colourId": "raw-umber",
+   "underColours": 1,
+   "contrast": 4.73
+  },
+  {
+   "id": "level",
+   "tier": "tertiary",
+   "role": "level",
+   "text": "----.",
+   "lang": "en",
+   "box": {
+    "x": 53.9,
+    "y": 53.9,
+    "w": 50.71,
+    "h": 18.12
+   },
+   "rotation": 0,
+   "fontId": "archivo",
+   "weight": 500,
+   "italic": false,
+   "size": 18.12,
+   "lineHeight": 1.2,
+   "letterSpacing": 0.06,
+   "upper": true,
+   "align": "left",
+   "vAlign": "top",
+   "colour": "#F3E5AB",
+   "protection": "restricted",
+   "maxLines": 1,
+   "lines": [
+    "----."
+   ],
+   "layer": "frame",
+   "colourId": "vanilla",
+   "underColours": 1,
+   "contrast": 12.87
+  },
+  {
+   "id": "fine",
+   "tier": "fine",
+   "role": "fine",
+   "text": "Make the right colour and the ball can pass through it. Find antique gold in the overlap. Weave shapes to change a colour and open a way.",
+   "lang": "en",
+   "box": {
+    "x": 30.21,
+    "y": 781.47,
+    "w": 920.83,
+    "h": 11.47
+   },
+   "rotation": 0,
+   "fontId": "archivo",
+   "weight": 400,
+   "italic": false,
+   "size": 11.47,
+   "lineHeight": 1.3,
+   "letterSpacing": 0.03,
+   "upper": true,
+   "align": "left",
+   "vAlign": "bottom",
+   "colour": "#826644",
+   "protection": "restricted",
+   "maxLines": 1,
+   "lines": [
+    "Make the right colour and the ball can pass through it. Find antique gold in the overlap. Weave shapes to change a colour and open a way."
+   ],
+   "layer": "border",
+   "colourId": "raw-umber",
+   "underColours": 1,
+   "contrast": 4.22
+  }
+ ],
+ "collisionMode": "byColour",
+ "objects": [
+  {
+   "id": "o23",
+   "kind": "shape",
+   "shape": {
+    "type": "polygon",
+    "points": [
+     [
+      -46.12,
+      -338.28
+     ],
+     [
+      46.12,
+      -338.28
+     ],
+     [
+      46.12,
+      338.28
+     ],
+     [
+      -46.12,
+      338.28
+     ]
+    ]
+   },
+   "x": 814.28,
+   "y": 436.12,
+   "rot": 0,
+   "colourId": "raw-umber",
+   "blend": null,
+   "role": "movable",
+   "movable": true,
+   "rotatable": true,
+   "interactive": true,
+   "rail": null,
+   "pivot": false,
+   "designRole": "channel"
+  },
+  {
+   "id": "o1",
+   "kind": "shape",
+   "shape": {
+    "type": "polygon",
+    "points": [
+     [
+      -116.77,
+      -76.94
+     ],
+     [
+      116.77,
+      -76.94
+     ],
+     [
+      116.77,
+      76.94
+     ],
+     [
+      -116.77,
+      76.94
+     ]
+    ]
+   },
+   "x": 142.37,
+   "y": 174.78,
+   "rot": 0,
+   "colourId": "raw-umber",
+   "blend": null,
+   "role": "movable",
+   "movable": true,
+   "rotatable": true,
+   "interactive": true,
+   "rail": null,
+   "pivot": false,
+   "designRole": "field"
+  },
+  {
+   "id": "o2",
+   "kind": "shape",
+   "shape": {
+    "type": "polygon",
+    "points": [
+     [
+      -116.77,
+      -86.63
+     ],
+     [
+      116.77,
+      -86.63
+     ],
+     [
+      116.77,
+      86.63
+     ],
+     [
+      -116.77,
+      86.63
+     ]
+    ]
+   },
+   "x": 142.37,
+   "y": 347.54,
+   "rot": 0,
+   "colourId": "raw-umber",
+   "blend": null,
+   "role": "movable",
+   "movable": true,
+   "rotatable": true,
+   "interactive": true,
+   "rail": null,
+   "pivot": false,
+   "designRole": "field"
+  },
+  {
+   "id": "o3",
+   "kind": "shape",
+   "shape": {
+    "type": "polygon",
+    "points": [
+     [
+      -116.77,
+      -42.03
+     ],
+     [
+      116.77,
+      -42.03
+     ],
+     [
+      116.77,
+      42.03
+     ],
+     [
+      -116.77,
+      42.03
+     ]
+    ]
+   },
+   "x": 142.37,
+   "y": 611.97,
+   "rot": 0,
+   "colourId": "raw-umber",
+   "blend": null,
+   "role": "movable",
+   "movable": true,
+   "rotatable": true,
+   "interactive": true,
+   "rail": null,
+   "pivot": false,
+   "designRole": "field"
+  },
+  {
+   "id": "o4",
+   "kind": "shape",
+   "shape": {
+    "type": "polygon",
+    "points": [
+     [
+      -121.66,
+      -74.94
+     ],
+     [
+      121.66,
+      -74.94
+     ],
+     [
+      121.66,
+      74.94
+     ],
+     [
+      -121.66,
+      74.94
+     ]
+    ]
+   },
+   "x": 389.97,
+   "y": 172.78,
+   "rot": 0,
+   "colourId": "raw-umber",
+   "blend": null,
+   "role": "movable",
+   "movable": true,
+   "rotatable": true,
+   "interactive": true,
+   "rail": null,
+   "pivot": false,
+   "designRole": "field"
+  },
+  {
+   "id": "o5",
+   "kind": "shape",
+   "shape": {
+    "type": "polygon",
+    "points": [
+     [
+      -121.66,
+      -88.64
+     ],
+     [
+      121.66,
+      -88.64
+     ],
+     [
+      121.66,
+      88.64
+     ],
+     [
+      -121.66,
+      88.64
+     ]
+    ]
+   },
+   "x": 389.97,
+   "y": 345.53,
+   "rot": 0,
+   "colourId": "raw-umber",
+   "blend": null,
+   "role": "movable",
+   "movable": true,
+   "rotatable": true,
+   "interactive": true,
+   "rail": null,
+   "pivot": false,
+   "designRole": "field"
+  },
+  {
+   "id": "o6",
+   "kind": "shape",
+   "shape": {
+    "type": "polygon",
+    "points": [
+     [
+      -121.66,
+      -58.7
+     ],
+     [
+      121.66,
+      -58.7
+     ],
+     [
+      121.66,
+      58.7
+     ],
+     [
+      -121.66,
+      58.7
+     ]
+    ]
+   },
+   "x": 389.97,
+   "y": 598.95,
+   "rot": 0,
+   "colourId": "raw-umber",
+   "blend": null,
+   "role": "movable",
+   "movable": true,
+   "rotatable": true,
+   "interactive": true,
+   "rail": null,
+   "pivot": false,
+   "designRole": "field"
+  },
+  {
+   "id": "o7",
+   "kind": "shape",
+   "shape": {
+    "type": "polygon",
+    "points": [
+     [
+      -121.66,
+      -53.79
+     ],
+     [
+      121.66,
+      -53.79
+     ],
+     [
+      121.66,
+      53.79
+     ],
+     [
+      -121.66,
+      53.79
+     ]
+    ]
+   },
+   "x": 389.97,
+   "y": 720.61,
+   "rot": 0,
+   "colourId": "raw-umber",
+   "blend": null,
+   "role": "movable",
+   "movable": true,
+   "rotatable": true,
+   "interactive": true,
+   "rail": null,
+   "pivot": false,
+   "designRole": "field"
+  },
+  {
+   "id": "o8",
+   "kind": "shape",
+   "shape": {
+    "type": "polygon",
+    "points": [
+     [
+      -119.09,
+      -49.27
+     ],
+     [
+      119.09,
+      -49.27
+     ],
+     [
+      119.09,
+      49.27
+     ],
+     [
+      -119.09,
+      49.27
+     ]
+    ]
+   },
+   "x": 639.9,
+   "y": 147.11,
+   "rot": 0,
+   "colourId": "raw-umber",
+   "blend": null,
+   "role": "movable",
+   "movable": true,
+   "rotatable": true,
+   "interactive": true,
+   "rail": null,
+   "pivot": false,
+   "designRole": "field"
+  },
+  {
+   "id": "o9",
+   "kind": "shape",
+   "shape": {
+    "type": "polygon",
+    "points": [
+     [
+      -119.09,
+      -49.79
+     ],
+     [
+      119.09,
+      -49.79
+     ],
+     [
+      119.09,
+      49.79
+     ],
+     [
+      -119.09,
+      49.79
+     ]
+    ]
+   },
+   "x": 639.9,
+   "y": 255.35,
+   "rot": 0,
+   "colourId": "raw-umber",
+   "blend": null,
+   "role": "movable",
+   "movable": true,
+   "rotatable": true,
+   "interactive": true,
+   "rail": null,
+   "pivot": false,
+   "designRole": "field"
+  },
+  {
+   "id": "o10",
+   "kind": "shape",
+   "shape": {
+    "type": "polygon",
+    "points": [
+     [
+      -119.09,
+      -69.89
+     ],
+     [
+      119.09,
+      -69.89
+     ],
+     [
+      119.09,
+      69.89
+     ],
+     [
+      -119.09,
+      69.89
+     ]
+    ]
+   },
+   "x": 639.9,
+   "y": 384.22,
+   "rot": 0,
+   "colourId": "raw-umber",
+   "blend": null,
+   "role": "movable",
+   "movable": true,
+   "rotatable": true,
+   "interactive": true,
+   "rail": null,
+   "pivot": false,
+   "designRole": "field"
+  },
+  {
+   "id": "o11",
+   "kind": "shape",
+   "shape": {
+    "type": "polygon",
+    "points": [
+     [
+      -119.09,
+      -51.7
+     ],
+     [
+      119.09,
+      -51.7
+     ],
+     [
+      119.09,
+      51.7
+     ],
+     [
+      -119.09,
+      51.7
+     ]
+    ]
+   },
+   "x": 639.9,
+   "y": 514.99,
+   "rot": 0,
+   "colourId": "raw-umber",
+   "blend": null,
+   "role": "movable",
+   "movable": true,
+   "rotatable": true,
+   "interactive": true,
+   "rail": null,
+   "pivot": false,
+   "designRole": "field"
+  },
+  {
+   "id": "o12",
+   "kind": "shape",
+   "shape": {
+    "type": "polygon",
+    "points": [
+     [
+      -119.09,
+      -49.74
+     ],
+     [
+      119.09,
+      -49.74
+     ],
+     [
+      119.09,
+      49.74
+     ],
+     [
+      -119.09,
+      49.74
+     ]
+    ]
+   },
+   "x": 639.9,
+   "y": 625.61,
+   "rot": 0,
+   "colourId": "raw-umber",
+   "blend": null,
+   "role": "movable",
+   "movable": true,
+   "rotatable": true,
+   "interactive": true,
+   "rail": null,
+   "pivot": false,
+   "designRole": "field"
+  },
+  {
+   "id": "o13",
+   "kind": "shape",
+   "shape": {
+    "type": "polygon",
+    "points": [
+     [
+      -119.09,
+      -44.94
+     ],
+     [
+      119.09,
+      -44.94
+     ],
+     [
+      119.09,
+      44.94
+     ],
+     [
+      -119.09,
+      44.94
+     ]
+    ]
+   },
+   "x": 639.9,
+   "y": 729.46,
+   "rot": 0,
+   "colourId": "raw-umber",
+   "blend": null,
+   "role": "movable",
+   "movable": true,
+   "rotatable": true,
+   "interactive": true,
+   "rail": null,
+   "pivot": false,
+   "designRole": "field"
+  },
+  {
+   "id": "o14",
+   "kind": "shape",
+   "shape": {
+    "type": "polygon",
+    "points": [
+     [
+      -63.69,
+      -69.82
+     ],
+     [
+      63.69,
+      -69.82
+     ],
+     [
+      63.69,
+      69.82
+     ],
+     [
+      -63.69,
+      69.82
+     ]
+    ]
+   },
+   "x": 933.27,
+   "y": 167.66,
+   "rot": 0,
+   "colourId": "raw-umber",
+   "blend": null,
+   "role": "movable",
+   "movable": true,
+   "rotatable": true,
+   "interactive": true,
+   "rail": null,
+   "pivot": false,
+   "designRole": "field"
+  },
+  {
+   "id": "o15",
+   "kind": "shape",
+   "shape": {
+    "type": "polygon",
+    "points": [
+     [
+      -63.69,
+      -70.86
+     ],
+     [
+      63.69,
+      -70.86
+     ],
+     [
+      63.69,
+      70.86
+     ],
+     [
+      -63.69,
+      70.86
+     ]
+    ]
+   },
+   "x": 933.27,
+   "y": 317.51,
+   "rot": 0,
+   "colourId": "raw-umber",
+   "blend": null,
+   "role": "movable",
+   "movable": true,
+   "rotatable": true,
+   "interactive": true,
+   "rail": null,
+   "pivot": false,
+   "designRole": "field"
+  },
+  {
+   "id": "o16",
+   "kind": "shape",
+   "shape": {
+    "type": "polygon",
+    "points": [
+     [
+      -63.69,
+      -55.3
+     ],
+     [
+      63.69,
+      -55.3
+     ],
+     [
+      63.69,
+      55.3
+     ],
+     [
+      -63.69,
+      55.3
+     ]
+    ]
+   },
+   "x": 933.27,
+   "y": 452.84,
+   "rot": 0,
+   "colourId": "raw-umber",
+   "blend": null,
+   "role": "movable",
+   "movable": true,
+   "rotatable": true,
+   "interactive": true,
+   "rail": null,
+   "pivot": false,
+   "designRole": "field"
+  },
+  {
+   "id": "o17",
+   "kind": "shape",
+   "shape": {
+    "type": "polygon",
+    "points": [
+     [
+      -63.69,
+      -70.04
+     ],
+     [
+      63.69,
+      -70.04
+     ],
+     [
+      63.69,
+      70.04
+     ],
+     [
+      -63.69,
+      70.04
+     ]
+    ]
+   },
+   "x": 933.27,
+   "y": 587.36,
+   "rot": 0,
+   "colourId": "raw-umber",
+   "blend": null,
+   "role": "movable",
+   "movable": true,
+   "rotatable": true,
+   "interactive": true,
+   "rail": null,
+   "pivot": false,
+   "designRole": "field"
+  },
+  {
+   "id": "o18",
+   "kind": "shape",
+   "shape": {
+    "type": "polygon",
+    "points": [
+     [
+      -63.69,
+      -53.91
+     ],
+     [
+      63.69,
+      -53.91
+     ],
+     [
+      63.69,
+      53.91
+     ],
+     [
+      -63.69,
+      53.91
+     ]
+    ]
+   },
+   "x": 933.27,
+   "y": 720.49,
+   "rot": 0,
+   "colourId": "raw-umber",
+   "blend": null,
+   "role": "movable",
+   "movable": true,
+   "rotatable": true,
+   "interactive": true,
+   "rail": null,
+   "pivot": false,
+   "designRole": "field"
+  },
+  {
+   "id": "o19",
+   "kind": "shape",
+   "shape": {
+    "type": "polygon",
+    "points": [
+     [
+      -84.13,
+      -86.83
+     ],
+     [
+      84.13,
+      -86.83
+     ],
+     [
+      84.13,
+      86.83
+     ],
+     [
+      -84.13,
+      86.83
+     ]
+    ]
+   },
+   "x": 1090.27,
+   "y": 184.67,
+   "rot": 0,
+   "colourId": "raw-umber",
+   "blend": null,
+   "role": "movable",
+   "movable": true,
+   "rotatable": true,
+   "interactive": true,
+   "rail": null,
+   "pivot": false,
+   "designRole": "field"
+  },
+  {
+   "id": "o20",
+   "kind": "shape",
+   "shape": {
+    "type": "polygon",
+    "points": [
+     [
+      -84.13,
+      -93.76
+     ],
+     [
+      84.13,
+      -93.76
+     ],
+     [
+      84.13,
+      93.76
+     ],
+     [
+      -84.13,
+      93.76
+     ]
+    ]
+   },
+   "x": 1090.27,
+   "y": 374.43,
+   "rot": 0,
+   "colourId": "raw-umber",
+   "blend": null,
+   "role": "movable",
+   "movable": true,
+   "rotatable": true,
+   "interactive": true,
+   "rail": null,
+   "pivot": false,
+   "designRole": "field"
+  },
+  {
+   "id": "o21",
+   "kind": "shape",
+   "shape": {
+    "type": "polygon",
+    "points": [
+     [
+      -84.13,
+      -74.97
+     ],
+     [
+      84.13,
+      -74.97
+     ],
+     [
+      84.13,
+      74.97
+     ],
+     [
+      -84.13,
+      74.97
+     ]
+    ]
+   },
+   "x": 1090.27,
+   "y": 552.34,
+   "rot": 0,
+   "colourId": "raw-umber",
+   "blend": null,
+   "role": "movable",
+   "movable": true,
+   "rotatable": true,
+   "interactive": true,
+   "rail": null,
+   "pivot": false,
+   "designRole": "field"
+  },
+  {
+   "id": "o22",
+   "kind": "shape",
+   "shape": {
+    "type": "polygon",
+    "points": [
+     [
+      -84.13,
+      -68.96
+     ],
+     [
+      84.13,
+      -68.96
+     ],
+     [
+      84.13,
+      68.96
+     ],
+     [
+      -84.13,
+      68.96
+     ]
+    ]
+   },
+   "x": 1090.27,
+   "y": 705.44,
+   "rot": 0,
+   "colourId": "raw-umber",
+   "blend": null,
+   "role": "movable",
+   "movable": true,
+   "rotatable": true,
+   "interactive": true,
+   "rail": null,
+   "pivot": false,
+   "designRole": "field"
+  },
+  {
+   "id": "o24",
+   "kind": "shape",
+   "shape": {
+    "type": "polygon",
+    "points": [
+     [
+      -46.12,
+      -161.29
+     ],
+     [
+      46.12,
+      -161.29
+     ],
+     [
+      46.12,
+      161.29
+     ],
+     [
+      -46.12,
+      161.29
+     ]
+    ]
+   },
+   "x": 1056.32,
+   "y": 451.03,
+   "rot": 0,
+   "colourId": "pastel-orange",
+   "blend": null,
+   "role": "movable",
+   "movable": true,
+   "rotatable": true,
+   "interactive": true,
+   "rail": null,
+   "pivot": false,
+   "designRole": "ingredient"
+  },
+  {
+   "id": "o25",
+   "kind": "shape",
+   "shape": {
+    "type": "polygon",
+    "points": [
+     [
+      -46.12,
+      -200.08
+     ],
+     [
+      46.12,
+      -200.08
+     ],
+     [
+      46.12,
+      200.08
+     ],
+     [
+      -46.12,
+      200.08
+     ]
+    ]
+   },
+   "x": 599.06,
+   "y": 344.79,
+   "rot": 0,
+   "colourId": "straw",
+   "blend": null,
+   "role": "movable",
+   "movable": true,
+   "rotatable": true,
+   "interactive": true,
+   "rail": null,
+   "pivot": false,
+   "designRole": "ingredient"
+  }
+ ],
+ "ball": {
+  "x": 814.28,
+  "y": 64.24,
+  "r": 33.6,
+  "colour": "vanilla",
+  "hex": "#F3E5AB",
+  "styleId": "ring-dot"
+ },
+ "target": {
+  "kind": "colour",
+  "colourIds": [
+   "antique-gold"
+  ],
+  "colourId": "antique-gold",
+  "paletteName": null,
+  "display": {
+   "mode": "name",
+   "text": "antique gold"
+  },
+  "recipes": [
+   {
+    "mix": [
+     "raw-umber",
+     "pastel-orange"
+    ],
+    "difference": []
+   },
+   {
+    "mix": [
+     "raw-umber",
+     "straw"
+    ],
+    "difference": []
+   }
+  ],
+  "recipe": {
+   "mix": [
+    "raw-umber",
+    "pastel-orange"
+   ],
+   "difference": []
+  }
+ },
+ "colours": {
+  "geometry": [
+   "raw-umber",
+   "pastel-orange",
+   "straw"
+  ],
+  "roles": {
+   "field": "raw-umber",
+   "bars": [
+    "pastel-orange",
+    "straw"
+   ],
+   "decoys": [],
+   "fixed": []
+  }
+ },
+ "controls": {
+  "slot": {
+   "x": 45.6,
+   "y": 45.6,
+   "w": 148,
+   "h": 40
+  },
+  "orientation": "row",
+  "iconStyle": "block",
+  "iconSize": 40,
+  "gap": 14,
+  "placement": "corner",
+  "layer": "frame",
+  "colour": "#3D0C2E",
+  "colourId": "aubergine",
+  "bg": "#F4F1E8",
+  "bgId": "paper-white",
+  "contrast": 14.41,
+  "start": true,
+  "undo": true,
+  "archive": true,
+  "mute": true,
+  "liveMovement": false
+ },
+ "solution": {
+  "steps": [
+   {
+    "objectId": "o24",
+    "x": 814.28,
+    "y": 259.09,
+    "rot": 0
+   },
+   {
+    "objectId": "o25",
+    "x": 814.28,
+    "y": 574.32,
+    "rot": 0
+   }
+  ],
+  "transforms": {
+   "o24": {
+    "x": 814.28,
+    "y": 259.09,
+    "rot": 0
+   },
+   "o25": {
+    "x": 814.28,
+    "y": 574.32,
+    "rot": 0
+   }
+  },
+  "actions": []
+ },
+ "requirements": {
+  "noPlainWin": true,
+  "groups": [
+   [
+    "o24"
+   ],
+   [
+    "o25"
+   ]
+  ],
+  "rotationIds": [],
+  "perturb": {
+   "x": 0.15,
+   "y": 0,
+   "rot": 0
+  },
+  "rotationAlways": false,
+  "paletteTwo": false
+ },
+ "fine": {
+  "lines": [
+   {
+    "text": "Make the right colour and the ball can pass through it.",
+    "setId": "mixPath",
+    "band": "long",
+    "entryId": "mixPath:6"
+   },
+   {
+    "text": "Find antique gold in the overlap.",
+    "setId": "explicitMix",
+    "band": "short",
+    "entryId": "explicitMix:5"
+   },
+   {
+    "text": "Weave shapes to change a colour and open a way.",
+    "setId": "mix",
+    "band": "long",
+    "entryId": "mix:23"
+   }
+  ],
+  "mandatorySetIds": [
+   "mixPath",
+   "explicitMix"
+  ],
+  "overflow": false
+ },
+ "copyKeys": {
+  "game": "mixPath:6|explicitMix:5|mix:23"
+ },
+ "scores": {
+  "design": 0.851,
+  "gameplay": 0.973,
+  "total": 0.899,
+  "candidates": 1
+ },
+ "meta": {
+  "channel": {
+   "x0": 768.1599999999995,
+   "x1": 860.4044565902273,
+   "top": 97.84
+  },
+  "bw": 92.2444565902278,
+  "seam": 9.176093476675451,
+  "Hc": 676.56
+ },
+ "validation": {
+  "phaseMs": {
+   "solution": 135,
+   "plainSearch": 1782,
+   "fuzz": 1315
+  },
+  "ok": true,
+  "reasons": [],
+  "checks": {
+   "colours": 3,
+   "untouched": "stuck",
+   "solved": true,
+   "robustness": 1,
+   "plainSearch": 204,
+   "fuzz": 80
+  },
+  "physicsRuns": 8,
+  "oracleRuns": 290,
+  "ms": 3231,
+  "robustness": 1,
+  "attempts": 1,
+  "totalMs": 3674
+ }
+}

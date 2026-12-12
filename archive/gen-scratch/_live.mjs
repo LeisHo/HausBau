@@ -1,0 +1,10 @@
+import { generateLevel } from '../src/level/generator.js';
+import { validateLevel } from '../src/level/validator.js';
+import { createRng } from '../src/core/rng.js';
+const L = Number(process.argv[2]);
+let t = Date.now();
+const d = generateLevel('a1b2c3d4e5f60718293a4b5c6d7e8f90', L, { validate: false });
+console.log('built', Date.now() - t, d.spec.family, d.objects.length);
+t = Date.now();
+const v = validateLevel(d, { rng: createRng('0123456789abcdef0123456789abcdef') });
+console.log('validated', Date.now() - t, v.ok, v.reasons, JSON.stringify(v.checks), v.physicsRuns);

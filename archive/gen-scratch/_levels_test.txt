@@ -1,0 +1,9 @@
+
+ RUN  v5.1.2 J:/CLAUDE/PROJECTS/HAUBAU
+
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  04:12:25
+   Duration  159.44s (tests 100%)
+

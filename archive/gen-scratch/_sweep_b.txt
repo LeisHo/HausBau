@@ -1,0 +1,17 @@
+26 live ok 4486 ms att 1 runs 32 orc 4 vms 3576 rob 1 {"colours":2,"untouched":"stuck","liveWindow":1.6,"robustness":1,"solved":true}
+27 live ok 6140 ms att 2 runs 32 orc 4 vms 4724 rob 1 {"colours":2,"untouched":"stuck","liveWindow":1.5,"robustness":1,"solved":true}
+28 live ok 3919 ms att 2 runs 31 orc 4 vms 3335 rob 1 {"colours":3,"untouched":"stuck","liveWindow":1.4,"robustness":1,"solved":true}
+29 live ok 3729 ms att 1 runs 32 orc 4 vms 3630 rob 1 {"colours":3,"untouched":"stuck","liveWindow":1.6,"robustness":1,"solved":true}
+30 field-mixN ok 3629 ms att 1 runs 9 orc 631 vms 3122 rob 1 {"colours":4,"untouched":"stuck","solved":true,"robustness":1,"plainSearch":201,"rotationSearch":345,"fuzz":80}
+31 field-pairs ok 4819 ms att 1 runs 8 orc 967 vms 4489 rob 1 {"colours":4,"untouched":"stuck","solved":true,"robustness":1,"plainSearch":201,"rotationSearch":680,"fuzz":80}
+32 platform ok 464 ms att 1 runs 43 orc 4 vms 123 rob 1 {"colours":5,"untouched":"stuck","solved":true,"robustness":1,"platformFuzz":24}
+33 field-pairs ok 7293 ms att 1 runs 8 orc 987 vms 7150 rob 1 {"colours":5,"untouched":"stuck","solved":true,"robustness":1,"plainSearch":201,"rotationSearch":700,"fuzz":80}
+34 field-mixN ok 5742 ms att 1 runs 8 orc 553 vms 5534 rob 1 {"colours":4,"untouched":"stuck","solved":true,"robustness":1,"plainSearch":201,"rotationSearch":265,"fuzz":80}
+35 field-pairs ok 4170 ms att 1 runs 8 orc 787 vms 3921 rob 1 {"colours":4,"untouched":"stuck","solved":true,"robustness":1,"plainSearch":201,"rotationSearch":500,"fuzz":80}
+36 field-mixN ok 3258 ms att 1 runs 8 orc 566 vms 3146 rob 1 {"colours":4,"untouched":"stuck","solved":true,"robustness":1,"plainSearch":201,"rotationSearch":280,"fuzz":80}
+37 field-palette ok 4786 ms att 1 runs 8 orc 986 vms 4555 rob 1 {"colours":5,"untouched":"stuck","solved":true,"robustness":1,"plainSearch":220,"rotationSearch":680,"fuzz":80}
+38 field-mixN ok 2490 ms att 1 runs 9 orc 626 vms 2333 rob 1 {"colours":4,"untouched":"stuck","solved":true,"robustness":1,"plainSearch":201,"rotationSearch":340,"fuzz":80}
+39 field-palette ok 6415 ms att 1 runs 85 orc 1041 vms 6250 rob 1 {"colours":5,"untouched":"stuck","solved":true,"robustness":1,"plainSearch":201,"rotationSearch":700,"fuzz":80}
+40 platform ok 680 ms att 1 runs 45 orc 4 vms 89 rob 1 {"colours":4,"untouched":"stuck","solved":true,"robustness":1,"platformFuzz":24}
+47 field-palette ok 5862 ms att 1 runs 8 orc 977 vms 5146 rob 1 {"colours":3,"untouched":"stuck","solved":true,"robustness":1,"plainSearch":201,"rotationSearch":690,"fuzz":80}
+60 field-mix ok 4059 ms att 1 runs 8 orc 626 vms 3516 rob 1 {"colours":3,"untouched":"stuck","solved":true,"robustness":1,"plainSearch":201,"rotationSearch":340,"fuzz":80}
