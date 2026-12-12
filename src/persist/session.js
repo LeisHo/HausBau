@@ -11,6 +11,20 @@ import { SAVE_VERSION, createSessionRecord, validateSession, validatePoster, mig
 
 export const PREFS_KEY = 'haubau:prefs';
 const LS_PREFIX = 'haubau:';
+
+// Storage is separated per game version. ver 0 keeps the original names (existing saves stay valid); ver N>0 is namespaced.
+let storageVersion = 0;
+/** Select the active version's storage namespace. Call once at boot, before loadOrCreateSession. @param {number} v */
+export function setStorageVersion(v) { storageVersion = Number.isInteger(v) && v > 0 ? v : 0; }
+export const getStorageVersion = () => storageVersion;
+/** IndexedDB name for a version. @param {number} v */
+export const dbNameFor = (v) => (v > 0 ? `${DB_NAME}-v${v}` : DB_NAME);
+/** localStorage prefix for a version's own keys. @param {number} v */
+export const lsPrefixFor = (v) => (v > 0 ? `${LS_PREFIX}v${v}:` : LS_PREFIX);
+/** Whether a localStorage key belongs to version v (ver 0 owns the unversioned 'haubau:' keys only). @param {string} k @param {number} v */
+export const lsKeyBelongsTo = (k, v) => (v > 0 ? k.startsWith(lsPrefixFor(v)) : k.startsWith(LS_PREFIX) && !/^haubau:v\d+:/.test(k));
+const activeDbName = () => dbNameFor(storageVersion);
+const activePrefsKey = () => `${lsPrefixFor(storageVersion)}prefs`;
 const SESSION_KEY = 'session';
 
 /** @type {import('./db.js').Db|null} */
@@ -85,7 +99,7 @@ export async function loadOrCreateSession({ orientation = 'landscape' } = {}) {
   lastOrientation = orientation;
   saver.discard();
   if (db) db.close();
-  db = await openDb();
+  db = await openDb({ name: activeDbName() });
   const d = db;
   try {
     const rawSession = await d.get('meta', SESSION_KEY);
@@ -125,7 +139,7 @@ export async function loadOrCreateSession({ orientation = 'landscape' } = {}) {
     const status = !d.persistent ? 'memory-only' : bad.length ? 'recovered-from-corruption' : 'restored';
     return { session, posters, status };
   } catch {
-    db = createMemoryDb(DB_NAME, 'load failed');
+    db = createMemoryDb(activeDbName(), 'load failed');
     return startFresh(db, { orientation }, 'memory-only');
   }
 }
@@ -162,16 +176,16 @@ export function installAutoFlush(doc = globalThis.document, win = globalThis.win
 }
 
 /**
- * Delete only this game's data (its database + `haubau:` localStorage keys), then start a new session.
+ * Delete only the active version's data (its database + that version's `haubau:` localStorage keys), then start a new session.
  * @param {{orientation?:'landscape'|'portrait'}} [opts]
  * @returns {Promise<LoadResult>}
  */
 export async function resetProgress({ orientation = lastOrientation } = {}) {
   saver.discard();
   if (db) { db.close(); db = null; }
-  const outcome = await deleteDb(DB_NAME);
+  const outcome = await deleteDb(activeDbName());
   if (outcome === 'blocked') {
-    const d = await openDb();
+    const d = await openDb({ name: activeDbName() });
     for (const s of STORES) await d.clear(s).catch(() => {});
     d.close();
   }
@@ -180,7 +194,7 @@ export async function resetProgress({ orientation = lastOrientation } = {}) {
     const keys = [];
     for (let i = 0; i < ls.length; i++) {
       const k = ls.key(i);
-      if (k !== null && k.startsWith(LS_PREFIX)) keys.push(k);
+      if (k !== null && lsKeyBelongsTo(k, storageVersion)) keys.push(k);
     }
     for (const k of keys) ls.removeItem(k);
   } catch { /* storage disabled */ }
@@ -190,7 +204,7 @@ export async function resetProgress({ orientation = lastOrientation } = {}) {
 /** @returns {Record<string, any>} */
 export function loadPrefs() {
   try {
-    const v = JSON.parse(globalThis.localStorage.getItem(PREFS_KEY) ?? 'null');
+    const v = JSON.parse(globalThis.localStorage.getItem(activePrefsKey()) ?? 'null');
     return v && typeof v === 'object' && !Array.isArray(v) ? v : {};
   } catch {
     return {};
@@ -200,7 +214,7 @@ export function loadPrefs() {
 /** @param {Record<string, any>} prefs @returns {boolean} whether it was stored */
 export function savePrefs(prefs) {
   try {
-    globalThis.localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
+    globalThis.localStorage.setItem(activePrefsKey(), JSON.stringify(prefs));
     return true;
   } catch {
     return false;

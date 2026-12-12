@@ -87,12 +87,16 @@ const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
  *   getGame: () => {levelState:any, controller:any}|null,
  *   view: { showSelection:(id:string|null, knob:boolean)=>void, setCursor?:(c:string)=>void },
  *   knobGapPx?: number, knobRadiusPx?: number,
+ *   rightClickRotate?: boolean,                right-button drag rotates (default true; ver 0 passes false)
  *   isEnabled: () => boolean,
  *   onEvent?: (name:string, data?:any) => void,   audio/feedback events: grab drag drop rotate select
  * }} o
  */
 export function attachInteraction(o) {
   const knobGapPx = o.knobGapPx ?? 34;
+  const rightRotate = o.rightClickRotate !== false;
+  /** @param {any} g @param {string} id */
+  const rotatableId = (g, id) => { const ob = g.levelState.object(id); return ob && isRotatable(g.levelState.level, ob) ? id : null; };
   const knobRadiusPx = o.knobRadiusPx ?? 22;
   const cycler = createTapCycler(8);
   /** @type {string|null} */
@@ -140,7 +144,7 @@ export function attachInteraction(o) {
     if (!o.isEnabled()) return;
     const p = o.toPoster(e.clientX, e.clientY);
     if (!p) return;
-    pointers.set(e.pointerId, { x: p.x, y: p.y, cx: e.clientX, cy: e.clientY, type: e.pointerType });
+    pointers.set(e.pointerId, { x: p.x, y: p.y, cx: e.clientX, cy: e.clientY, cx0: e.clientX, cy0: e.clientY, type: e.pointerType });
     try { o.target.setPointerCapture(e.pointerId); } catch { /* ignore */ }
     e.preventDefault();
     const g = game();
@@ -148,6 +152,18 @@ export function attachInteraction(o) {
 
     if (pointers.size === 2) { beginTwist(); return; }
     if (pointers.size > 2) return;
+
+    // Right-button drag rotates the shape under the pointer (mouse only, ver >= 1; same rules as every other rotation).
+    if (e.pointerType === 'mouse' && e.button === 2) {
+      gesture = { kind: 'void', id: null, pid: e.pointerId, moved: false };
+      if (!rightRotate || !editable()) return;
+      const stack = hitTest(g.levelState.level, g.levelState.transforms, p.x, p.y);
+      const id = (selected && stack.includes(selected) && rotatableId(g, selected)) || stack.find((sid) => rotatableId(g, sid)) || null;
+      if (!id) return;
+      const t = g.levelState.get(id);
+      gesture = { kind: 'rspin', id, pid: e.pointerId, moved: false, a0: Math.atan2(p.y - t.y, p.x - t.x), rot0: t.rot };
+      return;
+    }
 
     if (knobHit(p) && editable()) {
       const t = g.levelState.get(selected);
@@ -175,6 +191,18 @@ export function attachInteraction(o) {
     if (!g) return;
     const ls = g.levelState;
 
+    if (gesture.kind === 'rspin') {
+      const t0 = ls.get(gesture.id);
+      const a = Math.atan2(p.y - t0.y, p.x - t0.x);
+      if (!gesture.moved) {
+        if (Math.hypot(e.clientX - ptr.cx0, e.clientY - ptr.cy0) < DRAG_START_PX) return;
+        gesture.moved = true; selected = null; hideOutline(); cycler.reset();
+        ls.begin('rotate', [gesture.id]);
+        emit('grab', { id: gesture.id, kind: 'rotate' });
+      }
+      applyRot(ls, gesture.id, gesture.rot0 + wrap(a - gesture.a0));
+      return;
+    }
     if (gesture.kind === 'knob') {
       if (!gesture.moved) { gesture.moved = true; ls.begin('rotate', [gesture.id]); hideOutline(); emit('grab', { id: gesture.id, kind: 'rotate' }); }
       const t = ls.get(gesture.id);
@@ -348,6 +376,8 @@ export function attachInteraction(o) {
   o.target.addEventListener('pointerup', onUp);
   o.target.addEventListener('pointercancel', onUp);
   o.target.addEventListener('wheel', onWheel, opts);
+  const onContextMenu = (e) => { if (rightRotate) e.preventDefault(); };
+  o.target.addEventListener('contextmenu', onContextMenu);
   window.addEventListener('keydown', onKeyDown);
   window.addEventListener('keyup', onKeyUp);
 
@@ -364,6 +394,7 @@ export function attachInteraction(o) {
       o.target.removeEventListener('pointerup', onUp);
       o.target.removeEventListener('pointercancel', onUp);
       o.target.removeEventListener('wheel', onWheel);
+      o.target.removeEventListener('contextmenu', onContextMenu);
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('keyup', onKeyUp);
       clearTimeout(wheelTimer);

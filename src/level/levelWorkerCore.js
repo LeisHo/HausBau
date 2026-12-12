@@ -1,6 +1,6 @@
 // @ts-check
 // Message protocol shared by the level worker and its client. Pure logic: testable without a real Worker.
-// Request  {id, sessionSeed, level (0-based), orientation, lang?}
+// Request  {id, sessionSeed, level (0-based), orientation, lang?, version?}
 // Response {id, ok:true, levelData} | {id, ok:false, error}
 import { createRng, deriveSeed } from '../core/rng.js';
 import { chooseLanguage } from '../text/i18n.js';
@@ -11,14 +11,14 @@ export function languageFor(sessionSeed, level) {
 }
 
 /**
- * @param {{id:number, sessionSeed:string, level:number, orientation?:string, lang?:string}} msg
+ * @param {{id:number, sessionSeed:string, level:number, orientation?:string, lang?:string, version?:number}} msg
  * @param {(seed:string, level:number, opts:any) => any} generate
  */
 export function handleRequest(msg, generate) {
   try {
     const orientation = msg.orientation === 'portrait' ? 'portrait' : 'landscape';
     const lang = msg.lang || languageFor(msg.sessionSeed, msg.level);
-    return { id: msg.id, ok: true, levelData: generate(String(msg.sessionSeed), msg.level, { orientation, lang }) };
+    return { id: msg.id, ok: true, levelData: generate(String(msg.sessionSeed), msg.level, { orientation, lang, version: Number.isInteger(msg.version) ? msg.version : 0 }) };
   } catch (e) {
     return { id: msg.id, ok: false, error: String(e && /** @type {any} */ (e).message ? /** @type {any} */ (e).message : e) };
   }
@@ -49,14 +49,14 @@ export function createLevelClient(worker) {
   };
   return {
     /** @returns {Promise<any>} LevelData */
-    generate({ sessionSeed, level, orientation, lang }) {
-      const key = `${sessionSeed}|${level}|${orientation}|${lang || ''}`;
+    generate({ sessionSeed, level, orientation, lang, version }) {
+      const key = `${sessionSeed}|${level}|${orientation}|${lang || ''}|${version ?? 0}`;
       const have = inflight.get(key);
       if (have) return have;
       const id = nextId++;
       const p = new Promise((res, rej) => {
         pending.set(id, { res, rej, key });
-        worker.postMessage({ id, sessionSeed, level, orientation, lang });
+        worker.postMessage({ id, sessionSeed, level, orientation, lang, version });
       });
       inflight.set(key, p);
       return p;

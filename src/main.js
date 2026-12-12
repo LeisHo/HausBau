@@ -17,10 +17,11 @@ import { createPosterView } from './render/posterView.js';
 import { archiveColumns, archiveLayout, gridView, attachArchiveInput } from './render/archive.js';
 import { textResolution } from './render/textCanvas.js';
 import { loadFontCss, cssForLevel, createFontResolver } from './render/fontLoader.js';
-import { createControls, createArchiveChrome } from './ui/controls.js';
+import { createControls, createArchiveChrome, createGlobalMute } from './ui/controls.js';
 import { TUNABLES } from './devpanel/tunables.js';
 import * as judgeMod from './rules/judge.js';
 import { createLevelClient, languageFor } from './level/levelWorkerCore.js';
+import { getGameVersion } from './core/version.js';
 
 // Modules owned by other build agents are loaded optionally so the shell runs while they are in progress.
 const OPTIONAL = import.meta.glob(['./text/fonts.js', './audio/index.js'], { eager: true });
@@ -37,9 +38,13 @@ const levelClient = (() => {
     return createLevelClient(new Worker(new URL('./level/levelWorker.js', import.meta.url), { type: 'module' }));
   } catch (e) {
     console.warn('level worker unavailable, generating on the main thread', e);
-    return { generate: async (a) => (await import('./level/generator.js')).generateLevel(a.sessionSeed, a.level, { orientation: a.orientation, lang: a.lang }) };
+    return { generate: async (a) => (await import('./level/generator.js')).generateLevel(a.sessionSeed, a.level, { orientation: a.orientation, lang: a.lang, version: a.version }) };
   }
 })();
+
+// Game version (?ver=), read once; storage and generation are keyed by it.
+const VERSION = getGameVersion();
+store.setStorageVersion(VERSION);
 
 const WALL = '#e8e5de';
 
@@ -111,11 +116,13 @@ cam.setAspect(app.width / app.height);
 let layout = archiveLayout({ posterW: 1, posterH: 1, cols: 4 });
 
 const controls = createControls({ host: uiHost, onAction });
+const globalMute = VERSION >= 1 ? createGlobalMute({ host: uiHost, onToggle: () => toggleMute() }) : null;
 const chrome = createArchiveChrome({ host: uiHost, onResetProgress: () => void doResetProgress(), onReturn: () => focusCurrent() });
 chrome.setVisible(false);
 
 const interaction = attachInteraction({
   target: canvas,
+  rightClickRotate: VERSION >= 1,
   toPoster: (cx, cy) => {
     if (!game) return null;
     const r = canvas.getBoundingClientRect();
@@ -202,7 +209,7 @@ function prefetchNext(level) {
 
 async function generate(level) {
   if (!USE_FIXTURE) {
-    return levelClient.generate({ sessionSeed: session.seed, level: levelNoOf(level), orientation: session.posterOrientation, lang: languageFor(session.seed, levelNoOf(level)) });
+    return levelClient.generate({ sessionSeed: session.seed, level: levelNoOf(level), orientation: session.posterOrientation, lang: languageFor(session.seed, levelNoOf(level)), version: VERSION });
   }
   const fixtures = Object.values(DEV_FIXTURES);
   if (import.meta.env.DEV && fixtures.length) {
@@ -222,7 +229,7 @@ function ensureView(level) {
   const rec = posters.get(level);
   if (!rec) return null;
   normaliseLevel(rec.levelData);
-  v = createPosterView({ level: rec.levelData, hex, fonts, regionShapes: rules.regionShapes, regionColour: rules.regionColour, classify: rules.classify });
+  v = createPosterView({ version: VERSION, level: rec.levelData, hex, fonts, regionShapes: rules.regionShapes, regionColour: rules.regionColour, classify: rules.classify });
   const c = layout.cellOf(level - 1);
   v.setOrigin(c.x, c.y);
   app.scene.add(v.group);
@@ -286,6 +293,8 @@ function textPxFor(level, focused) {
   const view = focused ? posterFit(level) : gridView(layout, wallCount(), app.width / app.height);
   const screenH = (p.height / view.h) * app.height;
   const cap = Math.min(8192, app.renderer.capabilities.maxTextureSize || 4096);
+  // ver 0 keeps the original text resolution (no supersample, 4096 cap).
+  if (VERSION < 1) return textResolution(p, screenH, app.dpr);
   return textResolution(p, screenH, app.dpr, focused ? cap : 2048);
 }
 
@@ -328,6 +337,7 @@ function bindGame(level, as) {
   const lang = langOf(rec.levelData);
   controls.configure({ level: rec.levelData, strings: uiStrings(lang), mode: as, levelNo: levelNoOf(level), bgHex: hex(rec.levelData.palette.background) });
   controls.setMuted(!!prefs.muted);
+  globalMute?.setMuted(!!prefs.muted);
   controls.setVisible(true);
   chrome.setVisible(false);
   audio.setLevelContext({ level, seed: rec.levelData.seed, style: rec.levelData.style, difficulty: rec.levelData.difficulty, mechanics: rec.levelData.mechanics, replay: as === 'replay' });
@@ -378,6 +388,14 @@ function announce(s) {
   if (msg) live.textContent = msg;
 }
 
+function toggleMute() {
+  prefs = { ...prefs, muted: !prefs.muted };
+  store.savePrefs(prefs);
+  audio.setMuted(prefs.muted);
+  controls.setMuted(prefs.muted);
+  globalMute?.setMuted(prefs.muted);
+}
+
 function onAction(name) {
   if (!game) return;
   const { ctrl } = game;
@@ -386,12 +404,7 @@ function onAction(name) {
     case 'watch': if (game.rec.solvedTransforms && ctrl.watch(game.rec.solvedTransforms)) interaction.clear(); break;
     case 'undo': { if (levelNoOf(game.level) < 3) break; const wasRunning = ctrl.state !== 'ready'; if (ctrl.undo() || wasRunning) audio.event('undo'); interaction.clear(); break; }
     case 'archive': if (levelNoOf(game.level) >= 1) openArchive(); break;
-    case 'mute':
-      prefs = { ...prefs, muted: !prefs.muted };
-      store.savePrefs(prefs);
-      audio.setMuted(prefs.muted);
-      controls.setMuted(prefs.muted);
-      break;
+    case 'mute': toggleMute(); break;
   }
   refreshControls();
 }
@@ -610,6 +623,7 @@ async function start(result) {
   cam.set(posterFit(session.currentLevel));
   bindGame(session.currentLevel, 'play');
   audio.setMuted(!!prefs.muted);
+  globalMute?.setMuted(!!prefs.muted);
   showLoading(false);
   app.start();
   void rec;
@@ -677,6 +691,7 @@ if (import.meta.env.DEV) {
       const o = game.view.group.position;
       return cam.worldToScreen(o.x + x, o.y - y, app.width, app.height);
     },
+    textInfo: () => ({ ...(game ? game.view.textInfo() : {}), need: game ? textPxFor(game.level, true) * game.rec.levelData.poster.width : 0 }),
     /** Rebuild the current level from a different seed (dev only; the new record replaces the saved one). */
     regenerateCurrent: async (salt) => {
       if (!game) return false;

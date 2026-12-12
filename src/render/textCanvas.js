@@ -152,8 +152,8 @@ function drawSpaced(ctx, s, x, y, spacing) {
 
 /** Resolution for a poster's text canvas: on-screen size × DPR, supersampled so mipmapped type stays sharp; capped for GPU memory. */
 export const TEXT_SUPERSAMPLE = 1.5;
-export function textResolution(poster, screenPxForPosterHeight, dpr, cap = 4096) {
-  const target = screenPxForPosterHeight * dpr * TEXT_SUPERSAMPLE / poster.height;
+export function textResolution(poster, screenPxForPosterHeight, dpr, cap = 4096, supersample = TEXT_SUPERSAMPLE) {
+  const target = screenPxForPosterHeight * dpr * supersample / poster.height;
   const maxByCap = cap / Math.max(poster.width, poster.height);
   return Math.max(0.05, Math.min(target, maxByCap));
 }

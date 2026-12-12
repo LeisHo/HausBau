@@ -8,7 +8,7 @@ describe('level worker protocol', () => {
     const r = handleRequest({ id: 7, sessionSeed: 'abc', level: 3, orientation: 'portrait' }, gen);
     expect(r).toEqual({ id: 7, ok: true, levelData: { level: 3 } });
     expect(calls[0][0]).toBe('abc');
-    expect(calls[0][2]).toEqual({ orientation: 'portrait', lang: 'en' });
+    expect(calls[0][2]).toEqual({ orientation: 'portrait', lang: 'en', version: 0 });
   });
   it('language is deterministic per (seed, level) and English while onboarding', () => {
     expect(languageFor('s1', 4)).toBe(languageFor('s1', 4));

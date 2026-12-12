@@ -16,6 +16,23 @@ export const GLYPHS = {
   watch: { stroke: ['M2.5 12 C6 5.8 18 5.8 21.5 12 C18 18.2 6 18.2 2.5 12 Z'], fill: [], fillCircle: [[12, 12, 3.4]] },
 };
 
+/**
+ * ver >= 1 glyphs: Bauhaus primitives only (circles, squares, triangles, straight bars), all filled, no strokes.
+ * Rings use two subpaths with fill-rule evenodd.
+ * @type {Record<string, {fill:string[]}>}
+ */
+export const GLYPHS_V1 = {
+  start: { fill: ['M6 3.5 L20.5 12 L6 20.5 Z'] },
+  reset: { fill: ['M12 3 A9 9 0 1 0 12.01 3 Z M12 7.6 A4.4 4.4 0 1 1 11.99 7.6 Z', 'M12 0.8 L18 5.4 L12 10 Z'] },
+  undo: { fill: ['M2.5 12 L11 4.5 V19.5 Z', 'M13.5 9 H21.5 V15 H13.5 Z'] },
+  archive: { fill: ['M3 3 h8 v8 h-8 Z', 'M17 3 A4 4 0 1 1 16.99 3 Z', 'M3 21 L11 13 V21 Z', 'M13 13 h8 v3 h-8 Z M13 18 h8 v3 h-8 Z'] },
+  resetProgress: { fill: ['M3.5 4 h3.5 v16 h-3.5 Z', 'M20.5 4 L9 12 L20.5 20 Z'] },
+  current: { fill: ['M12 2.5 A9.5 9.5 0 1 0 12.01 2.5 Z M12 6.2 A5.8 5.8 0 1 1 11.99 6.2 Z', 'M12 9 A3 3 0 1 0 12.01 9 Z'] },
+  sound: { fill: ['M2.5 9 H7 V15 H2.5 Z', 'M8 12 L14.5 5 V19 Z', 'M17 9 H19 V15 H17 Z', 'M20.5 6 H22.5 V18 H20.5 Z'] },
+  muted: { fill: ['M2.5 9 H7 V15 H2.5 Z', 'M8 12 L14.5 5 V19 Z', 'M16 8 L17.6 6.6 L22.6 16 L21 17.4 Z', 'M21 6.6 L22.6 8 L17.6 17.4 L16 16 Z'] },
+  watch: { fill: ['M1.5 12 L12 4.5 L22.5 12 L12 19.5 Z M12 8.8 A3.2 3.2 0 1 0 12.01 8.8 Z'] },
+};
+
 /** Normalise generator icon style names. @returns {'line'|'block'|'solid'|'cutout'} */
 export function normaliseIconStyle(s) {
   if (s === 'block' || s === 'square') return 'block';
@@ -28,7 +45,8 @@ export function normaliseIconStyle(s) {
  * SVG markup. `fg` draws the glyph, `bg` is the container colour for block/cutout styles.
  * @param {string} name @param {string} style @param {string} fg @param {string} bg
  */
-export function iconSvg(name, style, fg, bg) {
+export function iconSvg(name, style, fg, bg, version = 0) {
+  if (version >= 1 && GLYPHS_V1[name]) return iconSvgV1(name, style, fg, bg);
   const g = GLYPHS[name];
   const st = normaliseIconStyle(style);
   const glyphCol = st === 'block' || st === 'cutout' ? bg : fg;
@@ -47,4 +65,20 @@ export function iconSvg(name, style, fg, bg) {
   for (const [cx, cy, r] of g.fillCircle || []) inner.push(`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${glyphCol}"/>`);
   parts.push(`<g${inset}>${inner.join('')}</g>`);
   return `<svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true" focusable="false">${parts.join('')}</svg>`;
+}
+
+/** Flat geometric icon (ver >= 1). Styles: solid = bare glyph, block = square plate, cutout = circle plate, line = outlined glyph. */
+function iconSvgV1(name, style, fg, bg) {
+  const st = normaliseIconStyle(style);
+  const plate = st === 'block' || st === 'cutout';
+  const col = plate ? bg : fg;
+  const parts = [];
+  if (st === 'block') parts.push(`<rect x="0" y="0" width="24" height="24" fill="${fg}"/>`);
+  if (st === 'cutout') parts.push(`<circle cx="12" cy="12" r="12" fill="${fg}"/>`);
+  const inset = plate ? ' transform="translate(12 12) scale(0.6) translate(-12 -12)"' : '';
+  const body = GLYPHS_V1[name].fill.map((d) => (st === 'line'
+    ? `<path d="${d}" fill="none" stroke="${col}" stroke-width="1.8" stroke-linejoin="miter" fill-rule="evenodd"/>`
+    : `<path d="${d}" fill="${col}" fill-rule="evenodd"/>`)).join('');
+  parts.push(`<g${inset}>${body}</g>`);
+  return `<svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true" focusable="false" shape-rendering="geometricPrecision">${parts.join('')}</svg>`;
 }
