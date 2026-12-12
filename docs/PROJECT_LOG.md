@@ -92,6 +92,25 @@ win condition exact and testable; lets the validator use the very same physics +
 - Phase 3+: lead integrates, inspects posters in a real browser, fixes, runs lint/tests/build, writes docs;
   a Sonnet agent ports the standard dev panel.
 
+#### [01:44] Objective flagged as incorrect by Leis
+
+**Context:** After the gameplan was shared, Leis said the game objective described in the [01:40] entry (ball collects colour from gels it passes through; win = rest at destination with target colour) is incorrect. A correction is pending.
+
+**Decision / Development:** Objective-dependent work (route builder, gel placement, judge/success rules, colour-pickup rendering) is on hold. Objective-independent work continues: colour index/mixing/palettes, copy/numerals/languages, physics engine, persistence, styles, composition, renderer shell, camera/archive, controls, interaction, undo/reset.
+
+**Status:** Waiting for the corrected objective. The [01:40] mechanic decision stands only until then; it will be superseded, not erased.
+
+#### [01:45] Save schema design
+
+- **Context:** Refresh must restore the exact session; saves must survive corruption, old shapes and private mode.
+- **Decision:** IndexedDB `haubau-poster-game` (stores `meta`, `posters` keyed [sessionId, level], `kv`), save version 1 on both
+  session and poster records, validators plus a per-kind migration table (v0 pre-release shape included). Unreadable data
+  (corrupt or future version) is copied to `kv` as `corrupt-backup-<ms>` before a fresh session replaces it. Writes are
+  debounced and flushed on visibilitychange/pagehide. Reset deletes only this database and `haubau:` localStorage keys.
+- **Rationale:** The full LevelData is stored, so reload never depends on regeneration; backups mean nothing is lost silently.
+- **Alternatives:** localStorage only (size limits, no structure); regenerating from seed (breaks if generator changes).
+- **Status:** Implemented and tested with fake-indexeddb.
+
 ## Outstanding Issues
 
 - Exact mixing implementation depends on whether `spectral.js` supports N-colour mixing (colour agent decides).
