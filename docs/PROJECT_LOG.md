@@ -375,6 +375,10 @@ Start toggle, per-level controls (no Reset/Redo), same-colour collision + frame 
 - Tests: `tests/controlColour.test.js` (5), plus generator-levels now asserts fine size >= 9 px at 375 px and controls contrast >= 3.
 - Known: in 2 of 24 sampled posters (seed `dead...`, level 5 portrait, level 9 landscape) the fine print sits near the top of the frame because a taller bottom band could not be built.
 
+### [Final] Lead: build complete, pushed
+- Final checks run by the lead: `npx vitest run` passed 224/224 in 15 files; `npx eslint src tests scripts` was clean; `npx vite build` succeeded.
+- Pushed to github.com/LeisHo/HausBau (local `master` to remote `main`). The repo is ready for Vercel: the Vite preset, `npm run build` and the `dist` output, with no env vars.
+
 ## Outstanding Issues
 
 (Updated 2026-12-12, final documentation pass.)
