@@ -17,6 +17,7 @@ import { TUNABLES } from '../devpanel/tunables.js';
  * @property {any} world
  * @property {() => {done:boolean, entered:string[], contacts:any[]}} step   one fixed physics step
  * @property {() => RunResult} result
+ * @property {(judge:(level:any, r:RunResult)=>{success:boolean}, level:any) => boolean} resume  live levels: true (and the run continues) when it ended only by resting short of a win
  *
  * @typedef {Object} Rules
  * @property {(level:any, transforms:Record<string,{x:number,y:number,rot:number}>) => any} buildWorld
@@ -26,6 +27,8 @@ import { TUNABLES } from '../devpanel/tunables.js';
  * @property {(shapes:any[]) => {hex:string, colourId:string|null}|null} regionColour   displayed colour of an overlap set
  * @property {(level:any, colour:{hex:string, colourId:string|null}|null) => 'solid'|'passable'} classify
  * @property {(level:any, enteredIds:string[]) => {hex:string}|null} ballColour  colour the ball shows mid-run (null = its own)
+ * @property {(run:LiveRun, level:any, transforms:Record<string,{x:number,y:number,rot:number}>, dt:number) => void} syncLive  push moved shapes into the running world as kinematic solids
+ * @property {{speed:number, omega:number}} kinematic  caps the physics proxies follow while live
  * @property {number} dt
  * @property {boolean} provisional  true when a dev-only fallback stands in for a missing real module
  */
@@ -56,6 +59,14 @@ export function createLiveRun(physics, world) {
       else if (world.restTime >= p.settleTime) outcome = 'rest';
       else if (steps >= maxSteps || world.time >= p.maxTime) outcome = 'timeout';
       return { done: !!outcome, entered: r.gelEntered || r.entered || [], contacts: r.contacts || [] };
+    },
+    resume(judge, level) {
+      if (outcome !== 'rest') return false;
+      const won = judge(level, this.result());
+      if (won && won.success) return false;
+      outcome = null;
+      world.restTime = 0;
+      return true;
     },
     result() {
       const o = outcome || 'timeout';
@@ -89,10 +100,14 @@ export function objectWorldPolygon(obj, t, segments = 48) {
  * Dev-only world builder used when src/rules/judge.js has not landed: each object is solid unless its own colour
  * is the background or target colour; floor at the frame's bottom edge. Ignores overlap regions (the real judge won't).
  */
+export const backgroundOf = (level) => level.background ?? level.palette?.background;
+export const targetIdsOf = (level) => (level.target?.colourIds ? level.target.colourIds : [level.target?.colourId]).filter(Boolean);
+
 function fallbackBuildWorld(physics, level, transforms) {
   const solids = [];
-  const pass = new Set([level.palette?.background, level.target?.colourId].filter(Boolean));
+  const pass = new Set(level.collisionMode === 'allSolid' ? [] : [backgroundOf(level), ...targetIdsOf(level)].filter(Boolean));
   for (const o of level.objects) {
+    if (o.role === 'decorative') continue;
     if (o.colourId && pass.has(o.colourId)) continue;
     const t = transforms[o.id] || o;
     if (o.shape.type === 'circle') solids.push({ id: o.id, kind: 'circle', x: t.x, y: t.y, r: o.shape.r });
@@ -143,9 +158,26 @@ export function createRules({ physics, judge, colour }) {
     regionColour: judge && judge.regionColour ? judge.regionColour : regionColour,
     classify: judge && judge.classifyColour
       ? judge.classifyColour
-      : (level, c) => (c && c.colourId && (c.colourId === level.palette?.background || c.colourId === level.target?.colourId) ? 'passable' : 'solid'),
+      : (level, c) => (level.collisionMode !== 'allSolid' && c && c.colourId && (c.colourId === backgroundOf(level) || targetIdsOf(level).includes(c.colourId)) ? 'passable' : 'solid'),
     ballColour: () => null,
+    kinematic: { speed: physics.PHYSICS.kinematicMaxSpeed, omega: physics.PHYSICS.kinematicMaxOmega },
+    syncLive: (run, level, transforms, dt) => {
+      if (!physics.syncSolids) return;
+      const built = hasJudge ? judge.buildWorldForLevel(level, transforms) : fallbackBuildWorld(physics, level, transforms);
+      physics.syncSolids(run.world, built.solidInputs || [], dt);
+    },
   };
+}
+
+/** Make v2 level data usable by the renderer (it reads palette.background/ink/paper). Idempotent. */
+export function normaliseLevel(level) {
+  const bg = level.background ?? level.palette?.background ?? '#ffffff';
+  const pal = level.palette || (level.palette = {});
+  if (!pal.background) pal.background = bg;
+  if (!pal.paper) pal.paper = bg;
+  if (!pal.ink) pal.ink = '#111111';
+  if (!level.frame) level.frame = { x: 0, y: 0, w: level.poster.width, h: level.poster.height };
+  return level;
 }
 
 /** The playable image frame (rev03); whole poster when the level predates it. */

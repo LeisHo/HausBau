@@ -1,6 +1,9 @@
 // @ts-check
 // Level state machine: ready → running → success → holding → advancing | running → failed → ready.
 // Real physics at a fixed step (accumulator) with render interpolation; outcome comes only from rules.judge.
+// Start is a debounced three-state toggle: release → (press) reset ball → (press) release … Live levels (>= 26) keep shapes
+// movable while running; moved shapes reach the physics world as speed-capped kinematic solids (rules.syncLive).
+import { RESET_RESTORES_SHAPES, START_DEBOUNCE_MS, LIVE_MOVEMENT_FROM } from './config.js';
 
 /** @typedef {'ready'|'running'|'success'|'holding'|'advancing'|'failed'} PlayState */
 
@@ -22,6 +25,7 @@ const MAX_STEPS_PER_FRAME = 24;
  *     onEntered?: (ids:string[]) => void,
  *     onContact?: (contacts:any[], speed:number) => void,
  *     onRelease?: () => void,
+ *     onBallReset?: () => void,
  *   }
  * }} opts
  */
@@ -32,6 +36,10 @@ export function createController(opts) {
   const failMs = opts.failMs ?? 900;
   const level = levelState.level;
   let replay = !!opts.replay;
+  const live = level.controls?.liveMovement ?? (level.schema >= 2 && (level.level ?? 0) >= LIVE_MOVEMENT_FROM);
+  let cooldown = 0;
+  /** Physics-side copies of the shape transforms while live (they chase the player's at a capped speed). */
+  let proxy = null;
 
   /** @type {PlayState} */
   let state = 'ready';
@@ -73,6 +81,7 @@ export function createController(opts) {
     prev.x = curr.x = world.ball.x;
     prev.y = curr.y = world.ball.y;
     levelState.countRun();
+    proxy = live ? levelState.snapshot() : null;
     set('running');
     hooks.onRelease?.();
     return true;
@@ -82,10 +91,48 @@ export function createController(opts) {
   function abort() {
     if (state === 'running' || state === 'failed') {
       homeBall();
+      proxy = null;
       set('ready');
       return true;
     }
     return false;
+  }
+
+  /** Second Start press: ball back to its stationary start, physics cleared; shapes kept unless RESET_RESTORES_SHAPES. */
+  function resetBall() {
+    if (!abort()) return false;
+    if (RESET_RESTORES_SHAPES) levelState.resetShapesAction();
+    hooks.onBallReset?.();
+    return true;
+  }
+
+  /** The Start button. @returns {'start'|'reset'|null} */
+  function toggle() {
+    if (paused || cooldown > 0) return null;
+    if (state === 'ready') { if (!start()) return null; cooldown = START_DEBOUNCE_MS; return 'start'; }
+    if (state === 'running' || state === 'failed') { resetBall(); cooldown = START_DEBOUNCE_MS; return 'reset'; }
+    return null;
+  }
+
+  /** Move the physics proxies toward the player's transforms (speed capped) and push changes into the live world. */
+  function syncLive(dt) {
+    if (!live || !run || !proxy || !rules.syncLive) return;
+    const cap = rules.kinematic;
+    const maxD = cap.speed * dt, maxR = cap.omega * dt;
+    const target = levelState.transforms;
+    let changed = false;
+    for (const id of Object.keys(target)) {
+      const t = target[id], c = proxy[id];
+      if (!c || (c.x === t.x && c.y === t.y && c.rot === t.rot)) continue;
+      let dx = t.x - c.x, dy = t.y - c.y;
+      const d = Math.hypot(dx, dy);
+      if (d > maxD) { dx *= maxD / d; dy *= maxD / d; }
+      const dr = Math.atan2(Math.sin(t.rot - c.rot), Math.cos(t.rot - c.rot));
+      const rot = Math.abs(dr) <= maxR ? t.rot : c.rot + Math.sign(dr) * maxR;
+      proxy[id] = { x: c.x + dx, y: c.y + dy, rot };
+      changed = true;
+    }
+    if (changed) rules.syncLive(run, level, proxy, dt);
   }
 
   function finishRun() {
@@ -107,7 +154,9 @@ export function createController(opts) {
   function update(dtSeconds) {
     if (paused) return;
     const dt = Math.min(MAX_FRAME_DT, Math.max(0, dtSeconds));
+    cooldown = Math.max(0, cooldown - dt * 1000);
     if (state === 'running' && run) {
+      syncLive(dt);
       acc += dt;
       let n = 0;
       while (acc >= rules.dt && n < MAX_STEPS_PER_FRAME) {
@@ -118,7 +167,11 @@ export function createController(opts) {
         if (s.contacts.length) hooks.onContact?.(s.contacts, Math.hypot(run.world.ball.vx, run.world.ball.vy));
         acc -= rules.dt;
         n++;
-        if (s.done) { acc = 0; prev.x = curr.x; prev.y = curr.y; finishRun(); break; }
+        if (s.done) {
+          // live levels: a ball that merely came to rest short of the bottom stays in play, the player may still free it
+          if (live && run.resume && run.resume(rules.judge, level)) continue;
+          acc = 0; prev.x = curr.x; prev.y = curr.y; finishRun(); break;
+        }
       }
       if (n >= MAX_STEPS_PER_FRAME) acc = Math.min(acc, rules.dt);
       return;
@@ -139,7 +192,9 @@ export function createController(opts) {
     get replay() { return replay; },
     set replay(v) { replay = !!v; },
     canStart: () => state === 'ready' && !paused,
-    canEdit: () => state === 'ready',
+    canEdit: () => state === 'ready' || (live && state === 'running'),
+    get live() { return live; },
+    toggle,
     start,
     abort,
     update,

@@ -1,10 +1,12 @@
 // @ts-check
 // Public audio API. Gameplay talks only to the director; it never touches audio internals.
-// Safe to call in any environment: without Web Audio every method is a no-op.
+// Safe to call in any environment: without Web Audio every method is a no-op. Audio starts only in unlock(),
+// which the game calls from the first user gesture.
 import music from '../data/music.json';
 
 const STORAGE_KEY = 'haubau:audio';
-export const AUDIO_EVENTS = ['grab', 'drag', 'drop', 'rotate', 'release', 'collision', 'passage', 'success', 'fail', 'reset', 'undo', 'transition', 'archiveOpen', 'archiveClose'];
+/** Rev04 names (select, move, start, archive) plus the older aliases the game already sends (grab, drag, release, archiveOpen). */
+export const AUDIO_EVENTS = ['select', 'move', 'rotate', 'drop', 'start', 'reset', 'collision', 'passage', 'success', 'fail', 'undo', 'transition', 'archive', 'archiveClose', 'grab', 'drag', 'release', 'archiveOpen'];
 export const AUDIO_STATES = ['inspect', 'manipulate', 'running', 'passage', 'collision', 'success', 'transition', 'archive'];
 
 /** Controller play-states mapped onto musical states ('holding' keeps the success vamp). */
@@ -29,9 +31,9 @@ function loadPrefs() {
   try {
     const raw = globalThis.localStorage?.getItem(STORAGE_KEY);
     const p = raw ? JSON.parse(raw) : {};
-    return { muted: Boolean(p.muted), volume: typeof p.volume === 'number' ? Math.max(0, Math.min(1, p.volume)) : 0.8 };
+    return { muted: Boolean(p.muted), volume: typeof p.volume === 'number' ? Math.max(0, Math.min(1, p.volume)) : music.mix.defaultVolume };
   } catch {
-    return { muted: false, volume: 0.8 };
+    return { muted: false, volume: music.mix.defaultVolume };
   }
 }
 
@@ -53,6 +55,7 @@ function savePrefs(p) {
  * @property {() => void} resume
  * @property {() => void} dispose
  * @property {() => any} debug
+ * @property {(inst: string, midi?: number, vel?: number) => void} audition   dev only: play one voice directly
  */
 
 /** @returns {AudioDirector} */
@@ -148,6 +151,7 @@ export function createAudioDirector(options = {}) {
       ctx = null;
     },
     debug: () => engine?.debug() ?? null,
+    audition(inst, midi, vel) { try { engine?.audition(inst, midi, vel); } catch (err) { console.warn('[audio] audition failed', inst, err); } },
   };
   return director;
 }

@@ -7,7 +7,7 @@ import * as mixing from './colour/mixing.js';
 import { uiStrings } from './text/i18n.js';
 import * as store from './persist/session.js';
 import { createPosterRecord } from './persist/schema.js';
-import { createRules, createLiveRun } from './game/rulesAdapter.js';
+import { createRules, createLiveRun, normaliseLevel } from './game/rulesAdapter.js';
 import { createLevelState } from './game/levelState.js';
 import { createController } from './game/controller.js';
 import { attachInteraction } from './game/interaction.js';
@@ -112,7 +112,7 @@ const interaction = attachInteraction({
     showSelection: (id, knob) => { if (!game) return; if (id) game.view.outline.show(id, knob); else game.view.outline.hide(); },
     setCursor: (c) => { canvas.style.cursor = c; },
   },
-  isEnabled: () => (mode === 'play' || mode === 'replay') && !cam.animating,
+  isEnabled: () => (mode === 'play' || mode === 'replay') && !cam.animating && !!game && levelNoOf(game.level) > 0,
   onEvent: (name, data) => audio.event(name, data),
 });
 
@@ -136,6 +136,11 @@ const archiveInput = attachArchiveInput({
 });
 
 // ---------- level records ----------
+// prefers-reduced-motion: camera moves become (near-)instant cuts.
+const reducedMotion = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+function moveCam(to, ms, done, opts) { cam.moveTo(to, reducedMotion() ? 1 : ms, done, reducedMotion() ? { arc: 0 } : opts); }
+/** App level keys are 1-based (persist schema); level data and gating use the 0-based level number (level 0 = title poster). */
+const levelNoOf = (key) => key - 1;
 const orientationNow = () => (window.innerWidth >= window.innerHeight ? 'landscape' : 'portrait');
 const wallCount = () => Math.max(session.currentLevel, ...[...posters.keys()]);
 
@@ -153,12 +158,14 @@ async function ensureRecord(level) {
 async function generate(level) {
   if (generatorMod && generatorMod.generateLevel) {
     const history = [...posters.values()].filter((p) => p.level < level).sort((a, b) => a.level - b.level).map((p) => p.levelData);
-    return generatorMod.generateLevel({ sessionSeed: session.seed, level, poster: { orientation: session.posterOrientation }, history });
+    return generatorMod.generateLevel({ sessionSeed: session.seed, level: levelNoOf(level), poster: { orientation: session.posterOrientation }, history });
   }
   const fixtures = Object.values(DEV_FIXTURES);
   if (import.meta.env.DEV && fixtures.length) {
-    const f = structuredClone(fixtures[(level - 1) % fixtures.length]);
-    f.level = level;
+    const v2 = fixtures.filter((x) => x && x.schema >= 2);
+    const pool = v2.length ? v2 : fixtures;
+    const f = structuredClone(pool[(level - 1) % pool.length]);
+    f.level = f.schema >= 2 ? levelNoOf(level) : level;
     return f;
   }
   throw new Error('Level generator is not available.');
@@ -170,6 +177,7 @@ function ensureView(level) {
   if (v) return v;
   const rec = posters.get(level);
   if (!rec) return null;
+  normaliseLevel(rec.levelData);
   v = createPosterView({ level: rec.levelData, hex, fonts, regionShapes: rules.regionShapes, regionColour: rules.regionColour, classify: rules.classify });
   const c = layout.cellOf(level - 1);
   v.setOrigin(c.x, c.y);
@@ -251,9 +259,10 @@ function bindGame(level, as) {
     hooks: {
       onState: (s) => { audio.setState(s); refreshControls(); announce(s); },
       onRelease: () => audio.event('release'),
-      onContact: (_c, speed) => {
+      onBallReset: () => audio.event('reset'),
+      onContact: (c, speed) => {
         const now = performance.now();
-        if (now - lastContactAt > 90 && speed > 40) audio.event('collision', { speed });
+        if (now - lastContactAt > 90 && speed > 40) audio.event('collision', { speed, colourHex: contactColourHex(c, ls, view) });
         lastContactAt = now;
       },
       onEntered: (ids) => audio.event('passage', { ids }),
@@ -272,7 +281,7 @@ function bindGame(level, as) {
   game = { level, rec, view, ls, ctrl, mode: as };
   mode = as;
   const lang = langOf(rec.levelData);
-  controls.configure({ level: rec.levelData, strings: uiStrings(lang), mode: as, bgHex: hex(rec.levelData.palette.background) });
+  controls.configure({ level: rec.levelData, strings: uiStrings(lang), mode: as, levelNo: levelNoOf(level), bgHex: hex(rec.levelData.palette.background) });
   controls.setMuted(!!prefs.muted);
   controls.setVisible(true);
   chrome.setVisible(false);
@@ -290,17 +299,29 @@ function unbindGame() {
   showRestingState(lvl);
 }
 
+/** Hex colour of the surface the ball hit hardest (shape colour, or the overlap region's displayed colour). */
+function contactColourHex(contacts, ls, view) {
+  let best = null;
+  for (const c of contacts) if (!best || c.depth > best.depth) best = c;
+  if (!best) return null;
+  const obj = ls.object(best.solidId);
+  if (obj && obj.colourId) return hex(obj.colourId);
+  const reg = view.regions && view.regions.find((r) => r.id === best.solidId || (r.ids && r.ids.includes(best.solidId)));
+  return reg && reg.hex ? reg.hex : null;
+}
+
 const langOf = (ld) => (ld.texts && ld.texts.find((t) => t.tier === 'primary')?.lang) || (ld.texts && ld.texts[0]?.lang) || 'en';
 
 function refreshControls() {
   if (!game) return;
   const s = game.ctrl.state;
+  const toggleable = (s === 'ready' || s === 'running' || s === 'failed') && !game.ctrl.paused;
   const busy = s !== 'ready' && s !== 'failed' && s !== 'running';
   controls.setState({
-    canStart: game.ctrl.canStart() && !cam.animating,
+    canStart: toggleable && !cam.animating,
     canUndo: !busy && (game.ls.canUndo() || s === 'running'),
-    canReset: !busy && (!game.ls.isPristine() || s === 'running' || s === 'failed'),
-    running: s === 'running',
+    canWatch: s === 'ready' && !cam.animating,
+    running: s === 'running' || s === 'failed',
   });
 }
 
@@ -313,13 +334,12 @@ function announce(s) {
 
 function onAction(name) {
   if (!game) return;
-  const { ctrl, ls } = game;
+  const { ctrl } = game;
   switch (name) {
-    case 'start': if (ctrl.start()) interaction.clear(); break;
+    case 'start': { const r = ctrl.toggle(); if (r) interaction.clear(); break; }
     case 'watch': if (game.rec.solvedTransforms && ctrl.watch(game.rec.solvedTransforms)) interaction.clear(); break;
-    case 'undo': { const wasRunning = ctrl.state !== 'ready'; if (ctrl.undo() || wasRunning) audio.event('undo'); interaction.clear(); break; }
-    case 'reset': if (ctrl.reset()) audio.event('reset'); interaction.clear(); void ls; break;
-    case 'archive': openArchive(); break;
+    case 'undo': { if (levelNoOf(game.level) < 3) break; const wasRunning = ctrl.state !== 'ready'; if (ctrl.undo() || wasRunning) audio.event('undo'); interaction.clear(); break; }
+    case 'archive': if (levelNoOf(game.level) >= 1) openArchive(); break;
     case 'mute':
       prefs = { ...prefs, muted: !prefs.muted };
       store.savePrefs(prefs);
@@ -366,7 +386,7 @@ async function advance() {
   controls.setVisible(false);
   audio.event('transition', { from, to });
   const rowChange = layout.cellOf(to - 1).row !== layout.cellOf(from - 1).row;
-  cam.moveTo(posterFit(to), rowChange ? TUNABLES.panMs * 1.35 : TUNABLES.panMs, () => bindGame(to, 'play'), { arc: rowChange ? 0.18 : 0.1 });
+  moveCam(posterFit(to), rowChange ? TUNABLES.panMs * 1.35 : TUNABLES.panMs, () => bindGame(to, 'play'), { arc: rowChange ? 0.18 : 0.1 });
 }
 
 // ---------- archive ----------
@@ -385,7 +405,7 @@ function openArchive() {
   const saved = session.camera.archiveScrollY;
   const focusRow = layout.centreOf(Math.max(0, session.currentLevel - 1)).y;
   const y = session.camera.mode === 'archive' && Number.isFinite(saved) && saved !== 0 ? saved : focusRow;
-  cam.moveTo({ x: g.x, h: g.h, y: Math.max(g.yMin, Math.min(g.yMax, y)) }, TUNABLES.focusMs);
+  moveCam({ x: g.x, h: g.h, y: Math.max(g.yMin, Math.min(g.yMax, y)) }, TUNABLES.focusMs);
   session.camera.mode = 'archive';
   store.saveSession(session);
   audio.event('archiveOpen');
@@ -398,7 +418,7 @@ function focusLevel(level) {
   if (!posters.get(level).completed) return;
   leaveArchive();
   mode = 'transition';
-  cam.moveTo(posterFit(level), TUNABLES.focusMs, () => bindGame(level, 'replay'));
+  moveCam(posterFit(level), TUNABLES.focusMs, () => bindGame(level, 'replay'));
 }
 
 function focusCurrent() {
@@ -406,7 +426,7 @@ function focusCurrent() {
   else unbindGame();
   mode = 'transition';
   controls.setVisible(false);
-  cam.moveTo(posterFit(session.currentLevel), TUNABLES.focusMs, () => bindGame(session.currentLevel, 'play'));
+  moveCam(posterFit(session.currentLevel), TUNABLES.focusMs, () => bindGame(session.currentLevel, 'play'));
 }
 
 function leaveArchive() {
@@ -471,7 +491,7 @@ function placeControls() {
   const b = cam.worldToScreen(o.x + slot.x + slot.w, o.y - slot.y - slot.h, app.width, app.height);
   let px = { x: a.x, y: a.y, w: b.x - a.x, h: b.y - a.y };
   // the slot is too small for 44px targets on narrow screens: move the row just below the poster instead
-  const n = game.mode === 'replay' ? 6 : 5;
+  const n = Math.max(1, controls.count);
   const need = n * 44 + (n - 1) * 13;
   if (px.w < need * 0.98) {
     const pl = cam.worldToScreen(o.x, o.y - P.height, app.width, app.height);
@@ -513,6 +533,9 @@ document.addEventListener('visibilitychange', () => {
   }
 });
 store.installAutoFlush();
+// No page zoom / pinch / scroll while playing: ctrl+wheel and Safari's gesture events are cancelled over the stage.
+window.addEventListener('wheel', (e) => { if ((e.ctrlKey || mode !== 'archive') && e.target === canvas) e.preventDefault(); }, { passive: false });
+for (const ev of ['gesturestart', 'gesturechange', 'gestureend']) document.addEventListener(ev, (e) => e.preventDefault());
 
 function showLoading(on) { loading.hidden = !on; }
 function showError(e) {
@@ -566,7 +589,7 @@ if (import.meta.env.DEV) {
     },
     start: () => onAction('start'),
     undo: () => onAction('undo'),
-    reset: () => onAction('reset'),
+    reset: () => onAction('start'),
     openArchive: () => openArchive(),
     focusLevel: (n) => focusLevel(n),
     select: (id) => interaction.select(id),

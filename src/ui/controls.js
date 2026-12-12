@@ -44,6 +44,16 @@ function makeButton(cls) {
   return b;
 }
 
+/** Which buttons a poster shows (prompt v2 section 2). `levelNo` is 0-based. Pure, for tests. */
+export function buttonNames(levelNo, mode, flags = {}) {
+  const names = ['start'];
+  if (mode === 'replay') names.push('watch');
+  if (levelNo >= 3 && flags.undo !== false) names.push('undo');
+  if (levelNo >= 1 && flags.archive !== false) names.push('archive');
+  names.push('mute');
+  return names;
+}
+
 /**
  * Per-poster controls.
  * @param {{host:HTMLElement, onAction:(name:string)=>void}} o
@@ -59,9 +69,11 @@ export function createControls(o) {
   let fg = '#111', bg = '#fff', style = 'solid';
   let muted = false;
   let muteLabels = { on: 'Mute sound', off: 'Turn sound on' };
+  let startLabels = { start: 'Start', restart: 'Restart' };
+  let startRunning = false;
   const s = (t, k, dflt) => (t[k] && t[k] !== k ? t[k] : dflt);
 
-  function configure({ level, strings, mode, bgHex }) {
+  function configure({ level, strings, mode, bgHex, levelNo = 0 }) {
     root.textContent = '';
     const c = level.controls || {};
     orientation = c.orientation === 'column' ? 'column' : 'row';
@@ -72,10 +84,12 @@ export function createControls(o) {
     root.style.setProperty('--hb-fg', fg);
     root.style.setProperty('--hb-bg', bg);
     root.setAttribute('aria-label', strings.fmt('poster', { n: level.level }));
-    const names = mode === 'replay' ? ['start', 'watch', 'reset', 'undo', 'archive', 'mute'] : ['start', 'reset', 'undo', 'archive', 'mute'];
+    const names = buttonNames(levelNo, mode, c);
+    startRunning = false;
+    startLabels = { start: strings.start, restart: s(strings, 'restart', strings.resetLevel || 'Restart') };
     muteLabels = { on: s(strings, 'mute', 'Mute sound'), off: s(strings, 'unmute', 'Turn sound on') };
     const labels = {
-      start: strings.start, reset: strings.resetLevel, undo: strings.undo, archive: strings.openArchive,
+      start: strings.start, undo: strings.undo, archive: strings.openArchive,
       watch: s(strings, 'watchSolution', 'Watch solution'),
       mute: muted ? muteLabels.off : muteLabels.on,
     };
@@ -96,10 +110,21 @@ export function createControls(o) {
   return {
     root,
     configure,
-    /** @param {{canStart:boolean, canUndo:boolean, canReset:boolean, running:boolean}} s */
+    get count() { return buttons.length; },
+    /** @param {{canStart:boolean, canUndo:boolean, canWatch?:boolean, running:boolean}} s */
     setState(s) {
+      if (!!s.running !== startRunning) {
+        startRunning = !!s.running;
+        const b = buttons.find((x) => x.name === 'start');
+        if (b) {
+          b.el.innerHTML = iconSvg(startRunning ? 'reset' : 'start', style, fg, bg);
+          const label = startRunning ? startLabels.restart : startLabels.start;
+          b.el.setAttribute('aria-label', label);
+          b.el.title = label;
+        }
+      }
       for (const { name, el } of buttons) {
-        const enabled = name === 'start' || name === 'watch' ? s.canStart : name === 'undo' ? s.canUndo : name === 'reset' ? s.canReset : true;
+        const enabled = name === 'start' ? s.canStart : name === 'watch' ? (s.canWatch ?? s.canStart) : name === 'undo' ? s.canUndo : true;
         if (el.disabled === !enabled) continue;
         if (!enabled && document.activeElement === el) el.blur();
         el.disabled = !enabled;

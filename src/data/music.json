@@ -1,98 +1,74 @@
 {
-  "_doc": "Tunable data for src/audio. Chords are written 'semitonesFromTonic:quality'; a bar holding two chords uses a comma. Pattern hits are [beatPosition, velocity 0..1, probability 0..1]; .5 positions are swung eighths, .25/.75 sixteenths.",
+  "_doc": "Tunable data for src/audio (Rev04). Hit format in patterns: [beat 0..4, instrument id, velocity 0..1, probability 0..1, pitch token?]. Pitch tokens: r=root, 5=fifth, lo=random set note in bass range, x=random set note in keys range, hi=upper register, iN=Nth member of the pitch set, y=payload.y, a=payload.angle, hue=payload colour. Reaction hits: [offsetBeats, id, velocity, pitch token?]. .5 positions are swung eighths. Every gain here must stay <= 1.",
 
-  "keys": {
-    "major": { "pcs": [5, 10, 3, 8, 0, 7, 1], "weights": [5, 5, 4, 3, 3, 2, 1] },
-    "minor": { "pcs": [2, 7, 0, 5, 9, 4], "weights": [5, 4, 4, 3, 2, 2] }
+  "voices": {
+    "_doc": "The only instrument ids the engine can play. family sets polyphony caps.",
+    "brushTap": { "family": "perc", "kind": "percussion" },
+    "brushSwish": { "family": "perc", "kind": "percussion" },
+    "brushSnare": { "family": "perc", "kind": "percussion" },
+    "ride": { "family": "perc", "kind": "percussion" },
+    "shaker": { "family": "perc", "kind": "percussion" },
+    "shakerSoft": { "family": "perc", "kind": "percussion" },
+    "woodblock": { "family": "perc", "kind": "percussion" },
+    "woodblockLow": { "family": "perc", "kind": "percussion" },
+    "congaLow": { "family": "perc", "kind": "percussion" },
+    "congaOpen": { "family": "perc", "kind": "percussion" },
+    "djembeBass": { "family": "perc", "kind": "percussion" },
+    "tablaNa": { "family": "perc", "kind": "percussion" },
+    "tablaGe": { "family": "perc", "kind": "percussion" },
+    "frameDrum": { "family": "perc", "kind": "percussion" },
+    "bass": { "family": "bass", "kind": "pitched" },
+    "vibes": { "family": "mallet", "kind": "pitched" },
+    "marimba": { "family": "mallet", "kind": "pitched" },
+    "rhodes": { "family": "keys", "kind": "pitched" },
+    "upright": { "family": "keys", "kind": "pitched" }
   },
 
-  "styleFamilies": {
-    "constructivist": { "feel": "uptempo", "tempo": [168, 190], "minorChance": 0.45, "leads": [["trumpet", "baritone"], ["trumpet", "trombone"]], "percussion": "toms", "brightness": 1.0 },
-    "op-rhythm":      { "feel": "uptempo", "tempo": [160, 184], "minorChance": 0.3, "leads": [["trumpet", "oboe"], ["trumpet", "baritone"]], "percussion": "tabla", "brightness": 0.95 },
-    "bass":           { "feel": "latin", "tempo": [112, 136], "minorChance": 0.55, "leads": [["trumpet", "baritone"], ["oboe", "trombone"]], "percussion": "conga", "brightness": 0.8 },
-    "riso":           { "feel": "latin", "tempo": [118, 144], "minorChance": 0.35, "leads": [["oboe", "trumpet"], ["trombone", "oboe"]], "percussion": "djembe", "brightness": 0.85 },
-    "swiss":          { "feel": "swing", "tempo": [128, 150], "minorChance": 0.2, "leads": [["trumpet", "trombone"], ["oboe", "baritone"]], "percussion": "none", "brightness": 0.85 },
-    "bauhaus":        { "feel": "swing", "tempo": [140, 166], "minorChance": 0.25, "leads": [["trumpet", "baritone"], ["trombone", "trumpet"]], "percussion": "shaker", "brightness": 0.9 },
-    "editorial":      { "feel": "ballad", "tempo": [110, 124], "minorChance": 0.4, "leads": [["trumpet", "oboe"], ["oboe", "trombone"]], "percussion": "none", "brightness": 0.7 },
-    "abstraction":    { "feel": "swing", "tempo": [118, 136], "minorChance": 0.5, "leads": [["oboe", "baritone"], ["trumpet", "oboe"]], "percussion": "tabla", "brightness": 0.75 },
-    "_default":       { "feel": "swing", "tempo": [126, 156], "minorChance": 0.3, "leads": [["trumpet", "trombone"]], "percussion": "none", "brightness": 0.85 }
-  },
-
-  "feels": {
-    "swing":   { "swing": "auto", "bass": "walk", "bassInspect": "two", "ride": "swing", "comp": "charleston" },
-    "uptempo": { "swing": "auto", "bass": "walk", "bassInspect": "walk", "ride": "swing", "comp": "stabs" },
-    "latin":   { "swing": 0.5, "bass": "tumbao", "bassInspect": "tumbao", "ride": "straight", "comp": "bossa" },
-    "ballad":  { "swing": 0.62, "bass": "two", "bassInspect": "two", "ride": "brush", "comp": "pad" }
-  },
-
-  "progressions": {
-    "major": {
-      "open": [
-        ["0:maj7", "9:m7", "2:m7", "7:7"],
-        ["0:6", "0:7", "5:maj7", "6:dim7"],
-        ["0:maj7", "9:7", "2:m7", "7:7"],
-        ["0:maj7", "2:m7,7:7", "4:m7,9:7", "2:m7,7:7"],
-        ["0:6", "1:dim7", "2:m7", "7:7"]
-      ],
-      "middle": [
-        ["5:maj7", "5:m7,10:7", "4:m7", "9:7"],
-        ["7:m7,0:7", "5:maj7", "2:m7", "7:7"],
-        ["4:7", "9:7", "2:7", "7:7"],
-        ["6:m7b5,11:7", "4:m7", "3:m7,8:7", "2:m7,7:7"],
-        ["5:6", "5:m6", "4:m7", "9:7b9"]
-      ],
-      "close": [
-        ["2:m7", "7:7", "0:6", "2:m7,7:7"],
-        ["4:m7,9:7", "2:m7,7:7", "0:maj7", "9:m7,7:7"],
-        ["5:maj7,5:m7", "2:m7,7:7", "0:6", "2:m7,1:7"],
-        ["2:m7", "1:7", "0:maj7", "2:m7,7:7"]
-      ]
+  "feel": {
+    "_doc": "Per-seed character. The seed picks tempo, swing, root, pitch set, which hand-percussion colour and which keys/mallet voices are used. Deterministic.",
+    "bpm": [64, 86],
+    "swing": [0.56, 0.64],
+    "roots": [28, 29, 31, 33, 34, 36, 38],
+    "keysVoices": ["rhodes", "upright"],
+    "malletVoices": ["vibes", "marimba"],
+    "percColours": {
+      "wood": { "hi": "woodblock", "lo": "woodblockLow", "drum": "frameDrum" },
+      "conga": { "hi": "congaOpen", "lo": "congaLow", "drum": "frameDrum" },
+      "djembe": { "hi": "woodblock", "lo": "djembeBass", "drum": "djembeBass" },
+      "tabla": { "hi": "tablaNa", "lo": "tablaGe", "drum": "frameDrum" }
     },
-    "minor": {
-      "open": [
-        ["0:m6", "0:m6", "2:m7b5", "7:7b9"],
-        ["0:m7", "5:m7", "10:7", "3:maj7"],
-        ["0:m6", "8:7", "2:m7b5", "7:7b9"],
-        ["0:mMaj7", "0:m7", "5:m7", "8:7"]
-      ],
-      "middle": [
-        ["5:m7", "10:7", "3:maj7", "8:maj7"],
-        ["3:maj7", "8:7", "2:m7b5", "7:7b9"],
-        ["5:m6", "5:m6", "0:m6", "0:m6"],
-        ["10:m7,3:7", "8:maj7", "2:m7b5", "7:7b9"]
-      ],
-      "close": [
-        ["2:m7b5", "7:7b9", "0:m6", "2:m7b5,7:7b9"],
-        ["8:7", "7:7b9", "0:m6", "8:7,7:7"],
-        ["2:m7b5", "1:7", "0:m6", "2:m7b5,7:7b9"]
-      ]
+    "percColourWeights": { "wood": 4, "conga": 3, "djembe": 2, "tabla": 1 },
+    "pitchSets": {
+      "min9": [0, 3, 7, 10, 14],
+      "maj9": [0, 4, 7, 11, 14],
+      "open": [0, 2, 7, 9, 12],
+      "dorian": [0, 2, 3, 7, 9, 10],
+      "lydian": [0, 2, 4, 6, 7, 11],
+      "min11": [0, 3, 5, 7, 10, 14]
     },
-    "substitution": {
-      "tritoneSub": 0.25,
-      "majorSixth": 0.4,
-      "flatNine": 0.2,
-      "sharpEleven": 0.15
+    "drift": { "everyBars": 8, "offsets": [0, 0, 0, 5, 7, -2, 3], "weights": [6, 6, 6, 2, 2, 2, 1] },
+    "styleFamilies": {
+      "_doc": "Style family nudges the tempo band inside feel.bpm (0 = slowest, 1 = fastest) and the pitch-set choice. Unknown families use _default.",
+      "constructivist": { "tempo": 0.7, "sets": ["min9", "dorian"] },
+      "op-rhythm": { "tempo": 0.8, "sets": ["open", "dorian"] },
+      "bass": { "tempo": 0.4, "sets": ["min9", "min11"] },
+      "riso": { "tempo": 0.5, "sets": ["maj9", "open"] },
+      "swiss": { "tempo": 0.6, "sets": ["open", "lydian"] },
+      "bauhaus": { "tempo": 0.65, "sets": ["dorian", "open"] },
+      "editorial": { "tempo": 0.15, "sets": ["maj9", "min9"] },
+      "abstraction": { "tempo": 0.3, "sets": ["lydian", "min11"] },
+      "_default": { "tempo": 0.5, "sets": ["min9", "maj9", "open"] }
     }
   },
 
-  "ranges": {
-    "bass": [28, 52],
-    "keys": [52, 74],
-    "trumpet": [58, 82],
-    "oboe": [60, 84],
-    "trombone": [42, 67],
-    "baritone": [36, 62],
-    "section": [43, 79]
-  },
-
   "states": {
-    "_doc": "layers: target gain per mixer layer. density: arrangement density 0..1. quantize: 'beat' | 'bar' | 'eighth' boundary for entering the state. fadeBeats: crossfade length.",
-    "inspect":    { "layers": { "drums": 0.55, "perc": 0.25, "bass": 0.9, "keys": 0.6, "section": 0.0, "lead": 0.35, "follow": 0.8 }, "density": 0.25, "drums": "sparse", "filter": 0.55, "reverb": 0.32, "quantize": "bar", "fadeBeats": 4 },
-    "manipulate": { "layers": { "drums": 0.75, "perc": 0.6, "bass": 1.0, "keys": 0.75, "section": 0.15, "lead": 0.4, "follow": 1.0 }, "density": 0.5, "drums": "medium", "filter": 0.75, "reverb": 0.28, "quantize": "beat", "fadeBeats": 2 },
-    "running":    { "layers": { "drums": 1.0, "perc": 0.8, "bass": 1.0, "keys": 0.7, "section": 0.5, "lead": 1.0, "follow": 0.6 }, "density": 0.9, "drums": "full", "filter": 1.0, "reverb": 0.25, "quantize": "beat", "fadeBeats": 1 },
-    "success":    { "layers": { "drums": 1.0, "perc": 0.8, "bass": 1.0, "keys": 0.7, "section": 0.6, "lead": 1.0, "follow": 0.4 }, "density": 1.0, "drums": "full", "filter": 1.0, "reverb": 0.3, "quantize": "beat", "fadeBeats": 1 },
-    "transition": { "layers": { "drums": 1.0, "perc": 0.7, "bass": 1.0, "keys": 0.5, "section": 0.4, "lead": 0.5, "follow": 0.4 }, "density": 0.7, "drums": "medium", "filter": 0.9, "reverb": 0.3, "quantize": "beat", "fadeBeats": 2 },
-    "archive":    { "layers": { "drums": 0.45, "perc": 0.15, "bass": 0.8, "keys": 0.7, "section": 0.25, "lead": 0.7, "follow": 0.5 }, "density": 0.3, "drums": "brush", "filter": 0.42, "reverb": 0.45, "quantize": "bar", "fadeBeats": 4 },
+    "_doc": "intensity: target 0..1 for pattern density. layers: target gain per layer (0..1). fadeBeats: smoothing time constant for the intensity and the layer gains. filterHz: tone low-pass. quantize: when the state change lands.",
+    "inspect":    { "intensity": 0.2,  "layers": { "kit": 0.8, "perc": 0.5, "bass": 0.8, "keys": 0.6, "mallet": 0.6 }, "fadeBeats": 6, "filterHz": 2400, "reverb": 0.3,  "quantize": "bar" },
+    "manipulate": { "intensity": 0.38, "layers": { "kit": 0.9, "perc": 0.8, "bass": 0.85, "keys": 0.7, "mallet": 0.7 }, "fadeBeats": 4, "filterHz": 3000, "reverb": 0.26, "quantize": "beat" },
+    "running":    { "intensity": 0.62, "layers": { "kit": 1.0, "perc": 0.9, "bass": 0.9, "keys": 0.7, "mallet": 0.8 }, "fadeBeats": 4, "filterHz": 3800, "reverb": 0.22, "quantize": "beat" },
+    "success":    { "intensity": 0.3,  "layers": { "kit": 0.6, "perc": 0.4, "bass": 0.8, "keys": 0.7, "mallet": 1.0 }, "fadeBeats": 5, "filterHz": 3200, "reverb": 0.4,  "quantize": "beat" },
+    "transition": { "intensity": 0.22, "layers": { "kit": 0.7, "perc": 0.5, "bass": 0.7, "keys": 0.5, "mallet": 0.5 }, "fadeBeats": 4, "filterHz": 2400, "reverb": 0.32, "quantize": "beat" },
+    "archive":    { "intensity": 0.12, "layers": { "kit": 0.55, "perc": 0.2, "bass": 0.7, "keys": 0.7, "mallet": 0.7 }, "fadeBeats": 6, "filterHz": 1800, "reverb": 0.45, "quantize": "bar" },
     "passage":    { "overlay": true, "quantize": "eighth" },
     "collision":  { "overlay": true, "quantize": "sixteenth" }
   },
@@ -106,86 +82,128 @@
     "archive":    ["inspect", "manipulate", "running", "success", "transition", "archive"]
   },
 
-  "events": {
-    "collision": { "minIntervalMs": 85, "maxPerBeat": 3, "minSpeed": 60, "maxSpeed": 1400, "maxDelayBeats": 0.18 },
-    "drag": { "minIntervalMs": 120, "maxPerBeat": 2 },
-    "passage": { "minIntervalMs": 250, "maxPerBeat": 1 }
+  "layers": {
+    "_doc": "on/full: intensity at which the layer enters and reaches full density. floor: hit-probability multiplier just above 'on'. rest: chance a whole bar of the layer is skipped. hold: fragments are kept for this many bars before a new one is drawn.",
+    "kit":    { "on": 0.0,  "full": 0.55, "floor": 0.45, "rest": 0.05, "hold": [2, 4] },
+    "perc":   { "on": 0.1,  "full": 0.65, "floor": 0.3,  "rest": 0.22, "hold": [2, 4] },
+    "bass":   { "on": 0.04, "full": 0.5,  "floor": 0.55, "rest": 0.25, "hold": [2, 4] },
+    "keys":   { "on": 0.14, "full": 0.6,  "floor": 0.35, "rest": 0.55, "hold": [1, 2] },
+    "mallet": { "on": 0.2,  "full": 0.7,  "floor": 0.35, "rest": 0.5,  "hold": [1, 2] }
   },
 
-  "drums": {
-    "_doc": "Per ride style and density level. Each entry: instrument -> hits per bar (4/4).",
-    "swing": {
-      "sparse": { "brushSwish": [[0, 0.5, 1], [1, 0.45, 1], [2, 0.5, 1], [3, 0.45, 1]], "brushTap": [[1, 0.35, 1], [3, 0.4, 1]] },
-      "medium": { "ride": [[0, 0.55, 1], [1, 0.65, 1], [1.5, 0.4, 0.85], [2, 0.55, 1], [3, 0.65, 1], [3.5, 0.4, 0.85]], "hat": [[1, 0.5, 1], [3, 0.5, 1]], "kick": [[0, 0.18, 1], [1, 0.15, 1], [2, 0.18, 1], [3, 0.15, 1]] },
-      "full": { "ride": [[0, 0.65, 1], [1, 0.75, 1], [1.5, 0.45, 0.9], [2, 0.65, 1], [3, 0.75, 1], [3.5, 0.45, 0.9]], "hat": [[1, 0.6, 1], [3, 0.6, 1]], "kick": [[0, 0.22, 1], [1, 0.18, 1], [2, 0.22, 1], [3, 0.18, 1]] },
-      "brush": { "brushSwish": [[0, 0.45, 1], [2, 0.45, 1]], "brushTap": [[1, 0.3, 1], [3, 0.35, 1]] }
-    },
-    "straight": {
-      "sparse": { "rim": [[0, 0.3, 1], [1.5, 0.3, 1], [3, 0.3, 1]], "shaker": [[0, 0.3, 1], [0.5, 0.2, 1], [1, 0.3, 1], [1.5, 0.2, 1], [2, 0.3, 1], [2.5, 0.2, 1], [3, 0.3, 1], [3.5, 0.2, 1]] },
-      "medium": { "ride": [[0, 0.45, 1], [0.5, 0.3, 1], [1, 0.45, 1], [1.5, 0.3, 1], [2, 0.45, 1], [2.5, 0.3, 1], [3, 0.45, 1], [3.5, 0.3, 1]], "rim": [[0, 0.4, 1], [1.5, 0.4, 1], [3, 0.4, 1]], "kick": [[0, 0.5, 1], [1.5, 0.35, 1], [2, 0.5, 1], [3.5, 0.35, 1]] },
-      "full": { "ride": [[0, 0.55, 1], [0.5, 0.35, 1], [1, 0.55, 1], [1.5, 0.35, 1], [2, 0.55, 1], [2.5, 0.35, 1], [3, 0.55, 1], [3.5, 0.35, 1]], "rim": [[0, 0.5, 1], [1.5, 0.5, 1], [3, 0.5, 1]], "kick": [[0, 0.6, 1], [1.5, 0.45, 1], [2, 0.6, 1], [3.5, 0.45, 1]], "hat": [[1, 0.4, 1], [3, 0.4, 1]] },
-      "brush": { "brushSwish": [[0, 0.4, 1], [2, 0.4, 1]], "rim": [[1.5, 0.25, 1], [3, 0.25, 1]] }
-    },
-    "brush": {
-      "sparse": { "brushSwish": [[0, 0.4, 1], [2, 0.4, 1]], "brushTap": [[1, 0.25, 1], [3, 0.3, 1]] },
-      "medium": { "brushSwish": [[0, 0.5, 1], [1, 0.45, 1], [2, 0.5, 1], [3, 0.45, 1]], "brushTap": [[1, 0.4, 1], [3, 0.45, 1], [3.5, 0.25, 0.5]], "kick": [[0, 0.15, 1], [2, 0.15, 1]] },
-      "full": { "brushSwish": [[0, 0.55, 1], [1, 0.5, 1], [2, 0.55, 1], [3, 0.5, 1]], "brushTap": [[1, 0.5, 1], [3, 0.55, 1], [1.5, 0.3, 0.5], [3.5, 0.3, 0.5]], "ride": [[0, 0.35, 1], [2, 0.35, 1]], "kick": [[0, 0.2, 1], [2, 0.2, 1]] },
-      "brush": { "brushSwish": [[0, 0.4, 1], [2, 0.4, 1]], "brushTap": [[1, 0.25, 1], [3, 0.3, 1]] }
-    },
-    "snareComp": {
-      "_doc": "Two-beat comping cells for left-hand chatter; picked by density.",
-      "cells": [[[1.5, 0.35]], [[0.5, 0.3], [1.5, 0.4]], [[1.0, 0.3]], [[0.5, 0.35]], [[1.5, 0.45], [1.75, 0.25]], []]
-    }
+  "humanise": {
+    "timingSdBeats": 0.012,
+    "velocitySd": 0.08,
+    "detuneCentsSd": 6,
+    "layBack": { "ride": -0.008, "brushSwish": -0.004, "bass": 0.012, "upright": 0.01, "rhodes": 0.01, "vibes": 0.006 },
+    "ghostChance": 0.12
   },
 
-  "percussion": {
-    "conga":  { "full": [["congaLow", 0, 0.5], ["congaSlap", 1, 0.6], ["congaOpen", 2.5, 0.55], ["congaOpen", 3, 0.6], ["congaSlap", 3.5, 0.4]], "sparse": [["congaOpen", 2.5, 0.4], ["congaOpen", 3, 0.45]] },
-    "djembe": { "full": [["djembeBass", 0, 0.6], ["djembeTone", 1, 0.45], ["djembeSlap", 1.5, 0.5], ["djembeTone", 2.5, 0.45], ["djembeSlap", 3, 0.5], ["djembeTone", 3.5, 0.4]], "sparse": [["djembeBass", 0, 0.45], ["djembeSlap", 3, 0.35]] },
-    "tabla":  { "full": [["tablaGe", 0, 0.55], ["tablaNa", 1, 0.4], ["tablaTin", 1.5, 0.35], ["tablaNa", 2, 0.45], ["tablaGe", 2.5, 0.4], ["tablaTin", 3, 0.4], ["tablaNa", 3.5, 0.35]], "sparse": [["tablaGe", 0, 0.4], ["tablaNa", 2, 0.3]] },
-    "shaker": { "full": [["shaker", 0, 0.35], ["shaker", 0.5, 0.22], ["shaker", 1, 0.3], ["shaker", 1.5, 0.22], ["shaker", 2, 0.35], ["shaker", 2.5, 0.22], ["shaker", 3, 0.3], ["shaker", 3.5, 0.22]], "sparse": [["shaker", 1, 0.2], ["shaker", 3, 0.2]] },
-    "toms":   { "full": [["tomLow", 0, 0.5], ["tomLow", 1, 0.35], ["tomLow", 2, 0.45], ["tomLow", 3, 0.35]], "sparse": [] },
-    "none":   { "full": [], "sparse": [] }
-  },
-
-  "comping": {
-    "charleston": [[0, 0.8, 0.5], [1.5, 0.5, 0.35]],
-    "stabs": [[0.5, 0.25, 0.4], [2.5, 0.25, 0.35], [3.5, 0.25, 0.25]],
-    "bossa": [[0, 0.6, 0.4], [1.5, 0.5, 0.3], [3, 0.6, 0.35]],
-    "pad": [[0, 3.6, 0.3]]
-  },
-
-  "section": {
-    "_doc": "Horn-section backgrounds while running: rhythm cells per bar; 'pad' sustains.",
-    "cells": [
-      [[0, 3.5, 0.35, "pad"]],
-      [[1.5, 0.4, 0.5, "stab"], [3.5, 0.6, 0.45, "stab"]],
-      [[0, 1.5, 0.4, "pad"], [2.5, 1.2, 0.4, "pad"]],
-      [[3.5, 0.5, 0.55, "stab"]]
+  "patterns": {
+    "kit": [
+      { "id": "sweep",   "w": 4, "maxI": 0.45, "hits": [[0, "brushSwish", 0.45, 1], [2, "brushSwish", 0.4, 0.9], [1, "brushTap", 0.22, 0.6], [3, "brushTap", 0.25, 0.6]] },
+      { "id": "circle",  "w": 3, "minI": 0.1,  "hits": [[0, "brushSwish", 0.42, 1], [1, "brushSwish", 0.36, 0.85], [2, "brushSwish", 0.42, 1], [3, "brushSwish", 0.36, 0.85]] },
+      { "id": "spang",   "w": 3, "minI": 0.18, "hits": [[0, "ride", 0.4, 1], [1, "ride", 0.32, 0.9], [1.5, "ride", 0.22, 0.8], [2, "ride", 0.4, 1], [3, "ride", 0.32, 0.9], [3.5, "ride", 0.22, 0.7], [1, "brushTap", 0.2, 0.5], [3, "brushTap", 0.22, 0.5]] },
+      { "id": "sparse",  "w": 3, "hits": [[0, "ride", 0.34, 1], [2, "ride", 0.3, 0.8], [3.5, "ride", 0.2, 0.5], [1.5, "brushSwish", 0.3, 0.6]] },
+      { "id": "late",    "w": 2, "minI": 0.12, "hits": [[1, "ride", 0.3, 0.9], [2.5, "ride", 0.24, 0.7], [3, "ride", 0.3, 0.9], [0.5, "brushTap", 0.18, 0.6], [2, "brushSwish", 0.34, 0.8]] },
+      { "id": "snareTalk", "w": 2, "minI": 0.3, "hits": [[0, "ride", 0.36, 1], [1, "ride", 0.3, 0.9], [1.5, "brushSnare", 0.3, 0.6], [2, "ride", 0.36, 1], [3, "ride", 0.3, 0.9], [3.5, "brushSnare", 0.34, 0.5], [2.5, "brushTap", 0.2, 0.5]] },
+      { "id": "pulse",   "w": 2, "minI": 0.45, "hits": [[0, "ride", 0.42, 1], [1, "ride", 0.36, 1], [1.5, "ride", 0.24, 0.9], [2, "ride", 0.4, 1], [3, "ride", 0.36, 1], [3.5, "ride", 0.24, 0.9], [1, "brushSnare", 0.28, 0.5], [2.5, "brushSnare", 0.26, 0.55], [3, "brushTap", 0.22, 0.6]] }
+    ],
+    "perc": [
+      { "id": "shake8",  "w": 3, "minI": 0.12, "hits": [[0, "shakerSoft", 0.26, 0.9], [0.5, "shakerSoft", 0.16, 0.7], [1, "shakerSoft", 0.24, 0.9], [1.5, "shakerSoft", 0.16, 0.7], [2, "shakerSoft", 0.26, 0.9], [2.5, "shakerSoft", 0.16, 0.7], [3, "shakerSoft", 0.24, 0.9], [3.5, "shakerSoft", 0.16, 0.7]] },
+      { "id": "shakeOff", "w": 3, "hits": [[0.5, "shaker", 0.2, 0.8], [1.5, "shaker", 0.22, 0.8], [3.5, "shaker", 0.2, 0.7]] },
+      { "id": "woodSparse", "w": 3, "hits": [[1.5, "$hi", 0.3, 0.8], [3, "$hi", 0.26, 0.6]] },
+      { "id": "woodTwo", "w": 2, "minI": 0.2, "hits": [[0, "$lo", 0.3, 0.7], [1.5, "$hi", 0.3, 0.8], [2.5, "$hi", 0.24, 0.6], [3, "$lo", 0.26, 0.5]] },
+      { "id": "drumLow", "w": 2, "minI": 0.28, "hits": [[0, "$drum", 0.34, 0.9], [2.5, "$lo", 0.3, 0.7], [3.5, "$hi", 0.22, 0.5]] },
+      { "id": "handTalk", "w": 2, "minI": 0.42, "hits": [[0, "$lo", 0.34, 0.9], [1, "$hi", 0.26, 0.7], [1.5, "$hi", 0.22, 0.6], [2.5, "$lo", 0.3, 0.7], [3, "$hi", 0.28, 0.8], [3.5, "$hi", 0.2, 0.5]] }
+    ],
+    "bass": [
+      { "id": "root",   "w": 4, "hits": [[0, "bass", 0.52, 1, "r"]] },
+      { "id": "pedal",  "w": 3, "hits": [[0, "bass", 0.5, 1, "r"], [2.5, "bass", 0.36, 0.6, "lo"]] },
+      { "id": "twoFeel", "w": 3, "minI": 0.12, "hits": [[0, "bass", 0.5, 1, "r"], [2, "bass", 0.42, 0.9, "5"]] },
+      { "id": "late",   "w": 2, "hits": [[1.5, "bass", 0.42, 0.9, "r"], [3.5, "bass", 0.3, 0.5, "lo"]] },
+      { "id": "walkish", "w": 2, "minI": 0.35, "hits": [[0, "bass", 0.5, 1, "r"], [1, "bass", 0.34, 0.7, "lo"], [2, "bass", 0.42, 0.9, "5"], [3.5, "bass", 0.3, 0.5, "lo"]] }
+    ],
+    "keys": [
+      { "id": "single", "w": 4, "hits": [[1.5, "$keys", 0.28, 0.9, "x"]] },
+      { "id": "dyad",   "w": 2, "minI": 0.18, "hits": [[0, "$keys", 0.24, 0.8, "x"], [0, "$keys", 0.2, 0.7, "x"]] },
+      { "id": "answer", "w": 2, "minI": 0.3, "hits": [[0.5, "$keys", 0.26, 0.8, "x"], [3, "$keys", 0.22, 0.6, "x"]] },
+      { "id": "high",   "w": 1, "hits": [[2, "$keys", 0.2, 0.8, "hi"]] }
+    ],
+    "mallet": [
+      { "id": "single", "w": 4, "hits": [[2.5, "$mallet", 0.26, 0.9, "x"]] },
+      { "id": "pair",   "w": 2, "minI": 0.25, "hits": [[0.5, "$mallet", 0.22, 0.8, "x"], [3, "$mallet", 0.2, 0.6, "x"]] },
+      { "id": "high",   "w": 2, "hits": [[1, "$mallet", 0.18, 0.8, "hi"]] },
+      { "id": "scatter", "w": 1, "minI": 0.45, "hits": [[0, "$mallet", 0.2, 0.6, "x"], [1.5, "$mallet", 0.18, 0.5, "x"], [3.5, "$mallet", 0.18, 0.5, "hi"]] }
     ]
   },
 
-  "melody": {
-    "notesPerMotif": [4, 7],
-    "restChance": 0.15,
-    "leadEveryPhraseInspect": 4,
-    "leadEveryPhraseArchive": 1
+  "reactions": {
+    "_doc": "One-shot responses. quant: grid for light quantisation (snaps forward only if the grid line is within maxDelayBeats, otherwise plays at once). bump: temporary intensity added on top of the state (decays over bumpBeats). All run on the sfx bus.",
+    "bumpBeats": 6,
+    "bumpMax": 0.25,
+    "maxDelayBeats": 0.1,
+    "select": { "quant": 0.25, "bump": 0.04, "hits": [[0, "woodblock", 0.34], [0.03, "marimba", 0.22, "x"]] },
+    "move":   { "quant": 0.25, "bump": 0.015, "hits": [[0, "marimba", 0.15, "y"]] },
+    "rotate": { "quant": 0.25, "bump": 0.03, "hits": [[0, "shakerSoft", 0.3], [0.1, "vibes", 0.18, "a"]] },
+    "drop":   { "quant": 0.25, "bump": 0.02, "hits": [[0, "frameDrum", 0.3], [0, "bass", 0.32, "lo"]] },
+    "start":  { "quant": 1, "maxDelayBeats": 0.5, "bump": 0.0, "hits": [[0, "brushSwish", 0.34], [0.5, "brushSwish", 0.46], [1, "bass", 0.46, "r"], [1, "ride", 0.34]] },
+    "reset":  { "quant": 0.5, "bump": 0.0, "hits": [[0, "vibes", 0.28, "i4"], [0.5, "vibes", 0.24, "i2"], [0, "brushSwish", 0.26]] },
+    "undo":   { "quant": 0.25, "bump": 0.0, "hits": [[0, "woodblockLow", 0.3], [0.25, "marimba", 0.2, "i1"]] },
+    "fail":   { "quant": 1, "maxDelayBeats": 0.5, "bump": 0.0, "hits": [[0, "upright", 0.3, "lo"], [0, "brushTap", 0.26]] },
+    "passage": { "quant": 0.5, "bump": 0.1, "hits": [[0, "vibes", 0.36, "i0"], [0.25, "vibes", 0.28, "i3"], [0, "shaker", 0.26]] },
+    "success": { "quant": 1, "maxDelayBeats": 0.5, "bump": 0.0, "hits": [[0, "vibes", 0.42, "i0"], [0.35, "vibes", 0.36, "i2"], [0.7, "vibes", 0.34, "i3"], [1.05, "vibes", 0.3, "i4"], [0, "bass", 0.46, "r"], [0, "ride", 0.32], [1.5, "brushSwish", 0.34]] },
+    "transition": { "quant": 1, "maxDelayBeats": 0.5, "bump": 0.0, "hits": [[0, "brushSwish", 0.28], [1, "brushSwish", 0.4], [2, "frameDrum", 0.34], [2, "bass", 0.4, "r"]] },
+    "archive": { "quant": 0.5, "bump": 0.0, "hits": [[0, "upright", 0.26, "i1"], [0.5, "brushSwish", 0.22]] },
+    "archiveClose": { "quant": 0.5, "bump": 0.0, "hits": [[0, "marimba", 0.22, "i2"]] },
+    "collision": {
+      "quant": 0.25,
+      "bump": 0.07,
+      "minSpeed": 60,
+      "maxSpeed": 1400,
+      "velRange": [0.14, 0.6],
+      "hardAt": 0.75,
+      "hardExtra": [[0, "ride", 0.26], [0, "bass", 0.3, "lo"]],
+      "hueBands": [
+        { "upTo": 60,  "hits": [[0, "woodblock", 1.0]] },
+        { "upTo": 120, "hits": [[0, "$hi", 1.0]] },
+        { "upTo": 180, "hits": [[0, "marimba", 0.9, "hue"]] },
+        { "upTo": 240, "hits": [[0, "vibes", 0.8, "hue"]] },
+        { "upTo": 300, "hits": [[0, "$lo", 1.0]] },
+        { "upTo": 360, "hits": [[0, "frameDrum", 0.9], [0, "marimba", 0.5, "hue"]] }
+      ]
+    }
+  },
+
+  "events": {
+    "_doc": "Rate limits per event (min spacing in ms, cap per beat).",
+    "collision": { "minIntervalMs": 85, "maxPerBeat": 3 },
+    "move": { "minIntervalMs": 150, "maxPerBeat": 2 },
+    "passage": { "minIntervalMs": 250, "maxPerBeat": 1 },
+    "select": { "minIntervalMs": 90, "maxPerBeat": 2 },
+    "rotate": { "minIntervalMs": 110, "maxPerBeat": 2 },
+    "_default": { "minIntervalMs": 60, "maxPerBeat": 3 }
   },
 
   "mix": {
-    "master": 0.75,
+    "_doc": "All gains <= 1. master * user volume is the output level. musicBus keeps the score under the sfx; duck briefly dips music when an sfx plays.",
+    "master": 0.45,
+    "defaultVolume": 0.6,
+    "musicBus": 0.7,
+    "sfxBus": 0.9,
+    "duck": { "amount": 0.8, "holdSeconds": 0.22 },
+    "reverbSeconds": 2.0,
     "instruments": {
-      "kick": 0.9, "snare": 0.5, "brushSwish": 0.35, "brushTap": 0.5, "ride": 0.33, "hat": 0.35, "crash": 0.4, "rim": 0.4,
-      "tomLow": 0.6, "tomMid": 0.55, "tomHigh": 0.5,
-      "congaLow": 0.5, "congaOpen": 0.5, "congaSlap": 0.45, "djembeBass": 0.6, "djembeTone": 0.5, "djembeSlap": 0.45,
-      "tablaNa": 0.45, "tablaTin": 0.4, "tablaGe": 0.55, "shaker": 0.25,
-      "bass": 0.7, "keys": 0.3, "trumpet": 0.6, "oboe": 0.55, "trombone": 0.55, "baritone": 0.55
+      "brushTap": 0.5, "brushSwish": 0.4, "brushSnare": 0.45, "ride": 0.3, "shaker": 0.3, "shakerSoft": 0.3,
+      "woodblock": 0.45, "woodblockLow": 0.45, "congaLow": 0.5, "congaOpen": 0.45, "djembeBass": 0.5,
+      "tablaNa": 0.35, "tablaGe": 0.45, "frameDrum": 0.5,
+      "bass": 0.8, "vibes": 0.4, "marimba": 0.42, "rhodes": 0.38, "upright": 0.42
     },
     "pan": {
-      "ride": 0.25, "hat": -0.2, "brushSwish": 0.1, "brushTap": -0.05, "crash": -0.3, "rim": 0.05,
-      "tomLow": 0.2, "tomMid": -0.05, "tomHigh": -0.2, "congaLow": 0.45, "congaOpen": 0.45, "congaSlap": 0.45,
-      "djembeBass": 0.4, "djembeTone": 0.4, "djembeSlap": 0.4, "tablaNa": -0.45, "tablaTin": -0.45, "tablaGe": -0.45, "shaker": -0.55,
-      "bass": 0.0, "keys": -0.35, "trumpet": 0.2, "oboe": -0.25, "trombone": 0.35, "baritone": -0.15
+      "ride": 0.25, "brushSwish": 0.1, "brushTap": -0.05, "brushSnare": -0.05, "shaker": -0.5, "shakerSoft": -0.5,
+      "woodblock": 0.3, "woodblockLow": 0.3, "congaLow": 0.4, "congaOpen": 0.4, "djembeBass": 0.35, "tablaNa": -0.4, "tablaGe": -0.4, "frameDrum": 0.15,
+      "bass": 0, "vibes": 0.25, "marimba": -0.2, "rhodes": -0.3, "upright": -0.3
     },
-    "maxVoices": { "drums": 24, "perc": 10, "bass": 3, "keys": 12, "horn": 18 }
+    "maxVoices": { "perc": 10, "bass": 2, "mallet": 6, "keys": 4 }
   }
 }

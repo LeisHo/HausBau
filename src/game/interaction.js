@@ -2,6 +2,7 @@
 // Pointer/keyboard interaction in poster units: hit testing, tap-cycling, drag (rails, bounds), rotation.
 import { pointInPolygon, pointPolygonDistance } from '../core/geometry.js';
 import { objectWorldPolygon } from './rulesAdapter.js';
+import { isMovable, isRotatable, hasV2Role } from './levelState.js';
 
 const DRAG_START_PX = 6;
 const ROT_STEP = (5 * Math.PI) / 180;
@@ -14,7 +15,9 @@ export function zOrder(level) {
 }
 
 /** Only designated interactive geometry is selectable; typography, ball, borders and decor are never objects here. */
-export const isSelectable = (o) => (typeof o.interactive === 'boolean' ? o.interactive : !!(o.movable || o.rotatable || o.pivot));
+export const isSelectable = (o) => (hasV2Role(o) ? o.role === 'movable' : typeof o.interactive === 'boolean' ? o.interactive : !!(o.movable || o.rotatable || o.pivot));
+/** Rotation knob (pointer affordance) only for v1 data; v2 rotates by wheel / Q,E / two-finger twist. */
+const hasKnob = (o) => !hasV2Role(o) && !!(o.rotatable || o.pivot);
 
 /**
  * Ids of selectable objects containing the point, topmost first.
@@ -112,7 +115,7 @@ export function attachInteraction(o) {
     selected = id;
     const g = game();
     const obj = id && g ? g.levelState.object(id) : null;
-    o.view.showSelection(id, !!(knob && obj && (obj.rotatable || obj.pivot)));
+    o.view.showSelection(id, !!(knob && obj && hasKnob(obj)));
     if (id) emit('select', { id });
   }
   const hideOutline = () => o.view.showSelection(null, false);
@@ -121,7 +124,7 @@ export function attachInteraction(o) {
     const g = game();
     if (!selected || !g) return false;
     const obj = g.levelState.object(selected);
-    if (!obj || !(obj.rotatable || obj.pivot)) return false;
+    if (!obj || !hasKnob(obj)) return false;
     const s = o.pxToPoster();
     const k = knobAnchor(obj, g.levelState.get(selected), knobGapPx * s);
     return Math.hypot(p.x - k.x, p.y - k.y) <= knobRadiusPx * s;
@@ -129,9 +132,8 @@ export function attachInteraction(o) {
 
   /** Apply a rotation, re-constraining position so the rotated shape stays in bounds. */
   function applyRot(ls, id, rot) {
-    const t = ls.get(id), obj = ls.object(id);
-    const pos = obj.rail ? { x: t.x, y: t.y } : ls.constrain(id, t.x, t.y, rot);
-    ls.setLive(id, { x: pos.x, y: pos.y, rot });
+    const c = ls.constrainRotation(id, rot);
+    ls.setLive(id, { x: c.x, y: c.y, rot: c.rot });
   }
 
   function onDown(e) {
@@ -189,12 +191,12 @@ export function attachInteraction(o) {
       if (!gesture.id || !editable()) { gesture.kind = 'void'; return; }
       const obj = ls.object(gesture.id);
       const t = ls.get(gesture.id);
-      if (obj.movable) {
+      if (isMovable(obj)) {
         gesture.kind = 'drag';
         gesture.offset = { x: t.x - gesture.start.x, y: t.y - gesture.start.y };
         ls.begin('move', [gesture.id]);
         emit('grab', { id: gesture.id, kind: 'move' });
-      } else if (obj.rotatable || obj.pivot) {
+      } else if (isRotatable(ls.level, obj)) {
         gesture.kind = 'spin';
         gesture.a0 = Math.atan2(gesture.start.y - t.y, gesture.start.x - t.x);
         gesture.rot0 = t.rot;
@@ -243,7 +245,7 @@ export function attachInteraction(o) {
     if (!g) return null;
     const pts = [...pointers.values()];
     const mid = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
-    const pick = (id) => { const ob = id && g.levelState.object(id); return ob && (ob.rotatable || ob.pivot) ? id : null; };
+    const pick = (id) => { const ob = id && g.levelState.object(id); return ob && isRotatable(g.levelState.level, ob) ? id : null; };
     if (gesture && gesture.id && pick(gesture.id)) return gesture.id;
     if (pick(selected)) return selected;
     for (const p of [pts[0], mid, pts[1]]) {
@@ -280,14 +282,14 @@ export function attachInteraction(o) {
     const id = hitTest(g.levelState.level, g.levelState.transforms, p.x, p.y)[0];
     if (!id) { o.view.setCursor('default'); return; }
     const ob = g.levelState.object(id);
-    o.view.setCursor(!g.controller.canEdit() ? 'default' : ob.movable ? 'move' : 'grab');
+    o.view.setCursor(!g.controller.canEdit() ? 'default' : isMovable(ob) ? 'move' : 'grab');
   }
 
   function rotateBy(id, delta, kind) {
     const g = game();
     if (!g || !editable()) return false;
     const ob = g.levelState.object(id);
-    if (!ob || !(ob.rotatable || ob.pivot)) return false;
+    if (!ob || !isRotatable(g.levelState.level, ob)) return false;
     if (!g.levelState.inAction) g.levelState.begin(kind, [id]);
     applyRot(g.levelState, id, g.levelState.get(id).rot + delta);
     return true;
@@ -299,15 +301,16 @@ export function attachInteraction(o) {
     const p = o.toPoster(e.clientX, e.clientY);
     if (!g || !p) return;
     const under = hitTest(g.levelState.level, g.levelState.transforms, p.x, p.y)
-      .find((id) => { const ob = g.levelState.object(id); return ob.rotatable || ob.pivot; });
+      .find((id) => isRotatable(g.levelState.level, g.levelState.object(id)));
     const id = under || selected;
-    if (!id) return;
+    // the page never scrolls or zooms while the wheel is over the poster during play
+    if (!id || !editable()) { e.preventDefault(); return; }
     const step = (e.shiftKey ? ROT_FINE : ROT_STEP) * Math.sign(e.deltaY || e.deltaX);
     if (rotateBy(id, step, 'rotate')) {
       e.preventDefault();
       clearTimeout(wheelTimer);
       wheelTimer = setTimeout(() => { if (game()?.levelState.commit()) emit('rotate', { id }); }, WHEEL_COMMIT_MS);
-    }
+    } else e.preventDefault();
   }
 
   function onKeyDown(e) {
@@ -321,7 +324,7 @@ export function attachInteraction(o) {
       if (rotateBy(selected, (e.shiftKey ? ROT_FINE : ROT_STEP) * (k === 'q' ? -1 : 1), 'rotate')) { keysDown.add(k); e.preventDefault(); }
     } else if (k.startsWith('arrow')) {
       const ob = g.levelState.object(selected);
-      if (!ob.movable || !editable()) return;
+      if (!isMovable(ob) || !editable()) return;
       const unit = (e.shiftKey ? 10 : 2) * o.pxToPoster();
       const dx = k === 'arrowleft' ? -unit : k === 'arrowright' ? unit : 0;
       const dy = k === 'arrowup' ? -unit : k === 'arrowdown' ? unit : 0;
