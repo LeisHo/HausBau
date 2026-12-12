@@ -37,7 +37,15 @@ Desktop: click to select, drag to move, wheel over a shape (or Q/E on the select
 Moved shapes drive the physics world as kinematic solids: the physics side follows the player's transforms at no more than `kinematicMaxSpeed` (900 units/s) and `kinematicMaxOmega` (6 rad/s), so the ball is pushed out of penetration without tunnelling and is hard-clamped inside the frame. A ball that merely comes to rest short of the bottom stays in play on live levels until the run times out. API: header of `src/physics/world.js`. Both caps are judgement calls, not measurements.
 
 ## Completion
-The level is won only when the ball reaches the frame's bottom edge and settles (`src/rules/judge.js` via `rulesAdapter`; a DEV fallback applies until it lands). The solved poster holds `TUNABLES.holdMs` (2000 ms), then the camera eases to the next poster. With `prefers-reduced-motion: reduce` camera moves become near-instant cuts.
+The level is won only when the ball reaches the frame's bottom edge and settles (`src/rules/judge.js` via `rulesAdapter`). The solved poster holds `TUNABLES.holdMs` (2000 ms), then the camera eases to the next poster. With `prefers-reduced-motion: reduce` camera moves become near-instant cuts.
 
-## Appendix defaults implemented here
-1 edge clamping slides along the edge; 2 second Start resets only the ball; 8 discreet mute toggle. (3, 4, 5, 6, 7 belong to the generator/copy.)
+## Appendix defaults implemented here (prompt v2 appendix)
+1. Edge clamping slides along the edge (each axis clamped independently): `levelState.constrain`.
+2. A second Start press resets only the ball; `RESET_RESTORES_SHAPES` in `src/game/config.js` defaults to false.
+3. Level 3 is designed so rotation is the natural solution, not strictly the only one (progression `rotation: natural`; the validator proves a solution exists but does not require rotation on levels 3-4). Rotation is mandatory (`always`/`some`) only where the progression row says so.
+4. The same-colour-collide fine-print line is mandatory on levels 1 and 2, then optional (`assembleFinePrint` mandatory sets per level).
+5. Levels 21-25 carry the platform mechanic; levels 20-25 may add "must mix N colours" or rotation mandates (`require.mustMixN`, `require.rotation` in `src/data/progression.json`).
+6. Fixed solid geometry is allowed from level 21 (`require.fixedSolids`).
+7. The target colour or palette appears in the poster itself (a name or swatch display; palette targets render one swatch stripe per colour).
+8. A discreet mute toggle exists and its preference persists.
+Items 3-7 are enforced by the generator, validator and copy system, not by the runtime. Level numbers in item 3-6 are 0-based.

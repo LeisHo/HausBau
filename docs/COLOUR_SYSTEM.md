@@ -3,6 +3,8 @@
 What is actually implemented in `src/colour/`, `src/data/colours.json` and the colour scripts.
 All modules are pure ES modules (no DOM) and run in Node, Vitest and the browser.
 
+**Rev04 scope note.** Difference blending (§3.2, §3.3 and the `difference` options of `findRecipes`, `checkRecipe` and `recipeCandidates`) is implemented in code and tested but is out of scope for Rev04: no level uses it, the progression table never requests it, and ball colour is not mixed during play. The runtime only uses `mixIds`/`resolveColour` without difference ids to name overlap-region colours and to precompute recipes (`src/data/recipes.json`). Where this document says "gel", read "ingredient colour"; there are no gel objects in the game.
+
 | File | Role |
 |---|---|
 | `scripts/colour-source.js` | Hand-curated source rows: id, hex, six names, curated tags |
@@ -130,7 +132,7 @@ separate functions and is never called by `mixIds`. Difference of a colour with 
 
 ### 3.3 `resolveColour({ mix, difference })`
 
-The colour of a ball or overlap region that has collected `mix` gels and `difference` gels:
+The colour of a ball or overlap region that has collected `mix` ingredients and `difference` ingredients (the latter unused in Rev04):
 
 1. base = `mixIds(distinct mix).rawRgb`. If there are no mix ids, base = **BLANK** = `paper-white` `#F4F1E8`,
    the paper the poster is printed on (an uncoloured ball and an empty region).
@@ -231,7 +233,7 @@ Options: `ingredientCount` (1–5), `allowDifference?`, `requireDifference?`, `p
 
 The search follows prompt §5's "choose a target, find ingredient combinations" in reverse:
 1. Sample distinct ingredient sets from the pool, seeded. Members of a set are pairwise ≥ 12.
-2. With difference allowed, one ingredient becomes a difference gel (always, with `requireDifference`).
+2. With difference allowed, one ingredient becomes a difference ingredient (always, with `requireDifference`).
 3. Keep only sets that pass `checkRecipe`.
 
 The default pool is every chromatic, non-paper, non-ink colour (204 colours). Results are reproducible for a
