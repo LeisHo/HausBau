@@ -168,7 +168,7 @@ describe('Start toggle', () => {
 
 describe('controls per level', () => {
   it('level 0 shows Start (+ mute) only; archive from 1; undo from 3; never reset or redo', () => {
-    expect(buttonNames(0, 'play')).toEqual(['start', 'mute']);
+    expect(buttonNames(0, 'play')).toEqual(['start']);
     expect(buttonNames(1, 'play')).toEqual(['start', 'archive', 'mute']);
     expect(buttonNames(2, 'play')).toEqual(['start', 'archive', 'mute']);
     expect(buttonNames(3, 'play')).toEqual(['start', 'undo', 'archive', 'mute']);

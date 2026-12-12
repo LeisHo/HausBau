@@ -22,7 +22,7 @@ export function textZoneFor(block, ctx) {
   const lowContrast = ctx.contrast < 4.5;
   const pad = block.size * (0.08 + 0.12 * wn + 0.1 * density + (lowContrast ? 0.08 : 0)) + ctx.minDim * 0.006;
   const large = block.size >= ctx.minDim * 0.035;
-  const protectedTier = block.tier === 'primary' || block.tier === 'secondary' || (block.tier === 'tertiary' && (large || lowContrast));
+  const protectedTier = block.id === 'fine' || block.tier === 'primary' || block.tier === 'secondary' || (block.tier === 'tertiary' && (large || lowContrast));
   const tolBase = 0.32 - 0.15 * density - 0.1 * wn - (lowContrast ? 0.1 : 0);
   const tolerance = r2(Math.min(0.35, Math.max(0.05, tolBase * (1 - 0.3 * ctx.objectDensity))));
   const cx = block.box.x + block.box.w / 2, cy = block.box.y + block.box.h / 2;

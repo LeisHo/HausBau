@@ -45,7 +45,8 @@ export function defaultNeeds(poster, over = {}) {
     routeMinWidth: r2(Math.max(poster.width * 0.28, ballR * 8)),
     parkingCount: 2,
     parkingMin: r2(md * 0.15),
-    iconSize: r2(Math.max(md * 0.05, 34)),
+    iconSize: r2(Math.max(md * 0.1, 64)),
+    controlCount: 4,
     swatch: true,
     objectDensity: 0.4,
     ...over,
@@ -401,7 +402,7 @@ function typesetAll(plan, rng, texts, bAreas) {
     if (texts.secondary) items.push({ id: 'title', tier: 'tertiary', role: texts.secondary.role || 'title', text: texts.secondary.text });
   }
   if (texts.tertiary) items.push({ id: 'tertiary', tier: 'tertiary', role: texts.tertiary.role || 'instruction', text: texts.tertiary.text });
-  if (texts.fine) items.push({ id: 'fine', tier: 'fine', role: 'fine', text: texts.fine.text });
+  if (texts.fine?.text) items.push({ id: 'fine', tier: 'fine', role: 'fine', text: texts.fine.text });
   (texts.meta || []).forEach((m, i) => items.push({ id: `meta${i}`, tier: 'fine', role: m.role || 'meta', text: m.text }));
 
   const md = plan.md;
@@ -435,6 +436,9 @@ function typesetAll(plan, rng, texts, bAreas) {
 
   /** @type {Map<any, typeof items>} */
   const byArea = new Map();
+  // Fine print is the bottom text block (prompt §3.4): the lowest upright area wide enough to hold a line, border bottom first.
+  const fineHome = [main, alt, ...auxes, ...bands, ...edges].filter((a) => a && Math.abs(a.rotation || 0) < 1e-6 && a.rect.w >= md * 0.35)
+    .sort((a, b) => ((b.side === 'bottom' ? md : 0) + b.rect.y + b.rect.h) - ((a.side === 'bottom' ? md : 0) + a.rect.y + a.rect.h))[0] || null;
   const put = (area, it) => { if (!byArea.has(area)) byArea.set(area, []); byArea.get(area).push(it); };
   const edgeQueue = rng.shuffle(edges);
   for (const it of items) {
@@ -443,7 +447,12 @@ function typesetAll(plan, rng, texts, bAreas) {
       else put(primaryHome, it);
     } else if (it.tier === 'secondary') put(primary === 'both' ? (aux || otherBig || primaryHome) : primaryHome, it);
     else if (it.tier === 'tertiary' && it.role === 'title' && otherBig && otherBig.use === 'band' && rng.chance(0.8)) put(otherBig, it);
-    else if (it.tier === 'tertiary') put(column && rng.chance(0.5) ? column : rng.pick([aux, otherBig].filter(Boolean)) || primaryHome, it);
+    else if (it.tier === 'tertiary' && it.role === 'level') {
+      // The level number must stay legible: never in a thin edge row; only areas that can hold it at a real size.
+      const roomy = [aux, otherBig, column].filter((a) => a && Math.min(a.rect.w, a.rect.h) >= md * 0.09);
+      put(rng.pick([primaryHome, ...roomy]), it);
+    } else if (it.tier === 'tertiary') put(column && rng.chance(0.5) ? column : rng.pick([aux, otherBig].filter(Boolean)) || primaryHome, it);
+    else if (it.role === 'fine' && fineHome) put(fineHome, it);
     else if (it.role !== 'fine' && edgeQueue.length) put(edgeQueue.shift(), it);
     else put(rng.pick([aux, otherBig, ...edgeQueue.slice(0, 1)].filter(Boolean)) || main, it);
   }
@@ -470,7 +479,7 @@ function typesetAll(plan, rng, texts, bAreas) {
     blocks.push(...res.blocks);
     if (res.dropped.length) issues.push(`dropped ${res.dropped.join(',')}`);
   }
-  if (texts.fineRequired && texts.fine && !blocks.some((b) => b.id === 'fine')) { typesetAll.lastFail = 'fine-dropped'; return null; }
+  if (texts.fineRequired && texts.fine?.text && !blocks.some((b) => b.id === 'fine')) { typesetAll.lastFail = 'fine-dropped'; return null; }
   return { blocks, primary, issues };
 }
 
@@ -545,7 +554,7 @@ function stackFit(plan, area, list, aw, ah, o) {
       maxLines = 2;
     } else if (tier === 'tertiary') {
       maxS = area.use === 'band' && it.role === 'title' ? md * 0.075 : Math.min(sSize ? sSize * 0.82 : md * 0.05, md * 0.05);
-      minS = md * 0.019;
+      minS = it.role === 'level' ? md * 0.04 : md * 0.026;
       maxLines = 3;
     } else {
       maxS = Math.min(tSize ? tSize * 0.78 : md * 0.022, md * 0.022);
@@ -756,8 +765,9 @@ function placeSwatch(plan, rng, blocks, zones, bAreas) {
 /** Controls: icon-only row/column in a thick border band, near the swatch, at a strategy hint, or a frame corner. */
 function placeControls(plan, rng, zones, swatch, bAreas, borderArt) {
   const s = plan.needs.iconSize;
-  const gap = r2(s * 0.35);
-  const len = 3 * s + 2 * gap;
+  const nCtl = plan.needs.controlCount ?? 4;
+  const gap = r2(s * 0.3);
+  const len = nCtl * s + (nCtl - 1) * gap;
   const tries = [];
   const pad = plan.md * 0.02;
   const bandTries = [];

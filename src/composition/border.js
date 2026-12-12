@@ -71,11 +71,13 @@ export function borderTextAreas(border, poster, iconSize) {
     const t = border.bands[side];
     const thick = t >= Math.min(W, H) * 0.1;
     const pad = thick ? t * 0.16 : t * 0.18;
+    // Text running along a band keeps a real margin from the poster/frame corners, not just the band padding.
+    const end = Math.max(pad, Math.min(W, H) * 0.06);
     let r, rotation = 0;
-    if (side === 'top') r = rect(f.x + pad, pad, f.w - 2 * pad, t - 2 * pad);
-    else if (side === 'bottom') r = rect(f.x + pad, H - t + pad, f.w - 2 * pad, t - 2 * pad);
-    else if (side === 'left') { r = rect(pad, f.y + pad, t - 2 * pad, f.h - 2 * pad); if (!thick) rotation = -Math.PI / 2; }
-    else { r = rect(W - t + pad, f.y + pad, t - 2 * pad, f.h - 2 * pad); if (!thick) rotation = Math.PI / 2; }
+    if (side === 'top') r = rect(f.x + end, pad, f.w - 2 * end, t - 2 * pad);
+    else if (side === 'bottom') r = rect(f.x + end, H - t + pad, f.w - 2 * end, t - 2 * pad);
+    else if (side === 'left') { r = rect(pad, f.y + end, t - 2 * pad, f.h - 2 * end); if (!thick) rotation = -Math.PI / 2; }
+    else { r = rect(W - t + pad, f.y + end, t - 2 * pad, f.h - 2 * end); if (!thick) rotation = Math.PI / 2; }
     out.push({
       id: `border-${side}`, side, thick, rect: r, rotation,
       use: thick ? 'band' : 'edge',

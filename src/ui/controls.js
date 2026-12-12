@@ -3,7 +3,7 @@
 import { iconSvg } from './icons.js';
 import { contrastHex } from '../render/colourUtil.js';
 
-const MIN_PX = 44;
+const MIN_PX = 32;
 const MAX_PX = 68;
 
 /** Button size and positions for n buttons inside a slot (CSS px). Pure, for tests. */
@@ -50,7 +50,7 @@ export function buttonNames(levelNo, mode, flags = {}) {
   if (mode === 'replay') names.push('watch');
   if (levelNo >= 3 && flags.undo !== false) names.push('undo');
   if (levelNo >= 1 && flags.archive !== false) names.push('archive');
-  names.push('mute');
+  if (levelNo >= 1 && flags.mute !== false) names.push('mute');
   return names;
 }
 

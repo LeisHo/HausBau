@@ -43,7 +43,7 @@ export function generateLevel(a, b, c = {}) {
       sessionSeed, level, orientation, lang, rng: r.fork('poster'), maxAttempts: 2, candidates: k < 6 ? 3 : 5,
       palette: () => cplan.palette,
       textsFor: (rr, { style }) => textsFor(rr, { sessionSeed, level, lang, spec, cplan, style }),
-      gameplay: { swatch: level >= 5 },
+      gameplay: { swatch: level >= 5, controlCount: controlCountFor(level, spec.controls) },
     });
     if (!plan) { log.push(`${k}:${family}:poster`); continue; }
     for (let p = 0; p < G.attempts.puzzlesPerComposition; p++) {
@@ -61,6 +61,11 @@ export function generateLevel(a, b, c = {}) {
     }
   }
   throw new Error(`generateLevel(${level}): no valid level in ${attempts} attempts [${log.slice(-6).join(' | ')}]`);
+}
+
+/** Buttons a poster shows (mirrors buttonNames in ui/controls.js); the composer reserves a slot for them all. */
+function controlCountFor(level, c = {}) {
+  return 1 + (level >= 3 && c.undo !== false ? 1 : 0) + (level >= 1 && c.archive !== false ? 1 : 0) + (level >= 1 && c.mute !== false ? 1 : 0);
 }
 
 /** Family for this level: the row's family or a weighted pick from its pool. */
@@ -288,11 +293,11 @@ function freeIntervals(rects, x0, x1, y0, y1) {
 }
 
 /** Split a length into n parts with seams, each part within [lo, hi] if possible. */
-function splitLength(rng, len, seam, lo, hi) {
+function splitLength(rng, len, seam, lo, hi, jitter = 0.25) {
   const n = Math.max(1, Math.min(Math.floor((len + seam) / (lo + seam)), Math.ceil((len + seam) / (hi + seam))));
   const parts = [];
   const free = len - seam * (n - 1);
-  const w = Array.from({ length: n }, () => 1 + rng.float(-0.25, 0.25));
+  const w = Array.from({ length: n }, () => 1 + rng.float(-jitter, jitter));
   const sum = w.reduce((s, v) => s + v, 0);
   let acc = 0;
   for (let i = 0; i < n; i++) { const p = (free * w[i]) / sum; parts.push([acc, acc + p]); acc += p + seam; }
@@ -313,17 +318,21 @@ function tileField(rng, { F, r, fieldTop, floor, skip, rects, seam, minTile, col
   for (const [a, b] of regions) {
     const w = b - a;
     if (w < r * 1.2) continue;
-    const cols = splitLength(rng, w, seam, Math.min(minTile, w), Math.max(minTile * 1.2, targetW));
+    const cols = splitLength(rng, w, seam, Math.min(minTile, w), Math.max(minTile * 1.2, targetW), 0.45);
     for (const [c0, c1] of cols) {
       const cx0 = a + c0, cx1 = a + c1;
       for (const [i0, i1] of freeIntervals(rects, cx0, cx1, fieldTop, floor)) {
         if (i1 - i0 < r * 1.2) continue;
-        const rows = splitLength(rng, i1 - i0, seam, Math.min(minTile, i1 - i0), minTile * rng.float(1.4, 2.6));
+        const rows = splitLength(rng, i1 - i0, seam, Math.min(minTile, i1 - i0), minTile * rng.float(1.3, 3.4), 0.4);
         for (const [y0, y1] of rows) tiles.push({ x0: cx0, y0: i0 + y0, x1: cx1, y1: i0 + y1 });
       }
     }
   }
-  return tiles;
+  // Deliberate negative space: some tiles away from the channel are left out so the field reads as designed, not as a grid.
+  const rv = rng.fork('void');
+  const near = (t) => skip.some(([s0, s1]) => Math.max(0, t.x0 - s1, s0 - t.x1) <= seam + 1);
+  const kept = tiles.filter((t) => near(t) || rv.chance(0.78));
+  return kept.length >= Math.ceil(tiles.length * 0.5) ? kept : tiles;
 }
 
 const tileObj = (colourId, t) => piece(colourId, rectShape(t.x1 - t.x0, t.y1 - t.y0), (t.x0 + t.x1) / 2, (t.y0 + t.y1) / 2, 0, 'movable', 'field');

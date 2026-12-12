@@ -436,7 +436,8 @@ export const STRATEGIES = {
       else addField(plan, rect(x === 0 ? 0 : x - r, y === 0 ? 0 : y - r, r, r), c, 1.5);
       plan.claimedCorners.push([x, y]);
       const s = plan.needs.iconSize;
-      const cw = s * 3 + s * 0.8;
+      const nCtl = plan.needs.controlCount ?? 4;
+      const cw = nCtl * s + (nCtl - 1) * s * 0.3;
       const vertical = rng.chance(0.4);
       const w = vertical ? s : cw, h = vertical ? cw : s;
       const pad = md * 0.03;

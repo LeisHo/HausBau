@@ -542,8 +542,9 @@ function placeControls() {
   let px = { x: a.x, y: a.y, w: b.x - a.x, h: b.y - a.y };
   // the slot is too small for 44px targets on narrow screens: move the row just below the poster instead
   const n = Math.max(1, controls.count);
-  const need = n * 44 + (n - 1) * 13;
-  if (px.w < need * 0.98) {
+  const need = n * 32 + (n - 1) * 10;
+  const along = ld.controls?.orientation === 'column' ? px.h : px.w;
+  if (along < need * 0.98) {
     const pl = cam.worldToScreen(o.x, o.y - P.height, app.width, app.height);
     const pr = cam.worldToScreen(o.x + P.width, o.y, app.width, app.height);
     const room = app.height - pl.y;

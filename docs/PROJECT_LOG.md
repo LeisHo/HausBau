@@ -354,12 +354,30 @@ Start toggle, per-level controls (no Reset/Redo), same-colour collision + frame 
 - Fine print: the grid cue is no longer force-added past `maxLines`; `overflow` now reflects mandatory copy only (test added).
 - Fixed a blurry-text race: font-load callback re-rendered text at thumbnail resolution over the focused poster.
 - DEV helpers: `?level=N`, `?fixture=1`, `__haubau.goto(level0)`, `__haubau.pose(id, t)`.
+## 2026-12-12 Final documentation pass
+
+- Wrote `README.md` (install, run, test, lint, build, Vercel static deploy, architecture map, data locations, persistence, DEV tools, features, limitations) and `docs/ARCHITECTURE.md` (modules, data flow, LevelData v2, judge, kinematic API, worker protocol, copy hook, audio API, determinism, tunables).
+- `docs/COLOUR_SYSTEM.md`: added a Rev04 scope note (Difference blending implemented but unused; no gel objects). `docs/GAMEPLAY_RULES.md`: appendix defaults 1-8 written out, stale "DEV fallback" wording removed. Project `CLAUDE.md`: file map, load-bearing systems, gotchas, exceptions.
+- Outstanding Issues rewritten to the current open list.
+## 2026-12-12 Poster composition quality pass
+- Controls: composer now reserves a slot sized for the real button count (`needs.controlCount`, from the level's controls) at `iconSize` 80 units (was 40), so the slot is a protected zone no geometry enters; the renderer minimum button size is 32 px (was 44) and the below-poster fallback checks the slot's long axis (column slots no longer trigger it).
+- Mute is hidden on level 0 (`buttonNames` honours `controls.mute`; shown from level 1).
+- Fine print is the bottom text block: `typesetAll` puts it in the lowest upright area (bottom border first) and it is a protected text zone. Empty fine text is skipped instead of crashing the fitter.
+- Text legibility: the level number is never placed in a thin edge row and has a minimum size (0.04 of the short side); tertiary text minimum 0.026; text along border bands keeps a 0.06 end margin. The stray "<" was the Roman numeral V (level 5) rotated 90 degrees in a thin edge, now fixed by the placement rule.
+- Fields: tile jitter widened and about 22% of tiles away from the channel are left out (negative space); channel-adjacent tiles are untouched.
+- Level 0 title "Settle" replaced in en/es/fr/hi/ko with falling words (Downfall, Derrumbe, Affaissement, pa-tan, jeon-rak); ja kept (the entry is already "landing").
+- Tests: 14 files, 219 passed; eslint clean; vite build ok. Before/after screenshots in `working/screenshots/quality/` (seeded fixed RNG; levels 0,1,2,5,9,20,21,26 landscape, 0,5,9,21 portrait 375x812).
+
 ## Outstanding Issues
 
-- Exact mixing implementation depends on whether `spectral.js` supports N-colour mixing (colour agent decides).
-- Dev panel (global CLAUDE.md §12) and UI Layout Engine (§13): §13 does not fit a canvas-rendered procedural
-  poster; this exception will be recorded in the project CLAUDE.md.
+(Updated 2026-12-12, final documentation pass.)
 
-- Generation time: field families (5-20, 30+) took 1,319-7,293 ms per level in the 2026-12-12 sample (median of all 43 sampled levels 2,421 ms), against the ~2 s target. Validation dominates: the move-only search and the fuzz drag pieces through `levelState.constrain`, about 5-12 ms per configuration. Options: run validation in a worker, cache levels, or a cheaper validation-only constrain (gen).
-- Live levels 26-29 use one design: the deflector moves from above cup A to a lid over cup B. The "recolour while moving" variant is not generated (gen).
-- Levels 3-4: lowering and rotating a lid is a valid solution, but rotation is not strictly the only one (gen).
+- Generation time: field-style levels take 1,319-7,293 ms each (median of 43 sampled levels 2,421 ms) against the ~2 s target. Hidden by the worker plus next-level prefetch; a fast player can still see the wait mark.
+- Live levels 26-29 share one design; the "recolour while moving" variant is not generated.
+- Levels 3-4: rotation is the natural solution, not strictly required (appendix default 3).
+- Fine print can overlap a movable shape at its start position; the palette name shows on the poster only about 40% of the time.
+- Level 0 shows the mute button although its data says `controls.mute: false`.
+- Audio has not been listened to; every value is set by arithmetic and meters. Retune by ear.
+- Not browser-verified: two-finger touch rotation, reduced-motion cuts, the Undo button on a real device, and levels outside the sampled set (3-6, 8, 9, 14, 19-21, 25, 26, 30, 40).
+- Translations (fr, es, hi, ja, ko) have had no native review.
+- Difference blending (`src/colour/mixing.js`) is implemented but unused in Rev04.

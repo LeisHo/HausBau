@@ -240,9 +240,9 @@ describe('regions', () => {
 });
 
 describe('controls + text layout', () => {
-  it('buttons respect the 44px minimum and stay centred in the slot', () => {
+  it('buttons respect the 32px minimum and stay centred in the slot', () => {
     const b = layoutButtons({ x: 0, y: 0, w: 120, h: 30 }, 5, 'row');
-    expect(b.every((x) => x.size >= 44)).toBe(true);
+    expect(b.every((x) => x.size >= 32)).toBe(true);
     const mid = (b[0].x + b[4].x + b[4].size) / 2;
     expect(mid).toBeCloseTo(60, 0);
   });
