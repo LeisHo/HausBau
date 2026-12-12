@@ -298,6 +298,11 @@ win condition exact and testable; lets the validator use the very same physics +
 **Alternatives:** Rewriting the template as an ES module (rejected: drift from the template). Putting the tunables inside main.js (rejected: archive.js and rulesAdapter need them without importing main).
 **Status:** Done. Debug hooks (regenerateCurrent, regions, posterToScreen, ballPose, setVolume) exist only in the DEV-only window.__haubau; with ?dev=1 on a production build the panel loads but those Debug/Audio controls are inert.
 
+### [02:30] Lead — text wiring, dev panel and text commits
+- Added `src/text/posterText.js`. It wires `fonts.measureText` into the typesetter, and number and colour display into `planPoster`. It also provides a copy hook that combines gameplay copy with editorial copy. Covered by `tests/posterText.test.js` (2 tests).
+- Checked the text and devpanel agents' work: full suite 151/151, lint clean, `vite build` OK. Committed 5a54d37 and 7127df5.
+- Every module that does not depend on the objective is done. The generator's puzzle stage, solver and win logic wait for Leis's final objective.
+
 ## Outstanding Issues
 
 - Exact mixing implementation depends on whether `spectral.js` supports N-colour mixing (colour agent decides).
