@@ -187,7 +187,7 @@
 
   "mix": {
     "_doc": "All gains <= 1. master * user volume is the output level. musicBus keeps the score under the sfx; duck briefly dips music when an sfx plays.",
-    "master": 0.45,
+    "master": 0.55,
     "defaultVolume": 0.6,
     "musicBus": 0.7,
     "sfxBus": 0.9,
