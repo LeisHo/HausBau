@@ -61,6 +61,12 @@ const backgroundOf = (level) => level.background ?? level.palette?.background;
 /** Passable colour ids for the level's collision mode. */
 export function passableIds(level) {
   const bg = backgroundOf(level);
+  if ((level.version ?? 0) >= 1) {
+    // ver 1: only target-coloured areas pass; a shape matching the background stays solid (empty background has no solid at all).
+    if ((level.collisionMode ?? 'byColour') === 'allSolid') return [];
+    const t1 = level.target || {};
+    return (t1.colourIds ?? (t1.colourId ? [t1.colourId] : [])).filter(Boolean);
+  }
   if ((level.collisionMode ?? 'byColour') === 'allSolid') return [bg].filter(Boolean);
   const t = level.target || {};
   const ids = t.colourIds ?? (t.colourId ? [t.colourId] : []);
@@ -115,6 +121,12 @@ export function classifySet(level, ids, mode = level.collisionMode ?? 'byColour'
   const distinct = [...new Set(ids)];
   if (!distinct.length) return 'passable';
   const bg = backgroundOf(level);
+  if ((level.version ?? 0) >= 1) {
+    if (mode === 'allSolid') return 'solid';
+    if (mode === 'mixPassable' && distinct.length >= 2) return 'passable';
+    const r1 = resolveColour({ mix: distinct, difference: [] });
+    return classifyColour({ ...level, collisionMode: 'byColour' }, { colourId: r1.colourId, rgb: r1.rgb });
+  }
   if (mode === 'allSolid') return distinct.every((id) => id === bg) ? 'passable' : 'solid';
   if (mode === 'mixPassable' && distinct.filter((id) => id !== bg).length >= 2) return 'passable';
   const mixIds = distinct.filter((id) => id !== bg);

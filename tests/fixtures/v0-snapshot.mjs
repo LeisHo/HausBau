@@ -24,7 +24,7 @@ export function levelHash(d) {
 }
 
 export function v0Hashes(extra = {}) {
-  return V0_CASES.map((k) => levelHash(generateLevel(k.seed, k.level, { orientation: k.orientation ?? 'landscape', validate: k.validate, ...extra })));
+  return V0_CASES.map((k) => levelHash(generateLevel(k.seed, k.level, { orientation: k.orientation ?? 'landscape', validate: k.validate, version: 0, ...extra })));
 }
 
 if (process.argv[1] && process.argv[1].endsWith('v0-snapshot.mjs')) console.log(JSON.stringify(v0Hashes(), null, 1));

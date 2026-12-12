@@ -69,6 +69,10 @@ void main() {
   gl_FragColor = vec4(vec3(n > 0.5 ? 1.0 : 0.0), a);
 }`;
 const POS_VERT = `varying vec2 vPos; void main(){ vPos = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+// ver 1: per-poster texture mapping (offset, rotation, scale jitter from the seed) so no two posters share one texture layout.
+const PRINT_VERT = `
+uniform vec2 uUvOff; uniform float uUvRot; uniform float uUvScale; varying vec2 vPos;
+void main(){ float c = cos(uUvRot), s = sin(uUvRot); vPos = (mat2(c, -s, s, c) * position.xy) * uUvScale + uUvOff; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
 // Uniform print texture over the whole poster (shapes, type, ball alike). uMode: 0 grain, 1 halftone screen, 2 fibre.
 const PRINT_FRAG = `
 uniform float uSeed; uniform float uCell; uniform float uAmount; uniform float uMode; uniform float uPitch;
@@ -94,6 +98,8 @@ void main() {
   gl_FragColor = vec4(col, a);
 }`;
 
+/** Deterministic 0..1 from the i-th 6-hex-digit slice of a seed. */
+function seedFrac(hex, i) { return (parseInt(String(hex || '0').slice(i * 6, i * 6 + 6) || '0', 16) % 1000) / 1000; }
 function seedFloat(hex) { return (parseInt(String(hex || '0').slice(0, 6), 16) % 1000) / 1000; }
 
 /**
@@ -305,11 +311,15 @@ export function createPosterView(o) {
     const geo = new THREE.PlaneGeometry(W, H);
     geo.translate(W / 2, H / 2, 0);
     const grain = new THREE.Mesh(geo, v1 ? new THREE.ShaderMaterial({
-      vertexShader: POS_VERT, fragmentShader: PRINT_FRAG, transparent: true, depthTest: false, depthWrite: false, side: THREE.DoubleSide,
+      vertexShader: PRINT_VERT, fragmentShader: PRINT_FRAG, transparent: true, depthTest: false, depthWrite: false, side: THREE.DoubleSide,
       uniforms: {
         uSeed: { value: seedFloat(level.seed) }, uCell: { value: W / 700 }, uPitch: { value: W / 160 },
         uMode: { value: texture === 'halftone' ? 1 : texture === 'misregister' ? 2 : 0 },
-        uAmount: { value: texture === 'halftone' ? 0.13 : texture === 'misregister' ? 0.15 : 0.14 },
+        // deployed amounts (grain/fibre 0.06, halftone 0.07) x1.05
+        uAmount: { value: texture === 'halftone' ? 0.0735 : 0.063 },
+        uUvOff: { value: new THREE.Vector2(seedFrac(level.seed, 1) * 900, seedFrac(level.seed, 2) * 900) },
+        uUvRot: { value: seedFrac(level.seed, 3) * Math.PI * 2 },
+        uUvScale: { value: 0.85 + seedFrac(level.seed, 4) * 0.4 },
       },
     }) : new THREE.ShaderMaterial({
       vertexShader: POS_VERT, fragmentShader: GRAIN_FRAG, transparent: true, depthTest: false, depthWrite: false, side: THREE.DoubleSide,
@@ -349,8 +359,6 @@ export function createPosterView(o) {
     worldToPoster(wx, wy) { return { x: wx - group.position.x, y: group.position.y - wy }; },
     applyTransforms,
     renderText,
-    /** DEV inspection: text canvas size vs the GPU texture's image. */
-    textInfo: () => ({ canvasW: textCanvas ? textCanvas.width : 0, texW: textMesh ? /** @type {any} */ (textMesh.material).map.image.width : 0, textPx }),
     /** Per frame: rebuild gel regions at most once. */
     flush() { regionUpdater.flush(); },
     setBall(x, y, hex) { ball.setPose(x, y); ball.setColour(hex); },

@@ -6,6 +6,7 @@ import * as physics from '../physics/world.js';
 import { simulateLevel, channelExists, startTransforms, buildWorldForLevel, judgeRun, frameOf, solidInputs } from '../rules/judge.js';
 import { createLevelState, isRotatable } from '../game/levelState.js';
 import { GENERATION } from './difficulty.js';
+import { v1StaticChecks, rollMetric, V1_ROLL } from './validatorV1.js';
 
 const V = GENERATION.validation;
 const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
@@ -51,6 +52,16 @@ export function validateLevel(level, opts = {}) {
   const movable = level.objects.filter((o) => o.role === 'movable');
   const st = createLevelState(level);
   for (const o of movable) if (!st.poseValid(o.id)) return fail(`start-illegal ${o.id}`);
+  const v1 = (level.version ?? 0) >= 1;
+  if (v1) {
+    const why = v1StaticChecks(level);
+    if (why) return fail(why);
+  }
+  const rollOk = (t) => {
+    const m = rollMetric(level, t);
+    checks.roll = m;
+    return m.contactTime >= V1_ROLL.minContactTime && m.travel >= V1_ROLL.minTravelR * level.ball.r;
+  };
 
   if (req.selfWin) {
     const w = buildWorldForLevel(level, start);
@@ -70,6 +81,7 @@ export function validateLevel(level, opts = {}) {
     if (!j.success) return fail(`title-no-win ${j.reason}`);
     if (!touched.has(req.touchId)) return fail('title-not-touched');
     if (level.objects.length < 3) return fail('title-pieces');
+    if (v1 && !rollOk(start)) return fail('no-roll');
     return finish();
   }
 
@@ -90,10 +102,12 @@ export function validateLevel(level, opts = {}) {
     const lv = validateLive(level, solT, sim, rng);
     Object.assign(checks, lv.checks);
     if (!lv.ok) return fail(lv.why);
+    if (v1 && req.roll && !rollOk(solT)) return fail('no-roll');
   } else {
     const s = sim({ transforms: solT });
     checks.solved = s.success;
     if (!s.success) return fail(`solution-fails ${s.judgement.reason}`);
+    if (v1 && req.roll && !rollOk(solT)) return fail('no-roll');
     if (req.rotationNatural && !level.solution.steps.some((x) => Math.abs(x.rot - (start[x.objectId]?.rot ?? 0)) > ROT_SAME)) return fail('no-rotation-solution');
     // Perturbation robustness.
     const ids = [...new Set(level.solution.steps.map((x) => x.objectId))];
@@ -309,14 +323,15 @@ function fuzzLoopholes(level, start, sim, oracle, rng, groups, req) {
 
 /** Platform: neither bar alone, nor flat bars, nor the empty cup lets the ball out. */
 function platformProofs(level, start, solT, sim, rng) {
-  const [[b1], [b2]] = level.requirements.groups;
+  const [g1, g2] = level.requirements.groups;
+  const all = [...g1, ...g2];
   const checks = {};
-  for (const ex of [[b1], [b2], [b1, b2]]) {
+  for (const ex of [g1, g2, all]) {
     if (sim({ transforms: solT, exclude: ex }).success) return { ok: false, why: `platform-unneeded ${ex.join('+')}`, checks };
   }
   for (const dy of [-0.6, 0, 0.6, 1.2]) {
     const t = { ...solT };
-    for (const id of [b1, b2]) t[id] = { x: solT[id].x, y: solT[id].y + dy * level.ball.r, rot: start[id].rot };
+    for (const id of all) t[id] = { x: solT[id].x, y: solT[id].y + dy * level.ball.r, rot: start[id].rot };
     if (sim({ transforms: t }).success) return { ok: false, why: 'platform-flat-wins', checks };
   }
   let tried = 0;
@@ -325,8 +340,8 @@ function platformProofs(level, start, solT, sim, rng) {
     tried++;
     const s = sim({ transforms: t });
     if (!s.success) continue;
-    if (sim({ transforms: t, exclude: [b1, b2] }).success) return { ok: false, why: 'cup-bypass', checks };
-    if (Math.abs(t[b1].rot - start[b1].rot) < ROT_SAME && Math.abs(t[b2].rot - start[b2].rot) < ROT_SAME) return { ok: false, why: 'platform-no-rotation', checks };
+    if (sim({ transforms: t, exclude: all }).success) return { ok: false, why: 'cup-bypass', checks };
+    if (all.every((id) => Math.abs(t[id].rot - start[id].rot) < ROT_SAME)) return { ok: false, why: 'platform-no-rotation', checks };
   }
   checks.platformFuzz = tried;
   return { ok: true, checks };

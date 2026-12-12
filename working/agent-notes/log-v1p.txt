@@ -1,0 +1,5 @@
+### 2026-12-12 - ver 1 plumbing (plumbing agent)
+- Added ?ver= (src/core/version.js, default latest = 1) threaded through main.js, worker protocol and generateLevel opts.version; storage separated per version (ver 0 keeps legacy IDB/localStorage names, ver N namespaced); Reset Progress clears only the active version.
+- Rendering split by version in posterView/main.textPxFor: ver 0 = original per-element halftone/misregister/grain and 4096-cap unsupersampled text; ver 1 = sharp supersampled text (texture reallocated on resize - fixes blur on every poster after the first), uniform print texture on every poster (never none, amounts 0.13-0.15).
+- ver 1 UI: right-button drag rotates (interaction.js), Bauhaus geometric icons, seed-varied button size (>=44px), global faint mute bottom-right; version selector in the archive view for both versions.
+- Item 7 render side: shapes are already flat opaque; no alpha found. Transparent look would come from mix colour choice.

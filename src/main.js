@@ -22,6 +22,7 @@ import { TUNABLES } from './devpanel/tunables.js';
 import * as judgeMod from './rules/judge.js';
 import { createLevelClient, languageFor } from './level/levelWorkerCore.js';
 import { getGameVersion } from './core/version.js';
+import { createPaperBackground } from './render/paperBackground.js';
 
 // Modules owned by other build agents are loaded optionally so the shell runs while they are in progress.
 const OPTIONAL = import.meta.glob(['./text/fonts.js', './audio/index.js'], { eager: true });
@@ -111,11 +112,14 @@ const restPoses = new Map();
 let camRef = null;
 const app = createApp3d({ canvas, background: WALL, onFrame, onResize });
 const cam = createCameraRig(app.camera);
+// ver 1: separately mapped paper texture on the page behind the posters (deployed grain amount, x1.0).
+const paperBg = VERSION >= 1 ? createPaperBackground({ amount: 0.06 }) : null;
+if (paperBg) app.scene.add(paperBg.mesh);
 camRef = cam;
 cam.setAspect(app.width / app.height);
 let layout = archiveLayout({ posterW: 1, posterH: 1, cols: 4 });
 
-const controls = createControls({ host: uiHost, onAction });
+const controls = createControls({ host: uiHost, onAction, hex });
 const globalMute = VERSION >= 1 ? createGlobalMute({ host: uiHost, onToggle: () => toggleMute() }) : null;
 const chrome = createArchiveChrome({ host: uiHost, onResetProgress: () => void doResetProgress(), onReturn: () => focusCurrent() });
 chrome.setVisible(false);
@@ -294,7 +298,7 @@ function textPxFor(level, focused) {
   const screenH = (p.height / view.h) * app.height;
   const cap = Math.min(8192, app.renderer.capabilities.maxTextureSize || 4096);
   // ver 0 keeps the original text resolution (no supersample, 4096 cap).
-  if (VERSION < 1) return textResolution(p, screenH, app.dpr);
+  if (VERSION < 1) return textResolution(p, screenH, app.dpr, 4096, 1);
   return textResolution(p, screenH, app.dpr, focused ? cap : 2048);
 }
 
@@ -443,6 +447,11 @@ async function advance() {
   void store.flushAll();
   relayout();
   ensureView(to);
+  // ver 1: completed posters in the rows the camera crosses must exist as views, or their cells look empty during the pan.
+  if (VERSION >= 1) {
+    const rows = new Set([layout.cellOf(from - 1).row, layout.cellOf(to - 1).row]);
+    for (const l of posters.keys()) if (l <= to && rows.has(layout.cellOf(l - 1).row)) ensureView(l);
+  }
   game.view.outline.hide();
   mode = 'transition';
   controls.setVisible(false);
@@ -526,6 +535,7 @@ function onFrame(dt) {
     game.view.setBall(p.x, p.y, c ? c.hex : null);
   }
   const vb = visibleBounds();
+  paperBg?.cover(vb);
   for (const [lvl, v] of views) {
     const cell = layout.cellOf(lvl - 1);
     const p = v.level.poster;
@@ -691,7 +701,6 @@ if (import.meta.env.DEV) {
       const o = game.view.group.position;
       return cam.worldToScreen(o.x + x, o.y - y, app.width, app.height);
     },
-    textInfo: () => ({ ...(game ? game.view.textInfo() : {}), need: game ? textPxFor(game.level, true) * game.rec.levelData.poster.width : 0 }),
     /** Rebuild the current level from a different seed (dev only; the new record replaces the saved one). */
     regenerateCurrent: async (salt) => {
       if (!game) return false;

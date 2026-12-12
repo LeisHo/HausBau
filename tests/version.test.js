@@ -11,7 +11,8 @@ import { createPosterRecord } from '../src/persist/schema.js';
 import { handleRequest, createLevelClient } from '../src/level/levelWorkerCore.js';
 import { attachInteraction } from '../src/game/interaction.js';
 import { createLevelState } from '../src/game/levelState.js';
-import { layoutButtons, searchWithVersion, buttonNames, V1_MIN_PX } from '../src/ui/controls.js';
+import { layoutButtons, searchWithVersion, buttonNames, V1_MIN_PX, pickV1Look } from '../src/ui/controls.js';
+import { contrastHex } from '../src/render/colourUtil.js';
 import { iconSvg, GLYPHS_V1, GLYPHS } from '../src/ui/icons.js';
 
 describe('versionFromSearch', () => {
@@ -122,6 +123,24 @@ describe('ver-1 controls', () => {
   });
 });
 
+describe('ver-1 button look', () => {
+  const pal = { ink: '#1b1b19', accent: '#d4371c', active: ['#2a4bd7', '#f2c230'], paper: '#f4f1e8', background: '#e8e5de' };
+  const hexOf = (id) => id;
+  it('is deterministic per seed, varies across seeds, and keeps >= 3:1 against the backdrop', () => {
+    const styles = new Set(), cols = new Set();
+    for (const bg of ['#1a1110', '#f4f1e8', '#d4371c']) {
+      for (let i = 0; i < 30; i++) {
+        const a = pickV1Look({ palette: pal }, `s${i}`, bg, hexOf, 'solid', '#000');
+        expect(a).toEqual(pickV1Look({ palette: pal }, `s${i}`, bg, hexOf, 'solid', '#000'));
+        expect(contrastHex(a.fg, bg)).toBeGreaterThanOrEqual(3);
+        styles.add(a.style); cols.add(a.fg);
+      }
+    }
+    expect(styles.size).toBeGreaterThanOrEqual(3);
+    expect(cols.size).toBeGreaterThan(2);
+  });
+});
+
 describe('right-click rotate', () => {
   const fixture = () => JSON.parse(readFileSync(new URL('./fixtures/sample-level.json', import.meta.url), 'utf8'));
   function rig(rightClickRotate) {
@@ -173,5 +192,15 @@ describe('right-click rotate', () => {
     b.handlers.pointermove(b.ev(t.x, t.y + 30));
     b.handlers.pointerup(b.ev(t.x, t.y + 30));
     expect(b.ls.undoDepth).toBe(0);
+  });
+});
+
+describe('prompt panel data', () => {
+  it('parses headings/paragraphs and finds a prompt file for every game version', async () => {
+    const { parsePromptBlocks, loadPromptText } = await import('../src/ui/promptPanel.js');
+    expect(parsePromptBlocks('# T\n\nline a\nline b\n\n\npara 2')).toEqual([
+      { kind: 'h', level: 1, text: 'T' }, { kind: 'p', text: 'line a\nline b' }, { kind: 'p', text: 'para 2' }]);
+    for (const v of GAME_VERSIONS) expect(((await loadPromptText(v)) || '').length).toBeGreaterThan(100);
+    expect(await loadPromptText(99)).toBeNull();
   });
 });

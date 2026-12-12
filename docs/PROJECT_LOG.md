@@ -384,6 +384,16 @@ Start toggle, per-level controls (no Reset/Redo), same-colour collision + frame 
 - Cause 2: texture was applied to some elements only. Halftone went on the single largest decor shape, and misregister added offset ghost copies to decor only; grain was already uniform. Fix: one uniform print overlay covers the whole poster, including shapes, type, ball and controls area. It is grain (value noise), a halftone screen, or fibre (for the former misregister styles). The per-element halftone and misregister code is removed.
 - Checked in headless Chromium at the grain, halftone and none styles. Screenshots are `working/screenshots/quality/tex-L*.png`. Tests 224/224, lint clean, build OK.
 
+### 2026-12-12 - ver 1 plumbing (plumbing agent)
+- Added ?ver= (src/core/version.js, default latest = 1) threaded through main.js, worker protocol and generateLevel opts.version; storage separated per version (ver 0 keeps legacy IDB/localStorage names, ver N namespaced); Reset Progress clears only the active version.
+- Rendering split by version in posterView/main.textPxFor: ver 0 = original per-element halftone/misregister/grain and 4096-cap unsupersampled text; ver 1 = sharp supersampled text (texture reallocated on resize - fixes blur on every poster after the first), uniform print texture on every poster (never none, amounts 0.13-0.15).
+- ver 1 UI: right-button drag rotates (interaction.js), Bauhaus geometric icons, seed-varied button size (>=44px), global faint mute bottom-right; version selector in the archive view for both versions.
+- Item 7 render side: shapes are already flat opaque; no alpha found. Transparent look would come from mix colour choice.
+### 2026-12-12 - ver 1 render/ui round 2 (plumbing agent)
+- Texture: ver 1 posters use a per-poster UV mapping (seed offset, rotation, scale 0.85-1.25) at deployed amounts x1.05 (grain/fibre 0.063, halftone 0.0735); new src/render/paperBackground.js gives the page behind the posters its own separately mapped grain at the deployed 0.06. Dev-only textInfo hook removed.
+- Row-end pan (ver 1): advance() now ensures views for completed posters in the rows the camera crosses so their cells are not empty during the pan.
+- Buttons (ver 1): glyph style and colour picked deterministically from the level seed; colours come from the poster palette and must keep >= 3:1 against the control backdrop (fallback to the old guarantee).
+- Archive view (both versions): prompt button opens a lazy-loaded scrollable dialog with src/data/prompts/v<N>.md (import.meta.glob); closes on outside press or Esc, returns focus.
 ## Outstanding Issues
 
 (Updated 2026-12-12, final documentation pass.)

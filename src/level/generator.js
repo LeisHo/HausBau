@@ -11,16 +11,18 @@ import { specFor, difficultyFor, GENERATION } from './difficulty.js';
 import { planPoster } from './posterPlan.js';
 import { validateLevel } from './validator.js';
 import RECIPES from '../data/recipes.json' with { type: 'json' };
+import { LATEST_VERSION } from '../core/version.js';
+import { buildFieldV1, buildTrapV1, buildLidsV1, buildTitleV1, buildPlatformV1, buildLiveV1 } from './generatorV1.js';
 
 const G = GENERATION;
 const DEG = Math.PI / 180;
 const BALL_EPS = 0.04;
-const r2 = (v) => Math.round(v * 100) / 100;
+export const r2 = (v) => Math.round(v * 100) / 100;
 
 /**
  * @param {string|{sessionSeed:string, level:number, poster?:{orientation?:string}, orientation?:string, lang?:string}} a
  * @param {number} [b] level (0-based)
- * @param {{orientation?:'landscape'|'portrait', lang?:string, validate?:boolean, maxAttempts?:number}} [c]
+ * @param {{orientation?:'landscape'|'portrait', lang?:string, validate?:boolean, maxAttempts?:number, version?:number}} [c] version: game version (default latest)
  */
 export function generateLevel(a, b, c = {}) {
   const o = typeof a === 'object' ? { ...a, orientation: a.orientation ?? a.poster?.orientation } : { sessionSeed: a, level: b, ...c };
@@ -31,13 +33,14 @@ export function generateLevel(a, b, c = {}) {
   const rng = createRng(seed);
   const orientation = /** @type {'landscape'|'portrait'} */ (o.orientation === 'portrait' ? 'portrait' : 'landscape');
   const lang = o.lang ?? 'en';
+  const version = Number.isInteger(o.version) ? o.version : LATEST_VERSION;
   const t0 = Date.now();
   const attempts = o.maxAttempts ?? 24;
   const log = [];
   for (let k = 0; k < attempts; k++) {
     const r = rng.fork(`a${k}`);
     const family = pickFamily(spec, r.fork('family'));
-    const cplan = colourPlan(family, spec, r.fork('colours'));
+    const cplan = colourPlan(family, spec, r.fork('colours'), version);
     if (!cplan) { log.push(`${k}:${family}:colours`); continue; }
     const plan = planPoster({
       sessionSeed, level, orientation, lang, rng: r.fork('poster'), maxAttempts: 2, candidates: k < 6 ? 3 : 5,
@@ -48,9 +51,9 @@ export function generateLevel(a, b, c = {}) {
     if (!plan) { log.push(`${k}:${family}:poster`); continue; }
     for (let p = 0; p < G.attempts.puzzlesPerComposition; p++) {
       const rp = r.fork(`p${p}`);
-      const puzzle = buildPuzzle(family, { spec, plan, cplan, rng: rp });
+      const puzzle = buildPuzzle(family, { spec, plan, cplan, rng: rp, version });
       if (!puzzle) { log.push(`${k}.${p}:${family}:build`); continue; }
-      const data = assemble({ spec, plan, cplan, puzzle, family, level, seed, sessionSeed, lang });
+      const data = assemble({ spec, plan, cplan, puzzle, family, level, seed, sessionSeed, lang, version });
       if (o.validate === false) return data;
       const v = validateLevel(data, { rng: rp.fork('validate') });
       if (v.ok) {
@@ -120,7 +123,7 @@ function decoyRange(spec, base) {
  * @returns {null|{geometry:string[], field?:string, bars:string[], decoys:string[], fixed:string[], targetIds:string[], targetKind:'colour'|'palette'|'none',
  *   recipeSets:string[][], palette:any, mixN?:number, extra?:any}}
  */
-function colourPlan(family, spec, rng) {
+function colourPlan(family, spec, rng, version = 0) {
   for (let t = 0; t < 14; t++) {
     const r = rng.fork(`c${t}`);
     const c = rawPlan(family, spec, r);
@@ -134,7 +137,7 @@ function colourPlan(family, spec, rng) {
     const bg = pal.background;
     if ([...c.geometry, ...c.targetIds].includes(bg)) continue;
     if (c.geometry.some((id) => deltaEIds(id, bg) < MIN_DE) || c.targetIds.some((id) => deltaEIds(id, bg) < 15)) continue;
-    const probe = { background: bg, collisionMode: spec.collisionMode, target: { colourIds: c.targetIds } };
+    const probe = { background: bg, collisionMode: spec.collisionMode, target: { colourIds: c.targetIds }, ...(version >= 1 ? { version } : {}) };
     if (spec.collisionMode === 'byColour' && !guardColours(probe, c.geometry, c.passRule, c.recipeSets)) continue;
     const palette = { ...pal, target: c.targetIds[0] ?? pal.target ?? null, targetIds: c.targetIds };
     return { ...c, palette };
@@ -260,7 +263,7 @@ function textsFor(rng, { sessionSeed, level, lang, spec, cplan }) {
 const rectShape = (w, h) => ({ type: 'polygon', points: [[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]].map(([x, y]) => [r2(x), r2(y)]) });
 
 let OBJ_N = 0;
-function piece(colourId, shape, x, y, rot, role, designRole) {
+export function piece(colourId, shape, x, y, rot, role, designRole) {
   OBJ_N++;
   const movable = role === 'movable';
   return {
@@ -293,7 +296,7 @@ function freeIntervals(rects, x0, x1, y0, y1) {
 }
 
 /** Split a length into n parts with seams, each part within [lo, hi] if possible. */
-function splitLength(rng, len, seam, lo, hi, jitter = 0.25) {
+export function splitLength(rng, len, seam, lo, hi, jitter = 0.25) {
   const n = Math.max(1, Math.min(Math.floor((len + seam) / (lo + seam)), Math.ceil((len + seam) / (hi + seam))));
   const parts = [];
   const free = len - seam * (n - 1);
@@ -371,7 +374,7 @@ function parkPose(rng, { F, ball, shape, rots, avoidX, others, rects, colourId, 
   return best;
 }
 
-function polyNearPoint(poly, p, d) {
+export function polyNearPoint(poly, p, d) {
   for (let i = 0; i < poly.length; i++) {
     const [ax, ay] = poly[i], [bx, by] = poly[(i + 1) % poly.length];
     const ex = bx - ax, ey = by - ay, l2 = ex * ex + ey * ey;
@@ -386,7 +389,7 @@ function overlapsSame(o, poly) {
   return polysOverlap(op, poly);
 }
 
-function polysOverlap(a, b) {
+export function polysOverlap(a, b) {
   for (const poly of [a, b]) {
     for (let i = 0; i < poly.length; i++) {
       const [x1, y1] = poly[i], [x2, y2] = poly[(i + 1) % poly.length];
@@ -408,6 +411,16 @@ function buildPuzzle(family, ctx) {
   const F = ctx.plan.composition.frame;
   const r = ctx.plan.composition.ball.r;
   const base = { ...ctx, F, r, floor: F.y + F.h, rects: protectedRects(ctx.plan, r * G.field.protectPadR), diff: ctx.spec.difficulty };
+  if ((ctx.version ?? 0) >= 1) {
+    switch (family) {
+      case 'title': return buildTitleV1(base);
+      case 'clear-trap': return buildTrapV1(base);
+      case 'field-clear': return buildLidsV1(base);
+      case 'platform': return buildPlatformV1(base);
+      case 'live': return buildLiveV1(base);
+      default: return buildFieldV1(family, base);
+    }
+  }
   switch (family) {
     case 'title': return buildTitle(base);
     case 'clear-trap': return buildTrap(base);
@@ -629,7 +642,7 @@ function cup(colourId, cx, topY, inner, wall, depth) {
 }
 
 /** Platform (21-25): a fixed cup traps the ball; two passable palette bars overlap into a slanted solid platform. */
-function buildPlatform(b) {
+export function buildPlatform(b) {
   const { F, r, floor, rects, rng, cplan } = b;
   const [X] = cplan.fixed;
   const [P1, P2] = cplan.bars;
@@ -638,7 +651,7 @@ function buildPlatform(b) {
   const depth = F.h * rng.float(G.platform.cupDepthFrac[0], G.platform.cupDepthFrac[1]) * 0.45;
   const side = rng.chance(0.5) ? 1 : -1;
   const L = r * rng.float(G.platform.barLengthR[0], G.platform.barLengthR[1]);
-  const th = r * rng.float(0.8, 1.0);
+  const th = r * (b.v1 ? rng.float(1.2, 1.4) : rng.float(0.8, 1.0));
   const margin = inner / 2 + wall + L;
   const xs = [];
   for (let x = F.x + margin; x <= F.x + F.w - margin; x += r) if (!rectsHit(rects, x - inner, F.y, x + inner, floor)) xs.push(x);
@@ -687,7 +700,7 @@ function buildPlatform(b) {
 }
 
 /** Live (26-29): two cups and a return shelf; one deflector must be moved while the ball runs. */
-function buildLive(b) {
+export function buildLive(b) {
   const { F, r, floor, rng, cplan, spec } = b;
   const [S] = cplan.bars;
   const [X] = cplan.fixed;
@@ -717,7 +730,7 @@ function buildLive(b) {
   const cupBTop = sy0 + r * 2.4;
   if (cupBTop + depth > floor - r) return null;
   objects.push(...cup(X, gapX, cupBTop, inner, wall, depth));
-  const L = r * 6, th = r * 0.85;
+  const L = r * 6, th = r * (b.v1 ? 1.15 : 0.85);
   const deflector = piece(S, rectShape(L, th), 0, 0, 0, 'movable', 'deflector');
   const parkX = ux(0.9);
   deflector.x = r2(Math.min(Math.max(parkX, F.x + L / 2 + 2), F.x + F.w - L / 2 - 2));
@@ -756,7 +769,7 @@ function buildLive(b) {
 
 /* ---------------- assembly ---------------- */
 
-function assemble({ spec, plan, cplan, puzzle, family, level, seed, sessionSeed }) {
+function assemble({ spec, plan, cplan, puzzle, family, level, seed, sessionSeed, version = 0 }) {
   const comp = plan.composition;
   const F = comp.frame;
   const ball = { ...comp.ball, x: r2(puzzle.ball.x), y: r2(puzzle.ball.y), r: puzzle.ball.r };
@@ -776,7 +789,7 @@ function assemble({ spec, plan, cplan, puzzle, family, level, seed, sessionSeed 
   const ctrl = spec.controls;
   const geometryIds = [...new Set(puzzle.objects.filter((o) => o.role !== 'decorative').map((o) => o.colourId))];
   return {
-    schema: 2, level, seed, sessionSeed,
+    schema: 2, version, level, seed, sessionSeed,
     spec: { family, colours: spec.colours, collisionMode: puzzle.collisionMode, require: spec.require, capped: spec.capped, difficulty: spec.difficulty },
     difficulty: difficultyFor(level), mechanics: spec.mechanics, newMechanics: spec.capped ? [] : spec.newMechanics,
     poster: plan.poster, frame: F, destination: comp.destination, background: cplan.palette.background,

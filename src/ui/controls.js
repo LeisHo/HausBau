@@ -5,6 +5,23 @@ import { contrastHex } from '../render/colourUtil.js';
 import { GAME_VERSIONS, getGameVersion } from '../core/version.js';
 import { deriveSeed } from '../core/rng.js';
 
+/** ver >= 1: deterministic (from the level seed) glyph style and a poster-palette colour that keeps >= 3:1 against what is behind the buttons. */
+export function pickV1Look(level, seed, bg, hexOf, style0, fg0) {
+  const pick = (tag, n) => parseInt(deriveSeed(String(seed), tag).slice(0, 6), 16) % n;
+  const styles = ['solid', 'line', 'block', 'cutout', 'solid', 'line'];
+  const style = styles[pick('btnStyle', styles.length)] || style0;
+  const pal = level.palette || {};
+  const ids = [pal.ink, pal.accent, ...(pal.active || []), pal.paper, pal.background].filter(Boolean);
+  const cands = [];
+  for (const id of ids) {
+    let h;
+    try { h = hexOf ? hexOf(id) : null; } catch { h = null; }
+    if (h && /^#/.test(h) && !cands.includes(h) && contrastHex(h, bg) >= 3) cands.push(h);
+  }
+  const fg = cands.length ? cands[pick('btnColour', cands.length)] : fg0;
+  return { style, fg };
+}
+
 const MIN_PX = 32;
 const MAX_PX = 68;
 // ver >= 1: tap targets never below 44px, and the size varies per level between a floor and what the slot allows.
@@ -74,7 +91,7 @@ export function buttonNames(levelNo, mode, flags = {}) {
 
 /**
  * Per-poster controls.
- * @param {{host:HTMLElement, onAction:(name:string)=>void}} o
+ * @param {{host:HTMLElement, onAction:(name:string)=>void, hex?:(id:string)=>string}} o
  */
 export function createControls(o) {
   const root = document.createElement('div');
@@ -101,6 +118,7 @@ export function createControls(o) {
     style = c.iconStyle || level.style?.iconStyle || 'solid';
     fg = c.colour || '#111111';
     bg = c.bg || c.localBg || bgHex || '#ffffff';
+    if (version >= 1) ({ style, fg } = pickV1Look(level, seed, bg, o.hex, style, fg));
     if (contrastHex(fg, bg) < 3) fg = contrastHex('#111111', bg) > contrastHex('#f6f4ef', bg) ? '#111111' : '#f6f4ef';
     root.style.setProperty('--hb-fg', fg);
     root.style.setProperty('--hb-bg', bg);
@@ -189,7 +207,17 @@ export function createArchiveChrome(o) {
   const reset = makeButton('hb-reset-progress');
   const back = makeButton('hb-current');
   const ver = makeVersionSelector();
-  root.append(back, ver.el, reset);
+  const promptBtn = makeButton('hb-prompt-btn');
+  promptBtn.innerHTML = iconSvg('prompt', 'line', '#1b1b19', '#e8e5de', version);
+  promptBtn.setAttribute('aria-label', 'Prompt behind this version');
+  promptBtn.setAttribute('aria-haspopup', 'dialog');
+  promptBtn.title = 'Prompt behind this version';
+  promptBtn.addEventListener('click', async (e) => {
+    e.stopPropagation();
+    const { openPromptPanel } = await import('./promptPanel.js');
+    await openPromptPanel({ version, host: o.host, returnFocus: promptBtn });
+  });
+  root.append(back, ver.el, promptBtn, reset);
   let armed = false;
   /** @type {any} */
   let strings = null;
@@ -212,7 +240,7 @@ export function createArchiveChrome(o) {
     o.onResetProgress();
   });
   back.addEventListener('click', (e) => { e.stopPropagation(); disarm(); o.onReturn(); });
-  for (const b of [reset, back, ver.el]) b.addEventListener('pointerdown', (e) => e.stopPropagation());
+  for (const b of [reset, back, ver.el, promptBtn]) b.addEventListener('pointerdown', (e) => e.stopPropagation());
   const elsewhere = (e) => { if (armed && !reset.contains(/** @type {Node} */ (e.target))) disarm(); };
   const onKey = (e) => { if (e.key === 'Escape') disarm(); };
   document.addEventListener('pointerdown', elsewhere, true);
