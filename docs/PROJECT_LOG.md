@@ -189,6 +189,21 @@ win condition exact and testable; lets the validator use the very same physics +
 - **Alternatives:** Hard-wiring gel colour pickup (rejected by the hold); separate solid/gel meshes (dropped for rev03).
 - **Status:** Done. 18 runtime tests pass, lint clean, vite build succeeds, browser-checked with the fixture. Waiting on generator, judge, fonts.js and audio index.
 
+#### [02:16] Audio: raw Web Audio, procedural jazz engine (audio agent)
+
+- **Context:** §13 asks for lively, melodic, event-responsive jazz with smooth transitions and a modular, tunable system. No recordings may be used.
+- **Decision:** Plain Web Audio API, no Tone.js. A 25 ms timer with a 0.16 s lookahead schedules one beat at a time from a pure, seeded arranger (`src/audio/arranger.js`). Drums and hand percussion are synthesised once in plain JS (modal membranes, square-wave cymbal clusters, filtered noise) into AudioBuffers. Bass, keys and horns are realtime voices (PeriodicWave spectra, a filter envelope for the brass "blat", formant peaks, breath noise, delayed vibrato, scoop and fall). The reverb impulse response is synthesised too. All tunables live in `src/data/music.json`: style-family → feel/tempo/leads/percussion, progression blocks, drum and percussion patterns, comping, section cells, state layer mixes, transitions, rate limits, instrument levels.
+- **Rationale:** The scheduling Tone.js offers is about 60 lines here. Owning it keeps the bundle small, keeps every timing rule testable in Node, and avoids a 300 kB dependency. Rendering the percussion once keeps CPU low: each hit is a single BufferSource.
+- **Alternatives:** Tone.js (heavier and opinionated about transport and state); AudioWorklet synthesis (more CPU work and complexity than needed).
+- **Status:** Implemented. 24 tests pass and lint is clean. In the browser (audio-lab.html via Vite) every state and event runs without errors, peak output stays at or below 0.65, and suspend/resume works. The sound has not been listened to; the mix needs a human ear.
+
+#### [02:16] Audio ↔ runtime integration notes (audio agent)
+
+- **Context:** `main.js` calls `audio.setLevelContext({ level, style, ... })` with no seed, and calls `setState` with controller PlayStates.
+- **Decision:** The director now accepts that shape. Style family comes from `style.familyId`; with no seed, the seed falls back to `level-<n>-<family>`. PlayStates are mapped: ready→inspect, failed→inspect, advancing→transition, holding ignored (the success vamp continues). Passage accepts `{ ids }` as well as `{ regionId }`.
+- **Recommended (lead):** pass `seed: rec.levelData.seed` so each session gets its own tune per level, and pass `colourHex` with collisions so percussion varies by surface colour. Without colourHex every collision uses the conga voice.
+- **Status:** Done on the audio side.
+
 ## Outstanding Issues
 
 - Exact mixing implementation depends on whether `spectral.js` supports N-colour mixing (colour agent decides).

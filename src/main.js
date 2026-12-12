@@ -275,7 +275,7 @@ function bindGame(level, as) {
   controls.setMuted(!!prefs.muted);
   controls.setVisible(true);
   chrome.setVisible(false);
-  audio.setLevelContext({ level, style: rec.levelData.style, difficulty: rec.levelData.difficulty, mechanics: rec.levelData.mechanics, replay: as === 'replay' });
+  audio.setLevelContext({ level, seed: rec.levelData.seed, style: rec.levelData.style, difficulty: rec.levelData.difficulty, mechanics: rec.levelData.mechanics, replay: as === 'replay' });
   refreshControls();
   void view.renderText(textPxFor(level, true));
 }

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>HAUBAU — audio lab (dev only)</title>
+<style>
+  body { font: 14px/1.4 system-ui, sans-serif; margin: 24px; background: #f3efe6; color: #1b1b1b; }
+  h1 { font-size: 18px; margin: 0 0 12px; }
+  fieldset { border: 1px solid #1b1b1b33; margin: 0 0 12px; padding: 8px 12px; }
+  legend { font-weight: 600; }
+  button { font: inherit; margin: 3px; padding: 6px 10px; border: 1px solid #1b1b1b; background: #fff; cursor: pointer; }
+  button:active { background: #1b1b1b; color: #fff; }
+  label { margin-right: 12px; }
+  pre { background: #fff; padding: 10px; border: 1px solid #1b1b1b22; white-space: pre-wrap; font-size: 12px; }
+  #pad { width: 320px; height: 160px; background: #fff; border: 1px solid #1b1b1b; touch-action: none; position: relative; }
+  #pad span { position: absolute; left: 8px; top: 6px; color: #888; font-size: 12px; }
+</style>
+</head>
+<body>
+<h1>HAUBAU audio lab</h1>
+<p>Dev-only page for listening to <code>src/audio</code>. It is not part of the game build.</p>
+
+<fieldset>
+  <legend>Level context</legend>
+  <label>Seed <input id="seed" value="haubau-1" size="14" /></label>
+  <label>Style family
+    <select id="family">
+      <option>constructivist</option><option>op-rhythm</option><option>bass</option><option>riso</option>
+      <option selected>swiss</option><option>bauhaus</option><option>editorial</option><option>abstraction</option>
+    </select>
+  </label>
+  <label>Tempo hint <input id="tempo" type="number" min="110" max="190" placeholder="auto" style="width:70px" /></label>
+  <button id="start">Unlock + start</button>
+  <button id="apply">Apply context</button>
+  <button id="random">Random seed</button>
+</fieldset>
+
+<fieldset>
+  <legend>States</legend>
+  <div id="states"></div>
+</fieldset>
+
+<fieldset>
+  <legend>Events</legend>
+  <div id="events"></div>
+  <div>
+    Collision speed <input id="speed" type="range" min="40" max="1500" value="500" />
+    colour <input id="colour" type="color" value="#d03020" />
+    <button id="collide">collision</button>
+    <button id="burst">collision burst ×12</button>
+  </div>
+  <p>Drag inside the pad to send <code>drag</code> events (vertical position picks the pitch):</p>
+  <div id="pad"><span>drag here</span></div>
+</fieldset>
+
+<fieldset>
+  <legend>Output</legend>
+  <label><input type="checkbox" id="mute" /> muted</label>
+  <label>Volume <input id="vol" type="range" min="0" max="1" step="0.01" value="0.8" /></label>
+  <button id="suspend">suspend</button><button id="resume">resume</button>
+</fieldset>
+
+<pre id="info">Press "Unlock + start".</pre>
+
+<script type="module">
+  import { createAudioDirector, AUDIO_STATES, AUDIO_EVENTS } from './src/audio/index.js';
+  const $ = (id) => document.getElementById(id);
+  const audio = createAudioDirector();
+  window.haubauAudio = audio;
+  const ctxFromForm = () => ({ seed: $('seed').value, styleFamily: $('family').value, tempoHint: $('tempo').value ? Number($('tempo').value) : undefined });
+  $('mute').checked = audio.isMuted();
+
+  $('start').onclick = async () => { audio.setLevelContext(ctxFromForm()); await audio.unlock(); };
+  $('apply').onclick = () => audio.setLevelContext(ctxFromForm());
+  $('random').onclick = () => { $('seed').value = Math.random().toString(36).slice(2, 10); audio.setLevelContext(ctxFromForm()); };
+  for (const s of AUDIO_STATES) {
+    const b = document.createElement('button');
+    b.textContent = s;
+    b.onclick = () => audio.setState(s);
+    $('states').append(b);
+  }
+  for (const e of AUDIO_EVENTS.filter((e) => !['collision', 'drag'].includes(e))) {
+    const b = document.createElement('button');
+    b.textContent = e;
+    b.onclick = () => audio.event(e, e === 'passage' ? { regionId: 'r' + Math.floor(Math.random() * 9) } : {});
+    $('events').append(b);
+  }
+  const collide = () => audio.event('collision', { speed: Number($('speed').value), colourHex: $('colour').value });
+  $('collide').onclick = collide;
+  $('burst').onclick = () => { for (let i = 0; i < 12; i++) setTimeout(() => audio.event('collision', { speed: 200 + Math.random() * 1200, colourHex: '#' + Math.floor(Math.random() * 0xffffff).toString(16).padStart(6, '0') }), i * 35); };
+  let dragging = false;
+  const pad = $('pad');
+  pad.onpointerdown = (e) => { dragging = true; pad.setPointerCapture(e.pointerId); audio.event('grab'); };
+  pad.onpointermove = (e) => { if (!dragging) return; const r = pad.getBoundingClientRect(); audio.event('drag', { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height }); };
+  pad.onpointerup = () => { dragging = false; audio.event('drop'); };
+  $('mute').onchange = () => audio.setMuted($('mute').checked);
+  $('vol').oninput = () => audio.setVolume(Number($('vol').value));
+  $('suspend').onclick = () => audio.suspend();
+  $('resume').onclick = () => audio.resume();
+  setInterval(() => { const d = audio.debug(); if (d) $('info').textContent = JSON.stringify(d, null, 1); }, 250);
+</script>
+</body>
+</html>
