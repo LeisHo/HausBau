@@ -18,7 +18,7 @@ export function handleRequest(msg, generate) {
   try {
     const orientation = msg.orientation === 'portrait' ? 'portrait' : 'landscape';
     const lang = msg.lang || languageFor(msg.sessionSeed, msg.level);
-    return { id: msg.id, ok: true, levelData: generate(String(msg.sessionSeed), msg.level, { orientation, lang, version: Number.isInteger(msg.version) ? msg.version : 0 }) };
+    return { id: msg.id, ok: true, levelData: generate(String(msg.sessionSeed), msg.level, { orientation, lang, version: 0 /* interim: v1 generator not finished */ }) };
   } catch (e) {
     return { id: msg.id, ok: false, error: String(e && /** @type {any} */ (e).message ? /** @type {any} */ (e).message : e) };
   }

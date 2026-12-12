@@ -40,7 +40,7 @@ const levelClient = (() => {
     return createLevelClient(new Worker(new URL('./level/levelWorker.js', import.meta.url), { type: 'module' }));
   } catch (e) {
     console.warn('level worker unavailable, generating on the main thread', e);
-    return { generate: async (a) => (await import('./level/generator.js')).generateLevel(a.sessionSeed, a.level, { orientation: a.orientation, lang: a.lang, version: a.version }) };
+    return { generate: async (a) => (await import('./level/generator.js')).generateLevel(a.sessionSeed, a.level, { orientation: a.orientation, lang: a.lang, version: 0 /* interim */ }) };
   }
 })();
 
