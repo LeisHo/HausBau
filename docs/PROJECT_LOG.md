@@ -13,7 +13,8 @@ Source brief: `reference/2026-12-12_original-build-prompt.md`, plus
 
 - **Revision 01** (2026-12-12 01:31) — Initial one-shot build brief: complete procedural poster puzzle game. Status: in progress.
 - **Revision 02** (2026-12-12 01:34) — Additional instructions: resilience against interruption (checkpoint file, frequent commits, re-runnable steps), live logs, and the "Code Quality, Scope and Priorities" instructions (full fidelity, no stubs, preserve working systems). Status: adopted as standing rules for the whole build.
-- **Revision 03** (2026-12-12 01:52, PROVISIONAL) — Master prompt corrects the objective: create a route so the ball falls to the bottom of the image frame; colour-based passability (background + target colours pass, others solid); jazz audio. Status: provisional, awaiting possible further rewrite.
+- **Revision 03** (2026-12-12 01:52, SUPERSEDED by 04) — Master prompt corrects the objective: create a route so the ball falls to the bottom of the image frame; colour-based passability (background + target colours pass, others solid); jazz audio. Status: provisional, awaiting possible further rewrite.
+- **Revision 04** (2026-12-12 02:55, FINAL) — Prompt v2 replaces all earlier prompts: route to the bottom edge of the image frame, authoritative level table 0–40 as data, Start toggle, collision by displayed colour (no Difference mixing), palettes/platforms/live movement, v2 fine-print and copy sets, quiet organic Ape Out-style audio. Source: reference/2026-12-12_prompt-v2-rev04.md; reconciliation: working/REV04_PLAN.md. Status: in progress.
 
 ## Development Log
 
