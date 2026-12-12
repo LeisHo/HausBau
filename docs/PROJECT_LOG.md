@@ -291,6 +291,13 @@ win condition exact and testable; lets the validator use the very same physics +
 **Alternatives:** Bump `eslint.config.js` to `ecmaVersion: 2025` and add `with { type: 'json' }` to the 4 src/text modules. This is a one-line change for the lead; the text agent may not edit the eslint config.
 **Status:** Open (recommendation for the lead).
 
+#### [02:27] Dev tuning panel vendored (workspace §12) and gated to development
+**Context:** HAUBAU needed the workspace-standard dev panel with game-specific tuning controls.
+**Decision:** Vendored J:/CLAUDE/PROJECTS/.claude/TEMPLATE_DEV_PANEL.html into src/devpanel/ (css, markup html, classic-script engine loaded via ?raw, index.js entry). Project controls (Physics, Camera, Audio groups; Debug additions) live in src/devpanel/haubauPanel.js and are registered with registerDevControlArray(). Dynamic import from main.js only when the §12b gate passes (dev build, localhost, file:, or ?dev=1); it builds as a separate lazy chunk. Live tunables go through a small shared object, src/devpanel/tunables.js, read by main.js (pan/focus ms, hold ms), render/archive.js (archive padding) and rulesAdapter.createRun (physics overrides merged into world.params, live runs only).
+**Rationale:** The template is a classic global script with inline onclick handlers, so it is injected unchanged rather than converted to a module. Overrides default to shipped values, so production behaviour is unchanged. Archive rest-pose simulation bypasses createRun and ignores physics overrides on purpose.
+**Alternatives:** Rewriting the template as an ES module (rejected: drift from the template). Putting the tunables inside main.js (rejected: archive.js and rulesAdapter need them without importing main).
+**Status:** Done. Debug hooks (regenerateCurrent, regions, posterToScreen, ballPose, setVolume) exist only in the DEV-only window.__haubau; with ?dev=1 on a production build the panel loads but those Debug/Audio controls are inert.
+
 ## Outstanding Issues
 
 - Exact mixing implementation depends on whether `spectral.js` supports N-colour mixing (colour agent decides).

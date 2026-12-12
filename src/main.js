@@ -18,6 +18,7 @@ import { archiveColumns, archiveLayout, gridView, attachArchiveInput } from './r
 import { textResolution } from './render/textCanvas.js';
 import { loadFontCss, cssForLevel, createFontResolver } from './render/fontLoader.js';
 import { createControls, createArchiveChrome } from './ui/controls.js';
+import { TUNABLES } from './devpanel/tunables.js';
 
 // Modules owned by other build agents are loaded optionally so the shell runs while they are in progress.
 const OPTIONAL = import.meta.glob(['./level/generator.js', './rules/judge.js', './text/fonts.js', './audio/index.js'], { eager: true });
@@ -29,8 +30,6 @@ const audioMod = opt('./audio/index.js');
 const DEV_FIXTURES = import.meta.env.DEV ? import.meta.glob('../tests/fixtures/*.json', { eager: true, import: 'default' }) : {};
 
 const WALL = '#e8e5de';
-const HOLD_PAN_MS = 1700;
-const FOCUS_MS = 1100;
 
 const colour = { ...colourIndex, ...mixing };
 const rules = createRules({ physics, judge: judgeMod, colour });
@@ -59,6 +58,7 @@ function makeAudio() {
     setState: (s) => call('setState', s),
     setLevelContext: (ctx) => call('setLevelContext', ctx),
     setMuted: (m) => call('setMuted', m),
+    setVolume: (v) => call('setVolume', v),
     suspend: () => call('suspend'),
     resume: () => call('resume'),
     get available() { return !!d; },
@@ -247,6 +247,7 @@ function bindGame(level, as) {
     levelState: ls,
     rules,
     replay: as === 'replay',
+    holdMs: TUNABLES.holdMs,
     hooks: {
       onState: (s) => { audio.setState(s); refreshControls(); announce(s); },
       onRelease: () => audio.event('release'),
@@ -365,7 +366,7 @@ async function advance() {
   controls.setVisible(false);
   audio.event('transition', { from, to });
   const rowChange = layout.cellOf(to - 1).row !== layout.cellOf(from - 1).row;
-  cam.moveTo(posterFit(to), rowChange ? HOLD_PAN_MS * 1.35 : HOLD_PAN_MS, () => bindGame(to, 'play'), { arc: rowChange ? 0.18 : 0.1 });
+  cam.moveTo(posterFit(to), rowChange ? TUNABLES.panMs * 1.35 : TUNABLES.panMs, () => bindGame(to, 'play'), { arc: rowChange ? 0.18 : 0.1 });
 }
 
 // ---------- archive ----------
@@ -384,7 +385,7 @@ function openArchive() {
   const saved = session.camera.archiveScrollY;
   const focusRow = layout.centreOf(Math.max(0, session.currentLevel - 1)).y;
   const y = session.camera.mode === 'archive' && Number.isFinite(saved) && saved !== 0 ? saved : focusRow;
-  cam.moveTo({ x: g.x, h: g.h, y: Math.max(g.yMin, Math.min(g.yMax, y)) }, FOCUS_MS);
+  cam.moveTo({ x: g.x, h: g.h, y: Math.max(g.yMin, Math.min(g.yMax, y)) }, TUNABLES.focusMs);
   session.camera.mode = 'archive';
   store.saveSession(session);
   audio.event('archiveOpen');
@@ -397,7 +398,7 @@ function focusLevel(level) {
   if (!posters.get(level).completed) return;
   leaveArchive();
   mode = 'transition';
-  cam.moveTo(posterFit(level), FOCUS_MS, () => bindGame(level, 'replay'));
+  cam.moveTo(posterFit(level), TUNABLES.focusMs, () => bindGame(level, 'replay'));
 }
 
 function focusCurrent() {
@@ -405,7 +406,7 @@ function focusCurrent() {
   else unbindGame();
   mode = 'transition';
   controls.setVisible(false);
-  cam.moveTo(posterFit(session.currentLevel), FOCUS_MS, () => bindGame(session.currentLevel, 'play'));
+  cam.moveTo(posterFit(session.currentLevel), TUNABLES.focusMs, () => bindGame(session.currentLevel, 'play'));
 }
 
 function leaveArchive() {
@@ -569,7 +570,40 @@ if (import.meta.env.DEV) {
     openArchive: () => openArchive(),
     focusLevel: (n) => focusLevel(n),
     select: (id) => interaction.select(id),
+    // --- dev panel hooks (src/devpanel/haubauPanel.js) ---
+    setVolume: (v) => audio.setVolume(v),
+    regions: () => (game ? game.view.regions : []),
+    ballPose: () => (game ? game.ctrl.ballPose() : null),
+    /** Poster-local (y down) point -> CSS px on the stage canvas, for the current game's poster. */
+    posterToScreen: (x, y) => {
+      if (!game) return null;
+      const o = game.view.group.position;
+      return cam.worldToScreen(o.x + x, o.y - y, app.width, app.height);
+    },
+    /** Rebuild the current level from a different seed (dev only; the new record replaces the saved one). */
+    regenerateCurrent: async (salt) => {
+      if (!game) return false;
+      const level = game.level;
+      unbindGame();
+      const old = views.get(level);
+      if (old) { app.scene.remove(old.group); old.dispose(); views.delete(level); }
+      posters.delete(level);
+      restPoses.delete(level);
+      const keep = session.seed;
+      session.seed = `${keep}~dev${salt}`;
+      try { await ensureRecord(level); } finally { session.seed = keep; }
+      relayout();
+      ensureView(level);
+      cam.set(posterFit(level));
+      bindGame(level, 'play');
+      return true;
+    },
   };
+}
+
+// DEV-PANEL GATE: workspace standard CLAUDE.md §12b (dev build, localhost, file:, or ?dev=1); dynamic import keeps it out of normal visitors' execution.
+if (import.meta.env.DEV || ['localhost', '127.0.0.1'].includes(location.hostname) || location.protocol === 'file:' || new URLSearchParams(location.search).get('dev') === '1') {
+  import('./devpanel/index.js').then((m) => m.startDevPanel()).catch((e) => console.warn('dev panel failed to load', e));
 }
 
 void boot();

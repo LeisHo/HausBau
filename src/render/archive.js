@@ -1,4 +1,5 @@
 // @ts-check
+import { TUNABLES } from '../devpanel/tunables.js';
 // Poster wall: left-to-right, top-to-bottom grid in world units; grid framing, vertical panning, tap-to-frame.
 
 /**
@@ -54,7 +55,7 @@ export function archiveLayout(o) {
  * @param {ReturnType<typeof archiveLayout>} layout @param {number} count @param {number} aspect viewport w/h
  */
 export function gridView(layout, count, aspect) {
-  const margin = layout.gap * 1.2;
+  const margin = layout.gap * TUNABLES.archivePadding;
   const h = (layout.gridWidth() + margin * 2) / aspect;
   const yMax = margin - h / 2;
   const yMin = Math.min(yMax, -layout.gridHeight(count) - margin + h / 2);

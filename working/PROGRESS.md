@@ -14,12 +14,12 @@ Live logs the person can read during the build:
 | # | Phase | Owner | Status |
 |---|---|---|---|
 | 0 | Read instructions, architecture contracts, scaffold Vite+Three project, git, logs | lead (Opus) | done |
-| 1a | Colour index (~250), colour math, mixing model, palette engine + tests | agent `colour` (Opus) | running |
+| 1a | Colour index (~250), colour math, mixing model, palette engine + tests | agent `colour` (Opus) | done (244 colours, 25 tests) |
 | 1b | Copy library, vocabulary, numerals, languages, fonts registry + tests | agent `text` (Opus) | running |
-| 1c | 2D physics world + tests | agent `physics` (Sonnet) | running |
-| 1d | IndexedDB persistence, schema/migrations, session seeds + tests | agent `persist` (Sonnet) | running |
+| 1c | 2D physics world + tests | agent `physics` (Sonnet) | done (14 tests pass) |
+| 1d | IndexedDB persistence, schema/migrations, session seeds + tests | agent `persist` (Sonnet) | done (11 tests pass) |
 | 2a | Styles, composition engine, level generator, route builder, solvability validator + tests | agent `generator` (Opus) | running, objective parts ON HOLD |
-| 2b | Three.js renderer, interaction, controller, controls UI, camera/archive, main.js | agent `runtime` (Opus) | running, objective parts ON HOLD |
+| 2b | Three.js renderer, interaction, controller, controls UI, camera/archive, main.js | agent `runtime` (Opus) | done (18 tests; rules seam awaits judge) |
 | 3 | Integration: wire generator↔runtime↔persistence, run in browser, fix | lead | not started |
 | 4 | Visual quality pass on posters (browser screenshots across many seeds) | lead + agent | not started |
 | 5 | Dev panel (CLAUDE.md §12), docs (6 required + README), lint/test/build | lead + Sonnet agent | not started |
@@ -32,3 +32,12 @@ Live logs the person can read during the build:
 - 2026-12-12 01:40 — wrote `working/CONTRACTS.md` (binding module interfaces).
 - 2026-12-12 01:44 — Phase 0 committed (4d1d6ac). Phase 1 agents (colour, text, physics, persist) running; Phase 2 agents (generator, runtime) launched early.
 - 2026-12-12 01:44 — Leis: the game objective in the gameplan is INCORRECT; correction pending. Generator/runtime holding objective-dependent work (route/gel/judge/success logic).
+- 2026-12-12 01:46 — persist agent done; 11/11 tests verified by lead; committed.
+- 2026-12-12 01:48 — physics agent done; 14/14 tests verified by lead; committed.
+- 2026-12-12 01:54 — Revision 03 master prompt received (reference/2026-12-12_master-prompt-rev03.md); PROVISIONAL, Leis may rewrite again. Objective-dependent work still on hold.
+- 2026-12-12 01:57 — physics extended for Rev 03 (region solids, passables, frame); 22/22 tests; committed.
+- 2026-12-12 02:08 — colour agent done; 25/25 tests verified; eslint ecmaVersion → latest; committed.
+- 2026-12-12 02:10 — runtime agent done (18 tests, vite build ok, browser-checked on fixture); committed.
+- 2026-12-12 02:18 — audio agent done (24 tests, not listened to by ear); committed. TODO integration: pass colourHex on collision events.
+- 2026-12-12 02:22 — generator agent: composition/styles/posterPlan done (14 tests); puzzle stage still on HOLD; committed.
+- 2026-12-12 02:24 — text agent done (35 tests, full suite 149/149); committed. Devpanel agent still running (owns main.js/eslint/rulesAdapter/archive edits).

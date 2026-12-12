@@ -2,6 +2,7 @@
 // The ONLY place the runtime touches objective-specific rules (world building, judging, colour of regions/ball).
 // Everything else in game/render/ui receives these functions; swap them here when the objective changes.
 // see working/agent-notes/runtime.md § HOLD
+import { TUNABLES } from '../devpanel/tunables.js';
 
 /**
  * @typedef {Object} RunResult
@@ -126,7 +127,10 @@ export function createRules({ physics, judge, colour }) {
     dt: physics.PHYSICS.dt,
     provisional: !hasJudge || !resolve,
     buildWorld: hasJudge ? (level, tr) => judge.buildWorldForLevel(level, tr) : (level, tr) => fallbackBuildWorld(physics, level, tr),
-    createRun: (world) => createLiveRun(physics, world),
+    createRun: (world) => {
+      if (Object.keys(TUNABLES.physics).length) world.params = { ...(world.params || physics.PHYSICS), ...TUNABLES.physics };
+      return createLiveRun(physics, world);
+    },
     judge: hasJudge
       ? (level, run) => judge.judgeRun(level, run)
       : (level, run) => {
