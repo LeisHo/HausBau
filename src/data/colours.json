@@ -1,0 +1,12404 @@
+{
+ "schema": 1,
+ "generatedBy": "scripts/build-colours.js",
+ "cmykConversion": "naive device-independent: K = 1 - max(R,G,B); C,M,Y = (1 - channel - K) / (1 - K); not an ICC print profile",
+ "labWhitePoint": "D65",
+ "nearDuplicateDeltaE2000": 3,
+ "allowedNearPairs": [],
+ "count": 244,
+ "colours": [
+  {
+   "id": "red",
+   "name": {
+    "en": "red",
+    "fr": "rouge",
+    "es": "rojo",
+    "ja": "赤",
+    "ko": "빨강",
+    "hi": "लाल"
+   },
+   "hex": "#E0262B",
+   "rgb": [
+    224,
+    38,
+    43
+   ],
+   "cmyk": [
+    0,
+    83,
+    81,
+    12
+   ],
+   "hsl": [
+    358.4,
+    75,
+    51.4
+   ],
+   "hsv": [
+    358.4,
+    83,
+    87.8
+   ],
+   "lab": [
+    48.78,
+    68.17,
+    45.38
+   ],
+   "oklch": [
+    0.585,
+    0.218,
+    26.4
+   ],
+   "hueFamily": "brown",
+   "temperature": "warm",
+   "tags": [
+    "bauhaus",
+    "earthy",
+    "primary",
+    "vivid"
+   ],
+   "weight": 0.639,
+   "luminance": 0.1741
+  },
+  {
+   "id": "vermilion",
+   "name": {
+    "en": "vermilion",
+    "fr": "vermillon",
+    "es": "bermellón",
+    "ja": "朱色",
+    "ko": "주홍색",
+    "hi": "सिंदूरी"
+   },
+   "hex": "#E34234",
+   "rgb": [
+    227,
+    66,
+    52
+   ],
+   "cmyk": [
+    0,
+    71,
+    77,
+    11
+   ],
+   "hsl": [
+    4.8,
+    75.8,
+    54.7
+   ],
+   "hsv": [
+    4.8,
+    77.1,
+    89
+   ],
+   "lab": [
+    52.38,
+    61.08,
+    44.42
+   ],
+   "oklch": [
+    0.613,
+    0.2,
+    29.1
+   ],
+   "hueFamily": "red",
+   "temperature": "warm",
+   "tags": [
+    "pigment",
+    "traditional",
+    "vivid"
+   ],
+   "weight": 0.591,
+   "luminance": 0.2048
+  },
+  {
+   "id": "scarlet",
+   "name": {
+    "en": "scarlet",
+    "fr": "écarlate",
+    "es": "escarlata",
+    "ja": "緋色",
+    "ko": "다홍색",
+    "hi": "चटक लाल"
+   },
+   "hex": "#FF2400",
+   "rgb": [
+    255,
+    36,
+    0
+   ],
+   "cmyk": [
+    0,
+    86,
+    100,
+    0
+   ],
+   "hsl": [
+    8.5,
+    100,
+    50
+   ],
+   "hsv": [
+    8.5,
+    100,
+    100
+   ],
+   "lab": [
+    54.58,
+    76.22,
+    67.69
+   ],
+   "oklch": [
+    0.638,
+    0.248,
+    31
+   ],
+   "hueFamily": "red",
+   "temperature": "warm",
+   "tags": [
+    "electric",
+    "vivid"
+   ],
+   "weight": 0.639,
+   "luminance": 0.2252
+  },
+  {
+   "id": "crimson",
+   "name": {
+    "en": "crimson",
+    "fr": "cramoisi",
+    "es": "carmesí",
+    "ja": "深紅",
+    "ko": "진홍색",
+    "hi": "किरमिजी"
+   },
+   "hex": "#C0143C",
+   "rgb": [
+    192,
+    20,
+    60
+   ],
+   "cmyk": [
+    0,
+    90,
+    69,
+    25
+   ],
+   "hsl": [
+    346,
+    81.1,
+    41.6
+   ],
+   "hsv": [
+    346,
+    89.6,
+    75.3
+   ],
+   "lab": [
+    41.27,
+    63.83,
+    25.28
+   ],
+   "oklch": [
+    0.519,
+    0.199,
+    17.3
+   ],
+   "hueFamily": "red",
+   "temperature": "warm",
+   "tags": [
+    "vivid"
+   ],
+   "weight": 0.664,
+   "luminance": 0.1203
+  },
+  {
+   "id": "carmine",
+   "name": {
+    "en": "carmine",
+    "fr": "carmin",
+    "es": "carmín",
+    "ja": "カーマイン",
+    "ko": "카민",
+    "hi": "कारमाइन"
+   },
+   "hex": "#960018",
+   "rgb": [
+    150,
+    0,
+    24
+   ],
+   "cmyk": [
+    0,
+    100,
+    84,
+    41
+   ],
+   "hsl": [
+    350.4,
+    100,
+    29.4
+   ],
+   "hsv": [
+    350.4,
+    100,
+    58.8
+   ],
+   "lab": [
+    30.76,
+    54.34,
+    33.14
+   ],
+   "oklch": [
+    0.424,
+    0.172,
+    24.1
+   ],
+   "hueFamily": "red",
+   "temperature": "warm",
+   "tags": [
+    "pigment",
+    "vivid"
+   ],
+   "weight": 0.702,
+   "luminance": 0.0655
+  },
+  {
+   "id": "signal-red",
+   "name": {
+    "en": "signal red",
+    "fr": "rouge signal",
+    "es": "rojo señal",
+    "ja": "シグナルレッド",
+    "ko": "신호 빨강",
+    "hi": "संकेत लाल"
+   },
+   "hex": "#A52019",
+   "rgb": [
+    165,
+    32,
+    25
+   ],
+   "cmyk": [
+    0,
+    81,
+    85,
+    35
+   ],
+   "hsl": [
+    3,
+    73.7,
+    37.3
+   ],
+   "hsv": [
+    3,
+    84.8,
+    64.7
+   ],
+   "lab": [
+    36.19,
+    52.35,
+    38.81
+   ],
+   "oklch": [
+    0.47,
+    0.17,
+    28.7
+   ],
+   "hueFamily": "brown",
+   "temperature": "warm",
+   "tags": [
+    "earthy",
+    "industrial"
+   ],
+   "weight": 0.663,
+   "luminance": 0.091
+  },
+  {
+   "id": "brick-red",
+   "name": {
+    "en": "brick red",
+    "fr": "rouge brique",
+    "es": "rojo ladrillo",
+    "ja": "れんが色",
+    "ko": "벽돌색",
+    "hi": "ईंट लाल"
+   },
+   "hex": "#A4402E",
+   "rgb": [
+    164,
+    64,
+    46
+   ],
+   "cmyk": [
+    0,
+    61,
+    72,
+    36
+   ],
+   "hsl": [
+    9.2,
+    56.2,
+    41.2
+   ],
+   "hsv": [
+    9.2,
+    72,
+    64.3
+   ],
+   "lab": [
+    40.83,
+    40.24,
+    31.91
+   ],
+   "oklch": [
+    0.505,
+    0.136,
+    32.3
+   ],
+   "hueFamily": "brown",
+   "temperature": "warm",
+   "tags": [
+    "earthy"
+   ],
+   "weight": 0.588,
+   "luminance": 0.1176
+  },
+  {
+   "id": "burgundy",
+   "name": {
+    "en": "burgundy",
+    "fr": "bordeaux",
+    "es": "burdeos",
+    "ja": "バーガンディー",
+    "ko": "버건디",
+    "hi": "बरगंडी"
+   },
+   "hex": "#800020",
+   "rgb": [
+    128,
+    0,
+    32
+   ],
+   "cmyk": [
+    0,
+    100,
+    75,
+    50
+   ],
+   "hsl": [
+    345,
+    100,
+    25.1
+   ],
+   "hsv": [
+    345,
+    100,
+    50.2
+   ],
+   "lab": [
+    25.85,
+    48.89,
+    21.3
+   ],
+   "oklch": [
+    0.38,
+    0.152,
+    18.6
+   ],
+   "hueFamily": "red",
+   "temperature": "warm",
+   "tags": [],
+   "weight": 0.71,
+   "luminance": 0.0469
+  },
+  {
+   "id": "maroon",
+   "name": {
+    "en": "maroon",
+    "fr": "bordeaux foncé",
+    "es": "granate",
+    "ja": "マルーン",
+    "ko": "마룬",
+    "hi": "मरून"
+   },
+   "hex": "#6E1423",
+   "rgb": [
+    110,
+    20,
+    35
+   ],
+   "cmyk": [
+    0,
+    82,
+    68,
+    57
+   ],
+   "hsl": [
+    350,
+    69.2,
+    25.5
+   ],
+   "hsv": [
+    350,
+    81.8,
+    43.1
+   ],
+   "lab": [
+    23.46,
+    39.32,
+    15.43
+   ],
+   "oklch": [
+    0.356,
+    0.123,
+    17.5
+   ],
+   "hueFamily": "red",
+   "temperature": "warm",
+   "tags": [
+    "dark"
+   ],
+   "weight": 0.688,
+   "luminance": 0.0394
+  },
+  {
+   "id": "oxblood",
+   "name": {
+    "en": "oxblood",
+    "fr": "sang-de-bœuf",
+    "es": "sangre de buey",
+    "ja": "オックスブラッド",
+    "ko": "옥스블러드",
+    "hi": "ऑक्सब्लड"
+   },
+   "hex": "#4A0E0E",
+   "rgb": [
+    74,
+    14,
+    14
+   ],
+   "cmyk": [
+    0,
+    81,
+    81,
+    71
+   ],
+   "hsl": [
+    0,
+    68.2,
+    17.3
+   ],
+   "hsv": [
+    0,
+    81.1,
+    29
+   ],
+   "lab": [
+    14.41,
+    27.99,
+    16.24
+   ],
+   "oklch": [
+    0.273,
+    0.09,
+    25.5
+   ],
+   "hueFamily": "brown",
+   "temperature": "warm",
+   "tags": [
+    "dark",
+    "deep",
+    "earthy",
+    "ink",
+    "muted"
+   ],
+   "weight": 0.708,
+   "luminance": 0.018
+  },
+  {
+   "id": "wine",
+   "name": {
+    "en": "wine",
+    "fr": "lie-de-vin",
+    "es": "vino tinto",
+    "ja": "ワインレッド",
+    "ko": "와인색",
+    "hi": "वाइन"
+   },
+   "hex": "#722F37",
+   "rgb": [
+    114,
+    47,
+    55
+   ],
+   "cmyk": [
+    0,
+    59,
+    52,
+    55
+   ],
+   "hsl": [
+    352.8,
+    41.6,
+    31.6
+   ],
+   "hsv": [
+    352.8,
+    58.8,
+    44.7
+   ],
+   "lab": [
+    29.13,
+    30.36,
+    9.72
+   ],
+   "oklch": [
+    0.401,
+    0.095,
+    15.1
+   ],
+   "hueFamily": "red",
+   "temperature": "warm",
+   "tags": [],
+   "weight": 0.613,
+   "luminance": 0.0589
+  },
+  {
+   "id": "tomato",
+   "name": {
+    "en": "tomato",
+    "fr": "tomate",
+    "es": "tomate",
+    "ja": "トマト色",
+    "ko": "토마토색",
+    "hi": "टमाटरी"
+   },
+   "hex": "#FF6347",
+   "rgb": [
+    255,
+    99,
+    71
+   ],
+   "cmyk": [
+    0,
+    61,
+    72,
+    0
+   ],
+   "hsl": [
+    9.1,
+    100,
+    63.9
+   ],
+   "hsv": [
+    9.1,
+    72.2,
+    100
+   ],
+   "lab": [
+    62.21,
+    57.85,
+    46.42
+   ],
+   "oklch": [
+    0.696,
+    0.196,
+    32.3
+   ],
+   "hueFamily": "red",
+   "temperature": "warm",
+   "tags": [
+    "vivid"
+   ],
+   "weight": 0.518,
+   "luminance": 0.3064
+  },
+  {
+   "id": "coral",
+   "name": {
+    "en": "coral",
+    "fr": "corail",
+    "es": "coral",
+    "ja": "コーラル",
+    "ko": "코럴",
+    "hi": "मूँगिया"
+   },
+   "hex": "#FF7F50",
+   "rgb": [
+    255,
+    127,
+    80
+   ],
+   "cmyk": [
+    0,
+    50,
+    69,
+    0
+   ],
+   "hsl": [
+    16.1,
+    100,
+    65.7
+   ],
+   "hsv": [
+    16.1,
+    68.6,
+    100
+   ],
+   "lab": [
+    67.3,
+    45.35,
+    47.49
+   ],
+   "oklch": [
+    0.735,
+    0.168,
+    40.2
+   ],
+   "hueFamily": "orange",
+   "temperature": "warm",
+   "tags": [],
+   "weight": 0.448,
+   "luminance": 0.3702
+  },
+  {
+   "id": "salmon",
+   "name": {
+    "en": "salmon",
+    "fr": "saumon",
+    "es": "salmón",
+    "ja": "サーモンピンク",
+    "ko": "연어색",
+    "hi": "सामन गुलाबी"
+   },
+   "hex": "#FA8072",
+   "rgb": [
+    250,
+    128,
+    114
+   ],
+   "cmyk": [
+    0,
+    49,
+    54,
+    2
+   ],
+   "hsl": [
+    6.2,
+    93.2,
+    71.4
+   ],
+   "hsv": [
+    6.2,
+    54.4,
+    98
+   ],
+   "lab": [
+    67.26,
+    45.23,
+    29.09
+   ],
+   "oklch": [
+    0.735,
+    0.152,
+    28.1
+   ],
+   "hueFamily": "red",
+   "temperature": "warm",
+   "tags": [],
+   "weight": 0.425,
+   "luminance": 0.3698
+  },
+  {
+   "id": "watermelon",
+   "name": {
+    "en": "watermelon pink",
+    "fr": "rose pastèque",
+    "es": "rosa sandía",
+    "ja": "スイカ色",
+    "ko": "수박색",
+    "hi": "तरबूज़ी"
+   },
+   "hex": "#FC6C85",
+   "rgb": [
+    252,
+    108,
+    133
+   ],
+   "cmyk": [
+    0,
+    57,
+    47,
+    1
+   ],
+   "hsl": [
+    349.6,
+    96,
+    70.6
+   ],
+   "hsv": [
+    349.6,
+    57.1,
+    98.8
+   ],
+   "lab": [
+    64.26,
+    57,
+    14.36
+   ],
+   "oklch": [
+    0.714,
+    0.176,
+    12.1
+   ],
+   "hueFamily": "red",
+   "temperature": "warm",
+   "tags": [
+    "vivid"
+   ],
+   "weight": 0.477,
+   "luminance": 0.3311
+  },
+  {
+   "id": "raspberry",
+   "name": {
+    "en": "raspberry",
+    "fr": "framboise",
+    "es": "frambuesa",
+    "ja": "ラズベリー",
+    "ko": "라즈베리",
+    "hi": "रसभरी"
+   },
+   "hex": "#E30B5C",
+   "rgb": [
+    227,
+    11,
+    92
+   ],
+   "cmyk": [
+    0,
+    95,
+    59,
+    11
+   ],
+   "hsl": [
+    337.5,
+    90.8,
+    46.7
+   ],
+   "hsv": [
+    337.5,
+    95.2,
+    89
+   ],
+   "lab": [
+    48.7,
+    75.15,
+    16.47
+   ],
+   "oklch": [
+    0.588,
+    0.232,
+    10.2
+   ],
+   "hueFamily": "red",
+   "temperature": "warm",
+   "tags": [
+    "vivid"
+   ],
+   "weight": 0.655,
+   "luminance": 0.1734
+  },
+  {
+   "id": "hot-pink",
+   "name": {
+    "en": "hot pink",
+    "fr": "rose vif",
+    "es": "rosa intenso",
+    "ja": "ホットピンク",
+    "ko": "핫핑크",
+    "hi": "गहरा गुलाबी"
+   },
+   "hex": "#FF69B4",
+   "rgb": [
+    255,
+    105,
+    180
+   ],
+   "cmyk": [
+    0,
+    59,
+    29,
+    0
+   ],
+   "hsl": [
+    330,
+    100,
+    70.6
+   ],
+   "hsv": [
+    330,
+    58.8,
+    100
+   ],
+   "lab": [
+    65.49,
+    64.24,
+    -10.65
+   ],
+   "oklch": [
+    0.728,
+    0.197,
+    352
+   ],
+   "hueFamily": "red",
+   "temperature": "warm",
+   "tags": [
+    "vivid"
+   ],
+   "weight": 0.494,
+   "luminance": 0.3466
+  },
+  {
+   "id": "magenta",
+   "name": {
+    "en": "magenta",
+    "fr": "magenta",
+    "es": "magenta",
+    "ja": "マゼンタ",
+    "ko": "마젠타",
+    "hi": "मैजेंटा"
+   },
+   "hex": "#FF00FF",
+   "rgb": [
+    255,
+    0,
+    255
+   ],
+   "cmyk": [
+    0,
+    100,
+    0,
+    0
+   ],
+   "hsl": [
+    300,
+    100,
+    50
+   ],
+   "hsv": [
+    300,
+    100,
+    100
+   ],
+   "lab": [
+    60.32,
+    98.23,
+    -60.82
+   ],
+   "oklch": [
+    0.702,
+    0.322,
+    328.4
+   ],
+   "hueFamily": "magenta",
+   "temperature": "warm",
+   "tags": [
+    "electric",
+    "vivid"
+   ],
+   "weight": 0.692,
+   "luminance": 0.2848
+  },
+  {
+   "id": "process-magenta",
+   "name": {
+    "en": "process magenta",
+    "fr": "magenta quadri",
+    "es": "magenta de proceso",
+    "ja": "プロセスマゼンタ",
+    "ko": "프로세스 마젠타",
+    "hi": "प्रोसेस मैजेंटा"
+   },
+   "hex": "#EC008C",
+   "rgb": [
+    236,
+    0,
+    140
+   ],
+   "cmyk": [
+    0,
+    100,
+    41,
+    7
+   ],
+   "hsl": [
+    324.4,
+    100,
+    46.3
+   ],
+   "hsv": [
+    324.4,
+    100,
+    92.5
+   ],
+   "lab": [
+    51.53,
+    81.5,
+    -8.5
+   ],
+   "oklch": [
+    0.616,
+    0.253,
+    355.1
+   ],
+   "hueFamily": "red",
+   "temperature": "warm",
+   "tags": [
+    "electric",
+    "print-process",
+    "vivid"
+   ],
+   "weight": 0.663,
+   "luminance": 0.1973
+  },
+  {
+   "id": "fuchsia",
+   "name": {
+    "en": "fuchsia",
+    "fr": "fuchsia",
+    "es": "fucsia",
+    "ja": "フューシャ",
+    "ko": "푸크시아",
+    "hi": "फ़ूशिया"
+   },
+   "hex": "#C21E7C",
+   "rgb": [
+    194,
+    30,
+    124
+   ],
+   "cmyk": [
+    0,
+    85,
+    36,
+    24
+   ],
+   "hsl": [
+    325.6,
+    73.2,
+    43.9
+   ],
+   "hsv": [
+    325.6,
+    84.5,
+    76.1
+   ],
+   "lab": [
+    44.03,
+    67.3,
+    -10.86
+   ],
+   "oklch": [
+    0.545,
+    0.209,
+    352.3
+   ],
+   "hueFamily": "red",
+   "temperature": "warm",
+   "tags": [
+    "vivid"
+   ],
+   "weight": 0.658,
+   "luminance": 0.1385
+  },
+  {
+   "id": "flamingo",
+   "name": {
+    "en": "flamingo pink",
+    "fr": "rose flamant",
+    "es": "rosa flamenco",
+    "ja": "フラミンゴピンク",
+    "ko": "플라밍고 핑크",
+    "hi": "फ़्लेमिंगो गुलाबी"
+   },
+   "hex": "#FC8EAC",
+   "rgb": [
+    252,
+    142,
+    172
+   ],
+   "cmyk": [
+    0,
+    44,
+    32,
+    1
+   ],
+   "hsl": [
+    343.6,
+    94.8,
+    77.3
+   ],
+   "hsv": [
+    343.6,
+    43.7,
+    98.8
+   ],
+   "lab": [
+    71.57,
+    44.84,
+    2.78
+   ],
+   "oklch": [
+    0.772,
+    0.136,
+    3.3
+   ],
+   "hueFamily": "pink",
+   "temperature": "warm",
+   "tags": [],
+   "weight": 0.374,
+   "luminance": 0.4302
+  },
+  {
+   "id": "bubblegum",
+   "name": {
+    "en": "bubblegum pink",
+    "fr": "rose bonbon",
+    "es": "rosa chicle",
+    "ja": "バブルガムピンク",
+    "ko": "풍선껌 분홍",
+    "hi": "बबलगम गुलाबी"
+   },
+   "hex": "#FFC1CC",
+   "rgb": [
+    255,
+    193,
+    204
+   ],
+   "cmyk": [
+    0,
+    24,
+    20,
+    0
+   ],
+   "hsl": [
+    349.4,
+    100,
+    87.8
+   ],
+   "hsv": [
+    349.4,
+    24.3,
+    100
+   ],
+   "lab": [
+    83.84,
+    23.77,
+    3.16
+   ],
+   "oklch": [
+    0.87,
+    0.072,
+    6.9
+   ],
+   "hueFamily": "pink",
+   "temperature": "warm",
+   "tags": [
+    "light",
+    "pastel"
+   ],
+   "weight": 0.206,
+   "luminance": 0.6376
+  },
+  {
+   "id": "sakura",
+   "name": {
+    "en": "cherry-blossom pink",
+    "fr": "rose sakura",
+    "es": "rosa sakura",
+    "ja": "桜色",
+    "ko": "벚꽃색",
+    "hi": "सकुरा गुलाबी"
+   },
+   "hex": "#FBDDE2",
+   "rgb": [
+    251,
+    221,
+    226
+   ],
+   "cmyk": [
+    0,
+    12,
+    10,
+    2
+   ],
+   "hsl": [
+    350,
+    78.9,
+    92.5
+   ],
+   "hsv": [
+    350,
+    12,
+    98.4
+   ],
+   "lab": [
+    90.65,
+    11.14,
+    1.36
+   ],
+   "oklch": [
+    0.924,
+    0.034,
+    6.4
+   ],
+   "hueFamily": "pink",
+   "temperature": "warm",
+   "tags": [
+    "light",
+    "paper",
+    "pastel",
+    "traditional"
+   ],
+   "weight": 0.109,
+   "luminance": 0.7771
+  },
+  {
+   "id": "powder-pink",
+   "name": {
+    "en": "powder pink",
+    "fr": "rose poudré",
+    "es": "rosa empolvado",
+    "ja": "パウダーピンク",
+    "ko": "파우더 핑크",
+    "hi": "पाउडर गुलाबी"
+   },
+   "hex": "#EBC6BD",
+   "rgb": [
+    235,
+    198,
+    189
+   ],
+   "cmyk": [
+    0,
+    16,
+    20,
+    8
+   ],
+   "hsl": [
+    11.7,
+    53.5,
+    83.1
+   ],
+   "hsv": [
+    11.7,
+    19.6,
+    92.2
+   ],
+   "lab": [
+    82.77,
+    11.7,
+    9.39
+   ],
+   "oklch": [
+    0.856,
+    0.044,
+    33.9
+   ],
+   "hueFamily": "pink",
+   "temperature": "warm",
+   "tags": [
+    "dusty",
+    "pastel"
+   ],
+   "weight": 0.177,
+   "luminance": 0.6172
+  },
+  {
+   "id": "dusty-rose",
+   "name": {
+    "en": "dusty rose",
+    "fr": "vieux rose",
+    "es": "rosa palo",
+    "ja": "くすみピンク",
+    "ko": "더스티 로즈",
+    "hi": "धूसर गुलाबी"
+   },
+   "hex": "#C08081",
+   "rgb": [
+    192,
+    128,
+    129
+   ],
+   "cmyk": [
+    0,
+    33,
+    33,
+    25
+   ],
+   "hsl": [
+    359.1,
+    33.7,
+    62.7
+   ],
+   "hsv": [
+    359.1,
+    33.3,
+    75.3
+   ],
+   "lab": [
+    60.1,
+    24.9,
+    9.63
+   ],
+   "oklch": [
+    0.666,
+    0.08,
+    18.4
+   ],
+   "hueFamily": "red",
+   "temperature": "warm",
+   "tags": [
+    "dusty",
+    "muted"
+   ],
+   "weight": 0.38,
+   "luminance": 0.2823
+  },
+  {
+   "id": "blush",
+   "name": {
+    "en": "blush",
+    "fr": "rose blush",
+    "es": "rosa rubor",
+    "ja": "ブラッシュピンク",
+    "ko": "블러시",
+    "hi": "लाली गुलाबी"
+   },
+   "hex": "#DE98A4",
+   "rgb": [
+    222,
+    152,
+    164
+   ],
+   "cmyk": [
+    0,
+    32,
+    26,
+    13
+   ],
+   "hsl": [
+    349.7,
+    51.5,
+    73.3
+   ],
+   "hsv": [
+    349.7,
+    31.5,
+    87.1
+   ],
+   "lab": [
+    69.94,
+    27.88,
+    4.42
+   ],
+   "oklch": [
+    0.752,
+    0.085,
+    8
+   ],
+   "hueFamily": "pink",
+   "temperature": "warm",
+   "tags": [
+    "dusty",
+    "muted"
+   ],
+   "weight": 0.319,
+   "luminance": 0.4067
+  },
+  {
+   "id": "mulberry",
+   "name": {
+    "en": "mulberry",
+    "fr": "mûre",
+    "es": "mora",
+    "ja": "マルベリー",
+    "ko": "오디색",
+    "hi": "शहतूती"
+   },
+   "hex": "#C54B8C",
+   "rgb": [
+    197,
+    75,
+    140
+   ],
+   "cmyk": [
+    0,
+    62,
+    29,
+    23
+   ],
+   "hsl": [
+    328,
+    51.3,
+    53.3
+   ],
+   "hsv": [
+    328,
+    61.9,
+    77.3
+   ],
+   "lab": [
+    50.45,
+    55.05,
+    -10.83
+   ],
+   "oklch": [
+    0.595,
+    0.17,
+    350.4
+   ],
+   "hueFamily": "red",
+   "temperature": "warm",
+   "tags": [],
+   "weight": 0.562,
+   "luminance": 0.188
+  },
+  {
+   "id": "neon-pink",
+   "name": {
+    "en": "neon pink",
+    "fr": "rose fluo",
+    "es": "rosa neón",
+    "ja": "ネオンピンク",
+    "ko": "형광 분홍",
+    "hi": "नियॉन गुलाबी"
+   },
+   "hex": "#FF3FA4",
+   "rgb": [
+    255,
+    63,
+    164
+   ],
+   "cmyk": [
+    0,
+    75,
+    36,
+    0
+   ],
+   "hsl": [
+    328.4,
+    100,
+    62.4
+   ],
+   "hsv": [
+    328.4,
+    75.3,
+    100
+   ],
+   "lab": [
+    59.44,
+    77.72,
+    -10.51
+   ],
+   "oklch": [
+    0.682,
+    0.24,
+    353.6
+   ],
+   "hueFamily": "red",
+   "temperature": "warm",
+   "tags": [
+    "electric",
+    "vivid"
+   ],
+   "weight": 0.592,
+   "luminance": 0.275
+  },
+  {
+   "id": "orange",
+   "name": {
+    "en": "orange",
+    "fr": "orange",
+    "es": "naranja",
+    "ja": "オレンジ",
+    "ko": "주황",
+    "hi": "नारंगी"
+   },
+   "hex": "#FF7F00",
+   "rgb": [
+    255,
+    127,
+    0
+   ],
+   "cmyk": [
+    0,
+    50,
+    100,
+    0
+   ],
+   "hsl": [
+    29.9,
+    100,
+    50
+   ],
+   "hsv": [
+    29.9,
+    100,
+    100
+   ],
+   "lab": [
+    66.86,
+    43.32,
+    73.9
+   ],
+   "oklch": [
+    0.73,
+    0.186,
+    52.6
+   ],
+   "hueFamily": "orange",
+   "temperature": "warm",
+   "tags": [
+    "primary",
+    "vivid"
+   ],
+   "weight": 0.478,
+   "luminance": 0.3644
+  },
+  {
+   "id": "tangerine",
+   "name": {
+    "en": "tangerine",
+    "fr": "mandarine",
+    "es": "mandarina",
+    "ja": "タンジェリン",
+    "ko": "귤색",
+    "hi": "संतरी"
+   },
+   "hex": "#F79A1E",
+   "rgb": [
+    247,
+    154,
+    30
+   ],
+   "cmyk": [
+    0,
+    38,
+    88,
+    3
+   ],
+   "hsl": [
+    34.3,
+    93.1,
+    54.3
+   ],
+   "hsv": [
+    34.3,
+    87.9,
+    96.9
+   ],
+   "lab": [
+    71.54,
+    26.69,
+    71.26
+   ],
+   "oklch": [
+    0.764,
+    0.163,
+    66
+   ],
+   "hueFamily": "orange",
+   "temperature": "warm",
+   "tags": [],
+   "weight": 0.418,
+   "luminance": 0.4298
+  },
+  {
+   "id": "safety-orange",
+   "name": {
+    "en": "safety orange",
+    "fr": "orange sécurité",
+    "es": "naranja de seguridad",
+    "ja": "セーフティオレンジ",
+    "ko": "안전 주황",
+    "hi": "सुरक्षा नारंगी"
+   },
+   "hex": "#FF5F00",
+   "rgb": [
+    255,
+    95,
+    0
+   ],
+   "cmyk": [
+    0,
+    63,
+    100,
+    0
+   ],
+   "hsl": [
+    22.4,
+    100,
+    50
+   ],
+   "hsv": [
+    22.4,
+    100,
+    100
+   ],
+   "lab": [
+    61.18,
+    58.01,
+    70.73
+   ],
+   "oklch": [
+    0.687,
+    0.21,
+    41.4
+   ],
+   "hueFamily": "orange",
+   "temperature": "warm",
+   "tags": [
+    "electric",
+    "industrial",
+    "vivid"
+   ],
+   "weight": 0.545,
+   "luminance": 0.2944
+  },
+  {
+   "id": "burnt-orange",
+   "name": {
+    "en": "burnt orange",
+    "fr": "orange brûlé",
+    "es": "naranja quemado",
+    "ja": "バーントオレンジ",
+    "ko": "번트 오렌지",
+    "hi": "जला नारंगी"
+   },
+   "hex": "#CC5500",
+   "rgb": [
+    204,
+    85,
+    0
+   ],
+   "cmyk": [
+    0,
+    58,
+    100,
+    20
+   ],
+   "hsl": [
+    25,
+    100,
+    40
+   ],
+   "hsv": [
+    25,
+    100,
+    80
+   ],
+   "lab": [
+    51.08,
+    44.16,
+    60.77
+   ],
+   "oklch": [
+    0.595,
+    0.169,
+    45.5
+   ],
+   "hueFamily": "brown",
+   "temperature": "warm",
+   "tags": [
+    "earthy"
+   ],
+   "weight": 0.561,
+   "luminance": 0.1933
+  },
+  {
+   "id": "persimmon",
+   "name": {
+    "en": "persimmon",
+    "fr": "orange kaki",
+    "es": "naranja caqui",
+    "ja": "柿色",
+    "ko": "감색",
+    "hi": "परसिमन"
+   },
+   "hex": "#E8613C",
+   "rgb": [
+    232,
+    97,
+    60
+   ],
+   "cmyk": [
+    0,
+    58,
+    74,
+    9
+   ],
+   "hsl": [
+    12.9,
+    78.9,
+    57.3
+   ],
+   "hsv": [
+    12.9,
+    74.1,
+    91
+   ],
+   "lab": [
+    58.07,
+    50.27,
+    46.54
+   ],
+   "oklch": [
+    0.658,
+    0.176,
+    36.1
+   ],
+   "hueFamily": "red",
+   "temperature": "warm",
+   "tags": [
+    "traditional",
+    "vivid"
+   ],
+   "weight": 0.521,
+   "luminance": 0.2603
+  },
+  {
+   "id": "saffron",
+   "name": {
+    "en": "saffron",
+    "fr": "safran",
+    "es": "azafrán",
+    "ja": "サフラン色",
+    "ko": "사프란색",
+    "hi": "केसरिया"
+   },
+   "hex": "#FF9933",
+   "rgb": [
+    255,
+    153,
+    51
+   ],
+   "cmyk": [
+    0,
+    40,
+    80,
+    0
+   ],
+   "hsl": [
+    30,
+    100,
+    60
+   ],
+   "hsv": [
+    30,
+    80,
+    100
+   ],
+   "lab": [
+    72.42,
+    31.03,
+    65.73
+   ],
+   "oklch": [
+    0.774,
+    0.163,
+    60.3
+   ],
+   "hueFamily": "orange",
+   "temperature": "warm",
+   "tags": [
+    "traditional"
+   ],
+   "weight": 0.41,
+   "luminance": 0.4428
+  },
+  {
+   "id": "marigold",
+   "name": {
+    "en": "marigold",
+    "fr": "souci",
+    "es": "caléndula",
+    "ja": "マリーゴールド",
+    "ko": "금잔화색",
+    "hi": "गेंदा"
+   },
+   "hex": "#EAA221",
+   "rgb": [
+    234,
+    162,
+    33
+   ],
+   "cmyk": [
+    0,
+    31,
+    86,
+    8
+   ],
+   "hsl": [
+    38.5,
+    82.7,
+    52.4
+   ],
+   "hsv": [
+    38.5,
+    85.9,
+    91.8
+   ],
+   "lab": [
+    71.86,
+    17.06,
+    70.07
+   ],
+   "oklch": [
+    0.764,
+    0.153,
+    75.2
+   ],
+   "hueFamily": "yellow",
+   "temperature": "warm",
+   "tags": [],
+   "weight": 0.405,
+   "luminance": 0.4344
+  },
+  {
+   "id": "amber",
+   "name": {
+    "en": "amber",
+    "fr": "ambre",
+    "es": "ámbar",
+    "ja": "アンバー",
+    "ko": "앰버",
+    "hi": "एम्बर"
+   },
+   "hex": "#FFBF00",
+   "rgb": [
+    255,
+    191,
+    0
+   ],
+   "cmyk": [
+    0,
+    25,
+    100,
+    0
+   ],
+   "hsl": [
+    44.9,
+    100,
+    50
+   ],
+   "hsv": [
+    44.9,
+    100,
+    100
+   ],
+   "lab": [
+    81.03,
+    10.39,
+    83.03
+   ],
+   "oklch": [
+    0.84,
+    0.172,
+    84.1
+   ],
+   "hueFamily": "yellow",
+   "temperature": "warm",
+   "tags": [
+    "vivid"
+   ],
+   "weight": 0.37,
+   "luminance": 0.5852
+  },
+  {
+   "id": "apricot",
+   "name": {
+    "en": "apricot",
+    "fr": "abricot",
+    "es": "albaricoque",
+    "ja": "アプリコット",
+    "ko": "살구색",
+    "hi": "खुबानी"
+   },
+   "hex": "#FBCEB1",
+   "rgb": [
+    251,
+    206,
+    177
+   ],
+   "cmyk": [
+    0,
+    18,
+    29,
+    2
+   ],
+   "hsl": [
+    23.5,
+    90.2,
+    83.9
+   ],
+   "hsv": [
+    23.5,
+    29.5,
+    98.4
+   ],
+   "lab": [
+    85.92,
+    11.77,
+    20.4
+   ],
+   "oklch": [
+    0.883,
+    0.064,
+    54.5
+   ],
+   "hueFamily": "orange",
+   "temperature": "warm",
+   "tags": [
+    "light",
+    "pastel"
+   ],
+   "weight": 0.184,
+   "luminance": 0.6783
+  },
+  {
+   "id": "peach",
+   "name": {
+    "en": "peach",
+    "fr": "pêche",
+    "es": "melocotón",
+    "ja": "ピーチ",
+    "ko": "복숭아색",
+    "hi": "आड़ू"
+   },
+   "hex": "#FFE0B5",
+   "rgb": [
+    255,
+    224,
+    181
+   ],
+   "cmyk": [
+    0,
+    12,
+    29,
+    0
+   ],
+   "hsl": [
+    34.9,
+    100,
+    85.5
+   ],
+   "hsv": [
+    34.9,
+    29,
+    100
+   ],
+   "lab": [
+    90.74,
+    4.48,
+    25.01
+   ],
+   "oklch": [
+    0.922,
+    0.066,
+    75.8
+   ],
+   "hueFamily": "yellow",
+   "temperature": "warm",
+   "tags": [
+    "light",
+    "pastel"
+   ],
+   "weight": 0.155,
+   "luminance": 0.7791
+  },
+  {
+   "id": "pastel-orange",
+   "name": {
+    "en": "pastel orange",
+    "fr": "orange pastel",
+    "es": "naranja pastel",
+    "ja": "パステルオレンジ",
+    "ko": "파스텔 주황",
+    "hi": "पेस्टल नारंगी"
+   },
+   "hex": "#FFB347",
+   "rgb": [
+    255,
+    179,
+    71
+   ],
+   "cmyk": [
+    0,
+    30,
+    72,
+    0
+   ],
+   "hsl": [
+    35.2,
+    100,
+    63.9
+   ],
+   "hsv": [
+    35.2,
+    72.2,
+    100
+   ],
+   "lab": [
+    78.44,
+    18.26,
+    63.61
+   ],
+   "oklch": [
+    0.821,
+    0.149,
+    72.1
+   ],
+   "hueFamily": "orange",
+   "temperature": "warm",
+   "tags": [
+    "pastel"
+   ],
+   "weight": 0.352,
+   "luminance": 0.5396
+  },
+  {
+   "id": "terracotta",
+   "name": {
+    "en": "terracotta",
+    "fr": "terre cuite",
+    "es": "terracota",
+    "ja": "テラコッタ",
+    "ko": "테라코타",
+    "hi": "टेराकोटा"
+   },
+   "hex": "#E2725B",
+   "rgb": [
+    226,
+    114,
+    91
+   ],
+   "cmyk": [
+    0,
+    50,
+    60,
+    11
+   ],
+   "hsl": [
+    10.2,
+    69.9,
+    62.2
+   ],
+   "hsv": [
+    10.2,
+    59.7,
+    88.6
+   ],
+   "lab": [
+    60.75,
+    41.59,
+    32.8
+   ],
+   "oklch": [
+    0.677,
+    0.144,
+    32.9
+   ],
+   "hueFamily": "red",
+   "temperature": "warm",
+   "tags": [
+    "earthy"
+   ],
+   "weight": 0.461,
+   "luminance": 0.2896
+  },
+  {
+   "id": "rust",
+   "name": {
+    "en": "rust",
+    "fr": "rouille",
+    "es": "óxido",
+    "ja": "錆色",
+    "ko": "녹슨 색",
+    "hi": "जंग का रंग"
+   },
+   "hex": "#B7410E",
+   "rgb": [
+    183,
+    65,
+    14
+   ],
+   "cmyk": [
+    0,
+    64,
+    92,
+    28
+   ],
+   "hsl": [
+    18.1,
+    85.8,
+    38.6
+   ],
+   "hsv": [
+    18.1,
+    92.3,
+    71.8
+   ],
+   "lab": [
+    44.06,
+    45.76,
+    51.12
+   ],
+   "oklch": [
+    0.535,
+    0.163,
+    39.5
+   ],
+   "hueFamily": "brown",
+   "temperature": "warm",
+   "tags": [
+    "earthy",
+    "industrial"
+   ],
+   "weight": 0.6,
+   "luminance": 0.1388
+  },
+  {
+   "id": "copper",
+   "name": {
+    "en": "copper",
+    "fr": "cuivre",
+    "es": "cobre",
+    "ja": "銅色",
+    "ko": "구리색",
+    "hi": "ताँबई"
+   },
+   "hex": "#B87333",
+   "rgb": [
+    184,
+    115,
+    51
+   ],
+   "cmyk": [
+    0,
+    38,
+    72,
+    28
+   ],
+   "hsl": [
+    28.9,
+    56.6,
+    46.1
+   ],
+   "hsv": [
+    28.9,
+    72.3,
+    72.2
+   ],
+   "lab": [
+    54.76,
+    21.65,
+    45.4
+   ],
+   "oklch": [
+    0.618,
+    0.117,
+    60.4
+   ],
+   "hueFamily": "orange",
+   "temperature": "warm",
+   "tags": [
+    "earthy",
+    "metallic"
+   ],
+   "weight": 0.47,
+   "luminance": 0.2269
+  },
+  {
+   "id": "cinnamon",
+   "name": {
+    "en": "cinnamon",
+    "fr": "cannelle",
+    "es": "canela",
+    "ja": "シナモン",
+    "ko": "시나몬",
+    "hi": "दालचीनी"
+   },
+   "hex": "#D2691E",
+   "rgb": [
+    210,
+    105,
+    30
+   ],
+   "cmyk": [
+    0,
+    50,
+    86,
+    18
+   ],
+   "hsl": [
+    25,
+    75,
+    47.1
+   ],
+   "hsv": [
+    25,
+    85.7,
+    82.4
+   ],
+   "lab": [
+    55.99,
+    37.05,
+    56.74
+   ],
+   "oklch": [
+    0.634,
+    0.155,
+    50.3
+   ],
+   "hueFamily": "orange",
+   "temperature": "warm",
+   "tags": [
+    "earthy"
+   ],
+   "weight": 0.51,
+   "luminance": 0.239
+  },
+  {
+   "id": "ginger",
+   "name": {
+    "en": "ginger",
+    "fr": "gingembre",
+    "es": "jengibre",
+    "ja": "ジンジャー",
+    "ko": "생강색",
+    "hi": "सोंठ"
+   },
+   "hex": "#B06500",
+   "rgb": [
+    176,
+    101,
+    0
+   ],
+   "cmyk": [
+    0,
+    43,
+    100,
+    31
+   ],
+   "hsl": [
+    34.4,
+    100,
+    34.5
+   ],
+   "hsv": [
+    34.4,
+    100,
+    69
+   ],
+   "lab": [
+    50.14,
+    24.47,
+    58.04
+   ],
+   "oklch": [
+    0.579,
+    0.133,
+    62.5
+   ],
+   "hueFamily": "brown",
+   "temperature": "warm",
+   "tags": [
+    "earthy"
+   ],
+   "weight": 0.523,
+   "luminance": 0.1854
+  },
+  {
+   "id": "ochre",
+   "name": {
+    "en": "ochre",
+    "fr": "ocre jaune",
+    "es": "ocre",
+    "ja": "黄土色",
+    "ko": "황토색",
+    "hi": "गेरुआ पीला"
+   },
+   "hex": "#CC7722",
+   "rgb": [
+    204,
+    119,
+    34
+   ],
+   "cmyk": [
+    0,
+    42,
+    83,
+    20
+   ],
+   "hsl": [
+    30,
+    71.4,
+    46.7
+   ],
+   "hsv": [
+    30,
+    83.3,
+    80
+   ],
+   "lab": [
+    58.18,
+    27.34,
+    56.82
+   ],
+   "oklch": [
+    0.65,
+    0.14,
+    59.6
+   ],
+   "hueFamily": "orange",
+   "temperature": "warm",
+   "tags": [
+    "earthy",
+    "pigment"
+   ],
+   "weight": 0.478,
+   "luminance": 0.2615
+  },
+  {
+   "id": "raw-sienna",
+   "name": {
+    "en": "raw sienna",
+    "fr": "terre de Sienne naturelle",
+    "es": "siena natural",
+    "ja": "ローシェンナ",
+    "ko": "로 시에나",
+    "hi": "कच्चा सिएना"
+   },
+   "hex": "#D68A59",
+   "rgb": [
+    214,
+    138,
+    89
+   ],
+   "cmyk": [
+    0,
+    36,
+    58,
+    16
+   ],
+   "hsl": [
+    23.5,
+    60.4,
+    59.4
+   ],
+   "hsv": [
+    23.5,
+    58.4,
+    83.9
+   ],
+   "lab": [
+    64.32,
+    24.14,
+    37.97
+   ],
+   "oklch": [
+    0.701,
+    0.113,
+    52.7
+   ],
+   "hueFamily": "orange",
+   "temperature": "warm",
+   "tags": [
+    "earthy",
+    "pigment"
+   ],
+   "weight": 0.398,
+   "luminance": 0.3319
+  },
+  {
+   "id": "burnt-sienna",
+   "name": {
+    "en": "burnt sienna",
+    "fr": "terre de Sienne brûlée",
+    "es": "siena tostada",
+    "ja": "バーントシェンナ",
+    "ko": "번트 시에나",
+    "hi": "पका सिएना"
+   },
+   "hex": "#A0522D",
+   "rgb": [
+    160,
+    82,
+    45
+   ],
+   "cmyk": [
+    0,
+    49,
+    72,
+    37
+   ],
+   "hsl": [
+    19.3,
+    56.1,
+    40.2
+   ],
+   "hsv": [
+    19.3,
+    71.9,
+    62.7
+   ],
+   "lab": [
+    43.8,
+    29.32,
+    35.64
+   ],
+   "oklch": [
+    0.526,
+    0.115,
+    44.6
+   ],
+   "hueFamily": "brown",
+   "temperature": "warm",
+   "tags": [
+    "earthy",
+    "pigment"
+   ],
+   "weight": 0.541,
+   "luminance": 0.137
+  },
+  {
+   "id": "raw-umber",
+   "name": {
+    "en": "raw umber",
+    "fr": "terre d'ombre naturelle",
+    "es": "sombra natural",
+    "ja": "ローアンバー",
+    "ko": "로 엄버",
+    "hi": "कच्चा अम्बर"
+   },
+   "hex": "#826644",
+   "rgb": [
+    130,
+    102,
+    68
+   ],
+   "cmyk": [
+    0,
+    22,
+    48,
+    49
+   ],
+   "hsl": [
+    32.9,
+    31.3,
+    38.8
+   ],
+   "hsv": [
+    32.9,
+    47.7,
+    51
+   ],
+   "lab": [
+    45.17,
+    6.53,
+    23.46
+   ],
+   "oklch": [
+    0.53,
+    0.061,
+    71.3
+   ],
+   "hueFamily": "brown",
+   "temperature": "warm",
+   "tags": [
+    "dusty",
+    "earthy",
+    "muted",
+    "pigment"
+   ],
+   "weight": 0.461,
+   "luminance": 0.1467
+  },
+  {
+   "id": "burnt-umber",
+   "name": {
+    "en": "burnt umber",
+    "fr": "terre d'ombre brûlée",
+    "es": "sombra tostada",
+    "ja": "バーントアンバー",
+    "ko": "번트 엄버",
+    "hi": "पका अम्बर"
+   },
+   "hex": "#6B3A22",
+   "rgb": [
+    107,
+    58,
+    34
+   ],
+   "cmyk": [
+    0,
+    46,
+    68,
+    58
+   ],
+   "hsl": [
+    19.7,
+    51.8,
+    27.6
+   ],
+   "hsv": [
+    19.7,
+    68.2,
+    42
+   ],
+   "lab": [
+    30.08,
+    19.27,
+    24.09
+   ],
+   "oklch": [
+    0.404,
+    0.078,
+    45.8
+   ],
+   "hueFamily": "brown",
+   "temperature": "warm",
+   "tags": [
+    "earthy",
+    "muted",
+    "pigment"
+   ],
+   "weight": 0.587,
+   "luminance": 0.0627
+  },
+  {
+   "id": "yellow",
+   "name": {
+    "en": "yellow",
+    "fr": "jaune",
+    "es": "amarillo",
+    "ja": "黄色",
+    "ko": "노랑",
+    "hi": "पीला"
+   },
+   "hex": "#FFE600",
+   "rgb": [
+    255,
+    230,
+    0
+   ],
+   "cmyk": [
+    0,
+    10,
+    100,
+    0
+   ],
+   "hsl": [
+    54.1,
+    100,
+    50
+   ],
+   "hsv": [
+    54.1,
+    100,
+    100
+   ],
+   "lab": [
+    90.71,
+    -9.43,
+    89.82
+   ],
+   "oklch": [
+    0.917,
+    0.192,
+    101.4
+   ],
+   "hueFamily": "yellow",
+   "temperature": "warm",
+   "tags": [
+    "bauhaus",
+    "light",
+    "primary",
+    "vivid"
+   ],
+   "weight": 0.336,
+   "luminance": 0.7785
+  },
+  {
+   "id": "lemon",
+   "name": {
+    "en": "lemon yellow",
+    "fr": "jaune citron",
+    "es": "amarillo limón",
+    "ja": "レモン色",
+    "ko": "레몬색",
+    "hi": "नींबू पीला"
+   },
+   "hex": "#FFF44F",
+   "rgb": [
+    255,
+    244,
+    79
+   ],
+   "cmyk": [
+    0,
+    4,
+    69,
+    0
+   ],
+   "hsl": [
+    56.3,
+    100,
+    65.5
+   ],
+   "hsv": [
+    56.3,
+    69,
+    100
+   ],
+   "lab": [
+    94.54,
+    -14.41,
+    76.62
+   ],
+   "oklch": [
+    0.948,
+    0.177,
+    105.5
+   ],
+   "hueFamily": "yellow",
+   "temperature": "warm",
+   "tags": [
+    "light",
+    "vivid"
+   ],
+   "weight": 0.29,
+   "luminance": 0.8653
+  },
+  {
+   "id": "process-yellow",
+   "name": {
+    "en": "process yellow",
+    "fr": "jaune quadri",
+    "es": "amarillo de proceso",
+    "ja": "プロセスイエロー",
+    "ko": "프로세스 옐로",
+    "hi": "प्रोसेस पीला"
+   },
+   "hex": "#FFF200",
+   "rgb": [
+    255,
+    242,
+    0
+   ],
+   "cmyk": [
+    0,
+    5,
+    100,
+    0
+   ],
+   "hsl": [
+    56.9,
+    100,
+    50
+   ],
+   "hsv": [
+    56.9,
+    100,
+    100
+   ],
+   "lab": [
+    93.78,
+    -15.32,
+    92.03
+   ],
+   "oklch": [
+    0.941,
+    0.2,
+    105.7
+   ],
+   "hueFamily": "yellow",
+   "temperature": "warm",
+   "tags": [
+    "light",
+    "print-process",
+    "vivid"
+   ],
+   "weight": 0.329,
+   "luminance": 0.8476
+  },
+  {
+   "id": "gold",
+   "name": {
+    "en": "gold",
+    "fr": "or",
+    "es": "dorado",
+    "ja": "金色",
+    "ko": "금색",
+    "hi": "सुनहरा"
+   },
+   "hex": "#FFD700",
+   "rgb": [
+    255,
+    215,
+    0
+   ],
+   "cmyk": [
+    0,
+    16,
+    100,
+    0
+   ],
+   "hsl": [
+    50.6,
+    100,
+    50
+   ],
+   "hsv": [
+    50.6,
+    100,
+    100
+   ],
+   "lab": [
+    86.93,
+    -1.92,
+    87.13
+   ],
+   "oklch": [
+    0.887,
+    0.182,
+    95.3
+   ],
+   "hueFamily": "yellow",
+   "temperature": "warm",
+   "tags": [
+    "light",
+    "vivid"
+   ],
+   "weight": 0.347,
+   "luminance": 0.6986
+  },
+  {
+   "id": "old-gold",
+   "name": {
+    "en": "old gold",
+    "fr": "vieil or",
+    "es": "oro viejo",
+    "ja": "オールドゴールド",
+    "ko": "올드 골드",
+    "hi": "पुराना सुनहरा"
+   },
+   "hex": "#CFB53B",
+   "rgb": [
+    207,
+    181,
+    59
+   ],
+   "cmyk": [
+    0,
+    13,
+    71,
+    19
+   ],
+   "hsl": [
+    49.5,
+    60.7,
+    52.2
+   ],
+   "hsv": [
+    49.5,
+    71.5,
+    81.2
+   ],
+   "lab": [
+    73.95,
+    -3.75,
+    62.31
+   ],
+   "oklch": [
+    0.774,
+    0.139,
+    96.8
+   ],
+   "hueFamily": "yellow",
+   "temperature": "warm",
+   "tags": [],
+   "weight": 0.377,
+   "luminance": 0.4663
+  },
+  {
+   "id": "mustard",
+   "name": {
+    "en": "mustard",
+    "fr": "moutarde",
+    "es": "mostaza",
+    "ja": "マスタード",
+    "ko": "겨자색",
+    "hi": "सरसों पीला"
+   },
+   "hex": "#E1AD01",
+   "rgb": [
+    225,
+    173,
+    1
+   ],
+   "cmyk": [
+    0,
+    23,
+    100,
+    12
+   ],
+   "hsl": [
+    46.1,
+    99.1,
+    44.3
+   ],
+   "hsv": [
+    46.1,
+    99.6,
+    88.2
+   ],
+   "lab": [
+    73.48,
+    6.88,
+    76.25
+   ],
+   "oklch": [
+    0.774,
+    0.158,
+    86.8
+   ],
+   "hueFamily": "yellow",
+   "temperature": "warm",
+   "tags": [],
+   "weight": 0.403,
+   "luminance": 0.459
+  },
+  {
+   "id": "goldenrod",
+   "name": {
+    "en": "goldenrod",
+    "fr": "verge d'or",
+    "es": "vara de oro",
+    "ja": "ゴールデンロッド",
+    "ko": "미역취색",
+    "hi": "सुनहरी छड़"
+   },
+   "hex": "#DAA520",
+   "rgb": [
+    218,
+    165,
+    32
+   ],
+   "cmyk": [
+    0,
+    24,
+    85,
+    15
+   ],
+   "hsl": [
+    42.9,
+    74.4,
+    49
+   ],
+   "hsv": [
+    42.9,
+    85.3,
+    85.5
+   ],
+   "lab": [
+    70.82,
+    8.52,
+    68.76
+   ],
+   "oklch": [
+    0.752,
+    0.147,
+    84
+   ],
+   "hueFamily": "yellow",
+   "temperature": "warm",
+   "tags": [],
+   "weight": 0.405,
+   "luminance": 0.4192
+  },
+  {
+   "id": "honey",
+   "name": {
+    "en": "honey",
+    "fr": "miel",
+    "es": "miel",
+    "ja": "ハニー",
+    "ko": "꿀색",
+    "hi": "शहद"
+   },
+   "hex": "#E8B04E",
+   "rgb": [
+    232,
+    176,
+    78
+   ],
+   "cmyk": [
+    0,
+    24,
+    66,
+    9
+   ],
+   "hsl": [
+    38.2,
+    77,
+    60.8
+   ],
+   "hsv": [
+    38.2,
+    66.4,
+    91
+   ],
+   "lab": [
+    75.3,
+    10.57,
+    56.53
+   ],
+   "oklch": [
+    0.791,
+    0.131,
+    78.7
+   ],
+   "hueFamily": "yellow",
+   "temperature": "warm",
+   "tags": [],
+   "weight": 0.351,
+   "luminance": 0.4876
+  },
+  {
+   "id": "naples-yellow",
+   "name": {
+    "en": "Naples yellow",
+    "fr": "jaune de Naples",
+    "es": "amarillo Nápoles",
+    "ja": "ネープルスイエロー",
+    "ko": "네이플스 옐로",
+    "hi": "नेपल्स पीला"
+   },
+   "hex": "#FADA5E",
+   "rgb": [
+    250,
+    218,
+    94
+   ],
+   "cmyk": [
+    0,
+    13,
+    62,
+    2
+   ],
+   "hsl": [
+    47.7,
+    94,
+    67.5
+   ],
+   "hsv": [
+    47.7,
+    62.4,
+    98
+   ],
+   "lab": [
+    87.62,
+    -2.72,
+    63.39
+   ],
+   "oklch": [
+    0.892,
+    0.145,
+    94.8
+   ],
+   "hueFamily": "yellow",
+   "temperature": "warm",
+   "tags": [
+    "light",
+    "pigment"
+   ],
+   "weight": 0.291,
+   "luminance": 0.7127
+  },
+  {
+   "id": "butter",
+   "name": {
+    "en": "butter yellow",
+    "fr": "jaune beurre",
+    "es": "amarillo mantequilla",
+    "ja": "バターイエロー",
+    "ko": "버터색",
+    "hi": "मक्खनी पीला"
+   },
+   "hex": "#FFF1A8",
+   "rgb": [
+    255,
+    241,
+    168
+   ],
+   "cmyk": [
+    0,
+    5,
+    34,
+    0
+   ],
+   "hsl": [
+    50.3,
+    100,
+    82.9
+   ],
+   "hsv": [
+    50.3,
+    34.1,
+    100
+   ],
+   "lab": [
+    94.74,
+    -5.7,
+    37.01
+   ],
+   "oklch": [
+    0.953,
+    0.093,
+    98.6
+   ],
+   "hueFamily": "yellow",
+   "temperature": "warm",
+   "tags": [
+    "light",
+    "pastel"
+   ],
+   "weight": 0.169,
+   "luminance": 0.87
+  },
+  {
+   "id": "pastel-yellow",
+   "name": {
+    "en": "pastel yellow",
+    "fr": "jaune pastel",
+    "es": "amarillo pastel",
+    "ja": "パステルイエロー",
+    "ko": "파스텔 노랑",
+    "hi": "पेस्टल पीला"
+   },
+   "hex": "#FDFD96",
+   "rgb": [
+    253,
+    253,
+    150
+   ],
+   "cmyk": [
+    0,
+    0,
+    41,
+    1
+   ],
+   "hsl": [
+    60,
+    96.3,
+    79
+   ],
+   "hsv": [
+    60,
+    40.7,
+    99.2
+   ],
+   "lab": [
+    97.36,
+    -14.32,
+    49.19
+   ],
+   "oklch": [
+    0.972,
+    0.126,
+    108.5
+   ],
+   "hueFamily": "yellow",
+   "temperature": "warm",
+   "tags": [
+    "light",
+    "pastel"
+   ],
+   "weight": 0.199,
+   "luminance": 0.9334
+  },
+  {
+   "id": "straw",
+   "name": {
+    "en": "straw",
+    "fr": "paille",
+    "es": "pajizo",
+    "ja": "藁色",
+    "ko": "볏짚색",
+    "hi": "भूसा पीला"
+   },
+   "hex": "#E4D96F",
+   "rgb": [
+    228,
+    217,
+    111
+   ],
+   "cmyk": [
+    0,
+    5,
+    51,
+    11
+   ],
+   "hsl": [
+    54.4,
+    68.4,
+    66.5
+   ],
+   "hsv": [
+    54.4,
+    51.3,
+    89.4
+   ],
+   "lab": [
+    85.64,
+    -9.95,
+    52.97
+   ],
+   "oklch": [
+    0.873,
+    0.128,
+    103.4
+   ],
+   "hueFamily": "yellow",
+   "temperature": "warm",
+   "tags": [
+    "light",
+    "pastel"
+   ],
+   "weight": 0.282,
+   "luminance": 0.6727
+  },
+  {
+   "id": "safety-yellow",
+   "name": {
+    "en": "safety yellow",
+    "fr": "jaune sécurité",
+    "es": "amarillo de seguridad",
+    "ja": "安全黄色",
+    "ko": "안전 노랑",
+    "hi": "सुरक्षा पीला"
+   },
+   "hex": "#EED202",
+   "rgb": [
+    238,
+    210,
+    2
+   ],
+   "cmyk": [
+    0,
+    12,
+    99,
+    7
+   ],
+   "hsl": [
+    52.9,
+    98.3,
+    47.1
+   ],
+   "hsv": [
+    52.9,
+    99.2,
+    93.3
+   ],
+   "lab": [
+    84.11,
+    -6.63,
+    84.23
+   ],
+   "oklch": [
+    0.861,
+    0.178,
+    99.5
+   ],
+   "hueFamily": "yellow",
+   "temperature": "warm",
+   "tags": [
+    "industrial",
+    "light",
+    "vivid"
+   ],
+   "weight": 0.362,
+   "luminance": 0.6427
+  },
+  {
+   "id": "chartreuse",
+   "name": {
+    "en": "chartreuse",
+    "fr": "chartreuse",
+    "es": "chartreuse",
+    "ja": "シャルトルーズ",
+    "ko": "샤르트뢰즈",
+    "hi": "शार्त्रूज़"
+   },
+   "hex": "#DFFF00",
+   "rgb": [
+    223,
+    255,
+    0
+   ],
+   "cmyk": [
+    13,
+    0,
+    100,
+    0
+   ],
+   "hsl": [
+    67.5,
+    100,
+    50
+   ],
+   "hsv": [
+    67.5,
+    100,
+    100
+   ],
+   "lab": [
+    94.83,
+    -34.51,
+    91.73
+   ],
+   "oklch": [
+    0.944,
+    0.221,
+    118.5
+   ],
+   "hueFamily": "yellow",
+   "temperature": "warm",
+   "tags": [
+    "electric",
+    "light",
+    "vivid"
+   ],
+   "weight": 0.356,
+   "luminance": 0.8721
+  },
+  {
+   "id": "electric-lime",
+   "name": {
+    "en": "electric lime",
+    "fr": "citron vert électrique",
+    "es": "lima eléctrica",
+    "ja": "エレクトリックライム",
+    "ko": "일렉트릭 라임",
+    "hi": "बिजली नीबू"
+   },
+   "hex": "#CCFF00",
+   "rgb": [
+    204,
+    255,
+    0
+   ],
+   "cmyk": [
+    20,
+    0,
+    100,
+    0
+   ],
+   "hsl": [
+    72,
+    100,
+    50
+   ],
+   "hsv": [
+    72,
+    100,
+    100
+   ],
+   "lab": [
+    93.61,
+    -41.95,
+    90.27
+   ],
+   "oklch": [
+    0.931,
+    0.229,
+    123.1
+   ],
+   "hueFamily": "yellow",
+   "temperature": "warm",
+   "tags": [
+    "electric",
+    "light",
+    "vivid"
+   ],
+   "weight": 0.377,
+   "luminance": 0.8436
+  },
+  {
+   "id": "acid-green",
+   "name": {
+    "en": "acid green",
+    "fr": "vert acide",
+    "es": "verde ácido",
+    "ja": "アシッドグリーン",
+    "ko": "애시드 그린",
+    "hi": "अम्लीय हरा"
+   },
+   "hex": "#B0BF1A",
+   "rgb": [
+    176,
+    191,
+    26
+   ],
+   "cmyk": [
+    8,
+    0,
+    86,
+    25
+   ],
+   "hsl": [
+    65.5,
+    76,
+    42.5
+   ],
+   "hsv": [
+    65.5,
+    86.4,
+    74.9
+   ],
+   "lab": [
+    73.91,
+    -23.38,
+    71.15
+   ],
+   "oklch": [
+    0.767,
+    0.169,
+    115.4
+   ],
+   "hueFamily": "yellow",
+   "temperature": "warm",
+   "tags": [
+    "electric"
+   ],
+   "weight": 0.424,
+   "luminance": 0.4657
+  },
+  {
+   "id": "green",
+   "name": {
+    "en": "green",
+    "fr": "vert",
+    "es": "verde",
+    "ja": "緑",
+    "ko": "초록",
+    "hi": "हरा"
+   },
+   "hex": "#009A44",
+   "rgb": [
+    0,
+    154,
+    68
+   ],
+   "cmyk": [
+    100,
+    0,
+    56,
+    40
+   ],
+   "hsl": [
+    146.5,
+    100,
+    30.2
+   ],
+   "hsv": [
+    146.5,
+    100,
+    60.4
+   ],
+   "lab": [
+    55.61,
+    -53.74,
+    35.25
+   ],
+   "oklch": [
+    0.599,
+    0.167,
+    149.6
+   ],
+   "hueFamily": "green",
+   "temperature": "cool",
+   "tags": [
+    "primary"
+   ],
+   "weight": 0.555,
+   "luminance": 0.2353
+  },
+  {
+   "id": "grass-green",
+   "name": {
+    "en": "grass green",
+    "fr": "vert herbe",
+    "es": "verde hierba",
+    "ja": "草色",
+    "ko": "풀색",
+    "hi": "घास हरा"
+   },
+   "hex": "#3F9B0B",
+   "rgb": [
+    63,
+    155,
+    11
+   ],
+   "cmyk": [
+    59,
+    0,
+    93,
+    39
+   ],
+   "hsl": [
+    98.3,
+    86.7,
+    32.5
+   ],
+   "hsv": [
+    98.3,
+    92.9,
+    60.8
+   ],
+   "lab": [
+    56.61,
+    -49.97,
+    56.97
+   ],
+   "oklch": [
+    0.61,
+    0.185,
+    138.2
+   ],
+   "hueFamily": "green",
+   "temperature": "cool",
+   "tags": [
+    "vivid"
+   ],
+   "weight": 0.573,
+   "luminance": 0.2452
+  },
+  {
+   "id": "kelly-green",
+   "name": {
+    "en": "Kelly green",
+    "fr": "vert kelly",
+    "es": "verde kelly",
+    "ja": "ケリーグリーン",
+    "ko": "켈리 그린",
+    "hi": "केली हरा"
+   },
+   "hex": "#4CBB17",
+   "rgb": [
+    76,
+    187,
+    23
+   ],
+   "cmyk": [
+    59,
+    0,
+    88,
+    27
+   ],
+   "hsl": [
+    100.6,
+    78.1,
+    41.2
+   ],
+   "hsv": [
+    100.6,
+    87.7,
+    73.3
+   ],
+   "lab": [
+    67.38,
+    -57.58,
+    64.11
+   ],
+   "oklch": [
+    0.7,
+    0.212,
+    138.7
+   ],
+   "hueFamily": "green",
+   "temperature": "cool",
+   "tags": [
+    "vivid"
+   ],
+   "weight": 0.538,
+   "luminance": 0.3714
+  },
+  {
+   "id": "lime",
+   "name": {
+    "en": "lime green",
+    "fr": "vert citron",
+    "es": "verde lima",
+    "ja": "ライムグリーン",
+    "ko": "라임색",
+    "hi": "नींबू हरा"
+   },
+   "hex": "#32CD32",
+   "rgb": [
+    50,
+    205,
+    50
+   ],
+   "cmyk": [
+    76,
+    0,
+    76,
+    20
+   ],
+   "hsl": [
+    120,
+    60.8,
+    50
+   ],
+   "hsv": [
+    120,
+    75.6,
+    80.4
+   ],
+   "lab": [
+    72.61,
+    -67.13,
+    61.44
+   ],
+   "oklch": [
+    0.742,
+    0.229,
+    142.8
+   ],
+   "hueFamily": "green",
+   "temperature": "cool",
+   "tags": [
+    "vivid"
+   ],
+   "weight": 0.528,
+   "luminance": 0.4457
+  },
+  {
+   "id": "apple-green",
+   "name": {
+    "en": "apple green",
+    "fr": "vert pomme",
+    "es": "verde manzana",
+    "ja": "アップルグリーン",
+    "ko": "사과 초록",
+    "hi": "सेब हरा"
+   },
+   "hex": "#8DB600",
+   "rgb": [
+    141,
+    182,
+    0
+   ],
+   "cmyk": [
+    23,
+    0,
+    100,
+    29
+   ],
+   "hsl": [
+    73.5,
+    100,
+    35.7
+   ],
+   "hsv": [
+    73.5,
+    100,
+    71.4
+   ],
+   "lab": [
+    68.84,
+    -34.12,
+    69.78
+   ],
+   "oklch": [
+    0.72,
+    0.179,
+    124.3
+   ],
+   "hueFamily": "yellow",
+   "temperature": "warm",
+   "tags": [
+    "vivid"
+   ],
+   "weight": 0.476,
+   "luminance": 0.3912
+  },
+  {
+   "id": "pea-soup",
+   "name": {
+    "en": "pea soup",
+    "fr": "soupe de pois",
+    "es": "sopa de guisantes",
+    "ja": "ピースープ",
+    "ko": "완두콩 수프색",
+    "hi": "मटर सूप"
+   },
+   "hex": "#929901",
+   "rgb": [
+    146,
+    153,
+    1
+   ],
+   "cmyk": [
+    5,
+    0,
+    99,
+    40
+   ],
+   "hsl": [
+    62.8,
+    98.7,
+    30.2
+   ],
+   "hsv": [
+    62.8,
+    99.3,
+    60
+   ],
+   "lab": [
+    60.69,
+    -17.85,
+    63.69
+   ],
+   "oklch": [
+    0.655,
+    0.146,
+    113
+   ],
+   "hueFamily": "green",
+   "temperature": "warm",
+   "tags": [
+    "muted"
+   ],
+   "weight": 0.481,
+   "luminance": 0.289
+  },
+  {
+   "id": "pistachio",
+   "name": {
+    "en": "pistachio",
+    "fr": "pistache",
+    "es": "pistacho",
+    "ja": "ピスタチオ",
+    "ko": "피스타치오",
+    "hi": "पिस्ता हरा"
+   },
+   "hex": "#93C572",
+   "rgb": [
+    147,
+    197,
+    114
+   ],
+   "cmyk": [
+    25,
+    0,
+    42,
+    23
+   ],
+   "hsl": [
+    96.1,
+    41.7,
+    61
+   ],
+   "hsv": [
+    96.1,
+    42.1,
+    77.3
+   ],
+   "lab": [
+    74.41,
+    -31.21,
+    36.41
+   ],
+   "oklch": [
+    0.769,
+    0.124,
+    133.9
+   ],
+   "hueFamily": "green",
+   "temperature": "warm",
+   "tags": [],
+   "weight": 0.359,
+   "luminance": 0.4735
+  },
+  {
+   "id": "mint",
+   "name": {
+    "en": "mint",
+    "fr": "menthe",
+    "es": "menta",
+    "ja": "ミントグリーン",
+    "ko": "민트색",
+    "hi": "पुदीना हरा"
+   },
+   "hex": "#98FF98",
+   "rgb": [
+    152,
+    255,
+    152
+   ],
+   "cmyk": [
+    40,
+    0,
+    40,
+    0
+   ],
+   "hsl": [
+    120,
+    100,
+    79.8
+   ],
+   "hsv": [
+    120,
+    40.4,
+    100
+   ],
+   "lab": [
+    91.89,
+    -49.98,
+    40.01
+   ],
+   "oklch": [
+    0.913,
+    0.168,
+    144
+   ],
+   "hueFamily": "green",
+   "temperature": "cool",
+   "tags": [
+    "light",
+    "pastel"
+   ],
+   "weight": 0.306,
+   "luminance": 0.8046
+  },
+  {
+   "id": "pastel-green",
+   "name": {
+    "en": "pastel green",
+    "fr": "vert pastel",
+    "es": "verde pastel",
+    "ja": "パステルグリーン",
+    "ko": "파스텔 초록",
+    "hi": "पेस्टल हरा"
+   },
+   "hex": "#77DD77",
+   "rgb": [
+    119,
+    221,
+    119
+   ],
+   "cmyk": [
+    46,
+    0,
+    46,
+    13
+   ],
+   "hsl": [
+    120,
+    60,
+    66.7
+   ],
+   "hsv": [
+    120,
+    46.2,
+    86.7
+   ],
+   "lab": [
+    80.16,
+    -50.08,
+    40.91
+   ],
+   "oklch": [
+    0.812,
+    0.169,
+    143.8
+   ],
+   "hueFamily": "green",
+   "temperature": "cool",
+   "tags": [
+    "pastel"
+   ],
+   "weight": 0.388,
+   "luminance": 0.5697
+  },
+  {
+   "id": "celadon",
+   "name": {
+    "en": "celadon",
+    "fr": "céladon",
+    "es": "celadón",
+    "ja": "青磁色",
+    "ko": "청자색",
+    "hi": "सेलाडॉन"
+   },
+   "hex": "#ACE1AF",
+   "rgb": [
+    172,
+    225,
+    175
+   ],
+   "cmyk": [
+    24,
+    0,
+    22,
+    12
+   ],
+   "hsl": [
+    123.4,
+    46.9,
+    77.8
+   ],
+   "hsv": [
+    123.4,
+    23.6,
+    88.2
+   ],
+   "lab": [
+    84.85,
+    -26.62,
+    19.06
+   ],
+   "oklch": [
+    0.86,
+    0.088,
+    146.2
+   ],
+   "hueFamily": "green",
+   "temperature": "cool",
+   "tags": [
+    "pastel",
+    "traditional"
+   ],
+   "weight": 0.235,
+   "luminance": 0.6572
+  },
+  {
+   "id": "seafoam",
+   "name": {
+    "en": "seafoam",
+    "fr": "écume de mer",
+    "es": "espuma de mar",
+    "ja": "シーフォームグリーン",
+    "ko": "씨폼 그린",
+    "hi": "समुद्री झाग"
+   },
+   "hex": "#93E9BE",
+   "rgb": [
+    147,
+    233,
+    190
+   ],
+   "cmyk": [
+    37,
+    0,
+    18,
+    9
+   ],
+   "hsl": [
+    150,
+    66.2,
+    74.5
+   ],
+   "hsv": [
+    150,
+    36.9,
+    91.4
+   ],
+   "lab": [
+    86.1,
+    -35.24,
+    12.8
+   ],
+   "oklch": [
+    0.868,
+    0.104,
+    161.5
+   ],
+   "hueFamily": "green",
+   "temperature": "cool",
+   "tags": [
+    "light",
+    "pastel"
+   ],
+   "weight": 0.252,
+   "luminance": 0.682
+  },
+  {
+   "id": "neon-green",
+   "name": {
+    "en": "neon green",
+    "fr": "vert fluo",
+    "es": "verde neón",
+    "ja": "ネオングリーン",
+    "ko": "형광 초록",
+    "hi": "नियॉन हरा"
+   },
+   "hex": "#39FF14",
+   "rgb": [
+    57,
+    255,
+    20
+   ],
+   "cmyk": [
+    78,
+    0,
+    92,
+    0
+   ],
+   "hsl": [
+    110.6,
+    100,
+    53.9
+   ],
+   "hsv": [
+    110.6,
+    92.2,
+    100
+   ],
+   "lab": [
+    88.18,
+    -82.09,
+    81.99
+   ],
+   "oklch": [
+    0.871,
+    0.286,
+    141.5
+   ],
+   "hueFamily": "green",
+   "temperature": "cool",
+   "tags": [
+    "electric",
+    "light",
+    "vivid"
+   ],
+   "weight": 0.505,
+   "luminance": 0.7244
+  },
+  {
+   "id": "spring-green",
+   "name": {
+    "en": "spring green",
+    "fr": "vert printemps",
+    "es": "verde primavera",
+    "ja": "スプリンググリーン",
+    "ko": "봄 초록",
+    "hi": "वसंती हरा"
+   },
+   "hex": "#00FF7F",
+   "rgb": [
+    0,
+    255,
+    127
+   ],
+   "cmyk": [
+    100,
+    0,
+    50,
+    0
+   ],
+   "hsl": [
+    149.9,
+    100,
+    50
+   ],
+   "hsv": [
+    149.9,
+    100,
+    100
+   ],
+   "lab": [
+    88.47,
+    -76.9,
+    47.03
+   ],
+   "oklch": [
+    0.875,
+    0.235,
+    151
+   ],
+   "hueFamily": "green",
+   "temperature": "cool",
+   "tags": [
+    "electric",
+    "light",
+    "vivid"
+   ],
+   "weight": 0.431,
+   "luminance": 0.7305
+  },
+  {
+   "id": "malachite",
+   "name": {
+    "en": "malachite",
+    "fr": "malachite",
+    "es": "malaquita",
+    "ja": "マラカイトグリーン",
+    "ko": "공작석색",
+    "hi": "मैलाकाइट हरा"
+   },
+   "hex": "#0BDA51",
+   "rgb": [
+    11,
+    218,
+    81
+   ],
+   "cmyk": [
+    95,
+    0,
+    63,
+    15
+   ],
+   "hsl": [
+    140.3,
+    90.4,
+    44.9
+   ],
+   "hsv": [
+    140.3,
+    95,
+    85.5
+   ],
+   "lab": [
+    76.56,
+    -71.54,
+    53.65
+   ],
+   "oklch": [
+    0.774,
+    0.229,
+    146.9
+   ],
+   "hueFamily": "green",
+   "temperature": "cool",
+   "tags": [
+    "pigment",
+    "vivid"
+   ],
+   "weight": 0.503,
+   "luminance": 0.5081
+  },
+  {
+   "id": "emerald",
+   "name": {
+    "en": "emerald",
+    "fr": "émeraude",
+    "es": "esmeralda",
+    "ja": "エメラルドグリーン",
+    "ko": "에메랄드",
+    "hi": "पन्ना"
+   },
+   "hex": "#50C878",
+   "rgb": [
+    80,
+    200,
+    120
+   ],
+   "cmyk": [
+    60,
+    0,
+    40,
+    22
+   ],
+   "hsl": [
+    140,
+    52.2,
+    54.9
+   ],
+   "hsv": [
+    140,
+    60,
+    78.4
+   ],
+   "lab": [
+    72.47,
+    -51.25,
+    30.26
+   ],
+   "oklch": [
+    0.745,
+    0.158,
+    151.5
+   ],
+   "hueFamily": "green",
+   "temperature": "cool",
+   "tags": [],
+   "weight": 0.426,
+   "luminance": 0.4437
+  },
+  {
+   "id": "jade",
+   "name": {
+    "en": "jade",
+    "fr": "jade",
+    "es": "jade",
+    "ja": "ヒスイ色",
+    "ko": "비취색",
+    "hi": "जेड हरा"
+   },
+   "hex": "#00A86B",
+   "rgb": [
+    0,
+    168,
+    107
+   ],
+   "cmyk": [
+    100,
+    0,
+    36,
+    34
+   ],
+   "hsl": [
+    158.2,
+    100,
+    32.9
+   ],
+   "hsv": [
+    158.2,
+    100,
+    65.9
+   ],
+   "lab": [
+    60.84,
+    -51.41,
+    21.43
+   ],
+   "oklch": [
+    0.645,
+    0.149,
+    158.8
+   ],
+   "hueFamily": "green",
+   "temperature": "cool",
+   "tags": [],
+   "weight": 0.493,
+   "luminance": 0.2907
+  },
+  {
+   "id": "forest-green",
+   "name": {
+    "en": "forest green",
+    "fr": "vert forêt",
+    "es": "verde bosque",
+    "ja": "フォレストグリーン",
+    "ko": "숲 초록",
+    "hi": "वन हरा"
+   },
+   "hex": "#228B22",
+   "rgb": [
+    34,
+    139,
+    34
+   ],
+   "cmyk": [
+    76,
+    0,
+    76,
+    45
+   ],
+   "hsl": [
+    120,
+    60.7,
+    33.9
+   ],
+   "hsv": [
+    120,
+    75.5,
+    54.5
+   ],
+   "lab": [
+    50.59,
+    -49.59,
+    45.02
+   ],
+   "oklch": [
+    0.558,
+    0.169,
+    142.9
+   ],
+   "hueFamily": "green",
+   "temperature": "cool",
+   "tags": [],
+   "weight": 0.591,
+   "luminance": 0.1892
+  },
+  {
+   "id": "bottle-green",
+   "name": {
+    "en": "bottle green",
+    "fr": "vert bouteille",
+    "es": "verde botella",
+    "ja": "ボトルグリーン",
+    "ko": "병 초록",
+    "hi": "बोतल हरा"
+   },
+   "hex": "#006A4E",
+   "rgb": [
+    0,
+    106,
+    78
+   ],
+   "cmyk": [
+    100,
+    0,
+    26,
+    58
+   ],
+   "hsl": [
+    164.2,
+    100,
+    20.8
+   ],
+   "hsv": [
+    164.2,
+    100,
+    41.6
+   ],
+   "lab": [
+    39.34,
+    -33.76,
+    8.43
+   ],
+   "oklch": [
+    0.465,
+    0.095,
+    167
+   ],
+   "hueFamily": "green",
+   "temperature": "cool",
+   "tags": [
+    "deep",
+    "dusty"
+   ],
+   "weight": 0.562,
+   "luminance": 0.1086
+  },
+  {
+   "id": "hunter-green",
+   "name": {
+    "en": "hunter green",
+    "fr": "vert chasseur",
+    "es": "verde cazador",
+    "ja": "ハンターグリーン",
+    "ko": "헌터 그린",
+    "hi": "शिकारी हरा"
+   },
+   "hex": "#355E3B",
+   "rgb": [
+    53,
+    94,
+    59
+   ],
+   "cmyk": [
+    44,
+    0,
+    37,
+    63
+   ],
+   "hsl": [
+    128.8,
+    27.9,
+    28.8
+   ],
+   "hsv": [
+    128.8,
+    43.6,
+    36.9
+   ],
+   "lab": [
+    36.13,
+    -22.79,
+    15.69
+   ],
+   "oklch": [
+    0.441,
+    0.073,
+    147.7
+   ],
+   "hueFamily": "green",
+   "temperature": "cool",
+   "tags": [
+    "deep",
+    "muted"
+   ],
+   "weight": 0.55,
+   "luminance": 0.0908
+  },
+  {
+   "id": "racing-green",
+   "name": {
+    "en": "British racing green",
+    "fr": "vert anglais",
+    "es": "verde inglés",
+    "ja": "ブリティッシュグリーン",
+    "ko": "브리티시 그린",
+    "hi": "ब्रिटिश रेसिंग हरा"
+   },
+   "hex": "#004225",
+   "rgb": [
+    0,
+    66,
+    37
+   ],
+   "cmyk": [
+    100,
+    0,
+    44,
+    74
+   ],
+   "hsl": [
+    153.6,
+    100,
+    12.9
+   ],
+   "hsv": [
+    153.6,
+    100,
+    25.9
+   ],
+   "lab": [
+    23.77,
+    -27.18,
+    12.43
+   ],
+   "oklch": [
+    0.334,
+    0.079,
+    157
+   ],
+   "hueFamily": "green",
+   "temperature": "cool",
+   "tags": [
+    "dark",
+    "deep",
+    "muted"
+   ],
+   "weight": 0.645,
+   "luminance": 0.0403
+  },
+  {
+   "id": "pine",
+   "name": {
+    "en": "pine green",
+    "fr": "vert pin",
+    "es": "verde pino",
+    "ja": "松葉色",
+    "ko": "솔잎색",
+    "hi": "चीड़ हरा"
+   },
+   "hex": "#01796F",
+   "rgb": [
+    1,
+    121,
+    111
+   ],
+   "cmyk": [
+    99,
+    0,
+    8,
+    53
+   ],
+   "hsl": [
+    175,
+    98.4,
+    23.9
+   ],
+   "hsv": [
+    175,
+    99.2,
+    47.5
+   ],
+   "lab": [
+    45.4,
+    -30.84,
+    -2.65
+   ],
+   "oklch": [
+    0.518,
+    0.091,
+    184.8
+   ],
+   "hueFamily": "cyan",
+   "temperature": "cool",
+   "tags": [
+    "dusty"
+   ],
+   "weight": 0.514,
+   "luminance": 0.1483
+  },
+  {
+   "id": "sea-green",
+   "name": {
+    "en": "sea green",
+    "fr": "vert de mer",
+    "es": "verde mar",
+    "ja": "シーグリーン",
+    "ko": "시 그린",
+    "hi": "समुद्री हरा"
+   },
+   "hex": "#2E8B57",
+   "rgb": [
+    46,
+    139,
+    87
+   ],
+   "cmyk": [
+    67,
+    0,
+    37,
+    45
+   ],
+   "hsl": [
+    146.5,
+    50.3,
+    36.3
+   ],
+   "hsv": [
+    146.5,
+    66.9,
+    54.5
+   ],
+   "lab": [
+    51.53,
+    -39.72,
+    20.05
+   ],
+   "oklch": [
+    0.569,
+    0.119,
+    154.9
+   ],
+   "hueFamily": "green",
+   "temperature": "cool",
+   "tags": [],
+   "weight": 0.512,
+   "luminance": 0.1973
+  },
+  {
+   "id": "viridian",
+   "name": {
+    "en": "viridian",
+    "fr": "vert viridien",
+    "es": "viridián",
+    "ja": "ビリジアン",
+    "ko": "비리디언",
+    "hi": "विरिडियन"
+   },
+   "hex": "#40826D",
+   "rgb": [
+    64,
+    130,
+    109
+   ],
+   "cmyk": [
+    51,
+    0,
+    16,
+    49
+   ],
+   "hsl": [
+    160.9,
+    34,
+    38
+   ],
+   "hsv": [
+    160.9,
+    50.8,
+    51
+   ],
+   "lab": [
+    49.69,
+    -26.47,
+    4.95
+   ],
+   "oklch": [
+    0.557,
+    0.076,
+    170.4
+   ],
+   "hueFamily": "green",
+   "temperature": "cool",
+   "tags": [
+    "dusty",
+    "muted",
+    "pigment"
+   ],
+   "weight": 0.461,
+   "luminance": 0.1816
+  },
+  {
+   "id": "verdigris",
+   "name": {
+    "en": "verdigris",
+    "fr": "vert-de-gris",
+    "es": "verdín",
+    "ja": "緑青色",
+    "ko": "녹청색",
+    "hi": "ज़ंगार"
+   },
+   "hex": "#43B3AE",
+   "rgb": [
+    67,
+    179,
+    174
+   ],
+   "cmyk": [
+    63,
+    0,
+    3,
+    30
+   ],
+   "hsl": [
+    177.3,
+    45.5,
+    48.2
+   ],
+   "hsv": [
+    177.3,
+    62.6,
+    70.2
+   ],
+   "lab": [
+    66.89,
+    -32.41,
+    -6.84
+   ],
+   "oklch": [
+    0.703,
+    0.1,
+    191
+   ],
+   "hueFamily": "cyan",
+   "temperature": "cool",
+   "tags": [],
+   "weight": 0.379,
+   "luminance": 0.3649
+  },
+  {
+   "id": "olive",
+   "name": {
+    "en": "olive",
+    "fr": "olive",
+    "es": "oliva",
+    "ja": "オリーブ色",
+    "ko": "올리브색",
+    "hi": "जैतूनी"
+   },
+   "hex": "#808000",
+   "rgb": [
+    128,
+    128,
+    0
+   ],
+   "cmyk": [
+    0,
+    0,
+    100,
+    50
+   ],
+   "hsl": [
+    60,
+    100,
+    25.1
+   ],
+   "hsv": [
+    60,
+    100,
+    50.2
+   ],
+   "lab": [
+    51.87,
+    -12.93,
+    56.67
+   ],
+   "oklch": [
+    0.581,
+    0.127,
+    109.8
+   ],
+   "hueFamily": "green",
+   "temperature": "warm",
+   "tags": [
+    "earthy"
+   ],
+   "weight": 0.513,
+   "luminance": 0.2003
+  },
+  {
+   "id": "olive-drab",
+   "name": {
+    "en": "olive drab",
+    "fr": "vert olive terne",
+    "es": "verde oliva apagado",
+    "ja": "オリーブドラブ",
+    "ko": "올리브 드랩",
+    "hi": "फीका जैतूनी"
+   },
+   "hex": "#6B8E23",
+   "rgb": [
+    107,
+    142,
+    35
+   ],
+   "cmyk": [
+    25,
+    0,
+    75,
+    44
+   ],
+   "hsl": [
+    79.6,
+    60.5,
+    34.7
+   ],
+   "hsv": [
+    79.6,
+    75.4,
+    55.7
+   ],
+   "lab": [
+    54.65,
+    -28.22,
+    49.69
+   ],
+   "oklch": [
+    0.599,
+    0.137,
+    126.3
+   ],
+   "hueFamily": "green",
+   "temperature": "warm",
+   "tags": [
+    "earthy"
+   ],
+   "weight": 0.514,
+   "luminance": 0.2259
+  },
+  {
+   "id": "olive-brown",
+   "name": {
+    "en": "olive brown",
+    "fr": "brun olive",
+    "es": "marrón oliva",
+    "ja": "オリーブブラウン",
+    "ko": "올리브 갈색",
+    "hi": "जैतूनी भूरा"
+   },
+   "hex": "#645403",
+   "rgb": [
+    100,
+    84,
+    3
+   ],
+   "cmyk": [
+    0,
+    16,
+    97,
+    61
+   ],
+   "hsl": [
+    50.1,
+    94.2,
+    20.2
+   ],
+   "hsv": [
+    50.1,
+    97,
+    39.2
+   ],
+   "lab": [
+    36.09,
+    -1.45,
+    43.08
+   ],
+   "oklch": [
+    0.449,
+    0.091,
+    96.1
+   ],
+   "hueFamily": "brown",
+   "temperature": "warm",
+   "tags": [
+    "earthy"
+   ],
+   "weight": 0.569,
+   "luminance": 0.0906
+  },
+  {
+   "id": "army-green",
+   "name": {
+    "en": "army green",
+    "fr": "vert armée",
+    "es": "verde militar",
+    "ja": "アーミーグリーン",
+    "ko": "국방색",
+    "hi": "फ़ौजी हरा"
+   },
+   "hex": "#4B5320",
+   "rgb": [
+    75,
+    83,
+    32
+   ],
+   "cmyk": [
+    10,
+    0,
+    61,
+    67
+   ],
+   "hsl": [
+    69.4,
+    44.3,
+    22.5
+   ],
+   "hsv": [
+    69.4,
+    61.4,
+    32.5
+   ],
+   "lab": [
+    33.53,
+    -11.64,
+    28.26
+   ],
+   "oklch": [
+    0.423,
+    0.074,
+    117.1
+   ],
+   "hueFamily": "green",
+   "temperature": "warm",
+   "tags": [
+    "earthy",
+    "industrial",
+    "muted"
+   ],
+   "weight": 0.565,
+   "luminance": 0.0779
+  },
+  {
+   "id": "khaki",
+   "name": {
+    "en": "khaki",
+    "fr": "kaki",
+    "es": "caqui",
+    "ja": "カーキ",
+    "ko": "카키",
+    "hi": "ख़ाकी"
+   },
+   "hex": "#C3B091",
+   "rgb": [
+    195,
+    176,
+    145
+   ],
+   "cmyk": [
+    0,
+    10,
+    26,
+    24
+   ],
+   "hsl": [
+    37.2,
+    29.4,
+    66.7
+   ],
+   "hsv": [
+    37.2,
+    25.6,
+    76.5
+   ],
+   "lab": [
+    72.69,
+    1.96,
+    18.39
+   ],
+   "oklch": [
+    0.765,
+    0.048,
+    80
+   ],
+   "hueFamily": "brown",
+   "temperature": "warm",
+   "tags": [
+    "dusty",
+    "earthy",
+    "muted"
+   ],
+   "weight": 0.255,
+   "luminance": 0.447
+  },
+  {
+   "id": "moss",
+   "name": {
+    "en": "moss green",
+    "fr": "vert mousse",
+    "es": "verde musgo",
+    "ja": "苔色",
+    "ko": "이끼색",
+    "hi": "काई हरा"
+   },
+   "hex": "#8A9A5B",
+   "rgb": [
+    138,
+    154,
+    91
+   ],
+   "cmyk": [
+    10,
+    0,
+    41,
+    40
+   ],
+   "hsl": [
+    75.2,
+    25.7,
+    48
+   ],
+   "hsv": [
+    75.2,
+    40.9,
+    60.4
+   ],
+   "lab": [
+    61.02,
+    -16.28,
+    31.17
+   ],
+   "oklch": [
+    0.658,
+    0.088,
+    120.5
+   ],
+   "hueFamily": "green",
+   "temperature": "warm",
+   "tags": [
+    "dusty",
+    "earthy",
+    "muted"
+   ],
+   "weight": 0.398,
+   "luminance": 0.2927
+  },
+  {
+   "id": "sage",
+   "name": {
+    "en": "sage",
+    "fr": "sauge",
+    "es": "salvia",
+    "ja": "セージグリーン",
+    "ko": "세이지",
+    "hi": "सेज हरा"
+   },
+   "hex": "#9CAF88",
+   "rgb": [
+    156,
+    175,
+    136
+   ],
+   "cmyk": [
+    11,
+    0,
+    22,
+    31
+   ],
+   "hsl": [
+    89.2,
+    19.6,
+    61
+   ],
+   "hsv": [
+    89.2,
+    22.3,
+    68.6
+   ],
+   "lab": [
+    69.12,
+    -13.75,
+    17.85
+   ],
+   "oklch": [
+    0.729,
+    0.059,
+    128.9
+   ],
+   "hueFamily": "green",
+   "temperature": "warm",
+   "tags": [
+    "dusty",
+    "muted"
+   ],
+   "weight": 0.299,
+   "luminance": 0.3951
+  },
+  {
+   "id": "matcha",
+   "name": {
+    "en": "matcha",
+    "fr": "vert matcha",
+    "es": "verde matcha",
+    "ja": "抹茶色",
+    "ko": "말차색",
+    "hi": "माचा हरा"
+   },
+   "hex": "#8BA446",
+   "rgb": [
+    139,
+    164,
+    70
+   ],
+   "cmyk": [
+    15,
+    0,
+    57,
+    36
+   ],
+   "hsl": [
+    76,
+    40.2,
+    45.9
+   ],
+   "hsv": [
+    76,
+    57.3,
+    64.3
+   ],
+   "lab": [
+    63.74,
+    -23.22,
+    45.06
+   ],
+   "oklch": [
+    0.679,
+    0.124,
+    122.2
+   ],
+   "hueFamily": "yellow",
+   "temperature": "warm",
+   "tags": [
+    "traditional"
+   ],
+   "weight": 0.431,
+   "luminance": 0.3248
+  },
+  {
+   "id": "henna-green",
+   "name": {
+    "en": "henna green",
+    "fr": "vert henné",
+    "es": "verde henna",
+    "ja": "ヘナグリーン",
+    "ko": "헤나 그린",
+    "hi": "मेहंदी हरा"
+   },
+   "hex": "#7C8B2D",
+   "rgb": [
+    124,
+    139,
+    45
+   ],
+   "cmyk": [
+    11,
+    0,
+    68,
+    45
+   ],
+   "hsl": [
+    69.6,
+    51.1,
+    36.1
+   ],
+   "hsv": [
+    69.6,
+    67.6,
+    54.5
+   ],
+   "lab": [
+    55.01,
+    -18.85,
+    46.49
+   ],
+   "oklch": [
+    0.606,
+    0.119,
+    117.9
+   ],
+   "hueFamily": "green",
+   "temperature": "warm",
+   "tags": [
+    "earthy",
+    "traditional"
+   ],
+   "weight": 0.483,
+   "luminance": 0.2294
+  },
+  {
+   "id": "avocado",
+   "name": {
+    "en": "avocado",
+    "fr": "avocat",
+    "es": "aguacate",
+    "ja": "アボカド",
+    "ko": "아보카도",
+    "hi": "एवोकाडो"
+   },
+   "hex": "#568203",
+   "rgb": [
+    86,
+    130,
+    3
+   ],
+   "cmyk": [
+    34,
+    0,
+    98,
+    49
+   ],
+   "hsl": [
+    80.8,
+    95.5,
+    26.1
+   ],
+   "hsv": [
+    80.8,
+    97.7,
+    51
+   ],
+   "lab": [
+    49.44,
+    -32.36,
+    52.91
+   ],
+   "oklch": [
+    0.553,
+    0.147,
+    129.5
+   ],
+   "hueFamily": "green",
+   "temperature": "warm",
+   "tags": [],
+   "weight": 0.564,
+   "luminance": 0.1795
+  },
+  {
+   "id": "eucalyptus",
+   "name": {
+    "en": "eucalyptus",
+    "fr": "eucalyptus",
+    "es": "eucalipto",
+    "ja": "ユーカリ",
+    "ko": "유칼립투스",
+    "hi": "यूकेलिप्टस"
+   },
+   "hex": "#5F8575",
+   "rgb": [
+    95,
+    133,
+    117
+   ],
+   "cmyk": [
+    29,
+    0,
+    12,
+    48
+   ],
+   "hsl": [
+    154.7,
+    16.7,
+    44.7
+   ],
+   "hsv": [
+    154.7,
+    28.6,
+    52.2
+   ],
+   "lab": [
+    52.39,
+    -16.89,
+    4.37
+   ],
+   "oklch": [
+    0.583,
+    0.049,
+    166.8
+   ],
+   "hueFamily": "green",
+   "temperature": "cool",
+   "tags": [
+    "dusty",
+    "muted"
+   ],
+   "weight": 0.403,
+   "luminance": 0.2049
+  },
+  {
+   "id": "teal",
+   "name": {
+    "en": "teal",
+    "fr": "sarcelle",
+    "es": "verde azulado",
+    "ja": "ティール",
+    "ko": "틸",
+    "hi": "टील"
+   },
+   "hex": "#008080",
+   "rgb": [
+    0,
+    128,
+    128
+   ],
+   "cmyk": [
+    100,
+    0,
+    0,
+    50
+   ],
+   "hsl": [
+    180,
+    100,
+    25.1
+   ],
+   "hsv": [
+    180,
+    100,
+    50.2
+   ],
+   "lab": [
+    48.25,
+    -28.85,
+    -8.48
+   ],
+   "oklch": [
+    0.543,
+    0.093,
+    194.8
+   ],
+   "hueFamily": "cyan",
+   "temperature": "cool",
+   "tags": [
+    "dusty"
+   ],
+   "weight": 0.496,
+   "luminance": 0.17
+  },
+  {
+   "id": "dark-teal",
+   "name": {
+    "en": "dark teal",
+    "fr": "sarcelle foncée",
+    "es": "verde azulado oscuro",
+    "ja": "ダークティール",
+    "ko": "다크 틸",
+    "hi": "गहरा टील"
+   },
+   "hex": "#014D4E",
+   "rgb": [
+    1,
+    77,
+    78
+   ],
+   "cmyk": [
+    99,
+    1,
+    0,
+    69
+   ],
+   "hsl": [
+    180.8,
+    97.5,
+    15.5
+   ],
+   "hsv": [
+    180.8,
+    98.7,
+    30.6
+   ],
+   "lab": [
+    29.07,
+    -19.74,
+    -6.5
+   ],
+   "oklch": [
+    0.381,
+    0.065,
+    196.3
+   ],
+   "hueFamily": "cyan",
+   "temperature": "cool",
+   "tags": [
+    "deep",
+    "muted"
+   ],
+   "weight": 0.586,
+   "luminance": 0.0586
+  },
+  {
+   "id": "peacock",
+   "name": {
+    "en": "peacock blue",
+    "fr": "bleu paon",
+    "es": "azul pavo real",
+    "ja": "ピーコックブルー",
+    "ko": "공작 청색",
+    "hi": "मोरपंखी"
+   },
+   "hex": "#00707F",
+   "rgb": [
+    0,
+    112,
+    127
+   ],
+   "cmyk": [
+    100,
+    12,
+    0,
+    50
+   ],
+   "hsl": [
+    187.1,
+    100,
+    24.9
+   ],
+   "hsv": [
+    187.1,
+    100,
+    49.8
+   ],
+   "lab": [
+    42.94,
+    -21.02,
+    -15.91
+   ],
+   "oklch": [
+    0.5,
+    0.087,
+    210.8
+   ],
+   "hueFamily": "cyan",
+   "temperature": "cool",
+   "tags": [
+    "dusty",
+    "muted",
+    "traditional"
+   ],
+   "weight": 0.522,
+   "luminance": 0.1312
+  },
+  {
+   "id": "petrol",
+   "name": {
+    "en": "petrol blue",
+    "fr": "bleu pétrole",
+    "es": "azul petróleo",
+    "ja": "ペトロールブルー",
+    "ko": "페트롤 블루",
+    "hi": "पेट्रोल नीला"
+   },
+   "hex": "#1F4E5F",
+   "rgb": [
+    31,
+    78,
+    95
+   ],
+   "cmyk": [
+    67,
+    18,
+    0,
+    63
+   ],
+   "hsl": [
+    195.9,
+    50.8,
+    24.7
+   ],
+   "hsv": [
+    195.9,
+    67.4,
+    37.3
+   ],
+   "lab": [
+    30.8,
+    -10.04,
+    -14.69
+   ],
+   "oklch": [
+    0.399,
+    0.058,
+    225
+   ],
+   "hueFamily": "blue",
+   "temperature": "cool",
+   "tags": [
+    "deep",
+    "industrial",
+    "muted"
+   ],
+   "weight": 0.562,
+   "luminance": 0.0657
+  },
+  {
+   "id": "turquoise",
+   "name": {
+    "en": "turquoise",
+    "fr": "turquoise",
+    "es": "turquesa",
+    "ja": "ターコイズ",
+    "ko": "터키석색",
+    "hi": "फ़िरोज़ी"
+   },
+   "hex": "#40E0D0",
+   "rgb": [
+    64,
+    224,
+    208
+   ],
+   "cmyk": [
+    71,
+    0,
+    7,
+    12
+   ],
+   "hsl": [
+    174,
+    72.1,
+    56.5
+   ],
+   "hsv": [
+    174,
+    71.4,
+    87.8
+   ],
+   "lab": [
+    81.26,
+    -44.08,
+    -4.03
+   ],
+   "oklch": [
+    0.822,
+    0.131,
+    185.1
+   ],
+   "hueFamily": "cyan",
+   "temperature": "cool",
+   "tags": [
+    "vivid"
+   ],
+   "weight": 0.326,
+   "luminance": 0.5896
+  },
+  {
+   "id": "aquamarine",
+   "name": {
+    "en": "aquamarine",
+    "fr": "aigue-marine",
+    "es": "aguamarina",
+    "ja": "アクアマリン",
+    "ko": "아쿠아마린",
+    "hi": "एक्वामरीन"
+   },
+   "hex": "#7FFFD4",
+   "rgb": [
+    127,
+    255,
+    212
+   ],
+   "cmyk": [
+    50,
+    0,
+    17,
+    0
+   ],
+   "hsl": [
+    159.8,
+    100,
+    74.9
+   ],
+   "hsv": [
+    159.8,
+    50.2,
+    100
+   ],
+   "lab": [
+    92.03,
+    -45.52,
+    9.72
+   ],
+   "oklch": [
+    0.915,
+    0.13,
+    169
+   ],
+   "hueFamily": "green",
+   "temperature": "cool",
+   "tags": [
+    "light"
+   ],
+   "weight": 0.251,
+   "luminance": 0.8079
+  },
+  {
+   "id": "aqua",
+   "name": {
+    "en": "aqua",
+    "fr": "bleu aqua",
+    "es": "azul agua",
+    "ja": "アクア",
+    "ko": "아쿠아",
+    "hi": "एक्वा"
+   },
+   "hex": "#00FFFF",
+   "rgb": [
+    0,
+    255,
+    255
+   ],
+   "cmyk": [
+    100,
+    0,
+    0,
+    0
+   ],
+   "hsl": [
+    180,
+    100,
+    50
+   ],
+   "hsv": [
+    180,
+    100,
+    100
+   ],
+   "lab": [
+    91.11,
+    -48.09,
+    -14.13
+   ],
+   "oklch": [
+    0.905,
+    0.155,
+    194.8
+   ],
+   "hueFamily": "cyan",
+   "temperature": "cool",
+   "tags": [
+    "electric",
+    "light"
+   ],
+   "weight": 0.293,
+   "luminance": 0.7874
+  },
+  {
+   "id": "robins-egg",
+   "name": {
+    "en": "robin's-egg blue",
+    "fr": "bleu œuf de rouge-gorge",
+    "es": "azul huevo de petirrojo",
+    "ja": "ロビンズエッグブルー",
+    "ko": "울새알색",
+    "hi": "रॉबिन अंडा नीला"
+   },
+   "hex": "#00CCCC",
+   "rgb": [
+    0,
+    204,
+    204
+   ],
+   "cmyk": [
+    100,
+    0,
+    0,
+    20
+   ],
+   "hsl": [
+    180,
+    100,
+    40
+   ],
+   "hsv": [
+    180,
+    100,
+    80
+   ],
+   "lab": [
+    74.53,
+    -40.64,
+    -11.94
+   ],
+   "oklch": [
+    0.765,
+    0.131,
+    194.8
+   ],
+   "hueFamily": "cyan",
+   "temperature": "cool",
+   "tags": [],
+   "weight": 0.371,
+   "luminance": 0.4755
+  },
+  {
+   "id": "cyan",
+   "name": {
+    "en": "process cyan",
+    "fr": "cyan quadri",
+    "es": "cian de proceso",
+    "ja": "プロセスシアン",
+    "ko": "프로세스 시안",
+    "hi": "प्रोसेस सियान"
+   },
+   "hex": "#00AEEF",
+   "rgb": [
+    0,
+    174,
+    239
+   ],
+   "cmyk": [
+    100,
+    27,
+    0,
+    6
+   ],
+   "hsl": [
+    196.3,
+    100,
+    46.9
+   ],
+   "hsv": [
+    196.3,
+    100,
+    93.7
+   ],
+   "lab": [
+    66.9,
+    -14.23,
+    -42.71
+   ],
+   "oklch": [
+    0.708,
+    0.149,
+    234.4
+   ],
+   "hueFamily": "blue",
+   "temperature": "cool",
+   "tags": [
+    "print-process"
+   ],
+   "weight": 0.443,
+   "luminance": 0.365
+  },
+  {
+   "id": "sky-blue",
+   "name": {
+    "en": "sky blue",
+    "fr": "bleu ciel",
+    "es": "azul cielo",
+    "ja": "空色",
+    "ko": "하늘색",
+    "hi": "आसमानी"
+   },
+   "hex": "#87CEEB",
+   "rgb": [
+    135,
+    206,
+    235
+   ],
+   "cmyk": [
+    43,
+    12,
+    0,
+    8
+   ],
+   "hsl": [
+    197.4,
+    71.4,
+    72.5
+   ],
+   "hsv": [
+    197.4,
+    42.6,
+    92.2
+   ],
+   "lab": [
+    79.21,
+    -14.84,
+    -21.28
+   ],
+   "oklch": [
+    0.815,
+    0.082,
+    225.8
+   ],
+   "hueFamily": "blue",
+   "temperature": "cool",
+   "tags": [
+    "muted"
+   ],
+   "weight": 0.263,
+   "luminance": 0.5529
+  },
+  {
+   "id": "powder-blue",
+   "name": {
+    "en": "powder blue",
+    "fr": "bleu poudre",
+    "es": "azul polvo",
+    "ja": "パウダーブルー",
+    "ko": "파우더 블루",
+    "hi": "पाउडर नीला"
+   },
+   "hex": "#B0E0E6",
+   "rgb": [
+    176,
+    224,
+    230
+   ],
+   "cmyk": [
+    23,
+    3,
+    0,
+    10
+   ],
+   "hsl": [
+    186.7,
+    51.9,
+    79.6
+   ],
+   "hsv": [
+    186.7,
+    23.5,
+    90.2
+   ],
+   "lab": [
+    86.13,
+    -14.09,
+    -8.01
+   ],
+   "oklch": [
+    0.875,
+    0.05,
+    205.7
+   ],
+   "hueFamily": "cyan",
+   "temperature": "cool",
+   "tags": [
+    "light",
+    "pastel"
+   ],
+   "weight": 0.171,
+   "luminance": 0.6825
+  },
+  {
+   "id": "ice-blue",
+   "name": {
+    "en": "ice blue",
+    "fr": "bleu glacier",
+    "es": "azul hielo",
+    "ja": "アイスブルー",
+    "ko": "아이스 블루",
+    "hi": "बर्फ़ीला नीला"
+   },
+   "hex": "#DCEEF3",
+   "rgb": [
+    220,
+    238,
+    243
+   ],
+   "cmyk": [
+    9,
+    2,
+    0,
+    5
+   ],
+   "hsl": [
+    193,
+    48.9,
+    90.8
+   ],
+   "hsv": [
+    193,
+    9.5,
+    95.3
+   ],
+   "lab": [
+    92.94,
+    -4.96,
+    -4.44
+   ],
+   "oklch": [
+    0.937,
+    0.02,
+    216.2
+   ],
+   "hueFamily": "neutral",
+   "temperature": "neutral",
+   "tags": [
+    "light",
+    "neutral",
+    "paper",
+    "pastel"
+   ],
+   "weight": 0.079,
+   "luminance": 0.8284
+  },
+  {
+   "id": "pastel-blue",
+   "name": {
+    "en": "pastel blue",
+    "fr": "bleu pastel",
+    "es": "azul pastel",
+    "ja": "パステルブルー",
+    "ko": "파스텔 파랑",
+    "hi": "पेस्टल नीला"
+   },
+   "hex": "#AEC6CF",
+   "rgb": [
+    174,
+    198,
+    207
+   ],
+   "cmyk": [
+    16,
+    4,
+    0,
+    19
+   ],
+   "hsl": [
+    196.4,
+    25.6,
+    74.7
+   ],
+   "hsv": [
+    196.4,
+    15.9,
+    81.2
+   ],
+   "lab": [
+    78.4,
+    -6.22,
+    -7.23
+   ],
+   "oklch": [
+    0.811,
+    0.029,
+    222.4
+   ],
+   "hueFamily": "neutral",
+   "temperature": "neutral",
+   "tags": [
+    "dusty",
+    "neutral",
+    "pastel"
+   ],
+   "weight": 0.192,
+   "luminance": 0.5389
+  },
+  {
+   "id": "cornflower",
+   "name": {
+    "en": "cornflower blue",
+    "fr": "bleu bleuet",
+    "es": "azul aciano",
+    "ja": "コーンフラワーブルー",
+    "ko": "수레국화색",
+    "hi": "कॉर्नफ़्लावर नीला"
+   },
+   "hex": "#6495ED",
+   "rgb": [
+    100,
+    149,
+    237
+   ],
+   "cmyk": [
+    58,
+    37,
+    0,
+    7
+   ],
+   "hsl": [
+    218.5,
+    79.2,
+    66.1
+   ],
+   "hsv": [
+    218.5,
+    57.8,
+    92.9
+   ],
+   "lab": [
+    61.93,
+    9.33,
+    -49.3
+   ],
+   "oklch": [
+    0.675,
+    0.141,
+    261.3
+   ],
+   "hueFamily": "blue",
+   "temperature": "cool",
+   "tags": [],
+   "weight": 0.459,
+   "luminance": 0.3032
+  },
+  {
+   "id": "cerulean",
+   "name": {
+    "en": "cerulean",
+    "fr": "bleu céruléen",
+    "es": "azul cerúleo",
+    "ja": "セルリアンブルー",
+    "ko": "세룰리안 블루",
+    "hi": "सेरूलियन नीला"
+   },
+   "hex": "#007BA7",
+   "rgb": [
+    0,
+    123,
+    167
+   ],
+   "cmyk": [
+    100,
+    26,
+    0,
+    35
+   ],
+   "hsl": [
+    195.8,
+    100,
+    32.7
+   ],
+   "hsv": [
+    195.8,
+    100,
+    65.5
+   ],
+   "lab": [
+    48.2,
+    -12.33,
+    -31.44
+   ],
+   "oklch": [
+    0.548,
+    0.112,
+    232.4
+   ],
+   "hueFamily": "blue",
+   "temperature": "cool",
+   "tags": [
+    "pigment"
+   ],
+   "weight": 0.52,
+   "luminance": 0.1696
+  },
+  {
+   "id": "azure",
+   "name": {
+    "en": "azure",
+    "fr": "azur",
+    "es": "azul celeste",
+    "ja": "紺碧",
+    "ko": "애저",
+    "hi": "नभ नीला"
+   },
+   "hex": "#007FFF",
+   "rgb": [
+    0,
+    127,
+    255
+   ],
+   "cmyk": [
+    100,
+    50,
+    0,
+    0
+   ],
+   "hsl": [
+    210.1,
+    100,
+    50
+   ],
+   "hsv": [
+    210.1,
+    100,
+    100
+   ],
+   "lab": [
+    54.44,
+    19.4,
+    -71.36
+   ],
+   "oklch": [
+    0.613,
+    0.212,
+    256.3
+   ],
+   "hueFamily": "blue",
+   "temperature": "cool",
+   "tags": [
+    "vivid"
+   ],
+   "weight": 0.608,
+   "luminance": 0.224
+  },
+  {
+   "id": "electric-blue",
+   "name": {
+    "en": "electric blue",
+    "fr": "bleu électrique",
+    "es": "azul eléctrico",
+    "ja": "エレクトリックブルー",
+    "ko": "일렉트릭 블루",
+    "hi": "बिजली नीला"
+   },
+   "hex": "#2C75FF",
+   "rgb": [
+    44,
+    117,
+    255
+   ],
+   "cmyk": [
+    83,
+    54,
+    0,
+    0
+   ],
+   "hsl": [
+    219.2,
+    100,
+    58.6
+   ],
+   "hsv": [
+    219.2,
+    82.7,
+    100
+   ],
+   "lab": [
+    52.37,
+    27.54,
+    -74.69
+   ],
+   "oklch": [
+    0.599,
+    0.218,
+    261.6
+   ],
+   "hueFamily": "blue",
+   "temperature": "cool",
+   "tags": [
+    "electric",
+    "vivid"
+   ],
+   "weight": 0.627,
+   "luminance": 0.2048
+  },
+  {
+   "id": "blue",
+   "name": {
+    "en": "blue",
+    "fr": "bleu",
+    "es": "azul",
+    "ja": "青",
+    "ko": "파랑",
+    "hi": "नीला"
+   },
+   "hex": "#0057B8",
+   "rgb": [
+    0,
+    87,
+    184
+   ],
+   "cmyk": [
+    100,
+    53,
+    0,
+    28
+   ],
+   "hsl": [
+    211.6,
+    100,
+    36.1
+   ],
+   "hsv": [
+    211.6,
+    100,
+    72.2
+   ],
+   "lab": [
+    38.33,
+    17.04,
+    -57.14
+   ],
+   "oklch": [
+    0.474,
+    0.169,
+    257.2
+   ],
+   "hueFamily": "blue",
+   "temperature": "cool",
+   "tags": [
+    "bauhaus",
+    "primary"
+   ],
+   "weight": 0.659,
+   "luminance": 0.1028
+  },
+  {
+   "id": "cobalt",
+   "name": {
+    "en": "cobalt blue",
+    "fr": "bleu de cobalt",
+    "es": "azul cobalto",
+    "ja": "コバルトブルー",
+    "ko": "코발트 블루",
+    "hi": "कोबाल्ट नीला"
+   },
+   "hex": "#0047AB",
+   "rgb": [
+    0,
+    71,
+    171
+   ],
+   "cmyk": [
+    100,
+    58,
+    0,
+    33
+   ],
+   "hsl": [
+    215.1,
+    100,
+    33.5
+   ],
+   "hsv": [
+    215.1,
+    100,
+    67.1
+   ],
+   "lab": [
+    32.8,
+    22.52,
+    -58.44
+   ],
+   "oklch": [
+    0.428,
+    0.172,
+    259.7
+   ],
+   "hueFamily": "blue",
+   "temperature": "cool",
+   "tags": [
+    "pigment",
+    "vivid"
+   ],
+   "weight": 0.699,
+   "luminance": 0.0745
+  },
+  {
+   "id": "klein-blue",
+   "name": {
+    "en": "Klein blue",
+    "fr": "bleu Klein",
+    "es": "azul Klein",
+    "ja": "クラインブルー",
+    "ko": "클라인 블루",
+    "hi": "क्लाइन नीला"
+   },
+   "hex": "#002FA7",
+   "rgb": [
+    0,
+    47,
+    167
+   ],
+   "cmyk": [
+    100,
+    72,
+    0,
+    35
+   ],
+   "hsl": [
+    223.1,
+    100,
+    32.7
+   ],
+   "hsv": [
+    223.1,
+    100,
+    65.5
+   ],
+   "lab": [
+    26.22,
+    37.03,
+    -66.85
+   ],
+   "oklch": [
+    0.379,
+    0.195,
+    263.2
+   ],
+   "hueFamily": "blue",
+   "temperature": "cool",
+   "tags": [
+    "electric",
+    "vivid"
+   ],
+   "weight": 0.772,
+   "luminance": 0.0482
+  },
+  {
+   "id": "royal-blue",
+   "name": {
+    "en": "royal blue",
+    "fr": "bleu roi",
+    "es": "azul rey",
+    "ja": "ロイヤルブルー",
+    "ko": "로열 블루",
+    "hi": "शाही नीला"
+   },
+   "hex": "#4169E1",
+   "rgb": [
+    65,
+    105,
+    225
+   ],
+   "cmyk": [
+    71,
+    53,
+    0,
+    12
+   ],
+   "hsl": [
+    225,
+    72.7,
+    56.9
+   ],
+   "hsv": [
+    225,
+    71.1,
+    88.2
+   ],
+   "lab": [
+    47.83,
+    26.26,
+    -65.26
+   ],
+   "oklch": [
+    0.56,
+    0.188,
+    266.4
+   ],
+   "hueFamily": "blue",
+   "temperature": "cool",
+   "tags": [
+    "vivid"
+   ],
+   "weight": 0.617,
+   "luminance": 0.1666
+  },
+  {
+   "id": "ultramarine",
+   "name": {
+    "en": "ultramarine",
+    "fr": "bleu outremer",
+    "es": "azul ultramar",
+    "ja": "群青色",
+    "ko": "군청색",
+    "hi": "लाजवर्दी"
+   },
+   "hex": "#2832C2",
+   "rgb": [
+    40,
+    50,
+    194
+   ],
+   "cmyk": [
+    79,
+    74,
+    0,
+    24
+   ],
+   "hsl": [
+    236.1,
+    65.8,
+    45.9
+   ],
+   "hsv": [
+    236.1,
+    79.4,
+    76.1
+   ],
+   "lab": [
+    30.94,
+    46.75,
+    -75.09
+   ],
+   "oklch": [
+    0.424,
+    0.218,
+    269.8
+   ],
+   "hueFamily": "blue",
+   "temperature": "cool",
+   "tags": [
+    "pigment",
+    "vivid"
+   ],
+   "weight": 0.766,
+   "luminance": 0.0663
+  },
+  {
+   "id": "denim",
+   "name": {
+    "en": "denim",
+    "fr": "bleu denim",
+    "es": "azul mezclilla",
+    "ja": "デニム",
+    "ko": "데님",
+    "hi": "डेनिम"
+   },
+   "hex": "#1560BD",
+   "rgb": [
+    21,
+    96,
+    189
+   ],
+   "cmyk": [
+    89,
+    49,
+    0,
+    26
+   ],
+   "hsl": [
+    213.2,
+    80,
+    41.2
+   ],
+   "hsv": [
+    213.2,
+    88.9,
+    74.1
+   ],
+   "lab": [
+    41.53,
+    14.03,
+    -54.87
+   ],
+   "oklch": [
+    0.5,
+    0.162,
+    256.9
+   ],
+   "hueFamily": "blue",
+   "temperature": "cool",
+   "tags": [],
+   "weight": 0.628,
+   "luminance": 0.122
+  },
+  {
+   "id": "steel-blue",
+   "name": {
+    "en": "steel blue",
+    "fr": "bleu acier",
+    "es": "azul acero",
+    "ja": "スチールブルー",
+    "ko": "스틸 블루",
+    "hi": "इस्पाती नीला"
+   },
+   "hex": "#4682B4",
+   "rgb": [
+    70,
+    130,
+    180
+   ],
+   "cmyk": [
+    61,
+    28,
+    0,
+    29
+   ],
+   "hsl": [
+    207.3,
+    44,
+    49
+   ],
+   "hsv": [
+    207.3,
+    61.1,
+    70.6
+   ],
+   "lab": [
+    52.47,
+    -4.08,
+    -32.19
+   ],
+   "oklch": [
+    0.588,
+    0.099,
+    245.7
+   ],
+   "hueFamily": "blue",
+   "temperature": "cool",
+   "tags": [
+    "dusty",
+    "industrial"
+   ],
+   "weight": 0.469,
+   "luminance": 0.2056
+  },
+  {
+   "id": "dusty-blue",
+   "name": {
+    "en": "dusty blue",
+    "fr": "bleu grisé",
+    "es": "azul grisáceo",
+    "ja": "ダスティブルー",
+    "ko": "더스티 블루",
+    "hi": "धूसर नीला"
+   },
+   "hex": "#8BA6B7",
+   "rgb": [
+    139,
+    166,
+    183
+   ],
+   "cmyk": [
+    24,
+    9,
+    0,
+    28
+   ],
+   "hsl": [
+    203.2,
+    23.4,
+    63.1
+   ],
+   "hsv": [
+    203.2,
+    24,
+    71.8
+   ],
+   "lab": [
+    66.66,
+    -5.47,
+    -11.83
+   ],
+   "oklch": [
+    0.71,
+    0.039,
+    235.7
+   ],
+   "hueFamily": "blue",
+   "temperature": "cool",
+   "tags": [
+    "dusty",
+    "muted"
+   ],
+   "weight": 0.287,
+   "luminance": 0.3618
+  },
+  {
+   "id": "air-force-blue",
+   "name": {
+    "en": "air force blue",
+    "fr": "bleu aviation",
+    "es": "azul aviación",
+    "ja": "エアフォースブルー",
+    "ko": "공군 청색",
+    "hi": "वायुसेना नीला"
+   },
+   "hex": "#5D8AA8",
+   "rgb": [
+    93,
+    138,
+    168
+   ],
+   "cmyk": [
+    45,
+    18,
+    0,
+    34
+   ],
+   "hsl": [
+    204,
+    30.1,
+    51.2
+   ],
+   "hsv": [
+    204,
+    44.6,
+    65.9
+   ],
+   "lab": [
+    55.41,
+    -7.13,
+    -20.66
+   ],
+   "oklch": [
+    0.613,
+    0.067,
+    238.5
+   ],
+   "hueFamily": "blue",
+   "temperature": "cool",
+   "tags": [
+    "dusty",
+    "muted"
+   ],
+   "weight": 0.404,
+   "luminance": 0.2333
+  },
+  {
+   "id": "periwinkle",
+   "name": {
+    "en": "periwinkle",
+    "fr": "pervenche",
+    "es": "azul vincapervinca",
+    "ja": "ペリウィンクル",
+    "ko": "페리윙클",
+    "hi": "पेरिविंकल"
+   },
+   "hex": "#CCCCFF",
+   "rgb": [
+    204,
+    204,
+    255
+   ],
+   "cmyk": [
+    20,
+    20,
+    0,
+    0
+   ],
+   "hsl": [
+    240,
+    100,
+    90
+   ],
+   "hsv": [
+    240,
+    20,
+    100
+   ],
+   "lab": [
+    83.57,
+    10.3,
+    -24.91
+   ],
+   "oklch": [
+    0.862,
+    0.07,
+    284.8
+   ],
+   "hueFamily": "violet",
+   "temperature": "cool",
+   "tags": [
+    "light",
+    "pastel"
+   ],
+   "weight": 0.209,
+   "luminance": 0.6324
+  },
+  {
+   "id": "navy",
+   "name": {
+    "en": "navy",
+    "fr": "bleu marine",
+    "es": "azul marino",
+    "ja": "ネイビー",
+    "ko": "남색",
+    "hi": "नौसेना नीला"
+   },
+   "hex": "#000080",
+   "rgb": [
+    0,
+    0,
+    128
+   ],
+   "cmyk": [
+    100,
+    100,
+    0,
+    50
+   ],
+   "hsl": [
+    240,
+    100,
+    25.1
+   ],
+   "hsv": [
+    240,
+    100,
+    50.2
+   ],
+   "lab": [
+    12.97,
+    47.5,
+    -64.7
+   ],
+   "oklch": [
+    0.271,
+    0.188,
+    264.1
+   ],
+   "hueFamily": "blue",
+   "temperature": "cool",
+   "tags": [
+    "dark",
+    "deep",
+    "vivid"
+   ],
+   "weight": 0.847,
+   "luminance": 0.0156
+  },
+  {
+   "id": "midnight-blue",
+   "name": {
+    "en": "midnight blue",
+    "fr": "bleu nuit",
+    "es": "azul medianoche",
+    "ja": "ミッドナイトブルー",
+    "ko": "미드나잇 블루",
+    "hi": "आधी रात नीला"
+   },
+   "hex": "#191970",
+   "rgb": [
+    25,
+    25,
+    112
+   ],
+   "cmyk": [
+    78,
+    78,
+    0,
+    56
+   ],
+   "hsl": [
+    240,
+    63.5,
+    26.9
+   ],
+   "hsv": [
+    240,
+    77.7,
+    43.9
+   ],
+   "lab": [
+    15.86,
+    31.71,
+    -49.57
+   ],
+   "oklch": [
+    0.288,
+    0.144,
+    272.8
+   ],
+   "hueFamily": "blue",
+   "temperature": "cool",
+   "tags": [
+    "dark",
+    "deep"
+   ],
+   "weight": 0.771,
+   "luminance": 0.0207
+  },
+  {
+   "id": "prussian-blue",
+   "name": {
+    "en": "Prussian blue",
+    "fr": "bleu de Prusse",
+    "es": "azul de Prusia",
+    "ja": "プルシアンブルー",
+    "ko": "프러시안 블루",
+    "hi": "प्रशियाई नीला"
+   },
+   "hex": "#003153",
+   "rgb": [
+    0,
+    49,
+    83
+   ],
+   "cmyk": [
+    100,
+    41,
+    0,
+    67
+   ],
+   "hsl": [
+    204.6,
+    100,
+    16.3
+   ],
+   "hsv": [
+    204.6,
+    100,
+    32.5
+   ],
+   "lab": [
+    19.31,
+    -0.42,
+    -24.88
+   ],
+   "oklch": [
+    0.304,
+    0.078,
+    245.9
+   ],
+   "hueFamily": "blue",
+   "temperature": "cool",
+   "tags": [
+    "dark",
+    "deep",
+    "ink",
+    "muted",
+    "pigment"
+   ],
+   "weight": 0.667,
+   "luminance": 0.0282
+  },
+  {
+   "id": "delft-blue",
+   "name": {
+    "en": "Delft blue",
+    "fr": "bleu de Delft",
+    "es": "azul Delft",
+    "ja": "デルフトブルー",
+    "ko": "델프트 블루",
+    "hi": "डेल्फ़्ट नीला"
+   },
+   "hex": "#1F305E",
+   "rgb": [
+    31,
+    48,
+    94
+   ],
+   "cmyk": [
+    67,
+    49,
+    0,
+    63
+   ],
+   "hsl": [
+    223.8,
+    50.4,
+    24.5
+   ],
+   "hsv": [
+    223.8,
+    67,
+    36.9
+   ],
+   "lab": [
+    20.88,
+    9.61,
+    -29.61
+   ],
+   "oklch": [
+    0.321,
+    0.085,
+    266.4
+   ],
+   "hueFamily": "blue",
+   "temperature": "cool",
+   "tags": [
+    "dark",
+    "deep",
+    "muted"
+   ],
+   "weight": 0.662,
+   "luminance": 0.0321
+  },
+  {
+   "id": "indigo",
+   "name": {
+    "en": "indigo",
+    "fr": "indigo",
+    "es": "índigo",
+    "ja": "インディゴ",
+    "ko": "쪽빛",
+    "hi": "नील"
+   },
+   "hex": "#2E2C82",
+   "rgb": [
+    46,
+    44,
+    130
+   ],
+   "cmyk": [
+    65,
+    66,
+    0,
+    49
+   ],
+   "hsl": [
+    241.4,
+    49.4,
+    34.1
+   ],
+   "hsv": [
+    241.4,
+    66.2,
+    51
+   ],
+   "lab": [
+    23.65,
+    28.79,
+    -48.22
+   ],
+   "oklch": [
+    0.354,
+    0.14,
+    277.5
+   ],
+   "hueFamily": "blue",
+   "temperature": "cool",
+   "tags": [
+    "dark",
+    "deep",
+    "traditional"
+   ],
+   "weight": 0.714,
+   "luminance": 0.0399
+  },
+  {
+   "id": "violet",
+   "name": {
+    "en": "violet",
+    "fr": "violet",
+    "es": "violeta",
+    "ja": "菫色",
+    "ko": "보라색",
+    "hi": "बैंगनी"
+   },
+   "hex": "#8F00FF",
+   "rgb": [
+    143,
+    0,
+    255
+   ],
+   "cmyk": [
+    44,
+    100,
+    0,
+    0
+   ],
+   "hsl": [
+    273.6,
+    100,
+    50
+   ],
+   "hsv": [
+    273.6,
+    100,
+    100
+   ],
+   "lab": [
+    42.85,
+    84.37,
+    -90.02
+   ],
+   "oklch": [
+    0.548,
+    0.294,
+    298.8
+   ],
+   "hueFamily": "violet",
+   "temperature": "cool",
+   "tags": [
+    "electric",
+    "vivid"
+   ],
+   "weight": 0.776,
+   "luminance": 0.1306
+  },
+  {
+   "id": "electric-purple",
+   "name": {
+    "en": "electric purple",
+    "fr": "violet électrique",
+    "es": "púrpura eléctrico",
+    "ja": "エレクトリックパープル",
+    "ko": "일렉트릭 퍼플",
+    "hi": "बिजली जामुनी"
+   },
+   "hex": "#BF00FF",
+   "rgb": [
+    191,
+    0,
+    255
+   ],
+   "cmyk": [
+    25,
+    100,
+    0,
+    0
+   ],
+   "hsl": [
+    284.9,
+    100,
+    50
+   ],
+   "hsv": [
+    284.9,
+    100,
+    100
+   ],
+   "lab": [
+    49.86,
+    89.37,
+    -78.26
+   ],
+   "oklch": [
+    0.609,
+    0.303,
+    312.9
+   ],
+   "hueFamily": "magenta",
+   "temperature": "warm",
+   "tags": [
+    "electric",
+    "vivid"
+   ],
+   "weight": 0.739,
+   "luminance": 0.183
+  },
+  {
+   "id": "purple",
+   "name": {
+    "en": "purple",
+    "fr": "pourpre",
+    "es": "púrpura",
+    "ja": "紫",
+    "ko": "자주색",
+    "hi": "जामुनी"
+   },
+   "hex": "#800080",
+   "rgb": [
+    128,
+    0,
+    128
+   ],
+   "cmyk": [
+    0,
+    100,
+    0,
+    50
+   ],
+   "hsl": [
+    300,
+    100,
+    25.1
+   ],
+   "hsv": [
+    300,
+    100,
+    50.2
+   ],
+   "lab": [
+    29.78,
+    58.93,
+    -36.49
+   ],
+   "oklch": [
+    0.421,
+    0.193,
+    328.4
+   ],
+   "hueFamily": "magenta",
+   "temperature": "warm",
+   "tags": [
+    "vivid"
+   ],
+   "weight": 0.735,
+   "luminance": 0.0615
+  },
+  {
+   "id": "royal-purple",
+   "name": {
+    "en": "royal purple",
+    "fr": "pourpre royal",
+    "es": "púrpura real",
+    "ja": "ロイヤルパープル",
+    "ko": "로열 퍼플",
+    "hi": "शाही बैंगनी"
+   },
+   "hex": "#7851A9",
+   "rgb": [
+    120,
+    81,
+    169
+   ],
+   "cmyk": [
+    29,
+    52,
+    0,
+    34
+   ],
+   "hsl": [
+    266.6,
+    35.2,
+    49
+   ],
+   "hsv": [
+    266.6,
+    52.1,
+    66.3
+   ],
+   "lab": [
+    42.37,
+    34.71,
+    -41.45
+   ],
+   "oklch": [
+    0.518,
+    0.138,
+    302.3
+   ],
+   "hueFamily": "violet",
+   "temperature": "cool",
+   "tags": [],
+   "weight": 0.58,
+   "luminance": 0.1274
+  },
+  {
+   "id": "grape",
+   "name": {
+    "en": "grape",
+    "fr": "raisin",
+    "es": "uva",
+    "ja": "グレープ",
+    "ko": "포도색",
+    "hi": "अंगूरी"
+   },
+   "hex": "#5D2B8C",
+   "rgb": [
+    93,
+    43,
+    140
+   ],
+   "cmyk": [
+    34,
+    69,
+    0,
+    45
+   ],
+   "hsl": [
+    270.9,
+    53,
+    35.9
+   ],
+   "hsv": [
+    270.9,
+    69.3,
+    54.9
+   ],
+   "lab": [
+    29.28,
+    41.73,
+    -45.08
+   ],
+   "oklch": [
+    0.409,
+    0.154,
+    303.9
+   ],
+   "hueFamily": "violet",
+   "temperature": "cool",
+   "tags": [],
+   "weight": 0.69,
+   "luminance": 0.0595
+  },
+  {
+   "id": "amethyst",
+   "name": {
+    "en": "amethyst",
+    "fr": "améthyste",
+    "es": "amatista",
+    "ja": "アメジスト",
+    "ko": "자수정색",
+    "hi": "एमेथिस्ट"
+   },
+   "hex": "#9966CC",
+   "rgb": [
+    153,
+    102,
+    204
+   ],
+   "cmyk": [
+    25,
+    50,
+    0,
+    20
+   ],
+   "hsl": [
+    270,
+    50,
+    60
+   ],
+   "hsv": [
+    270,
+    50,
+    80
+   ],
+   "lab": [
+    52.55,
+    40.31,
+    -45.4
+   ],
+   "oklch": [
+    0.608,
+    0.156,
+    305.3
+   ],
+   "hueFamily": "violet",
+   "temperature": "cool",
+   "tags": [],
+   "weight": 0.533,
+   "luminance": 0.2063
+  },
+  {
+   "id": "lavender",
+   "name": {
+    "en": "lavender",
+    "fr": "lavande",
+    "es": "lavanda",
+    "ja": "ラベンダー",
+    "ko": "라벤더",
+    "hi": "लैवेंडर"
+   },
+   "hex": "#B57EDC",
+   "rgb": [
+    181,
+    126,
+    220
+   ],
+   "cmyk": [
+    18,
+    43,
+    0,
+    14
+   ],
+   "hsl": [
+    275.1,
+    57.3,
+    67.8
+   ],
+   "hsv": [
+    275.1,
+    42.7,
+    86.3
+   ],
+   "lab": [
+    61.58,
+    38.52,
+    -39.99
+   ],
+   "oklch": [
+    0.684,
+    0.145,
+    310
+   ],
+   "hueFamily": "violet",
+   "temperature": "cool",
+   "tags": [],
+   "weight": 0.456,
+   "luminance": 0.2991
+  },
+  {
+   "id": "lilac",
+   "name": {
+    "en": "lilac",
+    "fr": "lilas",
+    "es": "lila",
+    "ja": "ライラック",
+    "ko": "라일락",
+    "hi": "लाइलैक"
+   },
+   "hex": "#C8A2C8",
+   "rgb": [
+    200,
+    162,
+    200
+   ],
+   "cmyk": [
+    0,
+    19,
+    0,
+    22
+   ],
+   "hsl": [
+    300,
+    25.7,
+    71
+   ],
+   "hsv": [
+    300,
+    19,
+    78.4
+   ],
+   "lab": [
+    71.07,
+    20.54,
+    -14.13
+   ],
+   "oklch": [
+    0.759,
+    0.068,
+    326.2
+   ],
+   "hueFamily": "pink",
+   "temperature": "warm",
+   "tags": [
+    "dusty",
+    "muted",
+    "pastel"
+   ],
+   "weight": 0.289,
+   "luminance": 0.4229
+  },
+  {
+   "id": "wisteria",
+   "name": {
+    "en": "wisteria",
+    "fr": "glycine",
+    "es": "glicina",
+    "ja": "藤色",
+    "ko": "등나무색",
+    "hi": "विस्टेरिया"
+   },
+   "hex": "#B19CD9",
+   "rgb": [
+    177,
+    156,
+    217
+   ],
+   "cmyk": [
+    18,
+    28,
+    0,
+    15
+   ],
+   "hsl": [
+    260.7,
+    44.5,
+    73.1
+   ],
+   "hsv": [
+    260.7,
+    28.1,
+    85.1
+   ],
+   "lab": [
+    68.12,
+    19.89,
+    -28.2
+   ],
+   "oklch": [
+    0.733,
+    0.089,
+    300
+   ],
+   "hueFamily": "violet",
+   "temperature": "cool",
+   "tags": [
+    "dusty",
+    "muted",
+    "pastel",
+    "traditional"
+   ],
+   "weight": 0.34,
+   "luminance": 0.3813
+  },
+  {
+   "id": "thistle",
+   "name": {
+    "en": "thistle",
+    "fr": "chardon",
+    "es": "cardo",
+    "ja": "シッスル",
+    "ko": "엉겅퀴색",
+    "hi": "थीस्ल"
+   },
+   "hex": "#D8BFD8",
+   "rgb": [
+    216,
+    191,
+    216
+   ],
+   "cmyk": [
+    0,
+    12,
+    0,
+    15
+   ],
+   "hsl": [
+    300,
+    24.3,
+    79.8
+   ],
+   "hsv": [
+    300,
+    11.6,
+    84.7
+   ],
+   "lab": [
+    80.08,
+    13.22,
+    -9.23
+   ],
+   "oklch": [
+    0.833,
+    0.044,
+    326
+   ],
+   "hueFamily": "pink",
+   "temperature": "warm",
+   "tags": [
+    "pastel"
+   ],
+   "weight": 0.195,
+   "luminance": 0.5682
+  },
+  {
+   "id": "pastel-purple",
+   "name": {
+    "en": "pastel purple",
+    "fr": "violet pastel",
+    "es": "púrpura pastel",
+    "ja": "パステルパープル",
+    "ko": "파스텔 보라",
+    "hi": "पेस्टल बैंगनी"
+   },
+   "hex": "#B39EB5",
+   "rgb": [
+    179,
+    158,
+    181
+   ],
+   "cmyk": [
+    1,
+    13,
+    0,
+    29
+   ],
+   "hsl": [
+    294.8,
+    13.5,
+    66.5
+   ],
+   "hsv": [
+    294.8,
+    12.7,
+    71
+   ],
+   "lab": [
+    67.56,
+    11.88,
+    -9.05
+   ],
+   "oklch": [
+    0.725,
+    0.04,
+    323.3
+   ],
+   "hueFamily": "magenta",
+   "temperature": "warm",
+   "tags": [
+    "dusty",
+    "muted",
+    "pastel"
+   ],
+   "weight": 0.277,
+   "luminance": 0.3737
+  },
+  {
+   "id": "orchid",
+   "name": {
+    "en": "orchid",
+    "fr": "orchidée",
+    "es": "orquídea",
+    "ja": "オーキッド",
+    "ko": "난초색",
+    "hi": "ऑर्किड"
+   },
+   "hex": "#DA70D6",
+   "rgb": [
+    218,
+    112,
+    214
+   ],
+   "cmyk": [
+    0,
+    49,
+    2,
+    15
+   ],
+   "hsl": [
+    302.3,
+    58.9,
+    64.7
+   ],
+   "hsv": [
+    302.3,
+    48.6,
+    85.5
+   ],
+   "lab": [
+    62.8,
+    55.28,
+    -34.4
+   ],
+   "oklch": [
+    0.702,
+    0.181,
+    328.7
+   ],
+   "hueFamily": "magenta",
+   "temperature": "warm",
+   "tags": [
+    "vivid"
+   ],
+   "weight": 0.493,
+   "luminance": 0.3135
+  },
+  {
+   "id": "mauve",
+   "name": {
+    "en": "mauve",
+    "fr": "mauve",
+    "es": "malva",
+    "ja": "モーブ",
+    "ko": "모브",
+    "hi": "मॉव"
+   },
+   "hex": "#B784A7",
+   "rgb": [
+    183,
+    132,
+    167
+   ],
+   "cmyk": [
+    0,
+    28,
+    9,
+    28
+   ],
+   "hsl": [
+    318.8,
+    26.2,
+    61.8
+   ],
+   "hsv": [
+    318.8,
+    27.9,
+    71.8
+   ],
+   "lab": [
+    61.1,
+    25.22,
+    -10.77
+   ],
+   "oklch": [
+    0.674,
+    0.078,
+    338.5
+   ],
+   "hueFamily": "magenta",
+   "temperature": "warm",
+   "tags": [
+    "dusty",
+    "muted"
+   ],
+   "weight": 0.37,
+   "luminance": 0.2936
+  },
+  {
+   "id": "heather",
+   "name": {
+    "en": "heather",
+    "fr": "bruyère",
+    "es": "brezo",
+    "ja": "ヘザー",
+    "ko": "헤더",
+    "hi": "हीदर"
+   },
+   "hex": "#9C7C9E",
+   "rgb": [
+    156,
+    124,
+    158
+   ],
+   "cmyk": [
+    1,
+    22,
+    0,
+    38
+   ],
+   "hsl": [
+    296.5,
+    14.9,
+    55.3
+   ],
+   "hsv": [
+    296.5,
+    21.5,
+    62
+   ],
+   "lab": [
+    56.04,
+    18.53,
+    -13.49
+   ],
+   "oklch": [
+    0.628,
+    0.062,
+    324.4
+   ],
+   "hueFamily": "magenta",
+   "temperature": "warm",
+   "tags": [
+    "dusty",
+    "muted"
+   ],
+   "weight": 0.385,
+   "luminance": 0.2395
+  },
+  {
+   "id": "mauve-taupe",
+   "name": {
+    "en": "mauve taupe",
+    "fr": "taupe mauve",
+    "es": "topo malva",
+    "ja": "モーブトープ",
+    "ko": "모브 토프",
+    "hi": "मॉव टौप"
+   },
+   "hex": "#915F6D",
+   "rgb": [
+    145,
+    95,
+    109
+   ],
+   "cmyk": [
+    0,
+    34,
+    25,
+    43
+   ],
+   "hsl": [
+    343.2,
+    20.8,
+    47.1
+   ],
+   "hsv": [
+    343.2,
+    34.5,
+    56.9
+   ],
+   "lab": [
+    46.06,
+    22.44,
+    0.48
+   ],
+   "oklch": [
+    0.544,
+    0.068,
+    1.3
+   ],
+   "hueFamily": "red",
+   "temperature": "warm",
+   "tags": [
+    "dusty",
+    "muted"
+   ],
+   "weight": 0.46,
+   "luminance": 0.1531
+  },
+  {
+   "id": "plum",
+   "name": {
+    "en": "plum",
+    "fr": "prune",
+    "es": "ciruela",
+    "ja": "プラム",
+    "ko": "자두색",
+    "hi": "आलूबुखारा"
+   },
+   "hex": "#8E4585",
+   "rgb": [
+    142,
+    69,
+    133
+   ],
+   "cmyk": [
+    0,
+    51,
+    6,
+    44
+   ],
+   "hsl": [
+    307.4,
+    34.6,
+    41.4
+   ],
+   "hsv": [
+    307.4,
+    51.4,
+    55.7
+   ],
+   "lab": [
+    40.74,
+    39.98,
+    -22.18
+   ],
+   "oklch": [
+    0.506,
+    0.129,
+    332.1
+   ],
+   "hueFamily": "magenta",
+   "temperature": "warm",
+   "tags": [],
+   "weight": 0.577,
+   "luminance": 0.117
+  },
+  {
+   "id": "byzantium",
+   "name": {
+    "en": "byzantium",
+    "fr": "byzantin",
+    "es": "bizantino",
+    "ja": "ビザンチウム",
+    "ko": "비잔티움",
+    "hi": "बाइज़ेंटाइन"
+   },
+   "hex": "#702963",
+   "rgb": [
+    112,
+    41,
+    99
+   ],
+   "cmyk": [
+    0,
+    63,
+    12,
+    56
+   ],
+   "hsl": [
+    311,
+    46.4,
+    30
+   ],
+   "hsv": [
+    311,
+    63.4,
+    43.9
+   ],
+   "lab": [
+    29.24,
+    38.87,
+    -19.03
+   ],
+   "oklch": [
+    0.406,
+    0.124,
+    335.4
+   ],
+   "hueFamily": "magenta",
+   "temperature": "warm",
+   "tags": [
+    "deep"
+   ],
+   "weight": 0.65,
+   "luminance": 0.0593
+  },
+  {
+   "id": "aubergine",
+   "name": {
+    "en": "aubergine",
+    "fr": "aubergine",
+    "es": "berenjena",
+    "ja": "茄子紺",
+    "ko": "가지색",
+    "hi": "बैंगन"
+   },
+   "hex": "#3D0C2E",
+   "rgb": [
+    61,
+    12,
+    46
+   ],
+   "cmyk": [
+    0,
+    80,
+    25,
+    76
+   ],
+   "hsl": [
+    318.4,
+    67.1,
+    14.3
+   ],
+   "hsv": [
+    318.4,
+    80.3,
+    23.9
+   ],
+   "lab": [
+    12.3,
+    27.67,
+    -9.74
+   ],
+   "oklch": [
+    0.255,
+    0.087,
+    342.6
+   ],
+   "hueFamily": "magenta",
+   "temperature": "warm",
+   "tags": [
+    "dark",
+    "deep",
+    "ink",
+    "muted"
+   ],
+   "weight": 0.718,
+   "luminance": 0.0145
+  },
+  {
+   "id": "chocolate",
+   "name": {
+    "en": "chocolate",
+    "fr": "chocolat",
+    "es": "chocolate",
+    "ja": "チョコレート色",
+    "ko": "초콜릿색",
+    "hi": "चॉकलेटी"
+   },
+   "hex": "#7B3F00",
+   "rgb": [
+    123,
+    63,
+    0
+   ],
+   "cmyk": [
+    0,
+    49,
+    100,
+    52
+   ],
+   "hsl": [
+    30.7,
+    100,
+    24.1
+   ],
+   "hsv": [
+    30.7,
+    100,
+    48.2
+   ],
+   "lab": [
+    33.49,
+    22.29,
+    43.8
+   ],
+   "oklch": [
+    0.435,
+    0.105,
+    57
+   ],
+   "hueFamily": "brown",
+   "temperature": "warm",
+   "tags": [
+    "earthy"
+   ],
+   "weight": 0.6,
+   "luminance": 0.0777
+  },
+  {
+   "id": "coffee",
+   "name": {
+    "en": "coffee",
+    "fr": "café",
+    "es": "café",
+    "ja": "コーヒー色",
+    "ko": "커피색",
+    "hi": "कॉफ़ी"
+   },
+   "hex": "#6F4E37",
+   "rgb": [
+    111,
+    78,
+    55
+   ],
+   "cmyk": [
+    0,
+    30,
+    50,
+    56
+   ],
+   "hsl": [
+    24.6,
+    33.7,
+    32.5
+   ],
+   "hsv": [
+    24.6,
+    50.5,
+    43.5
+   ],
+   "lab": [
+    36.19,
+    10.87,
+    19.1
+   ],
+   "oklch": [
+    0.454,
+    0.057,
+    55.6
+   ],
+   "hueFamily": "brown",
+   "temperature": "warm",
+   "tags": [
+    "dusty",
+    "earthy",
+    "muted"
+   ],
+   "weight": 0.517,
+   "luminance": 0.091
+  },
+  {
+   "id": "espresso",
+   "name": {
+    "en": "espresso",
+    "fr": "expresso",
+    "es": "expreso",
+    "ja": "エスプレッソ",
+    "ko": "에스프레소",
+    "hi": "एस्प्रेसो"
+   },
+   "hex": "#3B2418",
+   "rgb": [
+    59,
+    36,
+    24
+   ],
+   "cmyk": [
+    0,
+    39,
+    59,
+    77
+   ],
+   "hsl": [
+    20.6,
+    42.2,
+    16.3
+   ],
+   "hsv": [
+    20.6,
+    59.3,
+    23.1
+   ],
+   "lab": [
+    16.79,
+    9.33,
+    12.48
+   ],
+   "oklch": [
+    0.286,
+    0.041,
+    48.1
+   ],
+   "hueFamily": "brown",
+   "temperature": "warm",
+   "tags": [
+    "dark",
+    "deep",
+    "earthy",
+    "ink",
+    "muted"
+   ],
+   "weight": 0.629,
+   "luminance": 0.0226
+  },
+  {
+   "id": "mocha",
+   "name": {
+    "en": "mocha",
+    "fr": "moka",
+    "es": "moca",
+    "ja": "モカ",
+    "ko": "모카",
+    "hi": "मोका"
+   },
+   "hex": "#967969",
+   "rgb": [
+    150,
+    121,
+    105
+   ],
+   "cmyk": [
+    0,
+    19,
+    30,
+    41
+   ],
+   "hsl": [
+    21.3,
+    17.6,
+    50
+   ],
+   "hsv": [
+    21.3,
+    30,
+    58.8
+   ],
+   "lab": [
+    53.15,
+    8.79,
+    13.04
+   ],
+   "oklch": [
+    0.599,
+    0.043,
+    50.4
+   ],
+   "hueFamily": "brown",
+   "temperature": "warm",
+   "tags": [
+    "dusty",
+    "earthy",
+    "muted"
+   ],
+   "weight": 0.381,
+   "luminance": 0.2118
+  },
+  {
+   "id": "caramel",
+   "name": {
+    "en": "caramel",
+    "fr": "caramel",
+    "es": "caramelo",
+    "ja": "キャラメル",
+    "ko": "캐러멜",
+    "hi": "कैरमल"
+   },
+   "hex": "#C68E3F",
+   "rgb": [
+    198,
+    142,
+    63
+   ],
+   "cmyk": [
+    0,
+    28,
+    68,
+    22
+   ],
+   "hsl": [
+    35.1,
+    54.2,
+    51.2
+   ],
+   "hsv": [
+    35.1,
+    68.2,
+    77.6
+   ],
+   "lab": [
+    63.11,
+    13.48,
+    49.14
+   ],
+   "oklch": [
+    0.687,
+    0.117,
+    72.8
+   ],
+   "hueFamily": "orange",
+   "temperature": "warm",
+   "tags": [
+    "earthy"
+   ],
+   "weight": 0.414,
+   "luminance": 0.3171
+  },
+  {
+   "id": "tan",
+   "name": {
+    "en": "tan",
+    "fr": "fauve",
+    "es": "tostado",
+    "ja": "タン",
+    "ko": "황갈색",
+    "hi": "हल्का भूरा"
+   },
+   "hex": "#D2B48C",
+   "rgb": [
+    210,
+    180,
+    140
+   ],
+   "cmyk": [
+    0,
+    14,
+    33,
+    18
+   ],
+   "hsl": [
+    34.3,
+    43.7,
+    68.6
+   ],
+   "hsv": [
+    34.3,
+    33.3,
+    82.4
+   ],
+   "lab": [
+    74.98,
+    5.02,
+    24.43
+   ],
+   "oklch": [
+    0.786,
+    0.064,
+    74.6
+   ],
+   "hueFamily": "brown",
+   "temperature": "warm",
+   "tags": [
+    "dusty",
+    "earthy",
+    "muted"
+   ],
+   "weight": 0.261,
+   "luminance": 0.4824
+  },
+  {
+   "id": "camel",
+   "name": {
+    "en": "camel",
+    "fr": "camel",
+    "es": "camello",
+    "ja": "キャメル",
+    "ko": "낙타색",
+    "hi": "ऊँटिया"
+   },
+   "hex": "#C19A6B",
+   "rgb": [
+    193,
+    154,
+    107
+   ],
+   "cmyk": [
+    0,
+    20,
+    45,
+    24
+   ],
+   "hsl": [
+    32.8,
+    41,
+    58.8
+   ],
+   "hsv": [
+    32.8,
+    44.6,
+    75.7
+   ],
+   "lab": [
+    66.15,
+    8.37,
+    30.15
+   ],
+   "oklch": [
+    0.711,
+    0.078,
+    71.2
+   ],
+   "hueFamily": "brown",
+   "temperature": "warm",
+   "tags": [
+    "dusty",
+    "earthy",
+    "muted"
+   ],
+   "weight": 0.341,
+   "luminance": 0.3551
+  },
+  {
+   "id": "kraft",
+   "name": {
+    "en": "kraft brown",
+    "fr": "brun kraft",
+    "es": "marrón kraft",
+    "ja": "クラフト紙色",
+    "ko": "크라프트지색",
+    "hi": "क्राफ़्ट भूरा"
+   },
+   "hex": "#B5895A",
+   "rgb": [
+    181,
+    137,
+    90
+   ],
+   "cmyk": [
+    0,
+    24,
+    50,
+    29
+   ],
+   "hsl": [
+    31,
+    38.1,
+    53.1
+   ],
+   "hsv": [
+    31,
+    50.3,
+    71
+   ],
+   "lab": [
+    60.3,
+    10.99,
+    31.59
+   ],
+   "oklch": [
+    0.662,
+    0.083,
+    67.4
+   ],
+   "hueFamily": "brown",
+   "temperature": "warm",
+   "tags": [
+    "dusty",
+    "earthy",
+    "muted",
+    "paper"
+   ],
+   "weight": 0.387,
+   "luminance": 0.2845
+  },
+  {
+   "id": "sand",
+   "name": {
+    "en": "sand",
+    "fr": "sable",
+    "es": "arena",
+    "ja": "砂色",
+    "ko": "모래색",
+    "hi": "रेतीला"
+   },
+   "hex": "#C2B280",
+   "rgb": [
+    194,
+    178,
+    128
+   ],
+   "cmyk": [
+    0,
+    8,
+    34,
+    24
+   ],
+   "hsl": [
+    45.5,
+    35.1,
+    63.1
+   ],
+   "hsv": [
+    45.5,
+    34,
+    76.1
+   ],
+   "lab": [
+    72.81,
+    -1.75,
+    27.68
+   ],
+   "oklch": [
+    0.765,
+    0.069,
+    92.4
+   ],
+   "hueFamily": "brown",
+   "temperature": "warm",
+   "tags": [
+    "dusty",
+    "earthy",
+    "muted"
+   ],
+   "weight": 0.285,
+   "luminance": 0.4487
+  },
+  {
+   "id": "taupe",
+   "name": {
+    "en": "taupe",
+    "fr": "taupe",
+    "es": "topo",
+    "ja": "トープ",
+    "ko": "토프",
+    "hi": "टौप"
+   },
+   "hex": "#7C6A5A",
+   "rgb": [
+    124,
+    106,
+    90
+   ],
+   "cmyk": [
+    0,
+    15,
+    27,
+    51
+   ],
+   "hsl": [
+    28.2,
+    15.9,
+    42
+   ],
+   "hsv": [
+    28.2,
+    27.4,
+    48.6
+   ],
+   "lab": [
+    46.09,
+    4.45,
+    11.63
+   ],
+   "oklch": [
+    0.537,
+    0.033,
+    63.7
+   ],
+   "hueFamily": "brown",
+   "temperature": "warm",
+   "tags": [
+    "dusty",
+    "earthy",
+    "muted"
+   ],
+   "weight": 0.417,
+   "luminance": 0.1533
+  },
+  {
+   "id": "walnut",
+   "name": {
+    "en": "walnut",
+    "fr": "noyer",
+    "es": "nogal",
+    "ja": "ウォルナット",
+    "ko": "호두색",
+    "hi": "अखरोटी"
+   },
+   "hex": "#5C4033",
+   "rgb": [
+    92,
+    64,
+    51
+   ],
+   "cmyk": [
+    0,
+    30,
+    45,
+    64
+   ],
+   "hsl": [
+    19,
+    28.7,
+    28
+   ],
+   "hsv": [
+    19,
+    44.6,
+    36.1
+   ],
+   "lab": [
+    29.87,
+    10.32,
+    12.79
+   ],
+   "oklch": [
+    0.399,
+    0.045,
+    45.9
+   ],
+   "hueFamily": "brown",
+   "temperature": "warm",
+   "tags": [
+    "earthy",
+    "muted"
+   ],
+   "weight": 0.543,
+   "luminance": 0.0618
+  },
+  {
+   "id": "mahogany",
+   "name": {
+    "en": "mahogany",
+    "fr": "acajou",
+    "es": "caoba",
+    "ja": "マホガニー",
+    "ko": "마호가니",
+    "hi": "महोगनी"
+   },
+   "hex": "#6C2E1F",
+   "rgb": [
+    108,
+    46,
+    31
+   ],
+   "cmyk": [
+    0,
+    57,
+    71,
+    58
+   ],
+   "hsl": [
+    11.7,
+    55.4,
+    27.3
+   ],
+   "hsv": [
+    11.7,
+    71.3,
+    42.4
+   ],
+   "lab": [
+    27.41,
+    26.46,
+    22.81
+   ],
+   "oklch": [
+    0.384,
+    0.092,
+    34.8
+   ],
+   "hueFamily": "brown",
+   "temperature": "warm",
+   "tags": [
+    "deep",
+    "earthy"
+   ],
+   "weight": 0.623,
+   "luminance": 0.0524
+  },
+  {
+   "id": "chestnut",
+   "name": {
+    "en": "chestnut",
+    "fr": "châtaigne",
+    "es": "castaño",
+    "ja": "栗色",
+    "ko": "밤색",
+    "hi": "शाहबलूती"
+   },
+   "hex": "#954535",
+   "rgb": [
+    149,
+    69,
+    53
+   ],
+   "cmyk": [
+    0,
+    54,
+    64,
+    42
+   ],
+   "hsl": [
+    10,
+    47.5,
+    39.6
+   ],
+   "hsv": [
+    10,
+    64.4,
+    58.4
+   ],
+   "lab": [
+    39.42,
+    32.32,
+    25.52
+   ],
+   "oklch": [
+    0.49,
+    0.112,
+    32.8
+   ],
+   "hueFamily": "brown",
+   "temperature": "warm",
+   "tags": [
+    "earthy"
+   ],
+   "weight": 0.565,
+   "luminance": 0.109
+  },
+  {
+   "id": "russet",
+   "name": {
+    "en": "russet",
+    "fr": "roux",
+    "es": "rojizo",
+    "ja": "ラセット",
+    "ko": "적갈색",
+    "hi": "रसेट"
+   },
+   "hex": "#80461B",
+   "rgb": [
+    128,
+    70,
+    27
+   ],
+   "cmyk": [
+    0,
+    45,
+    79,
+    50
+   ],
+   "hsl": [
+    25.5,
+    65.2,
+    30.4
+   ],
+   "hsv": [
+    25.5,
+    78.9,
+    50.2
+   ],
+   "lab": [
+    36.08,
+    21.31,
+    35.41
+   ],
+   "oklch": [
+    0.457,
+    0.097,
+    53.6
+   ],
+   "hueFamily": "brown",
+   "temperature": "warm",
+   "tags": [
+    "dusty",
+    "earthy"
+   ],
+   "weight": 0.571,
+   "luminance": 0.0905
+  },
+  {
+   "id": "hazel",
+   "name": {
+    "en": "hazel",
+    "fr": "noisette",
+    "es": "avellana",
+    "ja": "ヘーゼル",
+    "ko": "헤이즐",
+    "hi": "हेज़ल"
+   },
+   "hex": "#8E7618",
+   "rgb": [
+    142,
+    118,
+    24
+   ],
+   "cmyk": [
+    0,
+    17,
+    83,
+    44
+   ],
+   "hsl": [
+    47.8,
+    71.1,
+    32.5
+   ],
+   "hsv": [
+    47.8,
+    83.1,
+    55.7
+   ],
+   "lab": [
+    50.42,
+    -0.24,
+    50.63
+   ],
+   "oklch": [
+    0.573,
+    0.109,
+    93.4
+   ],
+   "hueFamily": "brown",
+   "temperature": "warm",
+   "tags": [
+    "earthy"
+   ],
+   "weight": 0.496,
+   "luminance": 0.1877
+  },
+  {
+   "id": "clay",
+   "name": {
+    "en": "clay",
+    "fr": "argile",
+    "es": "arcilla",
+    "ja": "粘土色",
+    "ko": "점토색",
+    "hi": "मिट्टी"
+   },
+   "hex": "#B66A50",
+   "rgb": [
+    182,
+    106,
+    80
+   ],
+   "cmyk": [
+    0,
+    42,
+    56,
+    29
+   ],
+   "hsl": [
+    15.3,
+    41.1,
+    51.4
+   ],
+   "hsv": [
+    15.3,
+    56,
+    71.4
+   ],
+   "lab": [
+    52.77,
+    27.72,
+    27.6
+   ],
+   "oklch": [
+    0.603,
+    0.105,
+    39.6
+   ],
+   "hueFamily": "red",
+   "temperature": "warm",
+   "tags": [
+    "earthy"
+   ],
+   "weight": 0.465,
+   "luminance": 0.2083
+  },
+  {
+   "id": "sepia",
+   "name": {
+    "en": "sepia",
+    "fr": "sépia",
+    "es": "sepia",
+    "ja": "セピア",
+    "ko": "세피아",
+    "hi": "सीपिया"
+   },
+   "hex": "#704214",
+   "rgb": [
+    112,
+    66,
+    20
+   ],
+   "cmyk": [
+    0,
+    41,
+    82,
+    56
+   ],
+   "hsl": [
+    30,
+    69.7,
+    25.9
+   ],
+   "hsv": [
+    30,
+    82.1,
+    43.9
+   ],
+   "lab": [
+    32.68,
+    15.98,
+    34.67
+   ],
+   "oklch": [
+    0.426,
+    0.086,
+    61.1
+   ],
+   "hueFamily": "brown",
+   "temperature": "warm",
+   "tags": [
+    "earthy",
+    "muted"
+   ],
+   "weight": 0.581,
+   "luminance": 0.0739
+  },
+  {
+   "id": "mushroom",
+   "name": {
+    "en": "mushroom",
+    "fr": "champignon",
+    "es": "champiñón",
+    "ja": "マッシュルーム",
+    "ko": "버섯색",
+    "hi": "खुम्बी"
+   },
+   "hex": "#A39382",
+   "rgb": [
+    163,
+    147,
+    130
+   ],
+   "cmyk": [
+    0,
+    10,
+    20,
+    36
+   ],
+   "hsl": [
+    30.9,
+    15.2,
+    57.5
+   ],
+   "hsv": [
+    30.9,
+    20.2,
+    63.9
+   ],
+   "lab": [
+    61.88,
+    3.08,
+    11.17
+   ],
+   "oklch": [
+    0.673,
+    0.031,
+    69
+   ],
+   "hueFamily": "brown",
+   "temperature": "warm",
+   "tags": [
+    "dusty",
+    "earthy",
+    "muted"
+   ],
+   "weight": 0.305,
+   "luminance": 0.3027
+  },
+  {
+   "id": "stone",
+   "name": {
+    "en": "stone",
+    "fr": "pierre",
+    "es": "piedra",
+    "ja": "ストーン",
+    "ko": "돌색",
+    "hi": "पत्थर धूसर"
+   },
+   "hex": "#928E85",
+   "rgb": [
+    146,
+    142,
+    133
+   ],
+   "cmyk": [
+    0,
+    3,
+    9,
+    43
+   ],
+   "hsl": [
+    41.5,
+    5.6,
+    54.7
+   ],
+   "hsv": [
+    41.5,
+    8.9,
+    57.3
+   ],
+   "lab": [
+    59.11,
+    -0.19,
+    5.32
+   ],
+   "oklch": [
+    0.647,
+    0.014,
+    86.9
+   ],
+   "hueFamily": "neutral",
+   "temperature": "neutral",
+   "tags": [
+    "neutral"
+   ],
+   "weight": 0.302,
+   "luminance": 0.2715
+  },
+  {
+   "id": "putty",
+   "name": {
+    "en": "putty",
+    "fr": "mastic",
+    "es": "masilla",
+    "ja": "パテ色",
+    "ko": "퍼티색",
+    "hi": "पुट्टी"
+   },
+   "hex": "#BDB59F",
+   "rgb": [
+    189,
+    181,
+    159
+   ],
+   "cmyk": [
+    0,
+    4,
+    16,
+    26
+   ],
+   "hsl": [
+    44,
+    18.5,
+    68.2
+   ],
+   "hsv": [
+    44,
+    15.9,
+    74.1
+   ],
+   "lab": [
+    73.79,
+    -0.9,
+    12.24
+   ],
+   "oklch": [
+    0.774,
+    0.032,
+    90.4
+   ],
+   "hueFamily": "brown",
+   "temperature": "warm",
+   "tags": [
+    "dusty",
+    "earthy",
+    "muted",
+    "neutral"
+   ],
+   "weight": 0.226,
+   "luminance": 0.4637
+  },
+  {
+   "id": "white",
+   "name": {
+    "en": "white",
+    "fr": "blanc",
+    "es": "blanco",
+    "ja": "白",
+    "ko": "흰색",
+    "hi": "सफ़ेद"
+   },
+   "hex": "#FFFFFF",
+   "rgb": [
+    255,
+    255,
+    255
+   ],
+   "cmyk": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "hsl": [
+    0,
+    0,
+    100
+   ],
+   "hsv": [
+    0,
+    0,
+    100
+   ],
+   "lab": [
+    100,
+    0,
+    0
+   ],
+   "oklch": [
+    1,
+    0,
+    0
+   ],
+   "hueFamily": "neutral",
+   "temperature": "neutral",
+   "tags": [
+    "light",
+    "neutral",
+    "paper"
+   ],
+   "weight": 0,
+   "luminance": 1
+  },
+  {
+   "id": "paper-white",
+   "name": {
+    "en": "paper white",
+    "fr": "blanc papier",
+    "es": "blanco papel",
+    "ja": "紙白",
+    "ko": "종이 흰색",
+    "hi": "काग़ज़ी सफ़ेद"
+   },
+   "hex": "#F4F1E8",
+   "rgb": [
+    244,
+    241,
+    232
+   ],
+   "cmyk": [
+    0,
+    1,
+    5,
+    4
+   ],
+   "hsl": [
+    45,
+    35.3,
+    93.3
+   ],
+   "hsv": [
+    45,
+    4.9,
+    95.7
+   ],
+   "lab": [
+    95.15,
+    -0.55,
+    4.69
+   ],
+   "oklch": [
+    0.958,
+    0.012,
+    91.5
+   ],
+   "hueFamily": "neutral",
+   "temperature": "neutral",
+   "tags": [
+    "light",
+    "neutral",
+    "paper"
+   ],
+   "weight": 0.051,
+   "luminance": 0.8797
+  },
+  {
+   "id": "ivory",
+   "name": {
+    "en": "ivory",
+    "fr": "ivoire",
+    "es": "marfil",
+    "ja": "アイボリー",
+    "ko": "아이보리",
+    "hi": "हाथीदाँत"
+   },
+   "hex": "#FFFFF0",
+   "rgb": [
+    255,
+    255,
+    240
+   ],
+   "cmyk": [
+    0,
+    0,
+    6,
+    0
+   ],
+   "hsl": [
+    60,
+    100,
+    97.1
+   ],
+   "hsv": [
+    60,
+    5.9,
+    100
+   ],
+   "lab": [
+    99.64,
+    -2.55,
+    7.16
+   ],
+   "oklch": [
+    0.996,
+    0.02,
+    106.8
+   ],
+   "hueFamily": "neutral",
+   "temperature": "neutral",
+   "tags": [
+    "light",
+    "neutral",
+    "paper"
+   ],
+   "weight": 0.031,
+   "luminance": 0.9907
+  },
+  {
+   "id": "cream",
+   "name": {
+    "en": "cream",
+    "fr": "crème",
+    "es": "crema",
+    "ja": "クリーム色",
+    "ko": "크림색",
+    "hi": "क्रीम"
+   },
+   "hex": "#FFFDD0",
+   "rgb": [
+    255,
+    253,
+    208
+   ],
+   "cmyk": [
+    0,
+    1,
+    18,
+    0
+   ],
+   "hsl": [
+    57.4,
+    100,
+    90.8
+   ],
+   "hsv": [
+    57.4,
+    18.4,
+    100
+   ],
+   "lab": [
+    98.46,
+    -6.49,
+    21.83
+   ],
+   "oklch": [
+    0.984,
+    0.058,
+    105.3
+   ],
+   "hueFamily": "yellow",
+   "temperature": "warm",
+   "tags": [
+    "light",
+    "paper",
+    "pastel"
+   ],
+   "weight": 0.094,
+   "luminance": 0.9606
+  },
+  {
+   "id": "vanilla",
+   "name": {
+    "en": "vanilla",
+    "fr": "vanille",
+    "es": "vainilla",
+    "ja": "バニラ",
+    "ko": "바닐라",
+    "hi": "वनीला"
+   },
+   "hex": "#F3E5AB",
+   "rgb": [
+    243,
+    229,
+    171
+   ],
+   "cmyk": [
+    0,
+    6,
+    30,
+    5
+   ],
+   "hsl": [
+    48.3,
+    75,
+    81.2
+   ],
+   "hsv": [
+    48.3,
+    29.6,
+    95.3
+   ],
+   "lab": [
+    90.8,
+    -3.83,
+    30.07
+   ],
+   "oklch": [
+    0.919,
+    0.076,
+    96.2
+   ],
+   "hueFamily": "yellow",
+   "temperature": "warm",
+   "tags": [
+    "light",
+    "paper",
+    "pastel"
+   ],
+   "weight": 0.171,
+   "luminance": 0.7803
+  },
+  {
+   "id": "eggshell",
+   "name": {
+    "en": "eggshell",
+    "fr": "coquille d'œuf",
+    "es": "cáscara de huevo",
+    "ja": "エッグシェル",
+    "ko": "달걀껍질색",
+    "hi": "अंडे का छिलका"
+   },
+   "hex": "#F0EAD6",
+   "rgb": [
+    240,
+    234,
+    214
+   ],
+   "cmyk": [
+    0,
+    3,
+    11,
+    6
+   ],
+   "hsl": [
+    46.2,
+    46.4,
+    89
+   ],
+   "hsv": [
+    46.2,
+    10.8,
+    94.1
+   ],
+   "lab": [
+    92.67,
+    -1.32,
+    10.43
+   ],
+   "oklch": [
+    0.936,
+    0.027,
+    93.1
+   ],
+   "hueFamily": "neutral",
+   "temperature": "neutral",
+   "tags": [
+    "light",
+    "neutral",
+    "paper"
+   ],
+   "weight": 0.089,
+   "luminance": 0.8223
+  },
+  {
+   "id": "linen",
+   "name": {
+    "en": "linen",
+    "fr": "lin",
+    "es": "lino",
+    "ja": "リネン",
+    "ko": "리넨",
+    "hi": "लिनन"
+   },
+   "hex": "#FAF0E6",
+   "rgb": [
+    250,
+    240,
+    230
+   ],
+   "cmyk": [
+    0,
+    4,
+    8,
+    2
+   ],
+   "hsl": [
+    30,
+    66.7,
+    94.1
+   ],
+   "hsv": [
+    30,
+    8,
+    98
+   ],
+   "lab": [
+    95.31,
+    1.68,
+    6.02
+   ],
+   "oklch": [
+    0.96,
+    0.017,
+    67.6
+   ],
+   "hueFamily": "neutral",
+   "temperature": "neutral",
+   "tags": [
+    "light",
+    "neutral",
+    "paper"
+   ],
+   "weight": 0.056,
+   "luminance": 0.8836
+  },
+  {
+   "id": "parchment",
+   "name": {
+    "en": "parchment",
+    "fr": "parchemin",
+    "es": "pergamino",
+    "ja": "羊皮紙色",
+    "ko": "양피지색",
+    "hi": "चर्मपत्र"
+   },
+   "hex": "#E8DBBB",
+   "rgb": [
+    232,
+    219,
+    187
+   ],
+   "cmyk": [
+    0,
+    6,
+    19,
+    9
+   ],
+   "hsl": [
+    42.7,
+    49.5,
+    82.2
+   ],
+   "hsv": [
+    42.7,
+    19.4,
+    91
+   ],
+   "lab": [
+    87.68,
+    -0.64,
+    17.36
+   ],
+   "oklch": [
+    0.894,
+    0.045,
+    88.5
+   ],
+   "hueFamily": "yellow",
+   "temperature": "warm",
+   "tags": [
+    "light",
+    "paper",
+    "pastel"
+   ],
+   "weight": 0.148,
+   "luminance": 0.7141
+  },
+  {
+   "id": "newsprint",
+   "name": {
+    "en": "newsprint",
+    "fr": "papier journal",
+    "es": "papel prensa",
+    "ja": "新聞紙色",
+    "ko": "신문지색",
+    "hi": "अख़बारी काग़ज़"
+   },
+   "hex": "#E5E2D7",
+   "rgb": [
+    229,
+    226,
+    215
+   ],
+   "cmyk": [
+    0,
+    1,
+    6,
+    10
+   ],
+   "hsl": [
+    47.1,
+    21.2,
+    87.1
+   ],
+   "hsv": [
+    47.1,
+    6.1,
+    89.8
+   ],
+   "lab": [
+    89.84,
+    -0.89,
+    5.73
+   ],
+   "oklch": [
+    0.912,
+    0.015,
+    94.2
+   ],
+   "hueFamily": "neutral",
+   "temperature": "neutral",
+   "tags": [
+    "light",
+    "neutral",
+    "paper"
+   ],
+   "weight": 0.092,
+   "luminance": 0.7596
+  },
+  {
+   "id": "bone",
+   "name": {
+    "en": "bone",
+    "fr": "os",
+    "es": "hueso",
+    "ja": "ボーン",
+    "ko": "본 화이트",
+    "hi": "हड्डी सफ़ेद"
+   },
+   "hex": "#E3DAC9",
+   "rgb": [
+    227,
+    218,
+    201
+   ],
+   "cmyk": [
+    0,
+    4,
+    11,
+    11
+   ],
+   "hsl": [
+    39.2,
+    31.7,
+    83.9
+   ],
+   "hsv": [
+    39.2,
+    11.5,
+    89
+   ],
+   "lab": [
+    87.33,
+    0.22,
+    9.46
+   ],
+   "oklch": [
+    0.891,
+    0.025,
+    83.4
+   ],
+   "hueFamily": "neutral",
+   "temperature": "neutral",
+   "tags": [
+    "light",
+    "neutral",
+    "paper"
+   ],
+   "weight": 0.122,
+   "luminance": 0.7069
+  },
+  {
+   "id": "oatmeal",
+   "name": {
+    "en": "oatmeal",
+    "fr": "flocons d'avoine",
+    "es": "avena",
+    "ja": "オートミール",
+    "ko": "오트밀",
+    "hi": "जई"
+   },
+   "hex": "#D6C7AA",
+   "rgb": [
+    214,
+    199,
+    170
+   ],
+   "cmyk": [
+    0,
+    7,
+    21,
+    16
+   ],
+   "hsl": [
+    39.5,
+    34.9,
+    75.3
+   ],
+   "hsv": [
+    39.5,
+    20.6,
+    83.9
+   ],
+   "lab": [
+    80.76,
+    0.6,
+    16.43
+   ],
+   "oklch": [
+    0.834,
+    0.043,
+    83.9
+   ],
+   "hueFamily": "brown",
+   "temperature": "warm",
+   "tags": [
+    "earthy",
+    "paper",
+    "pastel"
+   ],
+   "weight": 0.192,
+   "luminance": 0.5805
+  },
+  {
+   "id": "beige",
+   "name": {
+    "en": "beige",
+    "fr": "beige",
+    "es": "beige",
+    "ja": "ベージュ",
+    "ko": "베이지",
+    "hi": "बेज"
+   },
+   "hex": "#E2CFA9",
+   "rgb": [
+    226,
+    207,
+    169
+   ],
+   "cmyk": [
+    0,
+    8,
+    25,
+    11
+   ],
+   "hsl": [
+    40,
+    49.6,
+    77.5
+   ],
+   "hsv": [
+    40,
+    25.2,
+    88.6
+   ],
+   "lab": [
+    83.79,
+    0.78,
+    21.32
+   ],
+   "oklch": [
+    0.861,
+    0.055,
+    84.5
+   ],
+   "hueFamily": "yellow",
+   "temperature": "warm",
+   "tags": [
+    "light",
+    "paper",
+    "pastel"
+   ],
+   "weight": 0.188,
+   "luminance": 0.6366
+  },
+  {
+   "id": "fog",
+   "name": {
+    "en": "fog grey",
+    "fr": "gris brouillard",
+    "es": "gris niebla",
+    "ja": "フォググレー",
+    "ko": "안개색",
+    "hi": "कोहरा धूसर"
+   },
+   "hex": "#D7D5CF",
+   "rgb": [
+    215,
+    213,
+    207
+   ],
+   "cmyk": [
+    0,
+    1,
+    4,
+    16
+   ],
+   "hsl": [
+    45,
+    9.1,
+    82.7
+   ],
+   "hsv": [
+    45,
+    3.7,
+    84.3
+   ],
+   "lab": [
+    85.27,
+    -0.38,
+    3.2
+   ],
+   "oklch": [
+    0.873,
+    0.008,
+    91.5
+   ],
+   "hueFamily": "neutral",
+   "temperature": "neutral",
+   "tags": [
+    "light",
+    "neutral",
+    "paper"
+   ],
+   "weight": 0.114,
+   "luminance": 0.6654
+  },
+  {
+   "id": "light-grey",
+   "name": {
+    "en": "light grey",
+    "fr": "gris clair",
+    "es": "gris claro",
+    "ja": "ライトグレー",
+    "ko": "밝은 회색",
+    "hi": "हल्का धूसर"
+   },
+   "hex": "#D3D3D3",
+   "rgb": [
+    211,
+    211,
+    211
+   ],
+   "cmyk": [
+    0,
+    0,
+    0,
+    17
+   ],
+   "hsl": [
+    0,
+    0,
+    82.7
+   ],
+   "hsv": [
+    0,
+    0,
+    82.7
+   ],
+   "lab": [
+    84.56,
+    0,
+    0
+   ],
+   "oklch": [
+    0.867,
+    0,
+    0
+   ],
+   "hueFamily": "neutral",
+   "temperature": "neutral",
+   "tags": [
+    "light",
+    "neutral"
+   ],
+   "weight": 0.107,
+   "luminance": 0.6514
+  },
+  {
+   "id": "silver",
+   "name": {
+    "en": "silver",
+    "fr": "argent",
+    "es": "plata",
+    "ja": "銀色",
+    "ko": "은색",
+    "hi": "चाँदी"
+   },
+   "hex": "#C0C0C0",
+   "rgb": [
+    192,
+    192,
+    192
+   ],
+   "cmyk": [
+    0,
+    0,
+    0,
+    25
+   ],
+   "hsl": [
+    0,
+    0,
+    75.3
+   ],
+   "hsv": [
+    0,
+    0,
+    75.3
+   ],
+   "lab": [
+    77.7,
+    0,
+    0
+   ],
+   "oklch": [
+    0.808,
+    0,
+    0
+   ],
+   "hueFamily": "neutral",
+   "temperature": "neutral",
+   "tags": [
+    "metallic",
+    "neutral"
+   ],
+   "weight": 0.154,
+   "luminance": 0.5271
+  },
+  {
+   "id": "ash-grey",
+   "name": {
+    "en": "ash grey",
+    "fr": "gris cendre",
+    "es": "gris ceniza",
+    "ja": "灰色",
+    "ko": "잿빛",
+    "hi": "राख धूसर"
+   },
+   "hex": "#B2BEB5",
+   "rgb": [
+    178,
+    190,
+    181
+   ],
+   "cmyk": [
+    6,
+    0,
+    5,
+    25
+   ],
+   "hsl": [
+    135,
+    8.5,
+    72.2
+   ],
+   "hsv": [
+    135,
+    6.3,
+    74.5
+   ],
+   "lab": [
+    75.84,
+    -5.84,
+    3.11
+   ],
+   "oklch": [
+    0.79,
+    0.018,
+    153.5
+   ],
+   "hueFamily": "neutral",
+   "temperature": "neutral",
+   "tags": [
+    "neutral"
+   ],
+   "weight": 0.194,
+   "luminance": 0.4963
+  },
+  {
+   "id": "concrete",
+   "name": {
+    "en": "concrete grey",
+    "fr": "gris béton",
+    "es": "gris hormigón",
+    "ja": "コンクリートグレー",
+    "ko": "콘크리트색",
+    "hi": "कंक्रीट धूसर"
+   },
+   "hex": "#A9A9A0",
+   "rgb": [
+    169,
+    169,
+    160
+   ],
+   "cmyk": [
+    0,
+    0,
+    5,
+    34
+   ],
+   "hsl": [
+    60,
+    5,
+    64.5
+   ],
+   "hsv": [
+    60,
+    5.3,
+    66.3
+   ],
+   "lab": [
+    69,
+    -1.66,
+    4.64
+   ],
+   "oklch": [
+    0.732,
+    0.013,
+    106.7
+   ],
+   "hueFamily": "neutral",
+   "temperature": "neutral",
+   "tags": [
+    "industrial",
+    "neutral"
+   ],
+   "weight": 0.232,
+   "luminance": 0.3935
+  },
+  {
+   "id": "cool-grey",
+   "name": {
+    "en": "cool grey",
+    "fr": "gris froid",
+    "es": "gris frío",
+    "ja": "クールグレー",
+    "ko": "쿨 그레이",
+    "hi": "ठंडा धूसर"
+   },
+   "hex": "#8C92AC",
+   "rgb": [
+    140,
+    146,
+    172
+   ],
+   "cmyk": [
+    19,
+    15,
+    0,
+    33
+   ],
+   "hsl": [
+    228.8,
+    16.2,
+    61.2
+   ],
+   "hsv": [
+    228.8,
+    18.6,
+    67.5
+   ],
+   "lab": [
+    60.88,
+    3.43,
+    -14.34
+   ],
+   "oklch": [
+    0.664,
+    0.039,
+    275
+   ],
+   "hueFamily": "blue",
+   "temperature": "cool",
+   "tags": [
+    "dusty",
+    "muted",
+    "neutral"
+   ],
+   "weight": 0.324,
+   "luminance": 0.2911
+  },
+  {
+   "id": "warm-grey",
+   "name": {
+    "en": "warm grey",
+    "fr": "gris chaud",
+    "es": "gris cálido",
+    "ja": "ウォームグレー",
+    "ko": "웜 그레이",
+    "hi": "गर्म धूसर"
+   },
+   "hex": "#8B8378",
+   "rgb": [
+    139,
+    131,
+    120
+   ],
+   "cmyk": [
+    0,
+    6,
+    14,
+    45
+   ],
+   "hsl": [
+    34.7,
+    7.6,
+    50.8
+   ],
+   "hsv": [
+    34.7,
+    13.7,
+    54.5
+   ],
+   "lab": [
+    55.15,
+    1.02,
+    7.03
+   ],
+   "oklch": [
+    0.614,
+    0.019,
+    76
+   ],
+   "hueFamily": "neutral",
+   "temperature": "neutral",
+   "tags": [
+    "neutral"
+   ],
+   "weight": 0.336,
+   "luminance": 0.2308
+  },
+  {
+   "id": "mid-grey",
+   "name": {
+    "en": "mid grey",
+    "fr": "gris moyen",
+    "es": "gris medio",
+    "ja": "ミディアムグレー",
+    "ko": "중간 회색",
+    "hi": "मध्यम धूसर"
+   },
+   "hex": "#808080",
+   "rgb": [
+    128,
+    128,
+    128
+   ],
+   "cmyk": [
+    0,
+    0,
+    0,
+    50
+   ],
+   "hsl": [
+    0,
+    0,
+    50.2
+   ],
+   "hsv": [
+    0,
+    0,
+    50.2
+   ],
+   "lab": [
+    53.59,
+    0,
+    0
+   ],
+   "oklch": [
+    0.6,
+    0,
+    0
+   ],
+   "hueFamily": "neutral",
+   "temperature": "neutral",
+   "tags": [
+    "neutral"
+   ],
+   "weight": 0.32,
+   "luminance": 0.2159
+  },
+  {
+   "id": "pewter",
+   "name": {
+    "en": "pewter",
+    "fr": "étain",
+    "es": "peltre",
+    "ja": "ピューター",
+    "ko": "백랍색",
+    "hi": "प्यूटर"
+   },
+   "hex": "#8E9294",
+   "rgb": [
+    142,
+    146,
+    148
+   ],
+   "cmyk": [
+    4,
+    1,
+    0,
+    42
+   ],
+   "hsl": [
+    200,
+    2.7,
+    56.9
+   ],
+   "hsv": [
+    200,
+    4.1,
+    58
+   ],
+   "lab": [
+    60.29,
+    -1.05,
+    -1.56
+   ],
+   "oklch": [
+    0.657,
+    0.006,
+    228.9
+   ],
+   "hueFamily": "neutral",
+   "temperature": "neutral",
+   "tags": [
+    "industrial",
+    "metallic",
+    "neutral"
+   ],
+   "weight": 0.282,
+   "luminance": 0.2845
+  },
+  {
+   "id": "slate-grey",
+   "name": {
+    "en": "slate grey",
+    "fr": "gris ardoise",
+    "es": "gris pizarra",
+    "ja": "スレートグレー",
+    "ko": "슬레이트 그레이",
+    "hi": "स्लेटी"
+   },
+   "hex": "#708090",
+   "rgb": [
+    112,
+    128,
+    144
+   ],
+   "cmyk": [
+    22,
+    11,
+    0,
+    44
+   ],
+   "hsl": [
+    210,
+    12.6,
+    50.2
+   ],
+   "hsv": [
+    210,
+    22.2,
+    56.5
+   ],
+   "lab": [
+    52.84,
+    -2.14,
+    -10.57
+   ],
+   "oklch": [
+    0.593,
+    0.031,
+    248.3
+   ],
+   "hueFamily": "blue",
+   "temperature": "cool",
+   "tags": [
+    "dusty",
+    "industrial",
+    "muted"
+   ],
+   "weight": 0.369,
+   "luminance": 0.209
+  },
+  {
+   "id": "steel-grey",
+   "name": {
+    "en": "steel grey",
+    "fr": "gris acier",
+    "es": "gris acero",
+    "ja": "スチールグレー",
+    "ko": "스틸 그레이",
+    "hi": "इस्पाती धूसर"
+   },
+   "hex": "#71797E",
+   "rgb": [
+    113,
+    121,
+    126
+   ],
+   "cmyk": [
+    10,
+    4,
+    0,
+    51
+   ],
+   "hsl": [
+    203.1,
+    5.4,
+    46.9
+   ],
+   "hsv": [
+    203.1,
+    10.3,
+    49.4
+   ],
+   "lab": [
+    50.32,
+    -1.91,
+    -3.76
+   ],
+   "oklch": [
+    0.571,
+    0.012,
+    235
+   ],
+   "hueFamily": "neutral",
+   "temperature": "neutral",
+   "tags": [
+    "industrial",
+    "neutral"
+   ],
+   "weight": 0.361,
+   "luminance": 0.1869
+  },
+  {
+   "id": "storm-grey",
+   "name": {
+    "en": "storm grey",
+    "fr": "gris orage",
+    "es": "gris tormenta",
+    "ja": "ストームグレー",
+    "ko": "폭풍 회색",
+    "hi": "तूफ़ानी धूसर"
+   },
+   "hex": "#4F5B66",
+   "rgb": [
+    79,
+    91,
+    102
+   ],
+   "cmyk": [
+    23,
+    11,
+    0,
+    60
+   ],
+   "hsl": [
+    208.7,
+    12.7,
+    35.5
+   ],
+   "hsv": [
+    208.7,
+    22.5,
+    40
+   ],
+   "lab": [
+    38.03,
+    -1.96,
+    -7.85
+   ],
+   "oklch": [
+    0.465,
+    0.023,
+    246
+   ],
+   "hueFamily": "neutral",
+   "temperature": "neutral",
+   "tags": [
+    "industrial",
+    "neutral"
+   ],
+   "weight": 0.461,
+   "luminance": 0.101
+  },
+  {
+   "id": "gunmetal",
+   "name": {
+    "en": "gunmetal",
+    "fr": "gris métal",
+    "es": "gris metal",
+    "ja": "ガンメタル",
+    "ko": "건메탈",
+    "hi": "बंदूकी धातु"
+   },
+   "hex": "#2A3439",
+   "rgb": [
+    42,
+    52,
+    57
+   ],
+   "cmyk": [
+    26,
+    9,
+    0,
+    78
+   ],
+   "hsl": [
+    200,
+    15.2,
+    19.4
+   ],
+   "hsv": [
+    200,
+    26.3,
+    22.4
+   ],
+   "lab": [
+    20.99,
+    -2.84,
+    -4.55
+   ],
+   "oklch": [
+    0.318,
+    0.016,
+    229.5
+   ],
+   "hueFamily": "neutral",
+   "temperature": "neutral",
+   "tags": [
+    "dark",
+    "deep",
+    "industrial",
+    "ink",
+    "neutral"
+   ],
+   "weight": 0.569,
+   "luminance": 0.0324
+  },
+  {
+   "id": "charcoal",
+   "name": {
+    "en": "charcoal",
+    "fr": "gris charbon",
+    "es": "gris carbón",
+    "ja": "チャコールグレー",
+    "ko": "차콜",
+    "hi": "कोयला धूसर"
+   },
+   "hex": "#36454F",
+   "rgb": [
+    54,
+    69,
+    79
+   ],
+   "cmyk": [
+    32,
+    13,
+    0,
+    69
+   ],
+   "hsl": [
+    204,
+    18.8,
+    26.1
+   ],
+   "hsv": [
+    204,
+    31.6,
+    31
+   ],
+   "lab": [
+    28.39,
+    -3.25,
+    -7.96
+   ],
+   "oklch": [
+    0.381,
+    0.026,
+    237.5
+   ],
+   "hueFamily": "neutral",
+   "temperature": "neutral",
+   "tags": [
+    "deep",
+    "industrial",
+    "neutral"
+   ],
+   "weight": 0.531,
+   "luminance": 0.0561
+  },
+  {
+   "id": "graphite",
+   "name": {
+    "en": "graphite",
+    "fr": "graphite",
+    "es": "grafito",
+    "ja": "グラファイト",
+    "ko": "흑연색",
+    "hi": "ग्रेफ़ाइट"
+   },
+   "hex": "#3B3B3F",
+   "rgb": [
+    59,
+    59,
+    63
+   ],
+   "cmyk": [
+    6,
+    6,
+    0,
+    75
+   ],
+   "hsl": [
+    240,
+    3.3,
+    23.9
+   ],
+   "hsv": [
+    240,
+    6.3,
+    24.7
+   ],
+   "lab": [
+    25,
+    0.93,
+    -2.46
+   ],
+   "oklch": [
+    0.354,
+    0.007,
+    286
+   ],
+   "hueFamily": "neutral",
+   "temperature": "neutral",
+   "tags": [
+    "dark",
+    "deep",
+    "industrial",
+    "neutral"
+   ],
+   "weight": 0.527,
+   "luminance": 0.0442
+  },
+  {
+   "id": "ebony",
+   "name": {
+    "en": "ebony",
+    "fr": "ébène",
+    "es": "ébano",
+    "ja": "エボニー",
+    "ko": "흑단색",
+    "hi": "आबनूसी"
+   },
+   "hex": "#555D50",
+   "rgb": [
+    85,
+    93,
+    80
+   ],
+   "cmyk": [
+    9,
+    0,
+    14,
+    64
+   ],
+   "hsl": [
+    96.9,
+    7.5,
+    33.9
+   ],
+   "hsv": [
+    96.9,
+    14,
+    36.5
+   ],
+   "lab": [
+    38.44,
+    -5.87,
+    6.42
+   ],
+   "oklch": [
+    0.467,
+    0.023,
+    133.3
+   ],
+   "hueFamily": "neutral",
+   "temperature": "neutral",
+   "tags": [
+    "deep",
+    "neutral"
+   ],
+   "weight": 0.458,
+   "luminance": 0.1034
+  },
+  {
+   "id": "licorice",
+   "name": {
+    "en": "licorice",
+    "fr": "réglisse",
+    "es": "regaliz",
+    "ja": "リコリス",
+    "ko": "감초색",
+    "hi": "मुलेठी"
+   },
+   "hex": "#1A1110",
+   "rgb": [
+    26,
+    17,
+    16
+   ],
+   "cmyk": [
+    0,
+    35,
+    38,
+    90
+   ],
+   "hsl": [
+    6,
+    23.8,
+    8.2
+   ],
+   "hsv": [
+    6,
+    38.5,
+    10.2
+   ],
+   "lab": [
+    5.94,
+    3.88,
+    1.96
+   ],
+   "oklch": [
+    0.189,
+    0.015,
+    25.9
+   ],
+   "hueFamily": "neutral",
+   "temperature": "neutral",
+   "tags": [
+    "dark",
+    "deep",
+    "ink",
+    "neutral"
+   ],
+   "weight": 0.67,
+   "luminance": 0.0066
+  },
+  {
+   "id": "ink-black",
+   "name": {
+    "en": "ink black",
+    "fr": "noir d'encre",
+    "es": "negro tinta",
+    "ja": "墨色",
+    "ko": "먹색",
+    "hi": "स्याही काला"
+   },
+   "hex": "#14171C",
+   "rgb": [
+    20,
+    23,
+    28
+   ],
+   "cmyk": [
+    29,
+    18,
+    0,
+    89
+   ],
+   "hsl": [
+    217.5,
+    16.7,
+    9.4
+   ],
+   "hsv": [
+    217.5,
+    28.6,
+    11
+   ],
+   "lab": [
+    7.64,
+    0.04,
+    -3.99
+   ],
+   "oklch": [
+    0.204,
+    0.011,
+    260.7
+   ],
+   "hueFamily": "neutral",
+   "temperature": "neutral",
+   "tags": [
+    "dark",
+    "deep",
+    "ink",
+    "neutral"
+   ],
+   "weight": 0.653,
+   "luminance": 0.0085
+  },
+  {
+   "id": "black",
+   "name": {
+    "en": "black",
+    "fr": "noir",
+    "es": "negro",
+    "ja": "黒",
+    "ko": "검정",
+    "hi": "काला"
+   },
+   "hex": "#000000",
+   "rgb": [
+    0,
+    0,
+    0
+   ],
+   "cmyk": [
+    0,
+    0,
+    0,
+    100
+   ],
+   "hsl": [
+    0,
+    0,
+    0
+   ],
+   "hsv": [
+    0,
+    0,
+    0
+   ],
+   "lab": [
+    0,
+    0,
+    0
+   ],
+   "oklch": [
+    0,
+    0,
+    0
+   ],
+   "hueFamily": "neutral",
+   "temperature": "neutral",
+   "tags": [
+    "dark",
+    "ink",
+    "neutral"
+   ],
+   "weight": 0.8,
+   "luminance": 0
+  },
+  {
+   "id": "brass",
+   "name": {
+    "en": "brass",
+    "fr": "laiton",
+    "es": "latón",
+    "ja": "真鍮色",
+    "ko": "놋쇠색",
+    "hi": "पीतल"
+   },
+   "hex": "#B5A642",
+   "rgb": [
+    181,
+    166,
+    66
+   ],
+   "cmyk": [
+    0,
+    8,
+    64,
+    29
+   ],
+   "hsl": [
+    52.2,
+    46.6,
+    48.4
+   ],
+   "hsv": [
+    52.2,
+    63.5,
+    71
+   ],
+   "lab": [
+    67.64,
+    -6.72,
+    52.16
+   ],
+   "oklch": [
+    0.719,
+    0.121,
+    100.8
+   ],
+   "hueFamily": "yellow",
+   "temperature": "warm",
+   "tags": [
+    "earthy",
+    "metallic",
+    "mix-result"
+   ],
+   "weight": 0.395,
+   "luminance": 0.3749
+  },
+  {
+   "id": "leaf-green",
+   "name": {
+    "en": "leaf green",
+    "fr": "vert feuille",
+    "es": "verde hoja",
+    "ja": "リーフグリーン",
+    "ko": "잎새 초록",
+    "hi": "पत्ती हरा"
+   },
+   "hex": "#57AF4B",
+   "rgb": [
+    87,
+    175,
+    75
+   ],
+   "cmyk": [
+    50,
+    0,
+    57,
+    31
+   ],
+   "hsl": [
+    112.8,
+    40,
+    49
+   ],
+   "hsv": [
+    112.8,
+    57.1,
+    68.6
+   ],
+   "lab": [
+    64.32,
+    -46.2,
+    42.64
+   ],
+   "oklch": [
+    0.677,
+    0.162,
+    141.3
+   ],
+   "hueFamily": "green",
+   "temperature": "cool",
+   "tags": [
+    "mix-result"
+   ],
+   "weight": 0.486,
+   "luminance": 0.3319
+  },
+  {
+   "id": "fern-green",
+   "name": {
+    "en": "fern green",
+    "fr": "vert fougère",
+    "es": "verde helecho",
+    "ja": "シダ色",
+    "ko": "고사리색",
+    "hi": "फ़र्न हरा"
+   },
+   "hex": "#3F7A35",
+   "rgb": [
+    63,
+    122,
+    53
+   ],
+   "cmyk": [
+    48,
+    0,
+    57,
+    52
+   ],
+   "hsl": [
+    111.3,
+    39.4,
+    34.3
+   ],
+   "hsv": [
+    111.3,
+    56.6,
+    47.8
+   ],
+   "lab": [
+    45.95,
+    -33.76,
+    31.56
+   ],
+   "oklch": [
+    0.523,
+    0.119,
+    140.8
+   ],
+   "hueFamily": "green",
+   "temperature": "cool",
+   "tags": [
+    "mix-result"
+   ],
+   "weight": 0.549,
+   "luminance": 0.1523
+  },
+  {
+   "id": "dijon",
+   "name": {
+    "en": "Dijon mustard",
+    "fr": "moutarde de Dijon",
+    "es": "mostaza Dijon",
+    "ja": "ディジョンマスタード",
+    "ko": "디종 머스터드",
+    "hi": "डिजॉन सरसों"
+   },
+   "hex": "#A8863C",
+   "rgb": [
+    168,
+    134,
+    60
+   ],
+   "cmyk": [
+    0,
+    20,
+    64,
+    34
+   ],
+   "hsl": [
+    41.1,
+    47.4,
+    44.7
+   ],
+   "hsv": [
+    41.1,
+    64.3,
+    65.9
+   ],
+   "lab": [
+    57.75,
+    4.54,
+    43.77
+   ],
+   "oklch": [
+    0.638,
+    0.101,
+    84.4
+   ],
+   "hueFamily": "yellow",
+   "temperature": "warm",
+   "tags": [
+    "earthy",
+    "mix-result"
+   ],
+   "weight": 0.432,
+   "luminance": 0.257
+  },
+  {
+   "id": "spearmint",
+   "name": {
+    "en": "spearmint",
+    "fr": "menthe douce",
+    "es": "hierbabuena",
+    "ja": "スペアミント",
+    "ko": "스피어민트",
+    "hi": "स्पीयरमिंट"
+   },
+   "hex": "#54B18A",
+   "rgb": [
+    84,
+    177,
+    138
+   ],
+   "cmyk": [
+    53,
+    0,
+    22,
+    31
+   ],
+   "hsl": [
+    154.8,
+    37.3,
+    51.2
+   ],
+   "hsv": [
+    154.8,
+    52.5,
+    69.4
+   ],
+   "lab": [
+    65.87,
+    -37.04,
+    11.65
+   ],
+   "oklch": [
+    0.693,
+    0.107,
+    163.8
+   ],
+   "hueFamily": "green",
+   "temperature": "cool",
+   "tags": [
+    "mix-result"
+   ],
+   "weight": 0.396,
+   "luminance": 0.3516
+  },
+  {
+   "id": "lichen",
+   "name": {
+    "en": "lichen green",
+    "fr": "vert lichen",
+    "es": "verde liquen",
+    "ja": "ライケングリーン",
+    "ko": "지의류색",
+    "hi": "लाइकेन हरा"
+   },
+   "hex": "#B1B352",
+   "rgb": [
+    177,
+    179,
+    82
+   ],
+   "cmyk": [
+    1,
+    0,
+    54,
+    30
+   ],
+   "hsl": [
+    61.2,
+    39,
+    51.2
+   ],
+   "hsv": [
+    61.2,
+    54.2,
+    70.2
+   ],
+   "lab": [
+    71.01,
+    -14.02,
+    48.49
+   ],
+   "oklch": [
+    0.745,
+    0.12,
+    110.1
+   ],
+   "hueFamily": "yellow",
+   "temperature": "warm",
+   "tags": [
+    "mix-result",
+    "muted"
+   ],
+   "weight": 0.373,
+   "luminance": 0.422
+  },
+  {
+   "id": "jungle-green",
+   "name": {
+    "en": "jungle green",
+    "fr": "vert jungle",
+    "es": "verde selva",
+    "ja": "ジャングルグリーン",
+    "ko": "정글 그린",
+    "hi": "जंगली हरा"
+   },
+   "hex": "#3D9B80",
+   "rgb": [
+    61,
+    155,
+    128
+   ],
+   "cmyk": [
+    61,
+    0,
+    17,
+    39
+   ],
+   "hsl": [
+    162.8,
+    43.5,
+    42.4
+   ],
+   "hsv": [
+    162.8,
+    60.6,
+    60.8
+   ],
+   "lab": [
+    58.03,
+    -34.42,
+    5.97
+   ],
+   "oklch": [
+    0.626,
+    0.098,
+    171.1
+   ],
+   "hueFamily": "green",
+   "temperature": "cool",
+   "tags": [
+    "dusty",
+    "mix-result"
+   ],
+   "weight": 0.437,
+   "luminance": 0.2599
+  },
+  {
+   "id": "redwood",
+   "name": {
+    "en": "redwood",
+    "fr": "séquoia",
+    "es": "secuoya",
+    "ja": "レッドウッド",
+    "ko": "레드우드",
+    "hi": "रेडवुड"
+   },
+   "hex": "#B95B53",
+   "rgb": [
+    185,
+    91,
+    83
+   ],
+   "cmyk": [
+    0,
+    51,
+    55,
+    27
+   ],
+   "hsl": [
+    4.7,
+    42.1,
+    52.5
+   ],
+   "hsv": [
+    4.7,
+    55.1,
+    72.5
+   ],
+   "lab": [
+    50.01,
+    37.18,
+    22.37
+   ],
+   "oklch": [
+    0.583,
+    0.123,
+    26.5
+   ],
+   "hueFamily": "brown",
+   "temperature": "warm",
+   "tags": [
+    "earthy",
+    "mix-result"
+   ],
+   "weight": 0.507,
+   "luminance": 0.1842
+  },
+  {
+   "id": "olive-green",
+   "name": {
+    "en": "olive green",
+    "fr": "vert olive",
+    "es": "verde oliva",
+    "ja": "オリーブグリーン",
+    "ko": "올리브 그린",
+    "hi": "जैतूनी हरा"
+   },
+   "hex": "#647527",
+   "rgb": [
+    100,
+    117,
+    39
+   ],
+   "cmyk": [
+    15,
+    0,
+    67,
+    54
+   ],
+   "hsl": [
+    73.1,
+    50,
+    30.6
+   ],
+   "hsv": [
+    73.1,
+    66.7,
+    45.9
+   ],
+   "lab": [
+    46.42,
+    -18.32,
+    39.53
+   ],
+   "oklch": [
+    0.532,
+    0.105,
+    120.6
+   ],
+   "hueFamily": "green",
+   "temperature": "warm",
+   "tags": [
+    "earthy",
+    "mix-result"
+   ],
+   "weight": 0.522,
+   "luminance": 0.1558
+  },
+  {
+   "id": "lagoon",
+   "name": {
+    "en": "lagoon blue",
+    "fr": "bleu lagon",
+    "es": "azul laguna",
+    "ja": "ラグーンブルー",
+    "ko": "라군 블루",
+    "hi": "लैगून नीला"
+   },
+   "hex": "#3FA1AB",
+   "rgb": [
+    63,
+    161,
+    171
+   ],
+   "cmyk": [
+    63,
+    6,
+    0,
+    33
+   ],
+   "hsl": [
+    185.6,
+    46.2,
+    45.9
+   ],
+   "hsv": [
+    185.6,
+    63.2,
+    67.1
+   ],
+   "lab": [
+    61.21,
+    -25.13,
+    -13.67
+   ],
+   "oklch": [
+    0.656,
+    0.091,
+    204.6
+   ],
+   "hueFamily": "cyan",
+   "temperature": "cool",
+   "tags": [
+    "dusty",
+    "mix-result"
+   ],
+   "weight": 0.403,
+   "luminance": 0.2949
+  },
+  {
+   "id": "basil",
+   "name": {
+    "en": "basil green",
+    "fr": "vert basilic",
+    "es": "verde albahaca",
+    "ja": "バジルグリーン",
+    "ko": "바질 그린",
+    "hi": "तुलसी हरा"
+   },
+   "hex": "#5D9552",
+   "rgb": [
+    93,
+    149,
+    82
+   ],
+   "cmyk": [
+    38,
+    0,
+    45,
+    42
+   ],
+   "hsl": [
+    110.1,
+    29,
+    45.3
+   ],
+   "hsv": [
+    110.1,
+    45,
+    58.4
+   ],
+   "lab": [
+    56.52,
+    -32.05,
+    29.64
+   ],
+   "oklch": [
+    0.614,
+    0.114,
+    140.4
+   ],
+   "hueFamily": "green",
+   "temperature": "cool",
+   "tags": [
+    "mix-result"
+   ],
+   "weight": 0.469,
+   "luminance": 0.2443
+  },
+  {
+   "id": "cranberry",
+   "name": {
+    "en": "cranberry",
+    "fr": "canneberge",
+    "es": "arándano rojo",
+    "ja": "クランベリー",
+    "ko": "크랜베리",
+    "hi": "करौंदा"
+   },
+   "hex": "#B23A5E",
+   "rgb": [
+    178,
+    58,
+    94
+   ],
+   "cmyk": [
+    0,
+    67,
+    47,
+    30
+   ],
+   "hsl": [
+    342,
+    50.8,
+    46.3
+   ],
+   "hsv": [
+    342,
+    67.4,
+    69.8
+   ],
+   "lab": [
+    43.21,
+    51.27,
+    6.2
+   ],
+   "oklch": [
+    0.531,
+    0.157,
+    6
+   ],
+   "hueFamily": "red",
+   "temperature": "warm",
+   "tags": [
+    "mix-result"
+   ],
+   "weight": 0.596,
+   "luminance": 0.133
+  },
+  {
+   "id": "loden",
+   "name": {
+    "en": "loden green",
+    "fr": "vert loden",
+    "es": "verde loden",
+    "ja": "ローデングリーン",
+    "ko": "로덴 그린",
+    "hi": "लोडेन हरा"
+   },
+   "hex": "#3F6729",
+   "rgb": [
+    63,
+    103,
+    41
+   ],
+   "cmyk": [
+    39,
+    0,
+    60,
+    60
+   ],
+   "hsl": [
+    98.7,
+    43.1,
+    28.2
+   ],
+   "hsv": [
+    98.7,
+    60.2,
+    40.4
+   ],
+   "lab": [
+    39.44,
+    -26.43,
+    30.11
+   ],
+   "oklch": [
+    0.469,
+    0.102,
+    135.9
+   ],
+   "hueFamily": "green",
+   "temperature": "cool",
+   "tags": [
+    "deep",
+    "mix-result"
+   ],
+   "weight": 0.568,
+   "luminance": 0.1092
+  },
+  {
+   "id": "golden-brown",
+   "name": {
+    "en": "golden brown",
+    "fr": "brun doré",
+    "es": "marrón dorado",
+    "ja": "ゴールデンブラウン",
+    "ko": "황금빛 갈색",
+    "hi": "सुनहरा भूरा"
+   },
+   "hex": "#A87630",
+   "rgb": [
+    168,
+    118,
+    48
+   ],
+   "cmyk": [
+    0,
+    30,
+    71,
+    34
+   ],
+   "hsl": [
+    35,
+    55.6,
+    42.4
+   ],
+   "hsv": [
+    35,
+    71.4,
+    65.9
+   ],
+   "lab": [
+    53.49,
+    12.79,
+    44.88
+   ],
+   "oklch": [
+    0.604,
+    0.106,
+    72.2
+   ],
+   "hueFamily": "orange",
+   "temperature": "warm",
+   "tags": [
+    "earthy",
+    "mix-result"
+   ],
+   "weight": 0.466,
+   "luminance": 0.215
+  },
+  {
+   "id": "cafe-au-lait",
+   "name": {
+    "en": "café au lait",
+    "fr": "café au lait",
+    "es": "café con leche",
+    "ja": "カフェオレ",
+    "ko": "카페오레",
+    "hi": "दूध वाली कॉफ़ी"
+   },
+   "hex": "#B8826A",
+   "rgb": [
+    184,
+    130,
+    106
+   ],
+   "cmyk": [
+    0,
+    29,
+    42,
+    28
+   ],
+   "hsl": [
+    18.5,
+    35.5,
+    56.9
+   ],
+   "hsv": [
+    18.5,
+    42.4,
+    72.2
+   ],
+   "lab": [
+    59.16,
+    17.81,
+    21.29
+   ],
+   "oklch": [
+    0.655,
+    0.076,
+    44.9
+   ],
+   "hueFamily": "brown",
+   "temperature": "warm",
+   "tags": [
+    "dusty",
+    "earthy",
+    "mix-result",
+    "muted"
+   ],
+   "weight": 0.383,
+   "luminance": 0.272
+  },
+  {
+   "id": "yellow-green",
+   "name": {
+    "en": "yellow green",
+    "fr": "vert jaune",
+    "es": "verde amarillo",
+    "ja": "黄緑",
+    "ko": "연두색",
+    "hi": "पीला-हरा"
+   },
+   "hex": "#88C935",
+   "rgb": [
+    136,
+    201,
+    53
+   ],
+   "cmyk": [
+    32,
+    0,
+    74,
+    21
+   ],
+   "hsl": [
+    86.4,
+    58.3,
+    49.8
+   ],
+   "hsv": [
+    86.4,
+    73.6,
+    78.8
+   ],
+   "lab": [
+    74.36,
+    -42.79,
+    63.15
+   ],
+   "oklch": [
+    0.765,
+    0.186,
+    130.7
+   ],
+   "hueFamily": "green",
+   "temperature": "warm",
+   "tags": [
+    "mix-result",
+    "vivid"
+   ],
+   "weight": 0.45,
+   "luminance": 0.4726
+  },
+  {
+   "id": "iris",
+   "name": {
+    "en": "iris",
+    "fr": "iris",
+    "es": "iris",
+    "ja": "アイリス",
+    "ko": "아이리스",
+    "hi": "आइरिस"
+   },
+   "hex": "#5A4FCF",
+   "rgb": [
+    90,
+    79,
+    207
+   ],
+   "cmyk": [
+    57,
+    62,
+    0,
+    19
+   ],
+   "hsl": [
+    245.2,
+    57.1,
+    56.1
+   ],
+   "hsv": [
+    245.2,
+    61.8,
+    81.2
+   ],
+   "lab": [
+    41.64,
+    40.11,
+    -64.97
+   ],
+   "oklch": [
+    0.514,
+    0.19,
+    281.2
+   ],
+   "hueFamily": "violet",
+   "temperature": "cool",
+   "tags": [
+    "vivid"
+   ],
+   "weight": 0.657,
+   "luminance": 0.1227
+  },
+  {
+   "id": "blue-violet",
+   "name": {
+    "en": "blue violet",
+    "fr": "bleu violet",
+    "es": "azul violeta",
+    "ja": "青紫",
+    "ko": "청보라",
+    "hi": "नीला बैंगनी"
+   },
+   "hex": "#8A2BE2",
+   "rgb": [
+    138,
+    43,
+    226
+   ],
+   "cmyk": [
+    39,
+    81,
+    0,
+    11
+   ],
+   "hsl": [
+    271.1,
+    75.9,
+    52.7
+   ],
+   "hsv": [
+    271.1,
+    81,
+    88.6
+   ],
+   "lab": [
+    42.19,
+    69.84,
+    -74.76
+   ],
+   "oklch": [
+    0.534,
+    0.25,
+    301.4
+   ],
+   "hueFamily": "violet",
+   "temperature": "cool",
+   "tags": [
+    "vivid"
+   ],
+   "weight": 0.725,
+   "luminance": 0.1262
+  },
+  {
+   "id": "imperial-purple",
+   "name": {
+    "en": "imperial purple",
+    "fr": "pourpre impérial",
+    "es": "púrpura imperial",
+    "ja": "古代紫",
+    "ko": "임페리얼 퍼플",
+    "hi": "राजसी जामुनी"
+   },
+   "hex": "#66023C",
+   "rgb": [
+    102,
+    2,
+    60
+   ],
+   "cmyk": [
+    0,
+    98,
+    41,
+    60
+   ],
+   "hsl": [
+    325.2,
+    96.2,
+    20.4
+   ],
+   "hsv": [
+    325.2,
+    98,
+    40
+   ],
+   "lab": [
+    20.81,
+    43.87,
+    -5.98
+   ],
+   "oklch": [
+    0.335,
+    0.136,
+    353.6
+   ],
+   "hueFamily": "red",
+   "temperature": "warm",
+   "tags": [
+    "dark",
+    "deep"
+   ],
+   "weight": 0.723,
+   "luminance": 0.0319
+  },
+  {
+   "id": "carnation",
+   "name": {
+    "en": "carnation pink",
+    "fr": "rose œillet",
+    "es": "rosa clavel",
+    "ja": "カーネーションピンク",
+    "ko": "카네이션 핑크",
+    "hi": "कार्नेशन गुलाबी"
+   },
+   "hex": "#FFA6C9",
+   "rgb": [
+    255,
+    166,
+    201
+   ],
+   "cmyk": [
+    0,
+    35,
+    21,
+    0
+   ],
+   "hsl": [
+    336.4,
+    100,
+    82.5
+   ],
+   "hsv": [
+    336.4,
+    34.9,
+    100
+   ],
+   "lab": [
+    77.73,
+    37.46,
+    -4.15
+   ],
+   "oklch": [
+    0.823,
+    0.113,
+    354.7
+   ],
+   "hueFamily": "pink",
+   "temperature": "warm",
+   "tags": [
+    "pastel"
+   ],
+   "weight": 0.3,
+   "luminance": 0.5275
+  },
+  {
+   "id": "peony",
+   "name": {
+    "en": "peony",
+    "fr": "pivoine",
+    "es": "peonía",
+    "ja": "牡丹色",
+    "ko": "모란색",
+    "hi": "पियोनी"
+   },
+   "hex": "#E15B8D",
+   "rgb": [
+    225,
+    91,
+    141
+   ],
+   "cmyk": [
+    0,
+    60,
+    37,
+    12
+   ],
+   "hsl": [
+    337.6,
+    69.1,
+    62
+   ],
+   "hsv": [
+    337.6,
+    59.6,
+    88.2
+   ],
+   "lab": [
+    57.48,
+    56.73,
+    -0.52
+   ],
+   "oklch": [
+    0.656,
+    0.173,
+    359.8
+   ],
+   "hueFamily": "red",
+   "temperature": "warm",
+   "tags": [
+    "vivid"
+   ],
+   "weight": 0.519,
+   "luminance": 0.2541
+  },
+  {
+   "id": "teal-blue",
+   "name": {
+    "en": "teal blue",
+    "fr": "bleu sarcelle",
+    "es": "azul cerceta",
+    "ja": "ティールブルー",
+    "ko": "틸 블루",
+    "hi": "टील नीला"
+   },
+   "hex": "#367588",
+   "rgb": [
+    54,
+    117,
+    136
+   ],
+   "cmyk": [
+    60,
+    14,
+    0,
+    47
+   ],
+   "hsl": [
+    193.9,
+    43.2,
+    37.3
+   ],
+   "hsv": [
+    193.9,
+    60.3,
+    53.3
+   ],
+   "lab": [
+    46.02,
+    -14.25,
+    -16.49
+   ],
+   "oklch": [
+    0.529,
+    0.071,
+    220.4
+   ],
+   "hueFamily": "blue",
+   "temperature": "cool",
+   "tags": [
+    "dusty",
+    "muted"
+   ],
+   "weight": 0.476,
+   "luminance": 0.1528
+  },
+  {
+   "id": "pool-blue",
+   "name": {
+    "en": "pool blue",
+    "fr": "bleu piscine",
+    "es": "azul piscina",
+    "ja": "プールブルー",
+    "ko": "수영장 파랑",
+    "hi": "तरणताल नीला"
+   },
+   "hex": "#4FC0D0",
+   "rgb": [
+    79,
+    192,
+    208
+   ],
+   "cmyk": [
+    62,
+    8,
+    0,
+    18
+   ],
+   "hsl": [
+    187.4,
+    57.8,
+    56.3
+   ],
+   "hsv": [
+    187.4,
+    62,
+    81.6
+   ],
+   "lab": [
+    72.17,
+    -27.01,
+    -17.56
+   ],
+   "oklch": [
+    0.75,
+    0.103,
+    208.1
+   ],
+   "hueFamily": "cyan",
+   "temperature": "cool",
+   "tags": [],
+   "weight": 0.346,
+   "luminance": 0.4392
+  },
+  {
+   "id": "duck-egg",
+   "name": {
+    "en": "duck-egg blue",
+    "fr": "bleu œuf de canard",
+    "es": "azul huevo de pato",
+    "ja": "ダックエッグブルー",
+    "ko": "오리알색",
+    "hi": "बत्तख अंडा नीला"
+   },
+   "hex": "#C3DED6",
+   "rgb": [
+    195,
+    222,
+    214
+   ],
+   "cmyk": [
+    12,
+    0,
+    4,
+    13
+   ],
+   "hsl": [
+    162.2,
+    29,
+    81.8
+   ],
+   "hsv": [
+    162.2,
+    12.2,
+    87.1
+   ],
+   "lab": [
+    86.35,
+    -10.46,
+    0.9
+   ],
+   "oklch": [
+    0.878,
+    0.031,
+    175.8
+   ],
+   "hueFamily": "green",
+   "temperature": "cool",
+   "tags": [
+    "light",
+    "pastel"
+   ],
+   "weight": 0.14,
+   "luminance": 0.687
+  },
+  {
+   "id": "slate-blue",
+   "name": {
+    "en": "slate blue",
+    "fr": "bleu ardoise",
+    "es": "azul pizarra",
+    "ja": "スレートブルー",
+    "ko": "슬레이트 블루",
+    "hi": "स्लेटी नीला"
+   },
+   "hex": "#6A5ACD",
+   "rgb": [
+    106,
+    90,
+    205
+   ],
+   "cmyk": [
+    48,
+    56,
+    0,
+    20
+   ],
+   "hsl": [
+    248.3,
+    53.5,
+    57.8
+   ],
+   "hsv": [
+    248.3,
+    56.1,
+    80.4
+   ],
+   "lab": [
+    45.34,
+    36.04,
+    -57.77
+   ],
+   "oklch": [
+    0.544,
+    0.171,
+    285.5
+   ],
+   "hueFamily": "violet",
+   "temperature": "cool",
+   "tags": [
+    "vivid"
+   ],
+   "weight": 0.606,
+   "luminance": 0.1478
+  },
+  {
+   "id": "lapis",
+   "name": {
+    "en": "lapis lazuli",
+    "fr": "lapis-lazuli",
+    "es": "lapislázuli",
+    "ja": "瑠璃色",
+    "ko": "청금석색",
+    "hi": "लापीस"
+   },
+   "hex": "#26619C",
+   "rgb": [
+    38,
+    97,
+    156
+   ],
+   "cmyk": [
+    76,
+    38,
+    0,
+    39
+   ],
+   "hsl": [
+    210,
+    60.8,
+    38
+   ],
+   "hsv": [
+    210,
+    75.6,
+    61.2
+   ],
+   "lab": [
+    40.18,
+    2.04,
+    -37.55
+   ],
+   "oklch": [
+    0.484,
+    0.113,
+    251.3
+   ],
+   "hueFamily": "blue",
+   "temperature": "cool",
+   "tags": [
+    "pigment"
+   ],
+   "weight": 0.571,
+   "luminance": 0.1136
+  },
+  {
+   "id": "nori",
+   "name": {
+    "en": "nori green",
+    "fr": "vert nori",
+    "es": "verde nori",
+    "ja": "海苔色",
+    "ko": "김색",
+    "hi": "नोरी हरा"
+   },
+   "hex": "#2A3B23",
+   "rgb": [
+    42,
+    59,
+    35
+   ],
+   "cmyk": [
+    29,
+    0,
+    41,
+    77
+   ],
+   "hsl": [
+    102.5,
+    25.5,
+    18.4
+   ],
+   "hsv": [
+    102.5,
+    40.7,
+    23.1
+   ],
+   "lab": [
+    22.8,
+    -12.4,
+    12.72
+   ],
+   "oklch": [
+    0.33,
+    0.046,
+    136.9
+   ],
+   "hueFamily": "green",
+   "temperature": "cool",
+   "tags": [
+    "dark",
+    "deep",
+    "ink",
+    "muted"
+   ],
+   "weight": 0.601,
+   "luminance": 0.0374
+  },
+  {
+   "id": "dark-slate",
+   "name": {
+    "en": "dark slate",
+    "fr": "ardoise foncée",
+    "es": "pizarra oscura",
+    "ja": "ダークスレートグレー",
+    "ko": "다크 슬레이트",
+    "hi": "गहरा स्लेटी"
+   },
+   "hex": "#2F4F4F",
+   "rgb": [
+    47,
+    79,
+    79
+   ],
+   "cmyk": [
+    41,
+    0,
+    0,
+    69
+   ],
+   "hsl": [
+    180,
+    25.4,
+    24.7
+   ],
+   "hsv": [
+    180,
+    40.5,
+    31
+   ],
+   "lab": [
+    31.26,
+    -11.72,
+    -3.72
+   ],
+   "oklch": [
+    0.403,
+    0.038,
+    195.8
+   ],
+   "hueFamily": "cyan",
+   "temperature": "cool",
+   "tags": [
+    "deep",
+    "industrial",
+    "muted"
+   ],
+   "weight": 0.531,
+   "luminance": 0.0676
+  },
+  {
+   "id": "tea-green",
+   "name": {
+    "en": "tea green",
+    "fr": "vert thé",
+    "es": "verde té",
+    "ja": "若葉色",
+    "ko": "찻잎색",
+    "hi": "चाय हरा"
+   },
+   "hex": "#D0F0C0",
+   "rgb": [
+    208,
+    240,
+    192
+   ],
+   "cmyk": [
+    13,
+    0,
+    20,
+    6
+   ],
+   "hsl": [
+    100,
+    61.5,
+    84.7
+   ],
+   "hsv": [
+    100,
+    20,
+    94.1
+   ],
+   "lab": [
+    91.48,
+    -18.97,
+    19.8
+   ],
+   "oklch": [
+    0.92,
+    0.072,
+    135.2
+   ],
+   "hueFamily": "green",
+   "temperature": "cool",
+   "tags": [
+    "light",
+    "pastel"
+   ],
+   "weight": 0.166,
+   "luminance": 0.7954
+  },
+  {
+   "id": "citron",
+   "name": {
+    "en": "citron",
+    "fr": "cédrat",
+    "es": "cidra",
+    "ja": "シトロン",
+    "ko": "시트론",
+    "hi": "बिजौरा"
+   },
+   "hex": "#D9D02F",
+   "rgb": [
+    217,
+    208,
+    47
+   ],
+   "cmyk": [
+    0,
+    4,
+    78,
+    15
+   ],
+   "hsl": [
+    56.8,
+    69.1,
+    51.8
+   ],
+   "hsv": [
+    56.8,
+    78.3,
+    85.1
+   ],
+   "lab": [
+    81.88,
+    -13.77,
+    74.05
+   ],
+   "oklch": [
+    0.839,
+    0.167,
+    106.1
+   ],
+   "hueFamily": "yellow",
+   "temperature": "warm",
+   "tags": [],
+   "weight": 0.364,
+   "luminance": 0.6007
+  },
+  {
+   "id": "olive-khaki",
+   "name": {
+    "en": "olive khaki",
+    "fr": "kaki olive",
+    "es": "caqui oliva",
+    "ja": "オリーブカーキ",
+    "ko": "올리브 카키",
+    "hi": "जैतूनी ख़ाकी"
+   },
+   "hex": "#A1954E",
+   "rgb": [
+    161,
+    149,
+    78
+   ],
+   "cmyk": [
+    0,
+    7,
+    52,
+    37
+   ],
+   "hsl": [
+    51.3,
+    34.7,
+    46.9
+   ],
+   "hsv": [
+    51.3,
+    51.6,
+    63.1
+   ],
+   "lab": [
+    61.33,
+    -5.35,
+    38.75
+   ],
+   "oklch": [
+    0.665,
+    0.093,
+    99.9
+   ],
+   "hueFamily": "yellow",
+   "temperature": "warm",
+   "tags": [
+    "dusty",
+    "earthy",
+    "mix-result"
+   ],
+   "weight": 0.399,
+   "luminance": 0.2962
+  },
+  {
+   "id": "antique-gold",
+   "name": {
+    "en": "antique gold",
+    "fr": "or antique",
+    "es": "oro antiguo",
+    "ja": "アンティークゴールド",
+    "ko": "앤티크 골드",
+    "hi": "प्राचीन सुनहरा"
+   },
+   "hex": "#BD9C4D",
+   "rgb": [
+    189,
+    156,
+    77
+   ],
+   "cmyk": [
+    0,
+    17,
+    59,
+    26
+   ],
+   "hsl": [
+    42.3,
+    45.9,
+    52.2
+   ],
+   "hsv": [
+    42.3,
+    59.3,
+    74.1
+   ],
+   "lab": [
+    65.85,
+    2.87,
+    45.24
+   ],
+   "oklch": [
+    0.707,
+    0.106,
+    86.8
+   ],
+   "hueFamily": "yellow",
+   "temperature": "warm",
+   "tags": [
+    "earthy",
+    "metallic",
+    "mix-result"
+   ],
+   "weight": 0.383,
+   "luminance": 0.3513
+  },
+  {
+   "id": "cactus",
+   "name": {
+    "en": "cactus green",
+    "fr": "vert cactus",
+    "es": "verde cactus",
+    "ja": "サボテン色",
+    "ko": "선인장색",
+    "hi": "नागफनी हरा"
+   },
+   "hex": "#698051",
+   "rgb": [
+    105,
+    128,
+    81
+   ],
+   "cmyk": [
+    18,
+    0,
+    37,
+    50
+   ],
+   "hsl": [
+    89.4,
+    22.5,
+    41
+   ],
+   "hsv": [
+    89.4,
+    36.7,
+    50.2
+   ],
+   "lab": [
+    50.73,
+    -17.24,
+    22.86
+   ],
+   "oklch": [
+    0.569,
+    0.074,
+    129.7
+   ],
+   "hueFamily": "green",
+   "temperature": "warm",
+   "tags": [
+    "dusty",
+    "mix-result",
+    "muted"
+   ],
+   "weight": 0.448,
+   "luminance": 0.1904
+  },
+  {
+   "id": "asparagus",
+   "name": {
+    "en": "asparagus",
+    "fr": "asperge",
+    "es": "espárrago",
+    "ja": "アスパラガス",
+    "ko": "아스파라거스",
+    "hi": "शतावरी"
+   },
+   "hex": "#87A96B",
+   "rgb": [
+    135,
+    169,
+    107
+   ],
+   "cmyk": [
+    20,
+    0,
+    37,
+    34
+   ],
+   "hsl": [
+    92.9,
+    26.5,
+    54.1
+   ],
+   "hsv": [
+    92.9,
+    36.7,
+    66.3
+   ],
+   "lab": [
+    65.43,
+    -22.97,
+    28.3
+   ],
+   "oklch": [
+    0.694,
+    0.094,
+    131.8
+   ],
+   "hueFamily": "green",
+   "temperature": "warm",
+   "tags": [
+    "dusty",
+    "mix-result"
+   ],
+   "weight": 0.377,
+   "luminance": 0.3459
+  },
+  {
+   "id": "dark-olive",
+   "name": {
+    "en": "dark olive",
+    "fr": "olive foncé",
+    "es": "oliva oscuro",
+    "ja": "ダークオリーブ",
+    "ko": "짙은 올리브",
+    "hi": "गहरा जैतूनी"
+   },
+   "hex": "#6F642C",
+   "rgb": [
+    111,
+    100,
+    44
+   ],
+   "cmyk": [
+    0,
+    10,
+    60,
+    56
+   ],
+   "hsl": [
+    50.1,
+    43.2,
+    30.4
+   ],
+   "hsv": [
+    50.1,
+    60.4,
+    43.5
+   ],
+   "lab": [
+    42.27,
+    -3.38,
+    32.79
+   ],
+   "oklch": [
+    0.501,
+    0.077,
+    98.3
+   ],
+   "hueFamily": "brown",
+   "temperature": "warm",
+   "tags": [
+    "dusty",
+    "earthy",
+    "mix-result",
+    "muted"
+   ],
+   "weight": 0.507,
+   "luminance": 0.1268
+  },
+  {
+   "id": "tobacco",
+   "name": {
+    "en": "tobacco",
+    "fr": "tabac",
+    "es": "tabaco",
+    "ja": "タバコブラウン",
+    "ko": "담뱃잎색",
+    "hi": "तंबाकू"
+   },
+   "hex": "#8A5F26",
+   "rgb": [
+    138,
+    95,
+    38
+   ],
+   "cmyk": [
+    0,
+    31,
+    72,
+    46
+   ],
+   "hsl": [
+    34.2,
+    56.8,
+    34.5
+   ],
+   "hsv": [
+    34.2,
+    72.5,
+    54.1
+   ],
+   "lab": [
+    43.84,
+    11.81,
+    38.41
+   ],
+   "oklch": [
+    0.52,
+    0.092,
+    70.7
+   ],
+   "hueFamily": "brown",
+   "temperature": "warm",
+   "tags": [
+    "dusty",
+    "earthy",
+    "mix-result"
+   ],
+   "weight": 0.513,
+   "luminance": 0.1373
+  },
+  {
+   "id": "cherry",
+   "name": {
+    "en": "cherry",
+    "fr": "cerise",
+    "es": "cereza",
+    "ja": "チェリーレッド",
+    "ko": "체리색",
+    "hi": "चेरी"
+   },
+   "hex": "#9D3640",
+   "rgb": [
+    157,
+    54,
+    64
+   ],
+   "cmyk": [
+    0,
+    66,
+    59,
+    38
+   ],
+   "hsl": [
+    354.2,
+    48.8,
+    41.4
+   ],
+   "hsv": [
+    354.2,
+    65.6,
+    61.6
+   ],
+   "lab": [
+    38.16,
+    43.49,
+    17.43
+   ],
+   "oklch": [
+    0.484,
+    0.137,
+    18.2
+   ],
+   "hueFamily": "red",
+   "temperature": "warm",
+   "tags": [
+    "mix-result"
+   ],
+   "weight": 0.605,
+   "luminance": 0.1018
+  },
+  {
+   "id": "spruce",
+   "name": {
+    "en": "spruce green",
+    "fr": "vert épicéa",
+    "es": "verde pícea",
+    "ja": "スプルースグリーン",
+    "ko": "가문비색",
+    "hi": "स्प्रूस हरा"
+   },
+   "hex": "#497753",
+   "rgb": [
+    73,
+    119,
+    83
+   ],
+   "cmyk": [
+    39,
+    0,
+    30,
+    53
+   ],
+   "hsl": [
+    133,
+    24,
+    37.6
+   ],
+   "hsv": [
+    133,
+    38.7,
+    46.7
+   ],
+   "lab": [
+    45.95,
+    -24.08,
+    14.96
+   ],
+   "oklch": [
+    0.526,
+    0.076,
+    150.1
+   ],
+   "hueFamily": "green",
+   "temperature": "cool",
+   "tags": [
+    "dusty",
+    "mix-result",
+    "muted"
+   ],
+   "weight": 0.486,
+   "luminance": 0.1523
+  },
+  {
+   "id": "pea-green",
+   "name": {
+    "en": "pea green",
+    "fr": "vert petit pois",
+    "es": "verde guisante",
+    "ja": "ピーグリーン",
+    "ko": "완두색",
+    "hi": "मटर हरा"
+   },
+   "hex": "#75A946",
+   "rgb": [
+    117,
+    169,
+    70
+   ],
+   "cmyk": [
+    31,
+    0,
+    59,
+    34
+   ],
+   "hsl": [
+    91.5,
+    41.4,
+    46.9
+   ],
+   "hsv": [
+    91.5,
+    58.6,
+    66.3
+   ],
+   "lab": [
+    63.84,
+    -34.22,
+    44.8
+   ],
+   "oklch": [
+    0.677,
+    0.142,
+    132.3
+   ],
+   "hueFamily": "green",
+   "temperature": "warm",
+   "tags": [
+    "mix-result"
+   ],
+   "weight": 0.458,
+   "luminance": 0.326
+  },
+  {
+   "id": "grey-jade",
+   "name": {
+    "en": "greyed jade",
+    "fr": "jade grisé",
+    "es": "jade grisáceo",
+    "ja": "グレージェイド",
+    "ko": "회비취색",
+    "hi": "धूसर जेड"
+   },
+   "hex": "#73987A",
+   "rgb": [
+    115,
+    152,
+    122
+   ],
+   "cmyk": [
+    24,
+    0,
+    20,
+    40
+   ],
+   "hsl": [
+    131.4,
+    15.2,
+    52.4
+   ],
+   "hsv": [
+    131.4,
+    24.3,
+    59.6
+   ],
+   "lab": [
+    59.44,
+    -19.06,
+    11.71
+   ],
+   "oklch": [
+    0.643,
+    0.06,
+    150.1
+   ],
+   "hueFamily": "green",
+   "temperature": "cool",
+   "tags": [
+    "dusty",
+    "mix-result",
+    "muted"
+   ],
+   "weight": 0.37,
+   "luminance": 0.2751
+  },
+  {
+   "id": "carolina-blue",
+   "name": {
+    "en": "Carolina blue",
+    "fr": "bleu Caroline",
+    "es": "azul Carolina",
+    "ja": "カロライナブルー",
+    "ko": "캐롤라이나 블루",
+    "hi": "कैरोलिना नीला"
+   },
+   "hex": "#4DA2C5",
+   "rgb": [
+    77,
+    162,
+    197
+   ],
+   "cmyk": [
+    61,
+    18,
+    0,
+    23
+   ],
+   "hsl": [
+    197.5,
+    50.8,
+    53.7
+   ],
+   "hsv": [
+    197.5,
+    60.9,
+    77.3
+   ],
+   "lab": [
+    62.88,
+    -15.21,
+    -25.66
+   ],
+   "oklch": [
+    0.674,
+    0.097,
+    227.8
+   ],
+   "hueFamily": "blue",
+   "temperature": "cool",
+   "tags": [
+    "dusty",
+    "mix-result"
+   ],
+   "weight": 0.397,
+   "luminance": 0.3145
+  },
+  {
+   "id": "smoke-grey",
+   "name": {
+    "en": "smoke grey",
+    "fr": "gris fumée",
+    "es": "gris humo",
+    "ja": "スモークグレー",
+    "ko": "연기색",
+    "hi": "धुआँ धूसर"
+   },
+   "hex": "#738276",
+   "rgb": [
+    115,
+    130,
+    118
+   ],
+   "cmyk": [
+    12,
+    0,
+    9,
+    49
+   ],
+   "hsl": [
+    132,
+    6.1,
+    48
+   ],
+   "hsv": [
+    132,
+    11.5,
+    51
+   ],
+   "lab": [
+    52.86,
+    -7.97,
+    4.64
+   ],
+   "oklch": [
+    0.591,
+    0.025,
+    151.3
+   ],
+   "hueFamily": "neutral",
+   "temperature": "neutral",
+   "tags": [
+    "industrial",
+    "neutral"
+   ],
+   "weight": 0.363,
+   "luminance": 0.2092
+  },
+  {
+   "id": "rose-gold",
+   "name": {
+    "en": "rose gold",
+    "fr": "or rose",
+    "es": "oro rosa",
+    "ja": "ローズゴールド",
+    "ko": "로즈 골드",
+    "hi": "रोज़ गोल्ड"
+   },
+   "hex": "#B76E79",
+   "rgb": [
+    183,
+    110,
+    121
+   ],
+   "cmyk": [
+    0,
+    40,
+    34,
+    28
+   ],
+   "hsl": [
+    351,
+    33.6,
+    57.5
+   ],
+   "hsv": [
+    351,
+    39.9,
+    71.8
+   ],
+   "lab": [
+    54.66,
+    30.31,
+    6.38
+   ],
+   "oklch": [
+    0.621,
+    0.093,
+    10.4
+   ],
+   "hueFamily": "red",
+   "temperature": "warm",
+   "tags": [
+    "dusty",
+    "metallic"
+   ],
+   "weight": 0.435,
+   "luminance": 0.226
+  }
+ ]
+}

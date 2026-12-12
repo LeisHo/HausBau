@@ -13,6 +13,7 @@ Source brief: `reference/2026-12-12_original-build-prompt.md`, plus
 
 - **Revision 01** (2026-12-12 01:31) — Initial one-shot build brief: complete procedural poster puzzle game. Status: in progress.
 - **Revision 02** (2026-12-12 01:34) — Additional instructions: resilience against interruption (checkpoint file, frequent commits, re-runnable steps), live logs, and the "Code Quality, Scope and Priorities" instructions (full fidelity, no stubs, preserve working systems). Status: adopted as standing rules for the whole build.
+- **Revision 03** (2026-12-12 01:52, PROVISIONAL) — Master prompt corrects the objective: create a route so the ball falls to the bottom of the image frame; colour-based passability (background + target colours pass, others solid); jazz audio. Status: provisional, awaiting possible further rewrite.
 
 ## Development Log
 
@@ -122,6 +123,63 @@ win condition exact and testable; lets the validator use the very same physics +
 **Alternatives:** Swept (continuous) collision — more code, same result at these speeds; a rigid-body rolling ball with spin — rejected as unnecessary and harder to keep stable.
 
 **Status:** Implemented and tested (14 tests).
+
+#### [01:54] Revision 03 (PROVISIONAL) — corrected objective: build a route to the bottom
+
+**Context:** Leis supplied a rewritten master prompt (`reference/2026-12-12_master-prompt-rev03.md`) correcting the objective. It supersedes the original brief wherever they conflict; the rest of the original (icon-only controls, archive, languages, numerals, copy library, palettes, colour index, persistence, undo/reset) still applies. Shortly afterwards Leis said this version may itself still be unclear and might be rewritten, so Revision 03 is provisional.
+
+**Previous state:** [01:40] mechanic: ball collects colour from gels; win = rest at destination carrying the target colour. **Superseded.**
+
+**What changes (per the master prompt):**
+- Win condition: the ball, released from a designed start position near the top, physically reaches the bottom edge of the playable image frame and settles. Nothing else wins.
+- Geometry is static unless the player moves it. The ball is the only dynamic body; it never steers itself.
+- Collision is classified by displayed colour: background colour = passable, target colour = passable, every other colour = solid. Recolouring must update collision for real.
+- Colour mixing is a tool for turning obstructions passable; matching a colour is not itself a win.
+- New subsystem: jazz-inspired, event-responsive procedural music and sound.
+- Explicit playable image frame inside a border; the destination is its bottom edge, shared by generation, validation, physics, win detection and the completion animation.
+- The ball's start position is reserved by the composition generator from the beginning.
+
+**Lead's working interpretation of "mixing as a tool" (to confirm against any further rewrite):** keep the original brief's overlap rule. Where geometry of distinct colours overlaps, the overlap region displays the mixed colour; each displayed region is classified by its colour, so an overlap that mixes to the target colour becomes a passable hole. Physics therefore collides against the solid colour regions of the poster (arbitrary polygons with holes), not against whole objects.
+
+**Status:** Physics region support, audio and other objective-independent work proceed. Generator/solver/win logic stay on hold until Leis confirms or rewrites the objective again.
+
+#### [02:05] Physics: region solids, passables, frame
+
+**Context:** Revision 03 classifies collision by displayed region colour, so solids are arbitrary multipolygons (non-convex, holes).
+
+**Decision:** New solid kind `region` collides against every ring edge (closest point on segments); an even-odd crossing count over all rings decides inside/outside so the push-out direction is right when a substep leaves the centre inside. `passables` report first entry like gels (`passableEntered`). Optional `frame` moves walls/floor/escape bounds; onFloor uses the frame bottom.
+
+**Rationale:** Edge-based collision needs no convex decomposition and reuses the existing substep and multi-contact solver; thin (>=10 unit) regions stay safe because substeps cap travel at 0.25 r.
+
+**Alternatives:** Convex decomposition of regions — more code and seams that cause snagging.
+
+**Status:** Implemented, 22 tests.
+
+#### [02:04] Colour: mixing model (colour agent)
+
+**Context:** Mixing must be deterministic, order-independent, set-based (A+A+B = A+B) and documented; the brief forbids passing RGB interpolation off as paint.
+
+**Decision:** `spectral.js` v3.0.0 `mix([Color, 1], ...)` supports N colours natively (single-constant Kubelka–Munk over 38 spectral bands; concentration = factor² · tinting² · luminance). Ids are de-duplicated and sorted before mixing, so float summation order is fixed too. A single distinct colour returns itself exactly. Results are gamut-mapped (spectral's OKLCh chroma reduction) and snapped to the nearest indexed colour when ΔE2000 ≤ 5. Difference = |a−b| per 8-bit sRGB channel, applied after mixing in sorted-id order on the *unsnapped* mix; BLANK (no mix ingredients) = `paper-white` #F4F1E8.
+
+**Rationale:** Physically inspired (not true paint), already installed, N-way, MIT. Snapping makes every target an exact indexed id, so overlap display, ball/region colour and win/passability checks compare ids, not tolerances.
+
+**Alternatives:** Pairwise iterative mixing (order-dependent unless weights are fixed; unnecessary given native N-way); RGB/OKLab averaging (not subtractive; brief forbids presenting it as mixing).
+
+**Status:** Implemented in `src/colour/mixing.js`, tested (A+A=A, A+A+B=A+B, permutations, difference separate).
+
+#### [02:04] Colour: thresholds, CMYK and index curation (colour agent)
+
+**Context:** The brief asks for ~250 curated colours, documented CMYK assumptions, perceptual distinctness thresholds, and a check that recipes really exist.
+
+**Decision:**
+- ΔE2000 (Sharma et al. 2005; all 34 published test pairs pass to 4 dp). Near-duplicate < 3 (build fails), recipe duplicate result < 3, snap ≤ 5, gameplay pair ≥ 12, "highly distinct" ≥ 25, background vs active ≥ 12, ink/background WCAG ≥ 4.5 (≥ 3 large text reported).
+- CMYK = naive device-independent formula (K = 1 − max); documented as not an ICC print conversion (FOGRA39/GRACoL would differ).
+- Curation: hand-authored source list (`scripts/colour-source.js`, hex + 6 names + curated tags); `scripts/build-colours.js` derives every other field and refuses to write on near-duplicates or name collisions. 11 near-duplicates removed and 2 hexes adjusted in the first pass; then 30 colours added at measured clusters of unsnapped mix results (e.g. leaf green, fern, brass, loden, Carolina blue) plus hue gaps. Final: 244 colours.
+- Measured (`node scripts/measure-recipes.js`): 2-colour mixes snap 18,243 / 29,646 (61.5%); valid 2-ingredient recipes (snapped, target ≥ 12 from each ingredient, every ingredient needed) 8,141 of 20,706 pool pairs, 213 distinct targets; mix+difference pairs 19,735 / 41,412; 3-ingredient sample 6,336 / 20,000 valid (31.7%, ≈ 441,684 of 1,394,204 triples), 184 distinct targets in sample.
+
+**Rationale:** Thresholds match common ΔE2000 practice (≈ 2–3 barely noticeable, > 10 clearly different) and leave plenty of recipes.
+
+**Status:** Implemented; translations are machine-authored, not native-speaker reviewed.
 
 ## Outstanding Issues
 
