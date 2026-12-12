@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1200" width="800" height="1200">
+<defs>
+    <pattern id="halftone" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="1.6" fill="#000" fill-opacity="0.18"/></pattern>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.16 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+  </defs>
+<rect x="0" y="0" width="800" height="1200" fill="#7FFFD4"/>
+<rect x="36" y="156" width="728" height="1008" fill="#7FFFD4"/>
+<polygon points="177.67,408 764,626.08 764,952.89" fill="#8A5F26" data-layer="frame" data-collision="passable" data-role="motif"/>
+<polygon points="177.67,408 523.76,1164 205.37,1164" fill="#8A5F26" data-layer="frame" data-collision="passable" data-role="motif"/>
+<polygon points="36,560.44 177.67,408 36,788.89" fill="#8A5F26" data-layer="frame" data-collision="passable" data-role="motif"/>
+<polygon points="36,413.19 177.67,408 36,472.85" fill="#88C935" data-layer="frame" data-collision="solid" data-role="motif"/>
+<polygon points="36,276.34 177.67,408 36,355.31" fill="#88C935" data-layer="frame" data-collision="solid" data-role="motif"/>
+<polygon points="62.3,156 168.44,156 170.14,202.38 168.8,202.51 160.27,205.1 152.41,209.3 145.52,214.96 139.86,221.85 135.66,229.71 133.07,238.24 132.2,247.11 133.07,255.98 135.66,264.51 139.86,272.37 145.52,279.26 152.41,284.92 160.27,289.12 168.8,291.71 173.43,292.16 177.67,408" fill="#8A5F26" data-layer="frame" data-collision="passable" data-role="motif"/>
+<polygon points="177.67,408 271.4,156 411.86,156" fill="#8A5F26" data-layer="frame" data-collision="passable" data-role="motif"/>
+<polygon points="177.67,408 728.14,156 764,156 764,386.52" fill="#8A5F26" data-layer="frame" data-collision="passable" data-role="motif"/>
+<circle cx="221.66" cy="667.32" r="87.36" fill="#8A5F26" data-layer="frame" data-collision="passable" data-role="figure"/>
+<polygon points="61.19,408 62.19,392.8 65.16,377.85 70.06,363.43 76.8,349.76 85.26,337.09 95.31,325.64 106.76,315.59 119.43,307.13 133.1,300.39 147.52,295.49 162.47,292.52 171.2,291.94 177.67,292.58 184.14,291.94 192.87,292.52 207.82,295.49 222.24,300.39 235.91,307.13 248.58,315.59 260.03,325.64 270.08,337.09 278.54,349.76 285.28,363.43 290.18,377.85 293.15,392.8 294.15,408 293.15,423.2 290.18,438.15 285.28,452.57 278.54,466.24 270.08,478.91 260.03,490.36 248.58,500.41 235.91,508.87 222.24,515.61 207.82,520.51 192.87,523.48 177.67,524.48 162.47,523.48 147.52,520.51 133.1,515.61 119.43,508.87 106.76,500.41 95.31,490.36 85.26,478.91 76.8,466.24 70.06,452.57 65.16,438.15 62.19,423.2" fill="#8A5F26" data-layer="frame" data-collision="passable" data-role="figure"/>
+<polygon points="407.32,667.32 290.84,667.32 407.32,624" fill="#88C935" data-layer="frame" data-collision="solid" data-role="figure"/>
+<polygon points="0,0 800,0 800,156 0,156" fill="#DCEEF3" data-layer="border" data-collision="none" data-role="border"/>
+<polygon points="764,0 800,0 800,1200 764,1200" fill="#DCEEF3" data-layer="border" data-collision="none" data-role="border"/>
+<polygon points="0,1164 800,1164 800,1200 0,1200" fill="#DCEEF3" data-layer="border" data-collision="none" data-role="border"/>
+<polygon points="0,0 36,0 36,1200 0,1200" fill="#DCEEF3" data-layer="border" data-collision="none" data-role="border"/>
+<polygon points="720.32,56.16 764,56.16 764,99.84 720.32,99.84" fill="#88C935" data-layer="border" data-collision="none" data-role="detail"/>
+<g transform="rotate(-24.598 567.46 832.6)" data-tier="primary" data-role="colour"><text x="718.66" y="848.7392" font-family="'Jost', sans-serif" font-size="57.64" font-weight="600" letter-spacing="3.92" text-anchor="end" fill="#3D0C2E" style="text-transform:uppercase">tobacco</text></g>
+<g transform="rotate(-24.598 722.025 826.5600000000001)" data-tier="secondary" data-role="level"><text x="730.17" y="833.6888" font-family="'Jost', sans-serif" font-size="25.46" font-weight="400" letter-spacing="2.24" text-anchor="end" fill="#3D0C2E" style="text-transform:uppercase">4</text></g>
+<g transform="rotate(0.000 320.98999999999995 78)" data-tier="tertiary" data-role="instruction"><text x="60.96" y="83.8464" font-family="'Jost', sans-serif" font-size="20.88" font-weight="500" letter-spacing="1.25" text-anchor="start" fill="#3D0C2E" style="text-transform:uppercase">Bring the ball to the ground in tobacco</text></g>
+<g transform="rotate(0.000 633.25 195.71)" data-tier="tertiary" data-role="title"><text x="734.73" y="201.5564" font-family="'Jost', sans-serif" font-size="20.88" font-weight="500" letter-spacing="1.25" text-anchor="end" fill="#3D0C2E" style="text-transform:uppercase">A Line Descends</text></g>
+<g transform="rotate(0.000 646.375 223.895)" data-tier="fine" data-role="fine"><text x="734.73" y="228.4562" font-family="'Jost', sans-serif" font-size="16.29" font-weight="400" letter-spacing="0.49" text-anchor="end" fill="#3D0C2E">A series in five parts</text></g>
+<g transform="rotate(90.000 782.005 1125.585)" data-tier="fine" data-role="edition"><text x="813.94" y="1130.1014" font-family="'Jost', sans-serif" font-size="16.13" font-weight="400" letter-spacing="0.48" text-anchor="end" fill="#3D0C2E" style="text-transform:uppercase">No. 004</text></g>
+<g transform="rotate(0.000 95.865 1182.005)" data-tier="fine" data-role="date"><text x="42.48" y="1186.5214" font-family="'Jost', sans-serif" font-size="16.13" font-weight="400" letter-spacing="0.48" text-anchor="start" fill="#3D0C2E" style="text-transform:uppercase">14 Nov 1922</text></g>
+<g transform="rotate(-90.000 18 1099.535)" data-tier="fine" data-role="publisher"><text x="-39.98" y="1104.0514" font-family="'Jost', sans-serif" font-size="16.13" font-weight="400" letter-spacing="0.48" text-anchor="start" fill="#3D0C2E" style="text-transform:uppercase">Werkstatt 7</text></g>
+<rect x="667.04" y="42" width="72" height="72" fill="#8A5F26"/>
+<polygon points="70.96000000000001,68 90.96000000000001,78 70.96000000000001,88" fill="#3D0C2E"/><circle cx="134.96" cy="78" r="10.8" fill="none" stroke="#3D0C2E" stroke-width="3.5999999999999996"/><rect x="132.56" y="64" width="4.8" height="12" fill="#3D0C2E"/><path d="M198.96 88 L198.96 78 L184.96 78" fill="none" stroke="#3D0C2E" stroke-width="3.5999999999999996"/><polygon points="178.96,78 186.96,72.4 186.96,83.6" fill="#3D0C2E"/>
+<circle cx="177.67" cy="247.11" r="26.9696" fill="none" stroke="#3D0C2E" stroke-width="8.780800000000001"/><circle cx="177.67" cy="247.11" r="10.6624" fill="#3D0C2E"/>
+</svg>

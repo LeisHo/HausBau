@@ -1,0 +1,745 @@
+{
+  "version": 1,
+  "notes": "Style families derived from poster traditions. Strategy ids refer to src/composition/strategies.js, decor ids to src/composition/decor.js, font ids to src/data/fonts.json.",
+  "families": [
+    {
+      "id": "bauhaus",
+      "label": "Bauhaus",
+      "weight": 1,
+      "structural": [
+        "asym-grid",
+        "circle-bar",
+        "split-field",
+        "overlap-regions",
+        "radial"
+      ],
+      "modifiers": [
+        "big-numeral",
+        "corner-anchor",
+        "rhythm"
+      ],
+      "fonts": [
+        "jost",
+        "archivo"
+      ],
+      "paletteStrategies": [
+        "bauhaus",
+        "complementary",
+        "warm-cool",
+        "industrial"
+      ],
+      "decor": [
+        "disc",
+        "bar-stack",
+        "quarter-disc",
+        "half-disc",
+        "rule-lines",
+        "triangle"
+      ],
+      "decorDensity": [
+        0.45,
+        0.75
+      ],
+      "textures": {
+        "none": 0.75,
+        "grain": 0.15,
+        "halftone": 0.1
+      },
+      "typeCase": {
+        "upper": 0.55,
+        "lower": 0.3,
+        "mixed": 0.15
+      },
+      "typeScale": [
+        2.2,
+        3.4
+      ],
+      "primaryWeight": [
+        600,
+        800
+      ],
+      "letterSpacing": [
+        -0.02,
+        0.06
+      ],
+      "textRotation": {
+        "none": 0.6,
+        "vertical": 0.4,
+        "diagonal": 0
+      },
+      "iconStyles": [
+        "solid-geometric",
+        "block"
+      ],
+      "ballStyles": [
+        "solid",
+        "ring-dot"
+      ],
+      "outline": {
+        "width": 3,
+        "dash": null
+      },
+      "margin": [
+        0.05,
+        0.08
+      ],
+      "negativeSpace": [
+        0.35,
+        0.55
+      ],
+      "borders": {
+        "base-band": 1.3,
+        "keyline": 1.2,
+        "side-column": 1
+      }
+    },
+    {
+      "id": "constructivist",
+      "label": "Constructivist",
+      "weight": 1,
+      "structural": [
+        "diagonal",
+        "wedge",
+        "split-field",
+        "radial"
+      ],
+      "modifiers": [
+        "big-numeral",
+        "vertical-column",
+        "rhythm"
+      ],
+      "fonts": [
+        "oswald",
+        "bebas-neue",
+        "archivo"
+      ],
+      "paletteStrategies": [
+        "warm-cool",
+        "complementary",
+        "industrial",
+        "monochromatic",
+        "triadic"
+      ],
+      "decor": [
+        "wedge",
+        "bar-stack",
+        "disc",
+        "rule-lines",
+        "triangle",
+        "ray-fan"
+      ],
+      "decorDensity": [
+        0.5,
+        0.85
+      ],
+      "textures": {
+        "none": 0.6,
+        "grain": 0.2,
+        "misregister": 0.2
+      },
+      "typeCase": {
+        "upper": 0.9,
+        "mixed": 0.1,
+        "lower": 0
+      },
+      "typeScale": [
+        2.6,
+        4.2
+      ],
+      "primaryWeight": [
+        600,
+        800
+      ],
+      "letterSpacing": [
+        0,
+        0.08
+      ],
+      "textRotation": {
+        "none": 0.3,
+        "vertical": 0.3,
+        "diagonal": 0.4
+      },
+      "iconStyles": [
+        "block",
+        "solid-geometric"
+      ],
+      "ballStyles": [
+        "solid",
+        "halved"
+      ],
+      "outline": {
+        "width": 4,
+        "dash": null
+      },
+      "margin": [
+        0.04,
+        0.07
+      ],
+      "negativeSpace": [
+        0.25,
+        0.45
+      ],
+      "borders": {
+        "side-column": 1.3,
+        "base-band": 1.1,
+        "masthead": 1,
+        "hairline": 0.4
+      }
+    },
+    {
+      "id": "swiss",
+      "label": "Swiss / International",
+      "weight": 1,
+      "structural": [
+        "asym-grid",
+        "bands",
+        "central-axis",
+        "split-field"
+      ],
+      "modifiers": [
+        "big-numeral",
+        "vertical-column",
+        "rhythm"
+      ],
+      "fonts": [
+        "archivo",
+        "space-grotesk",
+        "noto-sans"
+      ],
+      "paletteStrategies": [
+        "monochromatic",
+        "complementary",
+        "analogous",
+        "muted-vivid"
+      ],
+      "decor": [
+        "rule-lines",
+        "bar-stack",
+        "disc",
+        "grid-dots",
+        "stripe-run"
+      ],
+      "decorDensity": [
+        0.3,
+        0.6
+      ],
+      "textures": {
+        "none": 0.9,
+        "halftone": 0.1
+      },
+      "typeCase": {
+        "lower": 0.45,
+        "mixed": 0.25,
+        "upper": 0.3
+      },
+      "typeScale": [
+        2.4,
+        4
+      ],
+      "primaryWeight": [
+        500,
+        800
+      ],
+      "letterSpacing": [
+        -0.04,
+        0.02
+      ],
+      "textRotation": {
+        "none": 0.7,
+        "vertical": 0.3,
+        "diagonal": 0
+      },
+      "iconStyles": [
+        "line",
+        "solid-geometric"
+      ],
+      "ballStyles": [
+        "solid",
+        "ring"
+      ],
+      "outline": {
+        "width": 2,
+        "dash": null
+      },
+      "margin": [
+        0.06,
+        0.09
+      ],
+      "negativeSpace": [
+        0.45,
+        0.65
+      ],
+      "borders": {
+        "hairline": 1.4,
+        "keyline": 1,
+        "offset": 1.2,
+        "masthead": 0.9
+      }
+    },
+    {
+      "id": "bass",
+      "label": "Cut-paper (mid-century film poster)",
+      "weight": 0.9,
+      "structural": [
+        "circle-bar",
+        "central-axis",
+        "overlap-regions",
+        "diagonal",
+        "wedge"
+      ],
+      "modifiers": [
+        "corner-anchor",
+        "vertical-column",
+        "big-numeral"
+      ],
+      "fonts": [
+        "bebas-neue",
+        "oswald",
+        "jost"
+      ],
+      "paletteStrategies": [
+        "complementary",
+        "warm-cool",
+        "earthy",
+        "monochromatic"
+      ],
+      "decor": [
+        "cut-shape",
+        "disc",
+        "bar-stack",
+        "half-disc",
+        "silhouette-band"
+      ],
+      "decorDensity": [
+        0.35,
+        0.65
+      ],
+      "textures": {
+        "none": 0.55,
+        "grain": 0.3,
+        "misregister": 0.15
+      },
+      "typeCase": {
+        "upper": 0.7,
+        "mixed": 0.2,
+        "lower": 0.1
+      },
+      "typeScale": [
+        2,
+        3.2
+      ],
+      "primaryWeight": [
+        400,
+        700
+      ],
+      "letterSpacing": [
+        0.02,
+        0.12
+      ],
+      "textRotation": {
+        "none": 0.6,
+        "vertical": 0.25,
+        "diagonal": 0.15
+      },
+      "iconStyles": [
+        "cutout",
+        "solid-geometric"
+      ],
+      "ballStyles": [
+        "solid",
+        "halved",
+        "ring-dot"
+      ],
+      "outline": {
+        "width": 3,
+        "dash": [
+          10,
+          6
+        ]
+      },
+      "margin": [
+        0.05,
+        0.08
+      ],
+      "negativeSpace": [
+        0.4,
+        0.6
+      ],
+      "borders": {
+        "keyline": 1.3,
+        "base-band": 1.2,
+        "offset": 0.8
+      }
+    },
+    {
+      "id": "editorial",
+      "label": "Editorial / experimental",
+      "weight": 0.9,
+      "structural": [
+        "bands",
+        "split-field",
+        "asym-grid",
+        "central-axis"
+      ],
+      "modifiers": [
+        "vertical-column",
+        "big-numeral",
+        "corner-anchor"
+      ],
+      "fonts": [
+        "dm-serif-display",
+        "space-grotesk",
+        "ibm-plex-mono"
+      ],
+      "paletteStrategies": [
+        "muted-vivid",
+        "monochromatic",
+        "analogous",
+        "unexpected"
+      ],
+      "decor": [
+        "rule-lines",
+        "disc",
+        "bar-stack",
+        "grid-dots",
+        "half-disc"
+      ],
+      "decorDensity": [
+        0.25,
+        0.5
+      ],
+      "textures": {
+        "none": 0.8,
+        "grain": 0.2
+      },
+      "typeCase": {
+        "mixed": 0.5,
+        "lower": 0.25,
+        "upper": 0.25
+      },
+      "typeScale": [
+        2.4,
+        4.4
+      ],
+      "primaryWeight": [
+        400,
+        700
+      ],
+      "letterSpacing": [
+        -0.03,
+        0.03
+      ],
+      "textRotation": {
+        "none": 0.55,
+        "vertical": 0.45,
+        "diagonal": 0
+      },
+      "iconStyles": [
+        "line",
+        "cutout"
+      ],
+      "ballStyles": [
+        "solid",
+        "ring"
+      ],
+      "outline": {
+        "width": 2,
+        "dash": [
+          6,
+          4
+        ]
+      },
+      "margin": [
+        0.06,
+        0.1
+      ],
+      "negativeSpace": [
+        0.45,
+        0.7
+      ],
+      "borders": {
+        "masthead": 1.3,
+        "offset": 1.2,
+        "hairline": 1,
+        "side-column": 1
+      }
+    },
+    {
+      "id": "abstraction",
+      "label": "Geometric abstraction",
+      "weight": 0.9,
+      "structural": [
+        "overlap-regions",
+        "radial",
+        "central-axis",
+        "circle-bar",
+        "diagonal"
+      ],
+      "modifiers": [
+        "rhythm",
+        "corner-anchor",
+        "big-numeral"
+      ],
+      "fonts": [
+        "jost",
+        "space-grotesk",
+        "archivo"
+      ],
+      "paletteStrategies": [
+        "analogous",
+        "split-complementary",
+        "unexpected",
+        "pastel"
+      ],
+      "decor": [
+        "disc",
+        "half-disc",
+        "quarter-disc",
+        "triangle",
+        "concentric",
+        "cut-shape"
+      ],
+      "decorDensity": [
+        0.5,
+        0.85
+      ],
+      "textures": {
+        "none": 0.8,
+        "halftone": 0.1,
+        "grain": 0.1
+      },
+      "typeCase": {
+        "lower": 0.4,
+        "upper": 0.4,
+        "mixed": 0.2
+      },
+      "typeScale": [
+        1.8,
+        3
+      ],
+      "primaryWeight": [
+        400,
+        700
+      ],
+      "letterSpacing": [
+        0,
+        0.1
+      ],
+      "textRotation": {
+        "none": 0.65,
+        "vertical": 0.35,
+        "diagonal": 0
+      },
+      "iconStyles": [
+        "solid-geometric",
+        "line"
+      ],
+      "ballStyles": [
+        "solid",
+        "ring-dot",
+        "halved"
+      ],
+      "outline": {
+        "width": 3,
+        "dash": null
+      },
+      "margin": [
+        0.05,
+        0.08
+      ],
+      "negativeSpace": [
+        0.3,
+        0.5
+      ],
+      "borders": {
+        "hairline": 1.2,
+        "keyline": 1,
+        "base-band": 0.8
+      }
+    },
+    {
+      "id": "op-rhythm",
+      "label": "Op / rhythm",
+      "weight": 0.7,
+      "structural": [
+        "bands",
+        "radial",
+        "split-field",
+        "central-axis"
+      ],
+      "modifiers": [
+        "rhythm",
+        "big-numeral",
+        "vertical-column"
+      ],
+      "fonts": [
+        "space-grotesk",
+        "archivo",
+        "ibm-plex-mono"
+      ],
+      "paletteStrategies": [
+        "monochromatic",
+        "complementary",
+        "muted-vivid"
+      ],
+      "decor": [
+        "stripe-run",
+        "concentric",
+        "grid-dots",
+        "bar-stack",
+        "ray-fan"
+      ],
+      "decorDensity": [
+        0.55,
+        0.9
+      ],
+      "textures": {
+        "none": 0.95,
+        "halftone": 0.05
+      },
+      "typeCase": {
+        "upper": 0.5,
+        "lower": 0.5,
+        "mixed": 0
+      },
+      "typeScale": [
+        2,
+        3.4
+      ],
+      "primaryWeight": [
+        500,
+        800
+      ],
+      "letterSpacing": [
+        0,
+        0.14
+      ],
+      "textRotation": {
+        "none": 0.6,
+        "vertical": 0.4,
+        "diagonal": 0
+      },
+      "iconStyles": [
+        "line",
+        "block"
+      ],
+      "ballStyles": [
+        "solid",
+        "ring"
+      ],
+      "outline": {
+        "width": 2,
+        "dash": [
+          4,
+          4
+        ]
+      },
+      "margin": [
+        0.05,
+        0.08
+      ],
+      "negativeSpace": [
+        0.25,
+        0.45
+      ],
+      "borders": {
+        "hairline": 1,
+        "keyline": 1.2,
+        "side-column": 0.8
+      }
+    },
+    {
+      "id": "riso",
+      "label": "Risograph / print",
+      "weight": 0.7,
+      "structural": [
+        "overlap-regions",
+        "split-field",
+        "asym-grid",
+        "bands"
+      ],
+      "modifiers": [
+        "big-numeral",
+        "corner-anchor",
+        "rhythm"
+      ],
+      "fonts": [
+        "archivo",
+        "oswald",
+        "dm-serif-display"
+      ],
+      "paletteStrategies": [
+        "pastel",
+        "unexpected",
+        "warm-cool",
+        "split-complementary"
+      ],
+      "decor": [
+        "disc",
+        "half-disc",
+        "stripe-run",
+        "cut-shape",
+        "grid-dots"
+      ],
+      "decorDensity": [
+        0.4,
+        0.7
+      ],
+      "textures": {
+        "misregister": 0.45,
+        "grain": 0.35,
+        "halftone": 0.2
+      },
+      "typeCase": {
+        "upper": 0.5,
+        "lower": 0.3,
+        "mixed": 0.2
+      },
+      "typeScale": [
+        2.2,
+        3.8
+      ],
+      "primaryWeight": [
+        600,
+        800
+      ],
+      "letterSpacing": [
+        -0.02,
+        0.06
+      ],
+      "textRotation": {
+        "none": 0.55,
+        "vertical": 0.3,
+        "diagonal": 0.15
+      },
+      "iconStyles": [
+        "block",
+        "cutout"
+      ],
+      "ballStyles": [
+        "solid",
+        "halved"
+      ],
+      "outline": {
+        "width": 3,
+        "dash": [
+          8,
+          5
+        ]
+      },
+      "margin": [
+        0.05,
+        0.08
+      ],
+      "negativeSpace": [
+        0.35,
+        0.55
+      ],
+      "borders": {
+        "keyline": 1.3,
+        "base-band": 1,
+        "offset": 1
+      }
+    }
+  ]
+}

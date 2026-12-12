@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1200" width="800" height="1200">
+<defs>
+    <pattern id="halftone" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="1.6" fill="#000" fill-opacity="0.18"/></pattern>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.16 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+  </defs>
+<rect x="0" y="0" width="800" height="1200" fill="#004225"/>
+<rect x="25.6" y="33.28" width="748.8" height="1086.72" fill="#004225"/>
+<polygon points="25.6,33.28 287.79,33.28 287.79,188.53 25.6,188.53" fill="#B1B352" data-layer="frame" data-collision="passable" data-role="field"/>
+<polygon points="287.79,33.28 624.44,33.28 624.44,188.53 287.79,188.53" fill="#B1B352" data-layer="frame" data-collision="passable" data-role="field"/>
+<polygon points="25.6,499.02 287.79,499.02 287.79,654.27 25.6,654.27" fill="#B1B352" data-layer="frame" data-collision="passable" data-role="field"/>
+<polygon points="287.79,499.02 624.44,499.02 624.44,654.27 287.79,654.27" fill="#B1B352" data-layer="frame" data-collision="passable" data-role="field"/>
+<polygon points="379.47,512 498.08,674.95 381.53,823.77 148.88,838.1 124.15,666.26 224.54,515.3" fill="#CCFF00" data-layer="frame" data-collision="solid" data-role="figure"/>
+<polygon points="281.12,751.84 445.86,751.84 445.23,766.2 443.35,780.45 440.24,794.48 435.92,808.18 430.42,821.46 423.79,834.21 416.06,846.33 407.32,857.73 397.61,868.33 387.01,878.04 375.61,886.78 363.49,894.51 350.74,901.14 337.46,906.64 323.76,910.96 309.73,914.07 295.48,915.95 281.12,916.58 266.76,915.95 252.51,914.07 238.48,910.96 224.78,906.64 211.5,901.14 198.75,894.51 186.63,886.78 175.23,878.04 164.63,868.33 154.92,857.73 146.18,846.33 138.45,834.21 131.82,821.46 126.32,808.18 122,794.48 118.89,780.45 117.01,766.2 116.38,751.84" fill="#CCFF00" data-layer="frame" data-collision="solid" data-role="figure"/>
+<polygon points="59.84,785.18 80.2,785.18 80.2,887.02 59.84,887.02" fill="#B1B352" data-layer="frame" data-collision="passable" data-role="motif"/>
+<polygon points="133.17,785.18 153.53,785.18 153.53,887.02 133.17,887.02" fill="#B1B352" data-layer="frame" data-collision="passable" data-role="motif"/>
+<polygon points="206.49,785.18 226.86,785.18 226.86,887.02 206.49,887.02" fill="#B1B352" data-layer="frame" data-collision="passable" data-role="motif"/>
+<polygon points="279.82,785.18 300.19,785.18 300.19,887.02 279.82,887.02" fill="#B1B352" data-layer="frame" data-collision="passable" data-role="motif"/>
+<polygon points="353.15,785.18 373.52,785.18 373.52,887.02 353.15,887.02" fill="#B1B352" data-layer="frame" data-collision="passable" data-role="motif"/>
+<polygon points="426.48,785.18 446.85,785.18 446.85,887.02 426.48,887.02" fill="#B1B352" data-layer="frame" data-collision="passable" data-role="motif"/>
+<polygon points="499.81,785.18 520.18,785.18 520.18,887.02 499.81,887.02" fill="#B1B352" data-layer="frame" data-collision="passable" data-role="motif"/>
+<polygon points="573.14,785.18 593.51,785.18 593.51,887.02 573.14,887.02" fill="#B1B352" data-layer="frame" data-collision="passable" data-role="motif"/>
+<polygon points="646.47,785.18 666.83,785.18 666.83,887.02 646.47,887.02" fill="#B1B352" data-layer="frame" data-collision="passable" data-role="motif"/>
+<polygon points="719.8,785.18 740.16,785.18 740.16,887.02 719.8,887.02" fill="#B1B352" data-layer="frame" data-collision="passable" data-role="motif"/>
+<polygon points="0,0 800,0 800,33.28 0,33.28" fill="#CCFF00" data-layer="border" data-collision="none" data-role="border"/>
+<polygon points="774.4,0 800,0 800,1200 774.4,1200" fill="#CCFF00" data-layer="border" data-collision="none" data-role="border"/>
+<polygon points="0,1120 800,1120 800,1200 0,1200" fill="#CCFF00" data-layer="border" data-collision="none" data-role="border"/>
+<polygon points="0,0 25.6,0 25.6,1200 0,1200" fill="#CCFF00" data-layer="border" data-collision="none" data-role="border"/>
+<polygon points="752,1148.8 774.4,1148.8 774.4,1171.2 752,1171.2" fill="#FFFFF0" data-layer="border" data-collision="none" data-role="detail"/>
+<g transform="rotate(90.000 205.57 728.6899999999999)" data-tier="primary" data-role="level"><text x="153.35" y="770.998" font-family="'DM Serif Display', sans-serif" font-size="151.1" font-weight="600" letter-spacing="1.51" text-anchor="start" fill="#9C7C9E" style="text-transform:uppercase">2</text></g>
+<g transform="rotate(90.000 82.02 764.19)" data-tier="secondary" data-role="colour"><text x="-5.7" y="770.9100000000001" font-family="'DM Serif Display', sans-serif" font-size="24" font-weight="400" letter-spacing="0.72" text-anchor="start" fill="#FFFFF0" style="text-transform:uppercase">lichen green</text></g>
+<g transform="rotate(0.000 170.4 1160)" data-tier="tertiary" data-role="title"><text x="38.4" y="1165.5104000000001" font-family="'DM Serif Display', sans-serif" font-size="19.68" font-weight="500" letter-spacing="1.18" text-anchor="start" fill="#9C7C9E" style="text-transform:uppercase">Form Follows Colour</text></g>
+<g transform="rotate(0.000 157.67000000000002 95.355)" data-tier="fine" data-role="fine"><text x="70.02" y="89.673" font-family="'DM Serif Display', sans-serif" font-size="15.35" font-weight="400" letter-spacing="0.46" text-anchor="start" fill="#FFFFF0">Exhibition of works on</text><text x="70.02" y="109.628" font-family="'DM Serif Display', sans-serif" font-size="15.35" font-weight="400" letter-spacing="0.46" text-anchor="start" fill="#FFFFF0">paper</text></g>
+<g transform="rotate(0.000 77.515 16.645)" data-tier="fine" data-role="date"><text x="31.59" y="20.8198" font-family="'DM Serif Display', sans-serif" font-size="14.91" font-weight="400" letter-spacing="0.45" text-anchor="start" fill="#9C7C9E" style="text-transform:uppercase">5 Mar 1933</text></g>
+<g transform="rotate(90.000 787.205 1065.915)" data-tier="fine" data-role="publisher"><text x="836.6800000000001" y="1069.1266" font-family="'DM Serif Display', sans-serif" font-size="11.47" font-weight="400" letter-spacing="0.34" text-anchor="end" fill="#9C7C9E" style="text-transform:uppercase">Haus der Farbe</text></g>
+<g transform="rotate(-90.000 12.794999999999998 1092.685)" data-tier="fine" data-role="edition"><text x="-9.91" y="1095.8966" font-family="'DM Serif Display', sans-serif" font-size="11.47" font-weight="400" letter-spacing="0.34" text-anchor="start" fill="#9C7C9E" style="text-transform:uppercase">No. 002</text></g>
+<rect x="54.02" y="866.31" width="56" height="56" fill="#B1B352"/>
+<rect x="613.6" y="1140" width="40" height="40" fill="#9C7C9E"/><polygon points="623.6,1150 643.6,1160 623.6,1170" fill="#CCFF00"/><rect x="667.6" y="1140" width="40" height="40" fill="#9C7C9E"/><circle cx="687.6" cy="1160" r="10.8" fill="none" stroke="#CCFF00" stroke-width="3.5999999999999996"/><rect x="685.2" y="1146" width="4.8" height="12" fill="#CCFF00"/><rect x="721.6" y="1140" width="40" height="40" fill="#9C7C9E"/><path d="M751.6 1170 L751.6 1160 L737.6 1160" fill="none" stroke="#CCFF00" stroke-width="3.5999999999999996"/><polygon points="731.6,1160 739.6,1154.4 739.6,1165.6" fill="#CCFF00"/>
+<circle cx="393.34" cy="179.38" r="31.36" fill="#004225" stroke="#CCFF00" stroke-width="3.7632"/><path d="M361.97999999999996 179.38 A31.36 31.36 0 0 0 424.7 179.38 Z" fill="#CCFF00"/>
+<rect x="0" y="0" width="800" height="1200" filter="url(#grain)" fill="#000"/>
+</svg>

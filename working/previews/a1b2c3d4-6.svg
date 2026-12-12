@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+<defs>
+    <pattern id="halftone" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="1.6" fill="#000" fill-opacity="0.18"/></pattern>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.16 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+  </defs>
+<rect x="0" y="0" width="1200" height="800" fill="#003153"/>
+<rect x="36" y="128" width="1128" height="636" fill="#003153"/>
+<polygon points="36,128 600,128 600,366.5 36,366.5" fill="#B5895A" data-layer="frame" data-collision="passable" data-role="field"/>
+<polygon points="600,128 1002.4,128 1002.4,366.5 600,366.5" fill="#B5895A" data-layer="frame" data-collision="passable" data-role="field"/>
+<polygon points="36,446 600,446 600,605 36,605" fill="#B5895A" data-layer="frame" data-collision="passable" data-role="field"/>
+<polygon points="600,446 1002.4,446 1002.4,605 600,605" fill="#B5895A" data-layer="frame" data-collision="passable" data-role="field"/>
+<polygon points="36,684.5 600,684.5 600,764 36,764" fill="#B5895A" data-layer="frame" data-collision="passable" data-role="field"/>
+<polygon points="600,684.5 1002.4,684.5 1002.4,764 600,764" fill="#B5895A" data-layer="frame" data-collision="passable" data-role="field"/>
+<polygon points="799,376.55 788.34,312.56 835.71,267.04 885.69,288.42 933.49,323.9 943.13,397.75 872.55,427.24 839.45,417.2" fill="#FAF0E6" data-layer="frame" data-collision="solid" data-role="figure"/>
+<polygon points="799,376.55 788.34,312.56 835.71,267.04 885.69,288.42 933.49,323.9 943.13,397.75 872.55,427.24 839.45,417.2" fill="url(#halftone)" />
+<polygon points="0,0 1200,0 1200,128 0,128" fill="#FAF0E6" data-layer="border" data-collision="none" data-role="border"/>
+<polygon points="1164,0 1200,0 1200,800 1164,800" fill="#FAF0E6" data-layer="border" data-collision="none" data-role="border"/>
+<polygon points="0,764 1200,764 1200,800 0,800" fill="#FAF0E6" data-layer="border" data-collision="none" data-role="border"/>
+<polygon points="0,0 36,0 36,800 0,800" fill="#FAF0E6" data-layer="border" data-collision="none" data-role="border"/>
+<polygon points="33.6,125.6 1166.3999999999999,125.6 1166.3999999999999,128 33.6,128" fill="#FBDDE2" data-layer="border" data-collision="none" data-role="rule"/>
+<polygon points="33.6,764 1166.3999999999999,764 1166.3999999999999,766.4 33.6,766.4" fill="#FBDDE2" data-layer="border" data-collision="none" data-role="rule"/>
+<polygon points="33.6,128 36,128 36,764 33.6,764" fill="#FBDDE2" data-layer="border" data-collision="none" data-role="rule"/>
+<polygon points="1164,128 1166.4,128 1166.4,764 1164,764" fill="#FBDDE2" data-layer="border" data-collision="none" data-role="rule"/>
+<polygon points="1128.16,46.08 1164,46.08 1164,81.92 1128.16,81.92" fill="#FBDDE2" data-layer="border" data-collision="none" data-role="detail"/>
+<g transform="rotate(0.000 264.67 230.83)" data-tier="primary" data-role="colour"><text x="70.34" y="243.57000000000002" font-family="'Archivo', sans-serif" font-size="45.5" font-weight="800" letter-spacing="2.50" text-anchor="start" fill="#2A3439" style="text-transform:uppercase">kraft brown</text></g>
+<g transform="rotate(0.000 76.97500000000001 276.82000000000005)" data-tier="secondary" data-role="level"><text x="70.34" y="282.196" font-family="'Archivo', sans-serif" font-size="19.2" font-weight="600" letter-spacing="1.44" text-anchor="start" fill="#FAF0E6" style="text-transform:uppercase">6</text></g>
+<g transform="rotate(0.000 348.13 64)" data-tier="tertiary" data-role="title"><text x="56.48" y="80.80000000000001" font-family="'Archivo', sans-serif" font-size="60" font-weight="500" letter-spacing="3.60" text-anchor="start" fill="#8A5F26" style="text-transform:uppercase">A Line Descends</text></g>
+<g transform="rotate(0.000 255.01 685.1400000000001)" data-tier="tertiary" data-role="instruction"><text x="70.34" y="680.0972" font-family="'Archivo', sans-serif" font-size="15.74" font-weight="500" letter-spacing="0.94" text-anchor="start" fill="#FAF0E6" style="text-transform:uppercase">Bring the ball to the ground in kraft</text><text x="70.34" y="698.9852000000001" font-family="'Archivo', sans-serif" font-size="15.74" font-weight="500" letter-spacing="0.94" text-anchor="start" fill="#FAF0E6" style="text-transform:uppercase">brown</text></g>
+<g transform="rotate(0.000 202.43 720.8599999999999)" data-tier="fine" data-role="fine"><text x="70.34" y="725.7879999999999" font-family="'Archivo', sans-serif" font-size="17.6" font-weight="400" letter-spacing="0.53" text-anchor="start" fill="#FAF0E6">Lectures and demonstrations</text></g>
+<g transform="rotate(90.000 1182.0049999999999 725.585)" data-tier="fine" data-role="edition"><text x="1213.9399999999998" y="730.1014" font-family="'Archivo', sans-serif" font-size="16.13" font-weight="400" letter-spacing="0.48" text-anchor="end" fill="#8A5F26" style="text-transform:uppercase">No. 006</text></g>
+<g transform="rotate(0.000 101.345 782.0050000000001)" data-tier="fine" data-role="publisher"><text x="42.48" y="786.5214000000001" font-family="'Archivo', sans-serif" font-size="16.13" font-weight="400" letter-spacing="0.48" text-anchor="start" fill="#8A5F26" style="text-transform:uppercase">Galerie Linie</text></g>
+<g transform="rotate(-90.000 17.999999999999996 709.5350000000001)" data-tier="fine" data-role="date"><text x="-29.98" y="714.0514000000001" font-family="'Archivo', sans-serif" font-size="16.13" font-weight="400" letter-spacing="0.48" text-anchor="start" fill="#8A5F26" style="text-transform:uppercase">9 Jun 1966</text></g>
+<rect x="1071.52" y="28" width="72" height="72" fill="#B5895A"/>
+<rect x="1104" y="596" width="40" height="40" fill="#FAF0E6"/><polygon points="1114,606 1134,616 1114,626" fill="#003153"/><rect x="1104" y="650" width="40" height="40" fill="#FAF0E6"/><circle cx="1124" cy="670" r="10.8" fill="none" stroke="#003153" stroke-width="3.5999999999999996"/><rect x="1121.6" y="656" width="4.8" height="12" fill="#003153"/><rect x="1104" y="704" width="40" height="40" fill="#FAF0E6"/><path d="M1134 734 L1134 724 L1120 724" fill="none" stroke="#003153" stroke-width="3.5999999999999996"/><polygon points="1114,724 1122,718.4 1122,729.6" fill="#003153"/>
+<circle cx="741" cy="219.98" r="33.6" fill="#003153" stroke="#FAF0E6" stroke-width="4.032"/><path d="M707.4 219.98 A33.6 33.6 0 0 0 774.6 219.98 Z" fill="#FAF0E6"/>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1200" width="800" height="1200">
+<defs>
+    <pattern id="halftone" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="1.6" fill="#000" fill-opacity="0.18"/></pattern>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.16 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+  </defs>
+<rect x="0" y="0" width="800" height="1200" fill="#14171C"/>
+<rect x="19.2" y="19.2" width="761.6" height="1161.6" fill="#14171C"/>
+<polygon points="541.55,392.99 780.8,392.99 780.8,834.4 541.55,834.4" fill="#FAF0E6" data-layer="frame" data-collision="solid" data-role="field"/>
+<polygon points="541.55,392.99 607.6,392.99 607.6,621.15 541.55,621.15" fill="#FC6C85" data-layer="frame" data-collision="solid" data-role="figure"/>
+<polygon points="19.2,19.2 262.91,19.2 262.91,262.91 19.2,262.91" fill="#FAF0E6" data-layer="frame" data-collision="solid" data-role="field"/>
+<circle cx="407.92" cy="498.09" r="289.41" fill="#A8863C" data-layer="frame" data-collision="passable" data-role="motif"/>
+<circle cx="407.92" cy="498.09" r="192.94" fill="#14171C" data-layer="frame" data-collision="passable" data-role="motif"/>
+<circle cx="407.92" cy="498.09" r="96.47" fill="#A8863C" data-layer="frame" data-collision="passable" data-role="motif"/>
+<polygon points="217.52,717.74 400.3,717.74 217.52,612.21" fill="#E8DBBB" data-layer="frame" data-collision="solid" data-role="figure"/>
+<polygon points="16.8,16.8 783.1999999999999,16.8 783.1999999999999,19.2 16.8,19.2" fill="#E8DBBB" data-layer="border" data-collision="none" data-role="rule"/>
+<polygon points="16.8,1180.8 783.1999999999999,1180.8 783.1999999999999,1183.2 16.8,1183.2" fill="#E8DBBB" data-layer="border" data-collision="none" data-role="rule"/>
+<polygon points="16.8,19.2 19.2,19.2 19.2,1180.8 16.8,1180.8" fill="#E8DBBB" data-layer="border" data-collision="none" data-role="rule"/>
+<polygon points="780.8,19.2 783.1999999999999,19.2 783.1999999999999,1180.8 780.8,1180.8" fill="#E8DBBB" data-layer="border" data-collision="none" data-role="rule"/>
+<g transform="rotate(0.000 225.435 1024.17)" data-tier="primary" data-role="colour"><text x="392.09000000000003" y="1011.5096" font-family="'Jost', sans-serif" font-size="70.32" font-weight="500" letter-spacing="5.70" text-anchor="end" fill="#FC6C85">dijon</text><text x="392.09000000000003" y="1076.204" font-family="'Jost', sans-serif" font-size="70.32" font-weight="500" letter-spacing="5.70" text-anchor="end" fill="#FC6C85">mustard</text></g>
+<g transform="rotate(0.000 382.99 1127)" data-tier="secondary" data-role="level"><text x="392.09" y="1134.9632" font-family="'Jost', sans-serif" font-size="28.44" font-weight="400" letter-spacing="2.87" text-anchor="end" fill="#E8DBBB">1</text></g>
+<g transform="rotate(0.000 281.45 70.44)" data-tier="tertiary" data-role="title"><text x="392.09000000000003" y="76.9696" font-family="'Jost', sans-serif" font-size="23.32" font-weight="500" letter-spacing="0.23" text-anchor="end" fill="#A8863C">gravity and ground</text></g>
+<g transform="rotate(0.000 230.07999999999998 117.355)" data-tier="tertiary" data-role="instruction"><text x="392.09" y="109.8896" font-family="'Jost', sans-serif" font-size="23.32" font-weight="500" letter-spacing="0.23" text-anchor="end" fill="#A8863C">bring the ball to the ground</text><text x="392.09" y="137.8736" font-family="'Jost', sans-serif" font-size="23.32" font-weight="500" letter-spacing="0.23" text-anchor="end" fill="#A8863C">in dijon mustard</text></g>
+<g transform="rotate(90.000 790.4100000000001 1150.3799999999999)" data-tier="fine" data-role="publisher"><text x="817.3800000000001" y="1152.788" font-family="'Jost', sans-serif" font-size="8.6" font-weight="400" letter-spacing="0.26" text-anchor="end" fill="#E8DBBB">Atelier Nord</text></g>
+<g transform="rotate(0.000 87.225 1190.4099999999999)" data-tier="fine" data-role="fine"><text x="22.66" y="1192.818" font-family="'Jost', sans-serif" font-size="8.6" font-weight="400" letter-spacing="0.26" text-anchor="start" fill="#E8DBBB">Lectures and demonstrations</text></g>
+<g transform="rotate(0.000 760.745 1190.4099999999999)" data-tier="fine" data-role="edition"><text x="744.14" y="1192.818" font-family="'Jost', sans-serif" font-size="8.6" font-weight="400" letter-spacing="0.26" text-anchor="start" fill="#E8DBBB">No. 001</text></g>
+<g transform="rotate(-90.000 9.604999999999997 1149.74)" data-tier="fine" data-role="date"><text x="-18.01" y="1152.1480000000001" font-family="'Jost', sans-serif" font-size="8.6" font-weight="400" letter-spacing="0.26" text-anchor="start" fill="#E8DBBB">25 Aug 1937</text></g>
+<polygon points="49.2,1130.8 69.2,1140.8 49.2,1150.8" fill="#FAF0E6"/><circle cx="113.2" cy="1140.8" r="10.8" fill="none" stroke="#FAF0E6" stroke-width="3.5999999999999996"/><rect x="110.8" y="1126.8" width="4.8" height="12" fill="#FAF0E6"/><path d="M177.2 1150.8 L177.2 1140.8 L163.2 1140.8" fill="none" stroke="#FAF0E6" stroke-width="3.5999999999999996"/><polygon points="157.2,1140.8 165.2,1135.2 165.2,1146.3999999999999" fill="#FAF0E6"/>
+<circle cx="574.58" cy="111.65" r="31.36" fill="#E8DBBB"/>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+<defs>
+    <pattern id="halftone" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="1.6" fill="#000" fill-opacity="0.18"/></pattern>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.16 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+  </defs>
+<rect x="0" y="0" width="1200" height="800" fill="#003153"/>
+<rect x="25.6" y="25.6" width="1148.8" height="654.4" fill="#003153"/>
+<polygon points="868.61,267.73 1174.4,267.73 1174.4,516.4 868.61,516.4" fill="#EAA221" data-layer="frame" data-collision="passable" data-role="field"/>
+<polygon points="868.61,267.73 1012.14,267.73 1012.14,333.17 868.61,333.17" fill="#CC7722" data-layer="frame" data-collision="solid" data-role="figure"/>
+<polygon points="611.4,356.95 1151.16,553.41 1148.1,561.81 608.34,365.35" fill="#FFFFFF" data-layer="frame" data-collision="solid" data-role="motif"/>
+<polygon points="672.75,398.31 1077.57,545.65 1074.52,554.05 669.7,406.71" fill="#FFFFFF" data-layer="frame" data-collision="solid" data-role="motif"/>
+<polygon points="717.24,433.53 1020.86,544.04 1017.8,552.44 714.18,441.93" fill="#FFFFFF" data-layer="frame" data-collision="solid" data-role="motif"/>
+<polygon points="749.08,464.14 976.79,547.02 973.73,555.43 746.02,472.55" fill="#FFFFFF" data-layer="frame" data-collision="solid" data-role="motif"/>
+<polygon points="0,0 1200,0 1200,25.6 0,25.6" fill="#FFFFFF" data-layer="border" data-collision="none" data-role="border"/>
+<polygon points="1174.4,0 1200,0 1200,800 1174.4,800" fill="#FFFFFF" data-layer="border" data-collision="none" data-role="border"/>
+<polygon points="0,680 1200,680 1200,800 0,800" fill="#FFFFFF" data-layer="border" data-collision="none" data-role="border"/>
+<polygon points="0,0 25.6,0 25.6,800 0,800" fill="#FFFFFF" data-layer="border" data-collision="none" data-role="border"/>
+<polygon points="1140.8,723.2 1174.3999999999999,723.2 1174.3999999999999,756.8000000000001 1140.8,756.8000000000001" fill="#FBDDE2" data-layer="border" data-collision="none" data-role="detail"/>
+<g transform="rotate(0.000 149.55 223.665)" data-tier="primary" data-role="level"><text x="62.85" y="313.7214" font-family="'Bebas Neue', sans-serif" font-size="321.63" font-weight="600" letter-spacing="7.72" text-anchor="start" fill="#FADA5E" style="text-transform:uppercase">4</text></g>
+<g transform="rotate(0.000 113.25 432.48)" data-tier="secondary" data-role="colour"><text x="62.85" y="439.20000000000005" font-family="'Bebas Neue', sans-serif" font-size="24" font-weight="400" letter-spacing="1.06" text-anchor="start" fill="#EAA221" style="text-transform:uppercase">marigold</text></g>
+<g transform="rotate(0.000 312.40000000000003 740.005)" data-tier="tertiary" data-role="title"><text x="44.8" y="755.7718" font-family="'Bebas Neue', sans-serif" font-size="56.31" font-weight="500" letter-spacing="3.38" text-anchor="start" fill="#CC7722" style="text-transform:uppercase">Gravity and Ground</text></g>
+<g transform="rotate(0.000 954.41 740)" data-tier="tertiary" data-role="instruction"><text x="753.62" y="745.5104" font-family="'Bebas Neue', sans-serif" font-size="19.68" font-weight="500" letter-spacing="1.18" text-anchor="start" fill="#CC7722" style="text-transform:uppercase">Bring the ball to the ground in marigold</text></g>
+<g transform="rotate(0.000 63.31 12.805)" data-tier="fine" data-role="publisher"><text x="30.21" y="16.0166" font-family="'Bebas Neue', sans-serif" font-size="11.47" font-weight="400" letter-spacing="0.34" text-anchor="start" fill="#CC7722" style="text-transform:uppercase">Galerie Linie</text></g>
+<g transform="rotate(90.000 1187.2 644.465)" data-tier="fine" data-role="date"><text x="1218.12" y="647.6766" font-family="'Bebas Neue', sans-serif" font-size="11.47" font-weight="400" letter-spacing="0.34" text-anchor="end" fill="#CC7722" style="text-transform:uppercase">19 May 1967</text></g>
+<g transform="rotate(-90.000 12.799999999999997 597.445)" data-tier="fine" data-role="fine"><text x="-65.14" y="600.6566" font-family="'Bebas Neue', sans-serif" font-size="11.47" font-weight="400" letter-spacing="0.34" text-anchor="start" fill="#CC7722" style="text-transform:uppercase">Lectures and demonstrations</text></g>
+<g transform="rotate(-90.000 12.805 48.144999999999996)" data-tier="fine" data-role="edition"><text x="-5.13" y="51.3566" font-family="'Bebas Neue', sans-serif" font-size="11.47" font-weight="400" letter-spacing="0.34" text-anchor="start" fill="#CC7722" style="text-transform:uppercase">No. 004</text></g>
+<rect x="77.25" y="458.88" width="72" height="72" fill="#EAA221"/>
+<polygon points="175.25,484.88 195.25,494.88 175.25,504.88" fill="#FFFFFF"/><circle cx="239.25" cy="494.88" r="10.8" fill="none" stroke="#FFFFFF" stroke-width="3.5999999999999996"/><rect x="236.85" y="480.88" width="4.8" height="12" fill="#FFFFFF"/><path d="M303.25 504.88 L303.25 494.88 L289.25 494.88" fill="none" stroke="#FFFFFF" stroke-width="3.5999999999999996"/><polygon points="283.25,494.88 291.25,489.28 291.25,500.48" fill="#FFFFFF"/>
+<circle cx="1062.91" cy="136.24" r="28.896" fill="none" stroke="#FFFFFF" stroke-width="9.408000000000001"/><circle cx="1062.91" cy="136.24" r="11.424000000000001" fill="#FFFFFF"/>
+</svg>

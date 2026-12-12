@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+<defs>
+    <pattern id="halftone" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="1.6" fill="#000" fill-opacity="0.18"/></pattern>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.16 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+  </defs>
+<rect x="0" y="0" width="1200" height="800" fill="#3D0C2E"/>
+<rect x="36" y="36" width="1128" height="728" fill="#3D0C2E"/>
+<g transform="translate(3,-2)" opacity="0.35"><polygon points="36,101.84 1164,468.36 1164,552.56 36,186.04" fill="#DAA520" /></g>
+<polygon points="36,101.84 1164,468.36 1164,552.56 36,186.04" fill="#DAA520" data-layer="frame" data-collision="passable" data-role="figure"/>
+<g transform="translate(3,-2)" opacity="0.35"><polygon points="36,318.67 1164,685.17 1164,706.22 36,339.72" fill="#DAA520" /></g>
+<polygon points="36,318.67 1164,685.17 1164,706.22 36,339.72" fill="#DAA520" data-layer="frame" data-collision="passable" data-role="motif"/>
+<g transform="translate(3,-2)" opacity="0.35"><polygon points="36,296.62 61.66,292.56 61.66,320.23 36,320.23" fill="#E5E2D7" /></g>
+<polygon points="36,296.62 61.66,292.56 61.66,320.23 36,320.23" fill="#E5E2D7" data-layer="frame" data-collision="solid" data-role="figure"/>
+<g transform="translate(3,-2)" opacity="0.35"><circle cx="593.59" cy="61.66" r="18.93" fill="#FFFDD0" /></g>
+<circle cx="593.59" cy="61.66" r="18.93" fill="#FFFDD0" data-layer="frame" data-collision="solid" data-role="motif"/>
+<g transform="translate(3,-2)" opacity="0.35"><circle cx="593.59" cy="197" r="18.93" fill="#FFFDD0" /></g>
+<circle cx="593.59" cy="197" r="18.93" fill="#FFFDD0" data-layer="frame" data-collision="solid" data-role="motif"/>
+<g transform="translate(3,-2)" opacity="0.35"><circle cx="593.59" cy="332.33" r="18.93" fill="#FFFDD0" /></g>
+<circle cx="593.59" cy="332.33" r="18.93" fill="#FFFDD0" data-layer="frame" data-collision="solid" data-role="motif"/>
+<g transform="translate(3,-2)" opacity="0.35"><circle cx="593.59" cy="467.67" r="18.93" fill="#FFFDD0" /></g>
+<circle cx="593.59" cy="467.67" r="18.93" fill="#FFFDD0" data-layer="frame" data-collision="solid" data-role="motif"/>
+<g transform="translate(3,-2)" opacity="0.35"><circle cx="593.59" cy="603" r="18.93" fill="#FFFDD0" /></g>
+<circle cx="593.59" cy="603" r="18.93" fill="#FFFDD0" data-layer="frame" data-collision="solid" data-role="motif"/>
+<g transform="translate(3,-2)" opacity="0.35"><circle cx="593.59" cy="738.34" r="18.93" fill="#FFFDD0" /></g>
+<circle cx="593.59" cy="738.34" r="18.93" fill="#FFFDD0" data-layer="frame" data-collision="solid" data-role="motif"/>
+<g transform="translate(3,-2)" opacity="0.35"><polygon points="520.8,36 737.6,36 1002.15,147.85" fill="#FFFDD0" /></g>
+<polygon points="520.8,36 737.6,36 1002.15,147.85" fill="#FFFDD0" data-layer="frame" data-collision="solid" data-role="figure"/>
+<polygon points="0,0 1200,0 1200,36 0,36" fill="#E5E2D7" data-layer="border" data-collision="none" data-role="border"/>
+<polygon points="1164,0 1200,0 1200,800 1164,800" fill="#E5E2D7" data-layer="border" data-collision="none" data-role="border"/>
+<polygon points="0,764 1200,764 1200,800 0,800" fill="#E5E2D7" data-layer="border" data-collision="none" data-role="border"/>
+<polygon points="0,0 36,0 36,800 0,800" fill="#E5E2D7" data-layer="border" data-collision="none" data-role="border"/>
+<g transform="rotate(18.000 344.095 464.34)" data-tier="primary" data-role="colour"><text x="97.79" y="484.9256" font-family="'Archivo', sans-serif" font-size="73.52" font-weight="600" letter-spacing="4.41" text-anchor="start" fill="#DAA520" style="text-transform:uppercase">goldenrod</text></g>
+<g transform="rotate(18.000 106.4 493.405)" data-tier="primary" data-role="level"><text x="77.18" y="517.079" font-family="'Archivo', sans-serif" font-size="84.55" font-weight="600" letter-spacing="5.07" text-anchor="start" fill="#D0F0C0" style="text-transform:uppercase">8</text></g>
+<g transform="rotate(0.000 194.54999999999998 76.52499999999999)" data-tier="secondary" data-role="title"><text x="61.66" y="84.8494" font-family="'Archivo', sans-serif" font-size="29.73" font-weight="400" letter-spacing="2.38" text-anchor="start" fill="#FFFDD0" style="text-transform:uppercase">The Open Field</text></g>
+<g transform="rotate(0.000 299.11 127.80499999999999)" data-tier="tertiary" data-role="instruction"><text x="61.66" y="120.0064" font-family="'Archivo', sans-serif" font-size="24.38" font-weight="500" letter-spacing="1.46" text-anchor="start" fill="#B06500" style="text-transform:uppercase">Bring the ball to the ground in</text><text x="61.66" y="149.26239999999999" font-family="'Archivo', sans-serif" font-size="24.38" font-weight="500" letter-spacing="1.46" text-anchor="start" fill="#B06500" style="text-transform:uppercase">goldenrod</text></g>
+<g transform="rotate(0.000 189.965 173.02)" data-tier="fine" data-role="fine"><text x="61.66" y="177.948" font-family="'Archivo', sans-serif" font-size="17.6" font-weight="400" letter-spacing="0.53" text-anchor="start" fill="#B06500">Exhibition of works on paper</text></g>
+<g transform="rotate(90.000 1182.0049999999999 725.585)" data-tier="fine" data-role="edition"><text x="1213.9399999999998" y="730.1014" font-family="'Archivo', sans-serif" font-size="16.13" font-weight="400" letter-spacing="0.48" text-anchor="end" fill="#1560BD" style="text-transform:uppercase">No. 008</text></g>
+<g transform="rotate(0.000 95.865 782.0050000000001)" data-tier="fine" data-role="date"><text x="42.48" y="786.5214000000001" font-family="'Archivo', sans-serif" font-size="16.13" font-weight="400" letter-spacing="0.48" text-anchor="start" fill="#1560BD" style="text-transform:uppercase">19 Aug 1958</text></g>
+<g transform="rotate(-90.000 18 698.565)" data-tier="fine" data-role="publisher"><text x="-40.95" y="703.0814" font-family="'Archivo', sans-serif" font-size="16.13" font-weight="400" letter-spacing="0.48" text-anchor="start" fill="#1560BD" style="text-transform:uppercase">Atelier Nord</text></g>
+<rect x="60" y="684" width="56" height="56" fill="#DAA520"/>
+<polygon points="142,702 162,712 142,722" fill="#FFFDD0"/><circle cx="206" cy="712" r="10.8" fill="none" stroke="#FFFDD0" stroke-width="3.5999999999999996"/><rect x="203.6" y="698" width="4.8" height="12" fill="#FFFDD0"/><path d="M270 722 L270 712 L256 712" fill="none" stroke="#FFFDD0" stroke-width="3.5999999999999996"/><polygon points="250,712 258,706.4 258,717.6" fill="#FFFDD0"/>
+<circle cx="865.96" cy="181.45" r="33.6" fill="#3D0C2E" stroke="#FFFDD0" stroke-width="4.032"/><path d="M832.36 181.45 A33.6 33.6 0 0 0 899.5600000000001 181.45 Z" fill="#FFFDD0"/>
+</svg>

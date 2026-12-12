@@ -204,6 +204,93 @@ win condition exact and testable; lets the validator use the very same physics +
 - **Recommended (lead):** pass `seed: rec.levelData.seed` so each session gets its own tune per level, and pass `colourHex` with collisions so percussion varies by surface colour. Without colourHex every collision uses the conga voice.
 - **Status:** Done on the audio side.
 
+#### [02:20] Composition engine: strategies, adaptive zones, scored candidates (generator agent)
+**Context:** Prompt §3.1 asks for a composition workflow (framework → roles → typography → artwork → zones → gameplay regions) that gives real variety without random placement.
+**Decision:** `src/composition/` is built from small strategies.
+- One **structural** strategy per poster (asym-grid, central-axis, diagonal, radial, split-field, bands, overlap-regions, circle-bar, wedge) sets the grid or axis, a clear corridor, text areas, signature forms and object anchors.
+- 0–2 **modifiers** follow (big-numeral, vertical-column, corner-anchor, rhythm), then the family's decor generators.
+- Text zones are adaptive: padding scales with size, weight, ink density and contrast; the restricted halo's tolerance tightens with object density.
+- 7 candidates are built (distinct strategies first). Each is scored 0.6 design / 0.4 gameplay. One is picked by softmax (T 0.04) among the top 4, with recency penalties.
+**Rationale:** Strategies compose into many distinct layouts. The softmax keeps quality high without always picking the same "best" layout.
+**Alternatives:** Fixed templates per style (rejected: repetitive). Purely random placement plus a filter (rejected: weak hierarchy, low yield).
+**Status:** Implemented and tested. 100/100 posters planned; median 686 ms each (see docs/COMPOSITION_GUIDE.md).
+
+#### [02:20] Composition adopts the Revision 03 frame model (generator agent)
+**Context:** Coordinator relayed the stable parts of rev03: explicit border plus inner image frame, destination at the frame bottom, ball start reserved by the composition, all in-frame geometry collides by colour, typography is mandatory and editorial.
+**Decision:**
+- `border.js` picks one of 6 border kinds per the family's weights. Strategies run in frame-local coordinates and are translated into the poster.
+- In-frame shapes are clipped to the frame and tagged `layer:'frame'`, `interactive:false`, and `collision` `passable` (background or target colour) or `solid`. Border art is `layer:'border'`, `collision:'none'`.
+- The ball start is chosen from framework-aligned positions in the upper ~30% of the frame. If nothing is clear, solid shapes get a circular knockout.
+- A flood-fill pre-check guarantees the fixed geometry alone leaves a way down: a blocker is recoloured to the target colour, or a field is removed.
+- Thick bands may carry the primary or the title; thin edges carry meta lines (edition, date, publisher).
+- The colour's name is never set in a different hue.
+**Rationale:** Keeps the composition objective-neutral while respecting the stable rev03 rules. Route and object placement stay a later step.
+**Alternatives:** Keep decor non-colliding and add obstacles later (rejected: contradicts rev03 "all in-frame geometry is gameplay"). Reject every candidate where the ball start is covered (tried first: ~15% candidate yield, many rejections).
+**Status:** Implemented. Puzzle, route, solver and judge work is still ON HOLD.
+
+#### [02:20] Failed approaches and fixes during composition build (generator agent)
+**Context:** First end-to-end runs.
+**Decision / findings:**
+1. Candidate yield started at 60/413 (15%), mostly from typography rejections.
+   - Cause: the gap after a huge primary (0.42 × its size) left no room for the secondary, and wide bands stacked text vertically.
+   - Fix: capped gap; reserve includes the gap; row layout for wide bands and edges; primary only in bands ≥ 0.11 of the short side; tall bands rotate ±90°.
+   - Yield went to 52/161, then 84/168 (50%) after the ball knockout and relaxed control placement.
+2. `colSpan` read past the last grid column and produced NaN geometry that crashed polygon-clipping. Spans are now clamped.
+3. The radial strategy used the grid before the framework existed. Fixed by exposing the base grid as `plan.grid0`.
+4. `src/text/numerals.js` imports JSON without `with { type: 'json' }`, so it fails in plain Node. `posterPlan` now takes the colour and level text as injected functions instead of importing it (request logged for the text agent).
+**Status:** Fixed. 14/14 generator tests pass; eslint clean (`--parser-options ecmaVersion:2025`).
+
+#### [02:21] Text: copy library structure and Revision 03 re-aim (text agent)
+**Context:** The copy library has to produce poster copy from parts that keep grammar, meaning and length intact, in six languages. Revision 03 changed the objective, so the copy has to describe the new one.
+**Decision:**
+- **Data:** `src/data/copy/{en,fr,es,ja,ko,hi}.json` share one schema.
+  - `refs` holds the swatch and background phrases.
+  - `mechanics` holds 13 copy mechanics × 4 slots (objective / elaboration / instruction / explanation).
+  - `fine` holds small print; `editorial` holds the poster editorial copy.
+  - Entries carry stage tags (`f`), device (`d`), required game mechanics (`req`), grammatical form, `code` (reads well with a colour code), `after` (continuations) and verb stems (`v`).
+- **Copy mechanics:** reach, route, obstacle, drag, rotate, mix, passTarget, passBackground, difference, decoy, separate, rail and pivot. The game mechanics map onto these in `GAME_TO_COPY` (src/text/copy.js); reach and route are always active. "Ball collects colour" framings are gone; a test bans them.
+- **Translations:** each language is written natively, not translated in English word order.
+  - fr uses the infinitive register.
+  - es uses the tú imperative.
+  - ja uses volitional 〜しよう.
+  - ko uses 〜세요, with batchim-resolved particle placeholders `{target:을}` etc.
+  - hi uses the polite imperative.
+**Rationale:** A stage tag on each entry lets one library serve onboarding through endless play without a second set of texts.
+**Alternatives:** Per-tier text files were rejected, because the same idea would be duplicated per tier.
+**Status:** Done. en has 680 components; the other languages have 620–675 each (see agent notes).
+
+#### [02:21] Text: progressive instruction policy (text agent)
+**Context:** Prompt §3.6 requires explicit instructions for new mechanics, and fading instructions as the player learns.
+**Decision:**
+- **Stage:** the less advanced of a familiarity stage and a tier stage.
+  - Familiarity stage, from prior levels with the mechanic: <2 → onb, <6 → dev, <15 → int, otherwise adv.
+  - Tier stage: onboarding → onb, beginner/easy → dev, intermediate → int, advanced/expert → adv.
+  - adv becomes "end" from level 60.
+- **New mechanics:** a mechanic in `newMechanics` always gets an explicit (`f:["onb"]`) line. The first new mechanic goes in the instruction slot, the second in the explanation slot, the third in the elaboration slot, and any more in `extraInstructions`. If nothing else fits, the redundancy check is relaxed for these lines.
+- **Instruction chance for familiar mechanics:** onb 1, dev 0.65, int 0.3, adv 0.12, end 0.05.
+- **Vocabulary by stage:** onb uses canonical verbs only, dev adds exact synonyms, int adds contextual ones, and adv/end allow evocative ones.
+**Rationale:** Taking the less advanced stage means an unfamiliar mechanic is always explained, even late in the game.
+**Status:** Done; tests cover it.
+
+#### [02:21] Text: fonts, assignment rules and coverage (text agent)
+**Context:** Prompt §3.4 asks for measured metrics and per-language fonts.
+**Decision:**
+- **Measurement:** `scripts/measure-fonts.js` measures the real Fontsource woff2 files with fontkit.
+  - It picks each character's file by its CSS unicode-range plus the file's cmap.
+  - It records per-weight class advances (upper, lower, digit, space, narrow/wide punctuation, latinExt, kana, cjk, hangul, devanagari) and vertical metrics.
+  - It writes `src/data/fonts.json`.
+- **`fontsFor(style, lang)`:**
+  - Latin languages: primary is the style's first font (from styles.json); companion is the next one. With an rng, any style font can be primary.
+  - ja/ko/hi: primary is Noto Sans JP/KR/Devanagari; companion is the style's Latin font. `fontForText` uses the companion only for all-Latin strings (codes, arabic/roman/binary/morse numerals).
+- **Coverage test:** `tests/fonts.test.js` checks every character that copy, UI, vocabulary, numerals (n = 1–200, every available format, all languages) and colour names/codes can put on a font. It checks the weight-400 and heaviest-weight files. No gaps were found, so the assignment rules needed no change.
+**Status:** Done.
+
+#### [02:21] Text: JSON imports without import attributes (text agent)
+**Context:** ESLint's `ecmaVersion: 2023` rejects `import x from './x.json' with { type: 'json' }`.
+**Decision:** src/text uses plain JSON imports. These work in Vite/Vitest but fail in plain Node. The generator agent hit this too (see its [02:20] entry).
+**Alternatives:** Bump `eslint.config.js` to `ecmaVersion: 2025` and add `with { type: 'json' }` to the 4 src/text modules. This is a one-line change for the lead; the text agent may not edit the eslint config.
+**Status:** Open (recommendation for the lead).
+
 ## Outstanding Issues
 
 - Exact mixing implementation depends on whether `spectral.js` supports N-colour mixing (colour agent decides).
