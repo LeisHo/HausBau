@@ -25,3 +25,9 @@
 
 ## Deviations
 - DEV-only fallback buildWorld/judge in rulesAdapter (used only when src/rules/judge.js is missing).
+
+## Rev04 runtime pass (03:10)
+- Done: Start toggle (controller.toggle, debounced, config.js), controls per level (buttonNames), same-colour collision/frame clamp/ball-start rules in levelState (constrain, constrainRotation, poseValid, commit-revert), live movement (controller.syncLive + rules.syncLive -> physics.syncSolids), v2-tolerant adapter (normaliseLevel, backgroundOf, targetIdsOf, collisionMode), reduced-motion cuts, wheel/gesture guards, audio names start/move/archive/reset, collision colourHex, Master Volume 60 and no apply-on-load.
+- App level key is 1-based (persist requires >=1); generator is called with level = key-1 (0-based) and DEV fixtures prefer schema 2.
+- Tests: tests/runtimeRules.test.js, tests/physicsKinematic.test.js. Not browser-verified: levels >= 3 (rotation, undo button), live movement, v2 fixture, reduced motion, touch gestures.
+- Requests: copy agent add i18n `restart` (falls back to resetLevel). gen: createWorld must be used by judge.buildWorldForLevel (syncLive reads world.solidInputs); region solid ids should be stable across calls.

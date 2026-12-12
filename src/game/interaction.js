@@ -209,7 +209,7 @@ export function attachInteraction(o) {
       const c = ls.constrain(gesture.id, p.x + gesture.offset.x, p.y + gesture.offset.y);
       ls.setLive(gesture.id, { x: c.x, y: c.y });
       const now = performance.now();
-      if (now - lastDragEmit > 90) { lastDragEmit = now; emit('drag', { id: gesture.id, x: c.x, y: c.y }); }
+      if (now - lastDragEmit > 90) { lastDragEmit = now; emit('move', { id: gesture.id, x: c.x, y: c.y }); }
     } else if (gesture.kind === 'spin') {
       const t = ls.get(gesture.id);
       applyRot(ls, gesture.id, gesture.rot0 + wrap(Math.atan2(p.y - t.y, p.x - t.x) - gesture.a0));

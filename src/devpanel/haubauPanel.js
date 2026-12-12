@@ -47,7 +47,7 @@ function buildGroups() {
     slider('Camera', 'sliderCamFocusMs', 'Archive/Focus Move Duration (Ms):', 200, 4000, 50, TUNABLES.focusMs),
     slider('Camera', 'sliderCamArchivePadding', 'Archive Zoom Padding (X Gap):', 0, 6, 0.05, TUNABLES.archivePadding),
   ];
-  const audio = [slider('Audio', 'sliderAudioMasterVolume', 'Master Volume (%):', 0, 100, 1, 80)];
+  const audio = [slider('Audio', 'sliderAudioMasterVolume', 'Master Volume (%):', 0, 100, 1, 60)];
   const debug = [
     checkbox('Debug', 'checkboxDbgRegions', 'Show Region Classification Overlay'),
     checkbox('Debug', 'checkboxDbgTrajectory', 'Show Ball Trajectory'),
@@ -88,7 +88,8 @@ function wireControls() {
   bindSlider('sliderCamHoldMs', (v) => { TUNABLES.holdMs = v; });
   bindSlider('sliderCamFocusMs', (v) => { TUNABLES.focusMs = v; });
   bindSlider('sliderCamArchivePadding', (v) => { TUNABLES.archivePadding = v; });
-  bindSlider('sliderAudioMasterVolume', (v) => { hz()?.setVolume(v / 100); });
+  // applied only when the user moves it, so the persisted volume preference is not overwritten on load
+  $('sliderAudioMasterVolume')?.addEventListener('input', (e) => hz()?.setVolume(parseFloat(/** @type {HTMLInputElement} */ (e.target).value) / 100));
 
   $('buttonDbgSkipLevel').addEventListener('click', () => {
     const h = hz();

@@ -258,7 +258,7 @@ function bindGame(level, as) {
     holdMs: TUNABLES.holdMs,
     hooks: {
       onState: (s) => { audio.setState(s); refreshControls(); announce(s); },
-      onRelease: () => audio.event('release'),
+      onRelease: () => audio.event('start'),
       onBallReset: () => audio.event('reset'),
       onContact: (c, speed) => {
         const now = performance.now();
@@ -408,7 +408,7 @@ function openArchive() {
   moveCam({ x: g.x, h: g.h, y: Math.max(g.yMin, Math.min(g.yMax, y)) }, TUNABLES.focusMs);
   session.camera.mode = 'archive';
   store.saveSession(session);
-  audio.event('archiveOpen');
+  audio.event('archive');
   for (let l = 1; l <= wallCount(); l++) if (posters.has(l)) ensureView(l);
 }
 
