@@ -173,3 +173,103 @@ describe('physics world', () => {
     expect(ms).toBeLessThan(25);
   });
 });
+
+const ring = (x, y, w, h) => rectPolygon(x, y, w, h);
+const region = (id, ...polys) => ({ id, kind: 'region', polygons: polys });
+
+describe('physics regions', () => {
+  it('ball falls through a gap in a non-convex band and rests on the floor', () => {
+    // band y 400..440 with a 120-wide gap at x 540..660 (a C-shaped union of two slabs)
+    const left = [ring(0, 400, 540, 40)], right = [ring(660, 400, 540, 40)];
+    const w = make({ solids: [region('band', left, right)] });
+    const res = runToRest(w);
+    expect(res.outcome).toBe('rest');
+    expect(res.onFloor).toBe(true);
+  });
+
+  it('ball blocked by a U-shaped region rests inside the U', () => {
+    const U = [[[500, 400], [520, 400], [520, 560], [680, 560], [680, 400], [700, 400], [700, 580], [500, 580]]];
+    const res = runToRest(make({ solids: [region('u', U)] }));
+    expect(res.outcome).toBe('rest');
+    expect(res.onFloor).toBe(false);
+    expect(res.ball.x).toBeGreaterThan(520 + R - 1);
+    expect(res.ball.x).toBeLessThan(680 - R + 1);
+    expect(res.ball.y).toBeCloseTo(560 - R, 0);
+  });
+
+  it('annulus: a ball inside the hole stays in it and rests on the inner floor; outside it rests on the ring', () => {
+    const annulus = [ring(400, 300, 400, 400), ring(500, 400, 200, 200)];
+    const inside = runToRest(make({ ball: { x: 600, y: 450, r: R }, solids: [region('a', annulus)] }));
+    expect(inside.outcome).toBe('rest');
+    expect(inside.ball.y).toBeCloseTo(600 - R, 0);
+    expect(inside.ball.x).toBeCloseTo(600, 0);
+    const outside = runToRest(make({ ball: { x: 430, y: 100, r: R }, solids: [region('a', annulus)] }));
+    expect(outside.onFloor).toBe(false);
+    expect(outside.ball.y).toBeCloseTo(300 - R, 0);
+  });
+
+  it('thin diagonal region (10 units) is never tunnelled', () => {
+    const th = [[[100, 300], [1100, 560], [1100, 570], [100, 310]]];
+    for (const vy of [PHYSICS.maxSpeed, 800]) {
+      for (const x of [200, 600, 1000]) {
+        const w = make({ ball: { x, y: 60, r: R, vy }, solids: [region('d', th)], walls: { floor: false } });
+        const res = runToRest(w, { record: true, maxSteps: 120 });
+        for (const [px, py] of res.trajectory) {
+          if (px > 1090) continue;
+          const cy = 300 + (px - 100) * 0.26 + 5;
+          expect(py).toBeLessThan(cy);
+        }
+      }
+    }
+  });
+
+  it('frame offset moves walls and floor; onFloor uses the frame bottom', () => {
+    const w = make({ width: 1000, height: 1000, ball: { x: 400, y: 100, r: R, vx: -1500 }, frame: { x: 100, y: 50, w: 600, h: 700 } });
+    const res = runToRest(w, { record: true });
+    expect(res.outcome).toBe('rest');
+    expect(res.onFloor).toBe(true);
+    expect(res.ball.y).toBeCloseTo(750 - R, 0);
+    for (const [x] of res.trajectory) expect(x).toBeGreaterThanOrEqual(100 + R - 1e-6);
+  });
+
+  it('passable entry is reported once, in order', () => {
+    const passables = [
+      { id: 'lo', polygons: [[ring(500, 600, 200, 60)]] },
+      { id: 'hi', polygons: [[ring(500, 300, 200, 60)]] },
+    ];
+    const w = make({ passables });
+    const entered = [];
+    for (let i = 0; i < 900; i++) entered.push(...stepWorld(w).passableEntered);
+    expect(entered).toEqual(['hi', 'lo']);
+    const res = runToRest(make({ passables }));
+    expect(res.touchedPassables).toEqual(['hi', 'lo']);
+  });
+
+  it('region runs are deterministic', () => {
+    const spec = { solids: [region('u', [[[500, 400], [520, 400], [520, 560], [680, 560], [680, 400], [700, 400], [700, 580], [500, 580]]])], ball: { x: 560, y: -50, r: R } };
+    const a = runToRest(make(spec), { record: true }), b = runToRest(make(spec), { record: true });
+    expect(JSON.stringify(a)).toBe(JSON.stringify(b));
+  });
+
+  it('benchmark: 8 regions of ~40 edges, 2400 steps', () => {
+    const solids = [];
+    for (let k = 0; k < 8; k++) {
+      const pts = [];
+      const cx = 120 + k * 135, cy = 250 + (k % 3) * 150;
+      for (let i = 0; i < 40; i++) {
+        const a = (i / 40) * Math.PI * 2, rad = 50 + (i % 2) * 12;
+        pts.push([cx + Math.cos(a) * rad, cy + Math.sin(a) * rad]);
+      }
+      solids.push(region('r' + k, [pts]));
+    }
+    const spec = { ball: { x: 130, y: -40, r: R }, solids, params: { settleTime: 1e9 } };
+    runToRest(make(spec));
+    const N = 20, t0 = performance.now();
+    let steps = 0;
+    for (let i = 0; i < N; i++) steps += runToRest(make(spec)).steps;
+    const ms = (performance.now() - t0) / N;
+    console.log(`region bench: ${ms.toFixed(3)} ms per simulation (${(steps / N).toFixed(0)} steps)`);
+    expect(steps / N).toBe(2400);
+    expect(ms).toBeLessThan(25);
+  });
+});

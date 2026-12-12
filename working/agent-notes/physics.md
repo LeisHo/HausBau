@@ -15,3 +15,8 @@
 - Extra exports/fields beyond CONTRACTS: runToRest returns onFloor; optional ball.vx/vy; params override.
 - Solid polygons need not be wound consistently; normals are oriented via vertex centroid (convex only).
 - Gels touch per substep; first touch only.
+
+## Follow-up (Revision 03): regions
+- Done: solid `{kind:'region', polygons}` (all ring edges, even-odd inside test, non-convex + holes); `passables:[{id,polygons}]` first-entry (`passableEntered` from stepWorld, `touchedPassables` from runToRest, included in snapshot/restore); `frame:{x,y,w,h}` for walls/floor/escape/onFloor. Gels unchanged.
+- Tests: 22 pass, eslint clean. Region bench (8 regions x 40 edges, 2400 steps): 4.0-8.3 ms over runs (noisy).
+- Note: region edge test is O(edges) per region per iteration, bounded by region AABB early-out; a hole is only reachable if the ball starts inside it (2D).
