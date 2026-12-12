@@ -17,8 +17,10 @@ let storageVersion = 0;
 /** Select the active version's storage namespace. Call once at boot, before loadOrCreateSession. @param {number} v */
 export function setStorageVersion(v) { storageVersion = Number.isInteger(v) && v > 0 ? v : 0; }
 export const getStorageVersion = () => storageVersion;
+// A revision suffix retires a version's cache when its levels change (v1: levels cached by the interim release).
+const DB_REV = /** @type {Record<number,string>} */ ({ 1: 'b' });
 /** IndexedDB name for a version. @param {number} v */
-export const dbNameFor = (v) => (v > 0 ? `${DB_NAME}-v${v}` : DB_NAME);
+export const dbNameFor = (v) => (v > 0 ? `${DB_NAME}-v${v}${DB_REV[v] || ''}` : DB_NAME);
 /** localStorage prefix for a version's own keys. @param {number} v */
 export const lsPrefixFor = (v) => (v > 0 ? `${LS_PREFIX}v${v}:` : LS_PREFIX);
 /** Whether a localStorage key belongs to version v (ver 0 owns the unversioned 'haubau:' keys only). @param {string} k @param {number} v */
