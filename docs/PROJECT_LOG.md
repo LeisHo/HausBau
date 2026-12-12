@@ -111,6 +111,18 @@ win condition exact and testable; lets the validator use the very same physics +
 - **Alternatives:** localStorage only (size limits, no structure); regenerating from seed (breaks if generator changes).
 - **Status:** Implemented and tested with fake-indexeddb.
 
+#### [01:47] Physics model (src/physics/world.js)
+
+**Context:** The same ball simulation must run live (one step per tick) and in the headless validator thousands of times per batch.
+
+**Decision:** Fixed dt 1/120, semi-implicit Euler with adaptive substeps (ball travels at most 0.25 r per substep, up to 16), so a 14-unit beam cannot be skipped even at maxSpeed 2600. Circle vs convex polygon uses the face normal when the centre is inside and the closest-point normal otherwise; up to 4 solver iterations per substep handle wedges. Restitution 0.3 applies only above a 60 units/s approach speed (otherwise 0) so resting contact does not jitter; friction is Coulomb-limited (mu 0.25 of the normal impulse); rollingDamping 0.8/s while touching makes the ball settle. Rest = touching and speed < 10 for 0.5 s; onFloor reports floor vs beam rest. Gel touch is circle-overlaps-polygon, reported once per gel in first-touch order.
+
+**Rationale:** Impulse-based single-body resolution is simple, deterministic and about 4 ms for a full 20 s run; no rotation keeps outcomes predictable for puzzle solvability.
+
+**Alternatives:** Swept (continuous) collision — more code, same result at these speeds; a rigid-body rolling ball with spin — rejected as unnecessary and harder to keep stable.
+
+**Status:** Implemented and tested (14 tests).
+
 ## Outstanding Issues
 
 - Exact mixing implementation depends on whether `spectral.js` supports N-colour mixing (colour agent decides).
