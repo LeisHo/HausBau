@@ -1,0 +1,51 @@
+{
+  "morse": ["-----", ".----", "..---", "...--", "....-", ".....", "-....", "--...", "---..", "----."],
+  "roman": [[1000, "M"], [900, "CM"], [500, "D"], [400, "CD"], [100, "C"], [90, "XC"], [50, "L"], [40, "XL"], [10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"]],
+  "romanMax": 3999,
+  "en": {
+    "ones": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"],
+    "tens": ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"],
+    "hundred": "hundred",
+    "thousand": "thousand"
+  },
+  "fr": {
+    "ones": ["zéro", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix", "onze", "douze", "treize", "quatorze", "quinze", "seize", "dix-sept", "dix-huit", "dix-neuf"],
+    "tens": ["", "", "vingt", "trente", "quarante", "cinquante", "soixante"],
+    "hundred": "cent",
+    "thousand": "mille"
+  },
+  "es": {
+    "upTo29": ["cero", "uno", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve", "diez", "once", "doce", "trece", "catorce", "quince", "dieciséis", "diecisiete", "dieciocho", "diecinueve", "veinte", "veintiuno", "veintidós", "veintitrés", "veinticuatro", "veinticinco", "veintiséis", "veintisiete", "veintiocho", "veintinueve"],
+    "tens": ["", "", "", "treinta", "cuarenta", "cincuenta", "sesenta", "setenta", "ochenta", "noventa"],
+    "hundreds": ["", "ciento", "doscientos", "trescientos", "cuatrocientos", "quinientos", "seiscientos", "setecientos", "ochocientos", "novecientos"],
+    "hundredExact": "cien",
+    "thousand": "mil"
+  },
+  "hi": {
+    "upTo100": ["शून्य", "एक", "दो", "तीन", "चार", "पाँच", "छह", "सात", "आठ", "नौ", "दस", "ग्यारह", "बारह", "तेरह", "चौदह", "पंद्रह", "सोलह", "सत्रह", "अठारह", "उन्नीस", "बीस", "इक्कीस", "बाईस", "तेईस", "चौबीस", "पच्चीस", "छब्बीस", "सत्ताईस", "अट्ठाईस", "उनतीस", "तीस", "इकतीस", "बत्तीस", "तैंतीस", "चौंतीस", "पैंतीस", "छत्तीस", "सैंतीस", "अड़तीस", "उनतालीस", "चालीस", "इकतालीस", "बयालीस", "तैंतालीस", "चवालीस", "पैंतालीस", "छियालीस", "सैंतालीस", "अड़तालीस", "उनचास", "पचास", "इक्यावन", "बावन", "तिरपन", "चौवन", "पचपन", "छप्पन", "सत्तावन", "अट्ठावन", "उनसठ", "साठ", "इकसठ", "बासठ", "तिरसठ", "चौंसठ", "पैंसठ", "छियासठ", "सड़सठ", "अड़सठ", "उनहत्तर", "सत्तर", "इकहत्तर", "बहत्तर", "तिहत्तर", "चौहत्तर", "पचहत्तर", "छिहत्तर", "सतहत्तर", "अठहत्तर", "उन्यासी", "अस्सी", "इक्यासी", "बयासी", "तिरासी", "चौरासी", "पचासी", "छियासी", "सत्तासी", "अट्ठासी", "नवासी", "नब्बे", "इक्यानवे", "बानवे", "तिरानवे", "चौरानवे", "पचानवे", "छियानवे", "सत्तानवे", "अट्ठानवे", "निन्यानवे", "सौ"],
+    "hundred": "सौ",
+    "thousand": "हज़ार"
+  },
+  "kanji": { "digits": ["〇", "一", "二", "三", "四", "五", "六", "七", "八", "九"], "units": ["", "十", "百", "千"], "myriad": ["", "万", "億"] },
+  "hangul": { "digits": ["영", "일", "이", "삼", "사", "오", "육", "칠", "팔", "구"], "units": ["", "십", "백", "천"], "myriad": ["", "만", "억"] },
+  "devanagariDigits": ["०", "१", "२", "३", "४", "५", "६", "७", "८", "९"],
+  "fullwidthDigits": ["０", "１", "２", "３", "４", "５", "６", "７", "８", "９"],
+  "noveltyShare": { "binary": 0.05, "morse": 0.05 },
+  "noveltyLimits": { "binaryMaxBits": 12, "morseMaxDigits": 4 },
+  "weights": {
+    "en": { "arabic": 50, "words": 25, "roman": 25 },
+    "fr": { "arabic": 45, "words": 30, "roman": 25 },
+    "es": { "arabic": 45, "words": 30, "roman": 25 },
+    "ja": { "arabic": 35, "kanji": 45, "roman": 10, "fullwidth": 10 },
+    "ko": { "arabic": 45, "hangul": 35, "roman": 20 },
+    "hi": { "devanagari": 40, "arabic": 30, "words": 15, "roman": 15 }
+  },
+  "cumbersome": {
+    "wordsMaxChars": { "en": 14, "fr": 16, "es": 16, "hi": 10 },
+    "wordsMaxN": 1000,
+    "romanMaxChars": 9,
+    "kanjiMaxChars": 6,
+    "hangulMaxChars": 5,
+    "devanagariMaxDigits": 3
+  }
+}

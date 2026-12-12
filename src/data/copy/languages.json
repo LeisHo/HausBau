@@ -1,0 +1,12 @@
+{
+  "langs": ["en", "fr", "es", "ja", "ko", "hi"],
+  "names": { "en": "English", "fr": "Français", "es": "Español", "ja": "日本語", "ko": "한국어", "hi": "हिन्दी" },
+  "scripts": { "en": "latin", "fr": "latin", "es": "latin", "ja": "japanese", "ko": "korean", "hi": "devanagari" },
+  "bands": [
+    { "fromLevel": 1, "toLevel": 6, "note": "onboarding: English only so first instructions are read in one language", "weights": { "en": 1 } },
+    { "fromLevel": 7, "toLevel": 15, "note": "developing: languages start appearing", "weights": { "en": 0.7, "fr": 0.06, "es": 0.06, "ja": 0.06, "ko": 0.06, "hi": 0.06 } },
+    { "fromLevel": 16, "toLevel": 40, "note": "intermediate: English half the time", "weights": { "en": 0.5, "fr": 0.1, "es": 0.1, "ja": 0.1, "ko": 0.1, "hi": 0.1 } },
+    { "fromLevel": 41, "toLevel": null, "note": "advanced and endless: a full mix, English still the most common", "weights": { "en": 0.3, "fr": 0.14, "es": 0.14, "ja": 0.14, "ko": 0.14, "hi": 0.14 } }
+  ],
+  "colourDisplay": { "nameShare": 0.8, "codeModes": ["rgb", "hex", "cmyk"] }
+}

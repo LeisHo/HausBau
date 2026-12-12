@@ -1,0 +1,1884 @@
+{
+  "_schema": {
+    "kind": "exact = a true synonym of the group's action; contextual = accurate in this game's context but not a general synonym; evocative = figurative, used for colour and voice, never for a mechanic's first introduction",
+    "poster": "1-3 suitability as poster type: 3 = short and punchy, 1 = usable but long or plain",
+    "familiarity": "earliest instruction stage the word may appear in: onboarding < developing < intermediate < advanced",
+    "canonical": "the plain command word used when a mechanic is introduced (onboarding stage only uses canonical words)"
+  },
+  "groups": {
+    "move": {
+      "meaning": "Reposition a piece by dragging it.",
+      "words": [
+        {
+          "word": "drag",
+          "kind": "exact",
+          "canonical": true,
+          "familiarity": "onboarding",
+          "poster": 3,
+          "meaning": "press and pull a piece to a new place",
+          "nuance": "names the gesture itself; clearest first instruction"
+        },
+        {
+          "word": "move",
+          "kind": "exact",
+          "canonical": true,
+          "familiarity": "onboarding",
+          "poster": 3,
+          "meaning": "change a piece's position",
+          "nuance": "neutral, universal"
+        },
+        {
+          "word": "put",
+          "kind": "exact",
+          "familiarity": "developing",
+          "poster": 3,
+          "meaning": "set a piece somewhere",
+          "nuance": "plain and short; needs a destination"
+        },
+        {
+          "word": "slide",
+          "kind": "exact",
+          "familiarity": "developing",
+          "poster": 3,
+          "meaning": "move smoothly along a surface",
+          "nuance": "suits rails and flat moves"
+        },
+        {
+          "word": "shift",
+          "kind": "exact",
+          "familiarity": "developing",
+          "poster": 3,
+          "meaning": "move a short distance",
+          "nuance": "implies a small adjustment"
+        },
+        {
+          "word": "push",
+          "kind": "exact",
+          "familiarity": "developing",
+          "poster": 3,
+          "meaning": "move away from you",
+          "nuance": "physical, energetic"
+        },
+        {
+          "word": "pull",
+          "kind": "exact",
+          "familiarity": "developing",
+          "poster": 3,
+          "meaning": "move toward you",
+          "nuance": "physical; pairs with apart"
+        },
+        {
+          "word": "place",
+          "kind": "exact",
+          "familiarity": "developing",
+          "poster": 3,
+          "meaning": "put in a chosen position",
+          "nuance": "deliberate, precise"
+        },
+        {
+          "word": "set",
+          "kind": "exact",
+          "familiarity": "developing",
+          "poster": 3,
+          "meaning": "put into position",
+          "nuance": "short; slightly formal"
+        },
+        {
+          "word": "bring",
+          "kind": "exact",
+          "familiarity": "developing",
+          "poster": 2,
+          "meaning": "move toward a destination",
+          "nuance": "needs a destination phrase"
+        },
+        {
+          "word": "nudge",
+          "kind": "contextual",
+          "familiarity": "developing",
+          "poster": 3,
+          "meaning": "move slightly",
+          "nuance": "only for fine adjustment"
+        },
+        {
+          "word": "position",
+          "kind": "exact",
+          "familiarity": "intermediate",
+          "poster": 2,
+          "meaning": "put in a particular place",
+          "nuance": "precise, technical"
+        },
+        {
+          "word": "reposition",
+          "kind": "exact",
+          "familiarity": "intermediate",
+          "poster": 1,
+          "meaning": "move to a different place",
+          "nuance": "long but unambiguous"
+        },
+        {
+          "word": "relocate",
+          "kind": "exact",
+          "familiarity": "advanced",
+          "poster": 1,
+          "meaning": "move to a new place",
+          "nuance": "formal"
+        },
+        {
+          "word": "lift",
+          "kind": "contextual",
+          "familiarity": "intermediate",
+          "poster": 3,
+          "meaning": "pick a piece up to move it",
+          "nuance": "describes the grab, implies set-down"
+        },
+        {
+          "word": "lower",
+          "kind": "contextual",
+          "familiarity": "intermediate",
+          "poster": 2,
+          "meaning": "move a piece downward",
+          "nuance": "direction-specific"
+        },
+        {
+          "word": "carry",
+          "kind": "evocative",
+          "familiarity": "intermediate",
+          "poster": 3,
+          "meaning": "take a piece somewhere",
+          "nuance": "sense of transport"
+        },
+        {
+          "word": "guide",
+          "kind": "evocative",
+          "familiarity": "intermediate",
+          "poster": 3,
+          "meaning": "move with intent toward a goal",
+          "nuance": "also fits steering the ball"
+        },
+        {
+          "word": "steer",
+          "kind": "evocative",
+          "familiarity": "intermediate",
+          "poster": 3,
+          "meaning": "direct a piece's course",
+          "nuance": "dynamic"
+        },
+        {
+          "word": "glide",
+          "kind": "evocative",
+          "familiarity": "intermediate",
+          "poster": 3,
+          "meaning": "move smoothly and easily",
+          "nuance": "graceful; good for rails"
+        },
+        {
+          "word": "sweep",
+          "kind": "evocative",
+          "familiarity": "intermediate",
+          "poster": 3,
+          "meaning": "move in a broad stroke",
+          "nuance": "suits clearing"
+        },
+        {
+          "word": "swing",
+          "kind": "evocative",
+          "familiarity": "intermediate",
+          "poster": 3,
+          "meaning": "move in an arc",
+          "nuance": "also suggests rotation"
+        },
+        {
+          "word": "park",
+          "kind": "evocative",
+          "familiarity": "intermediate",
+          "poster": 3,
+          "meaning": "leave a piece out of the way",
+          "nuance": "suits decoys and obstacles"
+        },
+        {
+          "word": "draw",
+          "kind": "exact",
+          "familiarity": "advanced",
+          "poster": 3,
+          "meaning": "pull smoothly",
+          "nuance": "ambiguous with drawing; use only with an object"
+        },
+        {
+          "word": "tow",
+          "kind": "evocative",
+          "familiarity": "advanced",
+          "poster": 3,
+          "meaning": "pull along behind",
+          "nuance": "playful"
+        },
+        {
+          "word": "haul",
+          "kind": "evocative",
+          "familiarity": "advanced",
+          "poster": 3,
+          "meaning": "pull with effort",
+          "nuance": "heavy, industrial"
+        },
+        {
+          "word": "budge",
+          "kind": "evocative",
+          "familiarity": "advanced",
+          "poster": 3,
+          "meaning": "move slightly against resistance",
+          "nuance": "colloquial"
+        },
+        {
+          "word": "ferry",
+          "kind": "evocative",
+          "familiarity": "advanced",
+          "poster": 3,
+          "meaning": "carry across",
+          "nuance": "literary"
+        },
+        {
+          "word": "shove",
+          "kind": "evocative",
+          "familiarity": "advanced",
+          "poster": 3,
+          "meaning": "push roughly",
+          "nuance": "blunt, energetic"
+        },
+        {
+          "word": "manoeuvre",
+          "kind": "contextual",
+          "familiarity": "advanced",
+          "poster": 1,
+          "meaning": "move carefully into position",
+          "nuance": "long; British spelling to match colour"
+        }
+      ]
+    },
+    "mix": {
+      "meaning": "Overlap shapes so their colours mix; the overlap displays the mixed colour. Mixing the target colour makes that region passable.",
+      "words": [
+        {
+          "word": "mix",
+          "kind": "exact",
+          "canonical": true,
+          "familiarity": "onboarding",
+          "poster": 3,
+          "meaning": "combine colours into one",
+          "nuance": "the plain word; paint-like"
+        },
+        {
+          "word": "combine",
+          "kind": "exact",
+          "canonical": true,
+          "familiarity": "onboarding",
+          "poster": 2,
+          "meaning": "put together",
+          "nuance": "neutral"
+        },
+        {
+          "word": "overlap",
+          "kind": "contextual",
+          "familiarity": "onboarding",
+          "poster": 3,
+          "meaning": "place gels over each other",
+          "nuance": "names the visible action that previews a mix"
+        },
+        {
+          "word": "blend",
+          "kind": "exact",
+          "familiarity": "developing",
+          "poster": 3,
+          "meaning": "mix smoothly",
+          "nuance": "soft"
+        },
+        {
+          "word": "merge",
+          "kind": "exact",
+          "familiarity": "developing",
+          "poster": 3,
+          "meaning": "join into one",
+          "nuance": "slightly digital"
+        },
+        {
+          "word": "join",
+          "kind": "exact",
+          "familiarity": "developing",
+          "poster": 3,
+          "meaning": "bring together",
+          "nuance": "plain"
+        },
+        {
+          "word": "layer",
+          "kind": "contextual",
+          "familiarity": "developing",
+          "poster": 3,
+          "meaning": "stack gels so they overlap",
+          "nuance": "print / design vocabulary"
+        },
+        {
+          "word": "stack",
+          "kind": "contextual",
+          "familiarity": "developing",
+          "poster": 3,
+          "meaning": "pile gels on each other",
+          "nuance": "physical image of overlap"
+        },
+        {
+          "word": "pair",
+          "kind": "contextual",
+          "familiarity": "developing",
+          "poster": 3,
+          "meaning": "put two colours together",
+          "nuance": "only when exactly two colours mix"
+        },
+        {
+          "word": "add",
+          "kind": "contextual",
+          "familiarity": "developing",
+          "poster": 3,
+          "meaning": "bring in another colour",
+          "nuance": "describes overlapping one more colour"
+        },
+        {
+          "word": "overlay",
+          "kind": "exact",
+          "familiarity": "developing",
+          "poster": 3,
+          "meaning": "lay one shape over another",
+          "nuance": "design vocabulary"
+        },
+        {
+          "word": "intermix",
+          "kind": "exact",
+          "familiarity": "advanced",
+          "poster": 2,
+          "meaning": "mix together",
+          "nuance": "formal"
+        },
+        {
+          "word": "gather",
+          "kind": "contextual",
+          "familiarity": "intermediate",
+          "poster": 3,
+          "meaning": "collect colours together",
+          "nuance": "gentle"
+        },
+        {
+          "word": "tint",
+          "kind": "contextual",
+          "familiarity": "intermediate",
+          "poster": 3,
+          "meaning": "colour a region by overlap",
+          "nuance": "a light shift of colour"
+        },
+        {
+          "word": "cross",
+          "kind": "contextual",
+          "familiarity": "intermediate",
+          "poster": 3,
+          "meaning": "make colours meet",
+          "nuance": "also means pass over"
+        },
+        {
+          "word": "fuse",
+          "kind": "evocative",
+          "familiarity": "intermediate",
+          "poster": 3,
+          "meaning": "join completely",
+          "nuance": "heat, permanence"
+        },
+        {
+          "word": "mingle",
+          "kind": "evocative",
+          "familiarity": "intermediate",
+          "poster": 3,
+          "meaning": "mix loosely",
+          "nuance": "social, light"
+        },
+        {
+          "word": "weave",
+          "kind": "evocative",
+          "familiarity": "intermediate",
+          "poster": 3,
+          "meaning": "interlace colours",
+          "nuance": "textile image"
+        },
+        {
+          "word": "fold together",
+          "kind": "evocative",
+          "familiarity": "intermediate",
+          "poster": 2,
+          "meaning": "combine gently",
+          "nuance": "culinary"
+        },
+        {
+          "word": "interlace",
+          "kind": "evocative",
+          "familiarity": "advanced",
+          "poster": 2,
+          "meaning": "cross colours over each other",
+          "nuance": "decorative"
+        },
+        {
+          "word": "stir",
+          "kind": "evocative",
+          "familiarity": "intermediate",
+          "poster": 3,
+          "meaning": "mix by moving",
+          "nuance": "liquid image; playful"
+        },
+        {
+          "word": "meld",
+          "kind": "evocative",
+          "familiarity": "advanced",
+          "poster": 3,
+          "meaning": "blend into a whole",
+          "nuance": "literary"
+        },
+        {
+          "word": "unite",
+          "kind": "evocative",
+          "familiarity": "advanced",
+          "poster": 3,
+          "meaning": "bring into one",
+          "nuance": "grand"
+        },
+        {
+          "word": "marry",
+          "kind": "evocative",
+          "familiarity": "advanced",
+          "poster": 3,
+          "meaning": "combine harmoniously",
+          "nuance": "used by colourists and chefs"
+        },
+        {
+          "word": "stain",
+          "kind": "evocative",
+          "familiarity": "advanced",
+          "poster": 3,
+          "meaning": "colour permanently",
+          "nuance": "slightly negative; good with decoy colours"
+        },
+        {
+          "word": "dye",
+          "kind": "evocative",
+          "familiarity": "advanced",
+          "poster": 3,
+          "meaning": "colour by soaking",
+          "nuance": "textile"
+        },
+        {
+          "word": "infuse",
+          "kind": "evocative",
+          "familiarity": "advanced",
+          "poster": 2,
+          "meaning": "fill with colour",
+          "nuance": "culinary"
+        },
+        {
+          "word": "swirl",
+          "kind": "evocative",
+          "familiarity": "advanced",
+          "poster": 3,
+          "meaning": "mix in a turning motion",
+          "nuance": "decorative"
+        },
+        {
+          "word": "compound",
+          "kind": "exact",
+          "familiarity": "advanced",
+          "poster": 2,
+          "meaning": "combine elements",
+          "nuance": "technical"
+        },
+        {
+          "word": "superimpose",
+          "kind": "exact",
+          "familiarity": "advanced",
+          "poster": 1,
+          "meaning": "place one over another",
+          "nuance": "precise design term for overlap"
+        }
+      ]
+    },
+    "difference": {
+      "meaning": "Difference blending: where a difference shape overlaps another, the overlap shows |a - b| per channel. A compositing mode used to reach a colour; NOT physical mixing.",
+      "words": [
+        {
+          "word": "subtract",
+          "kind": "exact",
+          "canonical": true,
+          "familiarity": "onboarding",
+          "poster": 2,
+          "meaning": "take one colour from another",
+          "nuance": "accurate as per-channel absolute subtraction"
+        },
+        {
+          "word": "difference",
+          "kind": "exact",
+          "canonical": true,
+          "familiarity": "onboarding",
+          "poster": 3,
+          "meaning": "the blend mode itself (noun; verb use only as 'use difference')",
+          "nuance": "the term designers know from editing software"
+        },
+        {
+          "word": "take away",
+          "kind": "exact",
+          "familiarity": "developing",
+          "poster": 2,
+          "meaning": "subtract",
+          "nuance": "plain English"
+        },
+        {
+          "word": "deduct",
+          "kind": "exact",
+          "familiarity": "advanced",
+          "poster": 2,
+          "meaning": "subtract an amount",
+          "nuance": "accounting tone"
+        },
+        {
+          "word": "cancel out",
+          "kind": "contextual",
+          "familiarity": "developing",
+          "poster": 2,
+          "meaning": "equal colours give black",
+          "nuance": "accurate only when the colours match"
+        },
+        {
+          "word": "invert",
+          "kind": "contextual",
+          "familiarity": "intermediate",
+          "poster": 3,
+          "meaning": "flip a colour against white",
+          "nuance": "accurate only for a white difference gel"
+        },
+        {
+          "word": "invert against",
+          "kind": "contextual",
+          "familiarity": "intermediate",
+          "poster": 2,
+          "meaning": "difference one colour with another",
+          "nuance": "precise but technical"
+        },
+        {
+          "word": "knock out",
+          "kind": "evocative",
+          "familiarity": "intermediate",
+          "poster": 3,
+          "meaning": "remove colour, as in a print knockout",
+          "nuance": "print term; figurative here"
+        },
+        {
+          "word": "negate",
+          "kind": "evocative",
+          "familiarity": "advanced",
+          "poster": 3,
+          "meaning": "work like a photographic negative",
+          "nuance": "figurative"
+        },
+        {
+          "word": "counter",
+          "kind": "evocative",
+          "familiarity": "advanced",
+          "poster": 3,
+          "meaning": "oppose one colour with another",
+          "nuance": "figurative"
+        }
+      ],
+      "excluded": [
+        {
+          "word": "exclude",
+          "reason": "Exclusion is a different blend mode; misleading"
+        },
+        {
+          "word": "mix",
+          "reason": "difference is compositing, not mixing"
+        },
+        {
+          "word": "screen",
+          "reason": "a different blend mode"
+        }
+      ]
+    },
+    "rotate": {
+      "meaning": "Turn a piece about its own centre.",
+      "words": [
+        {
+          "word": "rotate",
+          "kind": "exact",
+          "canonical": true,
+          "familiarity": "onboarding",
+          "poster": 3,
+          "meaning": "turn about a centre",
+          "nuance": "plain"
+        },
+        {
+          "word": "turn",
+          "kind": "exact",
+          "familiarity": "developing",
+          "poster": 3,
+          "meaning": "rotate",
+          "nuance": "everyday"
+        },
+        {
+          "word": "tilt",
+          "kind": "exact",
+          "familiarity": "developing",
+          "poster": 3,
+          "meaning": "rotate slightly to make a slope",
+          "nuance": "suits ramps"
+        },
+        {
+          "word": "angle",
+          "kind": "contextual",
+          "familiarity": "developing",
+          "poster": 3,
+          "meaning": "set to an angle",
+          "nuance": "design vocabulary"
+        },
+        {
+          "word": "spin",
+          "kind": "exact",
+          "familiarity": "intermediate",
+          "poster": 3,
+          "meaning": "turn quickly",
+          "nuance": "energetic"
+        },
+        {
+          "word": "twist",
+          "kind": "exact",
+          "familiarity": "intermediate",
+          "poster": 3,
+          "meaning": "turn with a wrist motion",
+          "nuance": "matches the two-finger gesture"
+        },
+        {
+          "word": "swivel",
+          "kind": "exact",
+          "familiarity": "intermediate",
+          "poster": 3,
+          "meaning": "turn on a fixed point",
+          "nuance": "suits pivots"
+        },
+        {
+          "word": "pivot",
+          "kind": "exact",
+          "familiarity": "intermediate",
+          "poster": 3,
+          "meaning": "turn around a pin",
+          "nuance": "also the name of the pivot mechanic"
+        },
+        {
+          "word": "revolve",
+          "kind": "exact",
+          "familiarity": "advanced",
+          "poster": 2,
+          "meaning": "turn round",
+          "nuance": "formal"
+        },
+        {
+          "word": "wheel",
+          "kind": "evocative",
+          "familiarity": "advanced",
+          "poster": 3,
+          "meaning": "turn in a curve",
+          "nuance": "literary"
+        }
+      ]
+    },
+    "separate": {
+      "meaning": "Pull overlapping shapes apart so their mixed overlap disappears.",
+      "words": [
+        {
+          "word": "separate",
+          "kind": "exact",
+          "canonical": true,
+          "familiarity": "onboarding",
+          "poster": 2,
+          "meaning": "move apart",
+          "nuance": "plain"
+        },
+        {
+          "word": "pull apart",
+          "kind": "exact",
+          "familiarity": "onboarding",
+          "poster": 2,
+          "meaning": "drag pieces away from each other",
+          "nuance": "names the gesture"
+        },
+        {
+          "word": "split",
+          "kind": "exact",
+          "familiarity": "developing",
+          "poster": 3,
+          "meaning": "divide",
+          "nuance": "short"
+        },
+        {
+          "word": "part",
+          "kind": "exact",
+          "familiarity": "intermediate",
+          "poster": 3,
+          "meaning": "move apart",
+          "nuance": "slightly literary"
+        },
+        {
+          "word": "space out",
+          "kind": "exact",
+          "familiarity": "developing",
+          "poster": 2,
+          "meaning": "leave gaps between",
+          "nuance": "layout term"
+        },
+        {
+          "word": "spread",
+          "kind": "exact",
+          "familiarity": "developing",
+          "poster": 3,
+          "meaning": "move outward",
+          "nuance": "suits several pieces"
+        },
+        {
+          "word": "unstack",
+          "kind": "contextual",
+          "familiarity": "developing",
+          "poster": 3,
+          "meaning": "take overlapping gels off each other",
+          "nuance": "game-specific"
+        },
+        {
+          "word": "untangle",
+          "kind": "evocative",
+          "familiarity": "intermediate",
+          "poster": 3,
+          "meaning": "sort out a muddle",
+          "nuance": "figurative"
+        },
+        {
+          "word": "isolate",
+          "kind": "contextual",
+          "familiarity": "intermediate",
+          "poster": 3,
+          "meaning": "set one colour on its own",
+          "nuance": "precise"
+        },
+        {
+          "word": "divide",
+          "kind": "exact",
+          "familiarity": "advanced",
+          "poster": 3,
+          "meaning": "split up",
+          "nuance": "formal"
+        }
+      ]
+    },
+    "clear": {
+      "meaning": "Move or recolour obstructing geometry off the ball's route.",
+      "words": [
+        {
+          "word": "clear",
+          "kind": "exact",
+          "canonical": true,
+          "familiarity": "onboarding",
+          "poster": 3,
+          "meaning": "remove what blocks",
+          "nuance": "plain"
+        },
+        {
+          "word": "unblock",
+          "kind": "exact",
+          "familiarity": "developing",
+          "poster": 3,
+          "meaning": "remove a blockage",
+          "nuance": "direct"
+        },
+        {
+          "word": "open",
+          "kind": "exact",
+          "familiarity": "developing",
+          "poster": 3,
+          "meaning": "make passable",
+          "nuance": "positive"
+        },
+        {
+          "word": "free",
+          "kind": "exact",
+          "familiarity": "developing",
+          "poster": 3,
+          "meaning": "release from obstruction",
+          "nuance": "short"
+        },
+        {
+          "word": "move aside",
+          "kind": "exact",
+          "familiarity": "onboarding",
+          "poster": 2,
+          "meaning": "shift out of the way",
+          "nuance": "names the action"
+        },
+        {
+          "word": "push aside",
+          "kind": "exact",
+          "familiarity": "developing",
+          "poster": 2,
+          "meaning": "shove out of the way",
+          "nuance": "physical"
+        },
+        {
+          "word": "sweep aside",
+          "kind": "evocative",
+          "familiarity": "intermediate",
+          "poster": 2,
+          "meaning": "clear in one move",
+          "nuance": "confident"
+        },
+        {
+          "word": "make way",
+          "kind": "evocative",
+          "familiarity": "intermediate",
+          "poster": 3,
+          "meaning": "create room",
+          "nuance": "idiomatic"
+        }
+      ]
+    },
+    "avoid": {
+      "meaning": "Leave decoy colours out of a mix; they will not make the target colour.",
+      "words": [
+        {
+          "word": "avoid",
+          "kind": "exact",
+          "canonical": true,
+          "familiarity": "onboarding",
+          "poster": 3,
+          "meaning": "keep away from",
+          "nuance": "plain"
+        },
+        {
+          "word": "skip",
+          "kind": "exact",
+          "familiarity": "developing",
+          "poster": 3,
+          "meaning": "pass over",
+          "nuance": "light"
+        },
+        {
+          "word": "miss",
+          "kind": "exact",
+          "familiarity": "developing",
+          "poster": 3,
+          "meaning": "fail to touch, on purpose here",
+          "nuance": "short; can read as failure"
+        },
+        {
+          "word": "bypass",
+          "kind": "exact",
+          "familiarity": "intermediate",
+          "poster": 3,
+          "meaning": "go around",
+          "nuance": "route vocabulary"
+        },
+        {
+          "word": "dodge",
+          "kind": "exact",
+          "familiarity": "developing",
+          "poster": 3,
+          "meaning": "evade",
+          "nuance": "playful"
+        },
+        {
+          "word": "sidestep",
+          "kind": "evocative",
+          "familiarity": "intermediate",
+          "poster": 3,
+          "meaning": "step around",
+          "nuance": "figurative"
+        },
+        {
+          "word": "steer clear of",
+          "kind": "exact",
+          "familiarity": "intermediate",
+          "poster": 1,
+          "meaning": "keep well away from",
+          "nuance": "idiomatic, long"
+        },
+        {
+          "word": "ignore",
+          "kind": "contextual",
+          "familiarity": "intermediate",
+          "poster": 3,
+          "meaning": "leave out",
+          "nuance": "about choice, not route"
+        }
+      ]
+    },
+    "reach": {
+      "meaning": "Bring the ball to rest on the bottom edge of the poster image frame.",
+      "words": [
+        {
+          "word": "reach",
+          "kind": "exact",
+          "canonical": true,
+          "familiarity": "onboarding",
+          "poster": 3,
+          "meaning": "arrive at",
+          "nuance": "plain"
+        },
+        {
+          "word": "get to",
+          "kind": "exact",
+          "familiarity": "onboarding",
+          "poster": 2,
+          "meaning": "arrive at",
+          "nuance": "everyday"
+        },
+        {
+          "word": "land",
+          "kind": "exact",
+          "familiarity": "developing",
+          "poster": 3,
+          "meaning": "come down and stop",
+          "nuance": "vivid"
+        },
+        {
+          "word": "finish",
+          "kind": "exact",
+          "familiarity": "developing",
+          "poster": 3,
+          "meaning": "end at",
+          "nuance": "race image"
+        },
+        {
+          "word": "arrive at",
+          "kind": "exact",
+          "familiarity": "developing",
+          "poster": 2,
+          "meaning": "reach",
+          "nuance": "formal"
+        },
+        {
+          "word": "roll to",
+          "kind": "contextual",
+          "familiarity": "developing",
+          "poster": 3,
+          "meaning": "travel by rolling to",
+          "nuance": "describes the ball"
+        },
+        {
+          "word": "hit",
+          "kind": "contextual",
+          "familiarity": "intermediate",
+          "poster": 3,
+          "meaning": "reach a mark",
+          "nuance": "target image"
+        },
+        {
+          "word": "find",
+          "kind": "evocative",
+          "familiarity": "intermediate",
+          "poster": 3,
+          "meaning": "discover the way to",
+          "nuance": "puzzle tone"
+        },
+        {
+          "word": "sink",
+          "kind": "evocative",
+          "familiarity": "intermediate",
+          "poster": 3,
+          "meaning": "drop into a slot",
+          "nuance": "billiards image"
+        },
+        {
+          "word": "touch down",
+          "kind": "evocative",
+          "familiarity": "advanced",
+          "poster": 2,
+          "meaning": "land",
+          "nuance": "aviation image"
+        }
+      ]
+    },
+    "arrange": {
+      "meaning": "Compose pieces into a working route.",
+      "words": [
+        {
+          "word": "arrange",
+          "kind": "exact",
+          "canonical": true,
+          "familiarity": "onboarding",
+          "poster": 3,
+          "meaning": "put in order",
+          "nuance": "plain"
+        },
+        {
+          "word": "align",
+          "kind": "exact",
+          "familiarity": "developing",
+          "poster": 3,
+          "meaning": "put in a line",
+          "nuance": "design term"
+        },
+        {
+          "word": "line up",
+          "kind": "exact",
+          "familiarity": "developing",
+          "poster": 2,
+          "meaning": "put in a line",
+          "nuance": "everyday"
+        },
+        {
+          "word": "order",
+          "kind": "exact",
+          "familiarity": "intermediate",
+          "poster": 3,
+          "meaning": "put in sequence",
+          "nuance": "formal"
+        },
+        {
+          "word": "build",
+          "kind": "contextual",
+          "familiarity": "developing",
+          "poster": 3,
+          "meaning": "construct a route",
+          "nuance": "constructive"
+        },
+        {
+          "word": "compose",
+          "kind": "evocative",
+          "familiarity": "intermediate",
+          "poster": 3,
+          "meaning": "arrange artfully",
+          "nuance": "poster / art language"
+        },
+        {
+          "word": "set up",
+          "kind": "exact",
+          "familiarity": "developing",
+          "poster": 2,
+          "meaning": "prepare an arrangement",
+          "nuance": "casual"
+        },
+        {
+          "word": "square up",
+          "kind": "evocative",
+          "familiarity": "advanced",
+          "poster": 2,
+          "meaning": "make neat and true",
+          "nuance": "carpentry image"
+        }
+      ]
+    },
+    "rail": {
+      "meaning": "Slide a piece along its fixed track.",
+      "words": [
+        {
+          "word": "slide",
+          "kind": "exact",
+          "canonical": true,
+          "familiarity": "onboarding",
+          "poster": 3,
+          "meaning": "move along a track",
+          "nuance": "plain"
+        },
+        {
+          "word": "glide",
+          "kind": "exact",
+          "familiarity": "developing",
+          "poster": 3,
+          "meaning": "slide smoothly",
+          "nuance": "graceful"
+        },
+        {
+          "word": "run",
+          "kind": "contextual",
+          "familiarity": "intermediate",
+          "poster": 3,
+          "meaning": "move along a line",
+          "nuance": "mechanical"
+        },
+        {
+          "word": "shuttle",
+          "kind": "evocative",
+          "familiarity": "intermediate",
+          "poster": 3,
+          "meaning": "move back and forth",
+          "nuance": "loom image"
+        },
+        {
+          "word": "ride",
+          "kind": "evocative",
+          "familiarity": "advanced",
+          "poster": 3,
+          "meaning": "travel along",
+          "nuance": "playful"
+        },
+        {
+          "word": "track",
+          "kind": "contextual",
+          "familiarity": "advanced",
+          "poster": 3,
+          "meaning": "move along a track",
+          "nuance": "camera term"
+        }
+      ]
+    },
+    "pivot": {
+      "meaning": "Rotate a pinned piece in place (it cannot be dragged).",
+      "words": [
+        {
+          "word": "rotate",
+          "kind": "exact",
+          "canonical": true,
+          "familiarity": "onboarding",
+          "poster": 3,
+          "meaning": "turn about a centre",
+          "nuance": "plain"
+        },
+        {
+          "word": "pivot",
+          "kind": "exact",
+          "familiarity": "developing",
+          "poster": 3,
+          "meaning": "turn on a pin",
+          "nuance": "names the mechanic"
+        },
+        {
+          "word": "turn",
+          "kind": "exact",
+          "familiarity": "developing",
+          "poster": 3,
+          "meaning": "rotate",
+          "nuance": "everyday"
+        },
+        {
+          "word": "swivel",
+          "kind": "exact",
+          "familiarity": "intermediate",
+          "poster": 3,
+          "meaning": "turn on a fixed point",
+          "nuance": "mechanical"
+        },
+        {
+          "word": "swing",
+          "kind": "evocative",
+          "familiarity": "intermediate",
+          "poster": 3,
+          "meaning": "turn in an arc",
+          "nuance": "gate image"
+        },
+        {
+          "word": "tilt",
+          "kind": "exact",
+          "familiarity": "developing",
+          "poster": 3,
+          "meaning": "rotate slightly",
+          "nuance": "ramp image"
+        }
+      ]
+    },
+    "passable": {
+      "meaning": "Make geometry non-solid by giving it the target or background colour.",
+      "words": [
+        {
+          "word": "open",
+          "kind": "contextual",
+          "canonical": true,
+          "familiarity": "onboarding",
+          "poster": 3,
+          "meaning": "make a region passable",
+          "nuance": "plain"
+        },
+        {
+          "word": "clear",
+          "kind": "contextual",
+          "familiarity": "developing",
+          "poster": 3,
+          "meaning": "make a region passable",
+          "nuance": "shared with obstacle clearing"
+        },
+        {
+          "word": "carve",
+          "kind": "evocative",
+          "familiarity": "intermediate",
+          "poster": 3,
+          "meaning": "cut a passable hole by mixing",
+          "nuance": "sculptural"
+        },
+        {
+          "word": "dissolve",
+          "kind": "evocative",
+          "familiarity": "intermediate",
+          "poster": 3,
+          "meaning": "make a solid region vanish for the ball",
+          "nuance": "figurative"
+        },
+        {
+          "word": "unlock",
+          "kind": "evocative",
+          "familiarity": "developing",
+          "poster": 3,
+          "meaning": "make passable",
+          "nuance": "game-like"
+        },
+        {
+          "word": "hollow out",
+          "kind": "evocative",
+          "familiarity": "advanced",
+          "poster": 2,
+          "meaning": "make a passable hole",
+          "nuance": "sculptural"
+        }
+      ]
+    }
+  },
+  "byLang": {
+    "_note": "Smaller per-language verb sets, stored in the exact inflected form the language's templates expect: fr infinitive (French instruction register), es tú imperative, ja volitional (〜しよう), ko polite imperative (〜세요), hi polite imperative.",
+    "fr": {
+      "move": [
+        [
+          "faire glisser",
+          "onboarding"
+        ],
+        [
+          "déplacer",
+          "onboarding"
+        ],
+        [
+          "glisser",
+          "developing"
+        ],
+        [
+          "placer",
+          "developing"
+        ],
+        [
+          "pousser",
+          "developing"
+        ],
+        [
+          "décaler",
+          "intermediate"
+        ],
+        [
+          "bouger",
+          "intermediate"
+        ]
+      ],
+      "mix": [
+        [
+          "mélanger",
+          "onboarding"
+        ],
+        [
+          "superposer",
+          "onboarding"
+        ],
+        [
+          "combiner",
+          "developing"
+        ],
+        [
+          "mêler",
+          "intermediate"
+        ],
+        [
+          "fondre",
+          "advanced"
+        ]
+      ],
+      "difference": [
+        [
+          "soustraire",
+          "onboarding"
+        ],
+        [
+          "retrancher",
+          "intermediate"
+        ],
+        [
+          "inverser",
+          "intermediate"
+        ]
+      ],
+      "rotate": [
+        [
+          "faire pivoter",
+          "onboarding"
+        ],
+        [
+          "tourner",
+          "developing"
+        ],
+        [
+          "incliner",
+          "developing"
+        ],
+        [
+          "orienter",
+          "intermediate"
+        ]
+      ],
+      "separate": [
+        [
+          "séparer",
+          "onboarding"
+        ],
+        [
+          "écarter",
+          "developing"
+        ],
+        [
+          "dissocier",
+          "intermediate"
+        ]
+      ],
+      "avoid": [
+        [
+          "éviter",
+          "onboarding"
+        ],
+        [
+          "contourner",
+          "developing"
+        ],
+        [
+          "esquiver",
+          "intermediate"
+        ]
+      ],
+      "rail": [
+        [
+          "faire glisser",
+          "onboarding"
+        ],
+        [
+          "glisser",
+          "developing"
+        ],
+        [
+          "coulisser",
+          "intermediate"
+        ]
+      ],
+      "pivot": [
+        [
+          "faire pivoter",
+          "onboarding"
+        ],
+        [
+          "tourner",
+          "developing"
+        ],
+        [
+          "basculer",
+          "intermediate"
+        ]
+      ]
+    },
+    "es": {
+      "move": [
+        [
+          "arrastra",
+          "onboarding"
+        ],
+        [
+          "mueve",
+          "onboarding"
+        ],
+        [
+          "desliza",
+          "developing"
+        ],
+        [
+          "coloca",
+          "developing"
+        ],
+        [
+          "empuja",
+          "developing"
+        ],
+        [
+          "lleva",
+          "intermediate"
+        ],
+        [
+          "desplaza",
+          "intermediate"
+        ]
+      ],
+      "mix": [
+        [
+          "mezcla",
+          "onboarding"
+        ],
+        [
+          "superpón",
+          "onboarding"
+        ],
+        [
+          "combina",
+          "developing"
+        ],
+        [
+          "une",
+          "developing"
+        ],
+        [
+          "funde",
+          "advanced"
+        ]
+      ],
+      "difference": [
+        [
+          "resta",
+          "onboarding"
+        ],
+        [
+          "sustrae",
+          "intermediate"
+        ],
+        [
+          "invierte",
+          "intermediate"
+        ]
+      ],
+      "rotate": [
+        [
+          "gira",
+          "onboarding"
+        ],
+        [
+          "rota",
+          "developing"
+        ],
+        [
+          "inclina",
+          "developing"
+        ],
+        [
+          "orienta",
+          "intermediate"
+        ]
+      ],
+      "separate": [
+        [
+          "separa",
+          "onboarding"
+        ],
+        [
+          "aparta",
+          "developing"
+        ],
+        [
+          "despega",
+          "intermediate"
+        ]
+      ],
+      "avoid": [
+        [
+          "evita",
+          "onboarding"
+        ],
+        [
+          "esquiva",
+          "developing"
+        ],
+        [
+          "rodea",
+          "intermediate"
+        ]
+      ],
+      "rail": [
+        [
+          "desliza",
+          "onboarding"
+        ],
+        [
+          "corre",
+          "intermediate"
+        ]
+      ],
+      "pivot": [
+        [
+          "gira",
+          "onboarding"
+        ],
+        [
+          "rota",
+          "developing"
+        ],
+        [
+          "inclina",
+          "intermediate"
+        ]
+      ]
+    },
+    "ja": {
+      "move": [
+        [
+          "ドラッグしよう",
+          "onboarding"
+        ],
+        [
+          "動かそう",
+          "onboarding"
+        ],
+        [
+          "ずらそう",
+          "developing"
+        ],
+        [
+          "運ぼう",
+          "intermediate"
+        ],
+        [
+          "置こう",
+          "developing"
+        ]
+      ],
+      "mix": [
+        [
+          "混ぜよう",
+          "onboarding"
+        ],
+        [
+          "重ねよう",
+          "onboarding"
+        ],
+        [
+          "合わせよう",
+          "developing"
+        ],
+        [
+          "組み合わせよう",
+          "intermediate"
+        ]
+      ],
+      "difference": [
+        [
+          "引こう",
+          "onboarding"
+        ],
+        [
+          "差し引こう",
+          "intermediate"
+        ],
+        [
+          "反転させよう",
+          "intermediate"
+        ]
+      ],
+      "rotate": [
+        [
+          "回転させよう",
+          "onboarding"
+        ],
+        [
+          "回そう",
+          "developing"
+        ],
+        [
+          "傾けよう",
+          "developing"
+        ],
+        [
+          "ひねろう",
+          "intermediate"
+        ]
+      ],
+      "separate": [
+        [
+          "離そう",
+          "onboarding"
+        ],
+        [
+          "引き離そう",
+          "developing"
+        ],
+        [
+          "分けよう",
+          "developing"
+        ]
+      ],
+      "avoid": [
+        [
+          "避けよう",
+          "onboarding"
+        ],
+        [
+          "よけよう",
+          "developing"
+        ]
+      ],
+      "rail": [
+        [
+          "スライドさせよう",
+          "onboarding"
+        ],
+        [
+          "すべらせよう",
+          "developing"
+        ]
+      ],
+      "pivot": [
+        [
+          "回転させよう",
+          "onboarding"
+        ],
+        [
+          "回そう",
+          "developing"
+        ],
+        [
+          "傾けよう",
+          "intermediate"
+        ]
+      ]
+    },
+    "ko": {
+      "move": [
+        [
+          "드래그하세요",
+          "onboarding"
+        ],
+        [
+          "옮기세요",
+          "onboarding"
+        ],
+        [
+          "움직이세요",
+          "developing"
+        ],
+        [
+          "미세요",
+          "developing"
+        ],
+        [
+          "놓으세요",
+          "intermediate"
+        ]
+      ],
+      "mix": [
+        [
+          "섞으세요",
+          "onboarding"
+        ],
+        [
+          "겹치세요",
+          "onboarding"
+        ],
+        [
+          "합치세요",
+          "developing"
+        ],
+        [
+          "포개세요",
+          "intermediate"
+        ]
+      ],
+      "difference": [
+        [
+          "빼세요",
+          "onboarding"
+        ],
+        [
+          "차감하세요",
+          "intermediate"
+        ],
+        [
+          "반전시키세요",
+          "intermediate"
+        ]
+      ],
+      "rotate": [
+        [
+          "회전시키세요",
+          "onboarding"
+        ],
+        [
+          "돌리세요",
+          "developing"
+        ],
+        [
+          "기울이세요",
+          "developing"
+        ],
+        [
+          "비트세요",
+          "intermediate"
+        ]
+      ],
+      "separate": [
+        [
+          "떼어 놓으세요",
+          "onboarding"
+        ],
+        [
+          "떨어뜨리세요",
+          "developing"
+        ],
+        [
+          "나누세요",
+          "developing"
+        ]
+      ],
+      "avoid": [
+        [
+          "피하세요",
+          "onboarding"
+        ],
+        [
+          "비켜 가세요",
+          "developing"
+        ]
+      ],
+      "rail": [
+        [
+          "밀어 움직이세요",
+          "onboarding"
+        ],
+        [
+          "미끄러뜨리세요",
+          "intermediate"
+        ]
+      ],
+      "pivot": [
+        [
+          "회전시키세요",
+          "onboarding"
+        ],
+        [
+          "돌리세요",
+          "developing"
+        ],
+        [
+          "기울이세요",
+          "intermediate"
+        ]
+      ]
+    },
+    "hi": {
+      "move": [
+        [
+          "खींचें",
+          "onboarding"
+        ],
+        [
+          "खिसकाएँ",
+          "onboarding"
+        ],
+        [
+          "सरकाएँ",
+          "developing"
+        ],
+        [
+          "रखें",
+          "developing"
+        ],
+        [
+          "ले जाएँ",
+          "intermediate"
+        ]
+      ],
+      "mix": [
+        [
+          "मिलाएँ",
+          "onboarding"
+        ],
+        [
+          "एक-दूसरे पर रखें",
+          "onboarding"
+        ],
+        [
+          "जोड़ें",
+          "developing"
+        ],
+        [
+          "घोलें",
+          "intermediate"
+        ]
+      ],
+      "difference": [
+        [
+          "घटाएँ",
+          "onboarding"
+        ],
+        [
+          "अंतर निकालें",
+          "developing"
+        ],
+        [
+          "उलटें",
+          "intermediate"
+        ]
+      ],
+      "rotate": [
+        [
+          "घुमाएँ",
+          "onboarding"
+        ],
+        [
+          "मोड़ें",
+          "developing"
+        ],
+        [
+          "झुकाएँ",
+          "developing"
+        ],
+        [
+          "फिराएँ",
+          "intermediate"
+        ]
+      ],
+      "separate": [
+        [
+          "अलग करें",
+          "onboarding"
+        ],
+        [
+          "दूर करें",
+          "developing"
+        ],
+        [
+          "हटाएँ",
+          "developing"
+        ]
+      ],
+      "avoid": [
+        [
+          "बचें",
+          "onboarding"
+        ],
+        [
+          "टालें",
+          "developing"
+        ]
+      ],
+      "rail": [
+        [
+          "सरकाएँ",
+          "onboarding"
+        ],
+        [
+          "खिसकाएँ",
+          "developing"
+        ]
+      ],
+      "pivot": [
+        [
+          "घुमाएँ",
+          "onboarding"
+        ],
+        [
+          "मोड़ें",
+          "developing"
+        ],
+        [
+          "झुकाएँ",
+          "intermediate"
+        ]
+      ]
+    }
+  }
+}

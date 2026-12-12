@@ -1,0 +1,1310 @@
+{
+ "version": 1,
+ "generatedBy": "scripts/measure-fonts.js (fontkit, real Fontsource woff2 files)",
+ "units": "em (advance / unitsPerEm); class values are mean advance per codepoint of CLASS_SAMPLES",
+ "fonts": [
+  {
+   "id": "jost",
+   "family": "Jost",
+   "weights": [
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900
+   ],
+   "styles": [
+    "italic",
+    "normal"
+   ],
+   "role": "latin",
+   "subsets": [
+    "cyrillic",
+    "latin",
+    "latin-ext"
+   ],
+   "variable": true,
+   "license": "OFL-1.1",
+   "cssImports": [
+    "@fontsource/jost/100.css",
+    "@fontsource/jost/200.css",
+    "@fontsource/jost/300.css",
+    "@fontsource/jost/400.css",
+    "@fontsource/jost/500.css",
+    "@fontsource/jost/600.css",
+    "@fontsource/jost/700.css",
+    "@fontsource/jost/800.css",
+    "@fontsource/jost/900.css",
+    "@fontsource/jost/100-italic.css",
+    "@fontsource/jost/200-italic.css",
+    "@fontsource/jost/300-italic.css",
+    "@fontsource/jost/400-italic.css",
+    "@fontsource/jost/500-italic.css",
+    "@fontsource/jost/600-italic.css",
+    "@fontsource/jost/700-italic.css",
+    "@fontsource/jost/800-italic.css",
+    "@fontsource/jost/900-italic.css"
+   ],
+   "metrics": {
+    "avgAdvance": 0.4701,
+    "upperAvgAdvance": 0.6129,
+    "digitAdvance": 0.5535,
+    "capHeight": 0.7,
+    "xHeight": 0.46,
+    "ascent": 1.07,
+    "descent": 0.375,
+    "unitsPerEm": 1000,
+    "referenceWeight": 400,
+    "classes": {
+     "upper": 0.6129,
+     "lower": 0.4701,
+     "digit": 0.5535,
+     "space": 0.3,
+     "punctNarrow": 0.3084,
+     "punctWide": 0.681,
+     "latinExt": 0.4937
+    }
+   },
+   "byWeight": {
+    "300": {
+     "avgAdvance": 0.4553,
+     "upperAvgAdvance": 0.595,
+     "digitAdvance": 0.5416,
+     "classes": {
+      "upper": 0.595,
+      "lower": 0.4553,
+      "digit": 0.5416,
+      "space": 0.3,
+      "punctNarrow": 0.2917,
+      "punctWide": 0.6744,
+      "latinExt": 0.4806
+     }
+    },
+    "400": {
+     "avgAdvance": 0.4701,
+     "upperAvgAdvance": 0.6129,
+     "digitAdvance": 0.5535,
+     "classes": {
+      "upper": 0.6129,
+      "lower": 0.4701,
+      "digit": 0.5535,
+      "space": 0.3,
+      "punctNarrow": 0.3084,
+      "punctWide": 0.681,
+      "latinExt": 0.4937
+     }
+    },
+    "500": {
+     "avgAdvance": 0.4931,
+     "upperAvgAdvance": 0.6425,
+     "digitAdvance": 0.5868,
+     "classes": {
+      "upper": 0.6425,
+      "lower": 0.4931,
+      "digit": 0.5868,
+      "space": 0.3,
+      "punctNarrow": 0.3262,
+      "punctWide": 0.7029,
+      "latinExt": 0.5123
+     }
+    },
+    "700": {
+     "avgAdvance": 0.5271,
+     "upperAvgAdvance": 0.6865,
+     "digitAdvance": 0.6359,
+     "classes": {
+      "upper": 0.6865,
+      "lower": 0.5271,
+      "digit": 0.6359,
+      "space": 0.3,
+      "punctNarrow": 0.3522,
+      "punctWide": 0.7351,
+      "latinExt": 0.5395
+     }
+    },
+    "900": {
+     "avgAdvance": 0.5617,
+     "upperAvgAdvance": 0.731,
+     "digitAdvance": 0.686,
+     "classes": {
+      "upper": 0.731,
+      "lower": 0.5617,
+      "digit": 0.686,
+      "space": 0.3,
+      "punctNarrow": 0.379,
+      "punctWide": 0.7679,
+      "latinExt": 0.5673
+     }
+    }
+   }
+  },
+  {
+   "id": "archivo",
+   "family": "Archivo",
+   "weights": [
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900
+   ],
+   "styles": [
+    "italic",
+    "normal"
+   ],
+   "role": "latin",
+   "subsets": [
+    "latin",
+    "latin-ext",
+    "vietnamese"
+   ],
+   "variable": true,
+   "license": "OFL-1.1",
+   "cssImports": [
+    "@fontsource/archivo/100.css",
+    "@fontsource/archivo/200.css",
+    "@fontsource/archivo/300.css",
+    "@fontsource/archivo/400.css",
+    "@fontsource/archivo/500.css",
+    "@fontsource/archivo/600.css",
+    "@fontsource/archivo/700.css",
+    "@fontsource/archivo/800.css",
+    "@fontsource/archivo/900.css",
+    "@fontsource/archivo/100-italic.css",
+    "@fontsource/archivo/200-italic.css",
+    "@fontsource/archivo/300-italic.css",
+    "@fontsource/archivo/400-italic.css",
+    "@fontsource/archivo/500-italic.css",
+    "@fontsource/archivo/600-italic.css",
+    "@fontsource/archivo/700-italic.css",
+    "@fontsource/archivo/800-italic.css",
+    "@fontsource/archivo/900-italic.css"
+   ],
+   "metrics": {
+    "avgAdvance": 0.4962,
+    "upperAvgAdvance": 0.6823,
+    "digitAdvance": 0.5633,
+    "capHeight": 0.686,
+    "xHeight": 0.526,
+    "ascent": 0.878,
+    "descent": 0.21,
+    "unitsPerEm": 1000,
+    "referenceWeight": 400,
+    "classes": {
+     "upper": 0.6823,
+     "lower": 0.4962,
+     "digit": 0.5633,
+     "space": 0.209,
+     "punctNarrow": 0.2886,
+     "punctWide": 0.6964,
+     "latinExt": 0.5272
+    }
+   },
+   "byWeight": {
+    "300": {
+     "avgAdvance": 0.4849,
+     "upperAvgAdvance": 0.6792,
+     "digitAdvance": 0.5577,
+     "classes": {
+      "upper": 0.6792,
+      "lower": 0.4849,
+      "digit": 0.5577,
+      "space": 0.214,
+      "punctNarrow": 0.2779,
+      "punctWide": 0.6916,
+      "latinExt": 0.5187
+     }
+    },
+    "400": {
+     "avgAdvance": 0.4962,
+     "upperAvgAdvance": 0.6823,
+     "digitAdvance": 0.5633,
+     "classes": {
+      "upper": 0.6823,
+      "lower": 0.4962,
+      "digit": 0.5633,
+      "space": 0.209,
+      "punctNarrow": 0.2886,
+      "punctWide": 0.6964,
+      "latinExt": 0.5272
+     }
+    },
+    "500": {
+     "avgAdvance": 0.5076,
+     "upperAvgAdvance": 0.6854,
+     "digitAdvance": 0.5694,
+     "classes": {
+      "upper": 0.6854,
+      "lower": 0.5076,
+      "digit": 0.5694,
+      "space": 0.205,
+      "punctNarrow": 0.2994,
+      "punctWide": 0.7014,
+      "latinExt": 0.5355
+     }
+    },
+    "700": {
+     "avgAdvance": 0.54,
+     "upperAvgAdvance": 0.706,
+     "digitAdvance": 0.5958,
+     "classes": {
+      "upper": 0.706,
+      "lower": 0.54,
+      "digit": 0.5958,
+      "space": 0.196,
+      "punctNarrow": 0.3166,
+      "punctWide": 0.714,
+      "latinExt": 0.5635
+     }
+    },
+    "900": {
+     "avgAdvance": 0.6116,
+     "upperAvgAdvance": 0.7676,
+     "digitAdvance": 0.667,
+     "classes": {
+      "upper": 0.7676,
+      "lower": 0.6116,
+      "digit": 0.667,
+      "space": 0.18,
+      "punctNarrow": 0.3356,
+      "punctWide": 0.7397,
+      "latinExt": 0.6312
+     }
+    }
+   }
+  },
+  {
+   "id": "space-grotesk",
+   "family": "Space Grotesk",
+   "weights": [
+    300,
+    400,
+    500,
+    600,
+    700
+   ],
+   "styles": [
+    "normal"
+   ],
+   "role": "latin",
+   "subsets": [
+    "latin",
+    "latin-ext",
+    "vietnamese"
+   ],
+   "variable": true,
+   "license": "OFL-1.1",
+   "cssImports": [
+    "@fontsource/space-grotesk/300.css",
+    "@fontsource/space-grotesk/400.css",
+    "@fontsource/space-grotesk/500.css",
+    "@fontsource/space-grotesk/600.css",
+    "@fontsource/space-grotesk/700.css"
+   ],
+   "metrics": {
+    "avgAdvance": 0.5531,
+    "upperAvgAdvance": 0.6253,
+    "digitAdvance": 0.5879,
+    "capHeight": 0.7,
+    "xHeight": 0.486,
+    "ascent": 0.984,
+    "descent": 0.292,
+    "unitsPerEm": 1000,
+    "referenceWeight": 400,
+    "classes": {
+     "upper": 0.6253,
+     "lower": 0.5531,
+     "digit": 0.5879,
+     "space": 0.257,
+     "punctNarrow": 0.3054,
+     "punctWide": 0.6888,
+     "latinExt": 0.5556
+    }
+   },
+   "byWeight": {
+    "300": {
+     "avgAdvance": 0.5524,
+     "upperAvgAdvance": 0.6232,
+     "digitAdvance": 0.5866,
+     "classes": {
+      "upper": 0.6232,
+      "lower": 0.5524,
+      "digit": 0.5866,
+      "space": 0.258,
+      "punctNarrow": 0.2936,
+      "punctWide": 0.6913,
+      "latinExt": 0.5548
+     }
+    },
+    "400": {
+     "avgAdvance": 0.5531,
+     "upperAvgAdvance": 0.6253,
+     "digitAdvance": 0.5879,
+     "classes": {
+      "upper": 0.6253,
+      "lower": 0.5531,
+      "digit": 0.5879,
+      "space": 0.257,
+      "punctNarrow": 0.3054,
+      "punctWide": 0.6888,
+      "latinExt": 0.5556
+     }
+    },
+    "500": {
+     "avgAdvance": 0.554,
+     "upperAvgAdvance": 0.6281,
+     "digitAdvance": 0.5895,
+     "classes": {
+      "upper": 0.6281,
+      "lower": 0.554,
+      "digit": 0.5895,
+      "space": 0.255,
+      "punctNarrow": 0.3198,
+      "punctWide": 0.6858,
+      "latinExt": 0.5567
+     }
+    },
+    "700": {
+     "avgAdvance": 0.5548,
+     "upperAvgAdvance": 0.6305,
+     "digitAdvance": 0.5912,
+     "classes": {
+      "upper": 0.6305,
+      "lower": 0.5548,
+      "digit": 0.5912,
+      "space": 0.254,
+      "punctNarrow": 0.3337,
+      "punctWide": 0.6829,
+      "latinExt": 0.5576
+     }
+    }
+   }
+  },
+  {
+   "id": "dm-serif-display",
+   "family": "DM Serif Display",
+   "weights": [
+    400
+   ],
+   "styles": [
+    "italic",
+    "normal"
+   ],
+   "role": "latin",
+   "subsets": [
+    "latin",
+    "latin-ext"
+   ],
+   "variable": false,
+   "license": "OFL-1.1",
+   "cssImports": [
+    "@fontsource/dm-serif-display/400.css",
+    "@fontsource/dm-serif-display/400-italic.css"
+   ],
+   "metrics": {
+    "avgAdvance": 0.5127,
+    "upperAvgAdvance": 0.6081,
+    "digitAdvance": 0.5039,
+    "capHeight": 0.66,
+    "xHeight": 0.481,
+    "ascent": 1.036,
+    "descent": 0.335,
+    "unitsPerEm": 1000,
+    "referenceWeight": 400,
+    "classes": {
+     "upper": 0.6081,
+     "lower": 0.5127,
+     "digit": 0.5039,
+     "space": 0.218,
+     "punctNarrow": 0.3028,
+     "punctWide": 0.6411,
+     "latinExt": 0.5055
+    }
+   },
+   "byWeight": {
+    "400": {
+     "avgAdvance": 0.5127,
+     "upperAvgAdvance": 0.6081,
+     "digitAdvance": 0.5039,
+     "classes": {
+      "upper": 0.6081,
+      "lower": 0.5127,
+      "digit": 0.5039,
+      "space": 0.218,
+      "punctNarrow": 0.3028,
+      "punctWide": 0.6411,
+      "latinExt": 0.5055
+     }
+    }
+   }
+  },
+  {
+   "id": "bebas-neue",
+   "family": "Bebas Neue",
+   "weights": [
+    400
+   ],
+   "styles": [
+    "normal"
+   ],
+   "role": "latin",
+   "subsets": [
+    "latin",
+    "latin-ext"
+   ],
+   "variable": false,
+   "license": "OFL-1.1",
+   "cssImports": [
+    "@fontsource/bebas-neue/400.css"
+   ],
+   "metrics": {
+    "avgAdvance": 0.3894,
+    "upperAvgAdvance": 0.3894,
+    "digitAdvance": 0.4,
+    "capHeight": 0.7,
+    "xHeight": 0.7,
+    "ascent": 0.9,
+    "descent": 0.3,
+    "unitsPerEm": 1000,
+    "referenceWeight": 400,
+    "classes": {
+     "upper": 0.3894,
+     "lower": 0.3894,
+     "digit": 0.4,
+     "space": 0.16,
+     "punctNarrow": 0.2572,
+     "punctWide": 0.4499,
+     "latinExt": 0.3635
+    }
+   },
+   "byWeight": {
+    "400": {
+     "avgAdvance": 0.3894,
+     "upperAvgAdvance": 0.3894,
+     "digitAdvance": 0.4,
+     "classes": {
+      "upper": 0.3894,
+      "lower": 0.3894,
+      "digit": 0.4,
+      "space": 0.16,
+      "punctNarrow": 0.2572,
+      "punctWide": 0.4499,
+      "latinExt": 0.3635
+     }
+    }
+   }
+  },
+  {
+   "id": "ibm-plex-mono",
+   "family": "IBM Plex Mono",
+   "weights": [
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700
+   ],
+   "styles": [
+    "italic",
+    "normal"
+   ],
+   "role": "latin",
+   "subsets": [
+    "cyrillic",
+    "cyrillic-ext",
+    "latin",
+    "latin-ext",
+    "symbols2",
+    "vietnamese"
+   ],
+   "variable": false,
+   "license": "OFL-1.1",
+   "cssImports": [
+    "@fontsource/ibm-plex-mono/100.css",
+    "@fontsource/ibm-plex-mono/200.css",
+    "@fontsource/ibm-plex-mono/300.css",
+    "@fontsource/ibm-plex-mono/400.css",
+    "@fontsource/ibm-plex-mono/500.css",
+    "@fontsource/ibm-plex-mono/600.css",
+    "@fontsource/ibm-plex-mono/700.css",
+    "@fontsource/ibm-plex-mono/100-italic.css",
+    "@fontsource/ibm-plex-mono/200-italic.css",
+    "@fontsource/ibm-plex-mono/300-italic.css",
+    "@fontsource/ibm-plex-mono/400-italic.css",
+    "@fontsource/ibm-plex-mono/500-italic.css",
+    "@fontsource/ibm-plex-mono/600-italic.css",
+    "@fontsource/ibm-plex-mono/700-italic.css"
+   ],
+   "metrics": {
+    "avgAdvance": 0.6,
+    "upperAvgAdvance": 0.6,
+    "digitAdvance": 0.6,
+    "capHeight": 0.698,
+    "xHeight": 0.516,
+    "ascent": 1.025,
+    "descent": 0.275,
+    "unitsPerEm": 1000,
+    "referenceWeight": 400,
+    "classes": {
+     "upper": 0.6,
+     "lower": 0.6,
+     "digit": 0.6,
+     "space": 0.6,
+     "punctNarrow": 0.6,
+     "punctWide": 0.6,
+     "latinExt": 0.6
+    }
+   },
+   "byWeight": {
+    "300": {
+     "avgAdvance": 0.6,
+     "upperAvgAdvance": 0.6,
+     "digitAdvance": 0.6,
+     "classes": {
+      "upper": 0.6,
+      "lower": 0.6,
+      "digit": 0.6,
+      "space": 0.6,
+      "punctNarrow": 0.6,
+      "punctWide": 0.6,
+      "latinExt": 0.6
+     }
+    },
+    "400": {
+     "avgAdvance": 0.6,
+     "upperAvgAdvance": 0.6,
+     "digitAdvance": 0.6,
+     "classes": {
+      "upper": 0.6,
+      "lower": 0.6,
+      "digit": 0.6,
+      "space": 0.6,
+      "punctNarrow": 0.6,
+      "punctWide": 0.6,
+      "latinExt": 0.6
+     }
+    },
+    "500": {
+     "avgAdvance": 0.6,
+     "upperAvgAdvance": 0.6,
+     "digitAdvance": 0.6,
+     "classes": {
+      "upper": 0.6,
+      "lower": 0.6,
+      "digit": 0.6,
+      "space": 0.6,
+      "punctNarrow": 0.6,
+      "punctWide": 0.6,
+      "latinExt": 0.6
+     }
+    },
+    "700": {
+     "avgAdvance": 0.6,
+     "upperAvgAdvance": 0.6,
+     "digitAdvance": 0.6,
+     "classes": {
+      "upper": 0.6,
+      "lower": 0.6,
+      "digit": 0.6,
+      "space": 0.6,
+      "punctNarrow": 0.6,
+      "punctWide": 0.6,
+      "latinExt": 0.6
+     }
+    }
+   }
+  },
+  {
+   "id": "oswald",
+   "family": "Oswald",
+   "weights": [
+    200,
+    300,
+    400,
+    500,
+    600,
+    700
+   ],
+   "styles": [
+    "normal"
+   ],
+   "role": "latin",
+   "subsets": [
+    "cyrillic",
+    "cyrillic-ext",
+    "latin",
+    "latin-ext",
+    "vietnamese"
+   ],
+   "variable": true,
+   "license": "OFL-1.1",
+   "cssImports": [
+    "@fontsource/oswald/200.css",
+    "@fontsource/oswald/300.css",
+    "@fontsource/oswald/400.css",
+    "@fontsource/oswald/500.css",
+    "@fontsource/oswald/600.css",
+    "@fontsource/oswald/700.css"
+   ],
+   "metrics": {
+    "avgAdvance": 0.3997,
+    "upperAvgAdvance": 0.4885,
+    "digitAdvance": 0.4689,
+    "capHeight": 0.81,
+    "xHeight": 0.578,
+    "ascent": 1.193,
+    "descent": 0.289,
+    "unitsPerEm": 1000,
+    "referenceWeight": 400,
+    "classes": {
+     "upper": 0.4885,
+     "lower": 0.3997,
+     "digit": 0.4689,
+     "space": 0.229,
+     "punctNarrow": 0.2442,
+     "punctWide": 0.6187,
+     "latinExt": 0.402
+    }
+   },
+   "byWeight": {
+    "300": {
+     "avgAdvance": 0.3768,
+     "upperAvgAdvance": 0.4759,
+     "digitAdvance": 0.4673,
+     "classes": {
+      "upper": 0.4759,
+      "lower": 0.3768,
+      "digit": 0.4673,
+      "space": 0.204,
+      "punctNarrow": 0.2273,
+      "punctWide": 0.5575,
+      "latinExt": 0.3775
+     }
+    },
+    "400": {
+     "avgAdvance": 0.3997,
+     "upperAvgAdvance": 0.4885,
+     "digitAdvance": 0.4689,
+     "classes": {
+      "upper": 0.4885,
+      "lower": 0.3997,
+      "digit": 0.4689,
+      "space": 0.229,
+      "punctNarrow": 0.2442,
+      "punctWide": 0.6187,
+      "latinExt": 0.402
+     }
+    },
+    "500": {
+     "avgAdvance": 0.427,
+     "upperAvgAdvance": 0.511,
+     "digitAdvance": 0.4861,
+     "classes": {
+      "upper": 0.511,
+      "lower": 0.427,
+      "digit": 0.4861,
+      "space": 0.243,
+      "punctNarrow": 0.2658,
+      "punctWide": 0.6331,
+      "latinExt": 0.4304
+     }
+    },
+    "700": {
+     "avgAdvance": 0.4527,
+     "upperAvgAdvance": 0.5322,
+     "digitAdvance": 0.5022,
+     "classes": {
+      "upper": 0.5322,
+      "lower": 0.4527,
+      "digit": 0.5022,
+      "space": 0.256,
+      "punctNarrow": 0.2861,
+      "punctWide": 0.6466,
+      "latinExt": 0.4571
+     }
+    }
+   }
+  },
+  {
+   "id": "noto-sans",
+   "family": "Noto Sans",
+   "weights": [
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900
+   ],
+   "styles": [
+    "italic",
+    "normal"
+   ],
+   "role": "latin",
+   "subsets": [
+    "cyrillic",
+    "cyrillic-ext",
+    "devanagari",
+    "greek",
+    "greek-ext",
+    "latin",
+    "latin-ext",
+    "vietnamese"
+   ],
+   "variable": true,
+   "license": "OFL-1.1",
+   "cssImports": [
+    "@fontsource/noto-sans/100.css",
+    "@fontsource/noto-sans/200.css",
+    "@fontsource/noto-sans/300.css",
+    "@fontsource/noto-sans/400.css",
+    "@fontsource/noto-sans/500.css",
+    "@fontsource/noto-sans/600.css",
+    "@fontsource/noto-sans/700.css",
+    "@fontsource/noto-sans/800.css",
+    "@fontsource/noto-sans/900.css",
+    "@fontsource/noto-sans/100-italic.css",
+    "@fontsource/noto-sans/200-italic.css",
+    "@fontsource/noto-sans/300-italic.css",
+    "@fontsource/noto-sans/400-italic.css",
+    "@fontsource/noto-sans/500-italic.css",
+    "@fontsource/noto-sans/600-italic.css",
+    "@fontsource/noto-sans/700-italic.css",
+    "@fontsource/noto-sans/800-italic.css",
+    "@fontsource/noto-sans/900-italic.css"
+   ],
+   "metrics": {
+    "avgAdvance": 0.5301,
+    "upperAvgAdvance": 0.6345,
+    "digitAdvance": 0.572,
+    "capHeight": 0.714,
+    "xHeight": 0.536,
+    "ascent": 1.069,
+    "descent": 0.293,
+    "unitsPerEm": 1000,
+    "referenceWeight": 400,
+    "classes": {
+     "upper": 0.6345,
+     "lower": 0.5301,
+     "digit": 0.572,
+     "space": 0.26,
+     "punctNarrow": 0.3031,
+     "punctWide": 0.6737,
+     "latinExt": 0.5385,
+     "devanagari": 0.3601
+    }
+   },
+   "byWeight": {
+    "300": {
+     "avgAdvance": 0.5068,
+     "upperAvgAdvance": 0.6159,
+     "digitAdvance": 0.571,
+     "classes": {
+      "upper": 0.6159,
+      "lower": 0.5068,
+      "digit": 0.571,
+      "space": 0.26,
+      "punctNarrow": 0.2831,
+      "punctWide": 0.6681,
+      "latinExt": 0.5202,
+      "devanagari": 0.3414
+     }
+    },
+    "400": {
+     "avgAdvance": 0.5301,
+     "upperAvgAdvance": 0.6345,
+     "digitAdvance": 0.572,
+     "classes": {
+      "upper": 0.6345,
+      "lower": 0.5301,
+      "digit": 0.572,
+      "space": 0.26,
+      "punctNarrow": 0.3031,
+      "punctWide": 0.6737,
+      "latinExt": 0.5385,
+      "devanagari": 0.3601
+     }
+    },
+    "500": {
+     "avgAdvance": 0.5414,
+     "upperAvgAdvance": 0.6432,
+     "digitAdvance": 0.572,
+     "classes": {
+      "upper": 0.6432,
+      "lower": 0.5414,
+      "digit": 0.572,
+      "space": 0.26,
+      "punctNarrow": 0.3091,
+      "punctWide": 0.6773,
+      "latinExt": 0.5479,
+      "devanagari": 0.3703
+     }
+    },
+    "700": {
+     "avgAdvance": 0.5683,
+     "upperAvgAdvance": 0.664,
+     "digitAdvance": 0.572,
+     "classes": {
+      "upper": 0.664,
+      "lower": 0.5683,
+      "digit": 0.572,
+      "space": 0.26,
+      "punctNarrow": 0.3231,
+      "punctWide": 0.6859,
+      "latinExt": 0.5703,
+      "devanagari": 0.3947
+     }
+    },
+    "900": {
+     "avgAdvance": 0.5923,
+     "upperAvgAdvance": 0.6845,
+     "digitAdvance": 0.586,
+     "classes": {
+      "upper": 0.6845,
+      "lower": 0.5923,
+      "digit": 0.586,
+      "space": 0.26,
+      "punctNarrow": 0.3322,
+      "punctWide": 0.702,
+      "latinExt": 0.5897,
+      "devanagari": 0.4169
+     }
+    }
+   }
+  },
+  {
+   "id": "noto-sans-jp",
+   "family": "Noto Sans JP",
+   "weights": [
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900
+   ],
+   "styles": [
+    "normal"
+   ],
+   "role": "ja",
+   "subsets": [
+    "cyrillic",
+    "japanese",
+    "latin",
+    "latin-ext",
+    "vietnamese"
+   ],
+   "variable": true,
+   "license": "OFL-1.1",
+   "cssImports": [
+    "@fontsource/noto-sans-jp/100.css",
+    "@fontsource/noto-sans-jp/200.css",
+    "@fontsource/noto-sans-jp/300.css",
+    "@fontsource/noto-sans-jp/400.css",
+    "@fontsource/noto-sans-jp/500.css",
+    "@fontsource/noto-sans-jp/600.css",
+    "@fontsource/noto-sans-jp/700.css",
+    "@fontsource/noto-sans-jp/800.css",
+    "@fontsource/noto-sans-jp/900.css"
+   ],
+   "metrics": {
+    "avgAdvance": 0.5258,
+    "upperAvgAdvance": 0.632,
+    "digitAdvance": 0.555,
+    "capHeight": 0.733,
+    "xHeight": 0.543,
+    "ascent": 1.16,
+    "descent": 0.288,
+    "unitsPerEm": 1000,
+    "referenceWeight": 400,
+    "classes": {
+     "upper": 0.632,
+     "lower": 0.5258,
+     "digit": 0.555,
+     "space": 0.224,
+     "punctNarrow": 0.3109,
+     "punctWide": 0.6583,
+     "latinExt": 0.5367,
+     "kana": 0.9975,
+     "cjk": 1
+    }
+   },
+   "byWeight": {
+    "300": {
+     "avgAdvance": 0.5056,
+     "upperAvgAdvance": 0.6132,
+     "digitAdvance": 0.535,
+     "classes": {
+      "upper": 0.6132,
+      "lower": 0.5056,
+      "digit": 0.535,
+      "space": 0.221,
+      "punctNarrow": 0.2883,
+      "punctWide": 0.6368,
+      "latinExt": 0.5213,
+      "kana": 0.9975,
+      "cjk": 1
+     }
+    },
+    "400": {
+     "avgAdvance": 0.5258,
+     "upperAvgAdvance": 0.632,
+     "digitAdvance": 0.555,
+     "classes": {
+      "upper": 0.632,
+      "lower": 0.5258,
+      "digit": 0.555,
+      "space": 0.224,
+      "punctNarrow": 0.3109,
+      "punctWide": 0.6583,
+      "latinExt": 0.5367,
+      "kana": 0.9975,
+      "cjk": 1
+     }
+    },
+    "500": {
+     "avgAdvance": 0.5407,
+     "upperAvgAdvance": 0.6458,
+     "digitAdvance": 0.57,
+     "classes": {
+      "upper": 0.6458,
+      "lower": 0.5407,
+      "digit": 0.57,
+      "space": 0.225,
+      "punctNarrow": 0.3274,
+      "punctWide": 0.6743,
+      "latinExt": 0.548,
+      "kana": 0.9975,
+      "cjk": 1
+     }
+    },
+    "700": {
+     "avgAdvance": 0.56,
+     "upperAvgAdvance": 0.6638,
+     "digitAdvance": 0.59,
+     "classes": {
+      "upper": 0.6638,
+      "lower": 0.56,
+      "digit": 0.59,
+      "space": 0.227,
+      "punctNarrow": 0.3489,
+      "punctWide": 0.6953,
+      "latinExt": 0.5626,
+      "kana": 0.9975,
+      "cjk": 1
+     }
+    },
+    "900": {
+     "avgAdvance": 0.5791,
+     "upperAvgAdvance": 0.6817,
+     "digitAdvance": 0.609,
+     "classes": {
+      "upper": 0.6817,
+      "lower": 0.5791,
+      "digit": 0.609,
+      "space": 0.229,
+      "punctNarrow": 0.3701,
+      "punctWide": 0.7156,
+      "latinExt": 0.577,
+      "kana": 0.9975,
+      "cjk": 1
+     }
+    }
+   }
+  },
+  {
+   "id": "noto-sans-kr",
+   "family": "Noto Sans KR",
+   "weights": [
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900
+   ],
+   "styles": [
+    "normal"
+   ],
+   "role": "ko",
+   "subsets": [
+    "cyrillic",
+    "korean",
+    "latin",
+    "latin-ext",
+    "vietnamese"
+   ],
+   "variable": true,
+   "license": "OFL-1.1",
+   "cssImports": [
+    "@fontsource/noto-sans-kr/100.css",
+    "@fontsource/noto-sans-kr/200.css",
+    "@fontsource/noto-sans-kr/300.css",
+    "@fontsource/noto-sans-kr/400.css",
+    "@fontsource/noto-sans-kr/500.css",
+    "@fontsource/noto-sans-kr/600.css",
+    "@fontsource/noto-sans-kr/700.css",
+    "@fontsource/noto-sans-kr/800.css",
+    "@fontsource/noto-sans-kr/900.css"
+   ],
+   "metrics": {
+    "avgAdvance": 0.5258,
+    "upperAvgAdvance": 0.632,
+    "digitAdvance": 0.555,
+    "capHeight": 0.733,
+    "xHeight": 0.543,
+    "ascent": 1.16,
+    "descent": 0.288,
+    "unitsPerEm": 1000,
+    "referenceWeight": 400,
+    "classes": {
+     "upper": 0.632,
+     "lower": 0.5258,
+     "digit": 0.555,
+     "space": 0.224,
+     "punctNarrow": 0.3109,
+     "punctWide": 0.6583,
+     "latinExt": 0.5388,
+     "kana": 1,
+     "hangul": 0.92
+    }
+   },
+   "byWeight": {
+    "300": {
+     "avgAdvance": 0.5056,
+     "upperAvgAdvance": 0.6132,
+     "digitAdvance": 0.535,
+     "classes": {
+      "upper": 0.6132,
+      "lower": 0.5056,
+      "digit": 0.535,
+      "space": 0.221,
+      "punctNarrow": 0.2883,
+      "punctWide": 0.6368,
+      "latinExt": 0.5231,
+      "kana": 1,
+      "hangul": 0.92
+     }
+    },
+    "400": {
+     "avgAdvance": 0.5258,
+     "upperAvgAdvance": 0.632,
+     "digitAdvance": 0.555,
+     "classes": {
+      "upper": 0.632,
+      "lower": 0.5258,
+      "digit": 0.555,
+      "space": 0.224,
+      "punctNarrow": 0.3109,
+      "punctWide": 0.6583,
+      "latinExt": 0.5388,
+      "kana": 1,
+      "hangul": 0.92
+     }
+    },
+    "500": {
+     "avgAdvance": 0.5407,
+     "upperAvgAdvance": 0.6458,
+     "digitAdvance": 0.57,
+     "classes": {
+      "upper": 0.6458,
+      "lower": 0.5407,
+      "digit": 0.57,
+      "space": 0.225,
+      "punctNarrow": 0.3274,
+      "punctWide": 0.6743,
+      "latinExt": 0.5503,
+      "kana": 1,
+      "hangul": 0.92
+     }
+    },
+    "700": {
+     "avgAdvance": 0.56,
+     "upperAvgAdvance": 0.6638,
+     "digitAdvance": 0.59,
+     "classes": {
+      "upper": 0.6638,
+      "lower": 0.56,
+      "digit": 0.59,
+      "space": 0.227,
+      "punctNarrow": 0.3489,
+      "punctWide": 0.6953,
+      "latinExt": 0.5651,
+      "kana": 1,
+      "hangul": 0.92
+     }
+    },
+    "900": {
+     "avgAdvance": 0.5791,
+     "upperAvgAdvance": 0.6817,
+     "digitAdvance": 0.609,
+     "classes": {
+      "upper": 0.6817,
+      "lower": 0.5791,
+      "digit": 0.609,
+      "space": 0.229,
+      "punctNarrow": 0.3701,
+      "punctWide": 0.7156,
+      "latinExt": 0.5798,
+      "kana": 1,
+      "hangul": 0.92
+     }
+    }
+   }
+  },
+  {
+   "id": "noto-sans-devanagari",
+   "family": "Noto Sans Devanagari",
+   "weights": [
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900
+   ],
+   "styles": [
+    "normal"
+   ],
+   "role": "hi",
+   "subsets": [
+    "devanagari",
+    "latin",
+    "latin-ext"
+   ],
+   "variable": true,
+   "license": "OFL-1.1",
+   "cssImports": [
+    "@fontsource/noto-sans-devanagari/100.css",
+    "@fontsource/noto-sans-devanagari/200.css",
+    "@fontsource/noto-sans-devanagari/300.css",
+    "@fontsource/noto-sans-devanagari/400.css",
+    "@fontsource/noto-sans-devanagari/500.css",
+    "@fontsource/noto-sans-devanagari/600.css",
+    "@fontsource/noto-sans-devanagari/700.css",
+    "@fontsource/noto-sans-devanagari/800.css",
+    "@fontsource/noto-sans-devanagari/900.css"
+   ],
+   "metrics": {
+    "avgAdvance": 0.5301,
+    "upperAvgAdvance": 0.6345,
+    "digitAdvance": 0.551,
+    "capHeight": 0.622,
+    "xHeight": 0.536,
+    "ascent": 0.896,
+    "descent": 0.408,
+    "unitsPerEm": 1000,
+    "referenceWeight": 400,
+    "classes": {
+     "upper": 0.6345,
+     "lower": 0.5301,
+     "digit": 0.551,
+     "space": 0.26,
+     "punctNarrow": 0.3481,
+     "punctWide": 0.6839,
+     "latinExt": 0.5385,
+     "devanagari": 0.3601
+    }
+   },
+   "byWeight": {
+    "300": {
+     "avgAdvance": 0.5068,
+     "upperAvgAdvance": 0.6159,
+     "digitAdvance": 0.551,
+     "classes": {
+      "upper": 0.6159,
+      "lower": 0.5068,
+      "digit": 0.551,
+      "space": 0.26,
+      "punctNarrow": 0.3258,
+      "punctWide": 0.6738,
+      "latinExt": 0.5202,
+      "devanagari": 0.3414
+     }
+    },
+    "400": {
+     "avgAdvance": 0.5301,
+     "upperAvgAdvance": 0.6345,
+     "digitAdvance": 0.551,
+     "classes": {
+      "upper": 0.6345,
+      "lower": 0.5301,
+      "digit": 0.551,
+      "space": 0.26,
+      "punctNarrow": 0.3481,
+      "punctWide": 0.6839,
+      "latinExt": 0.5385,
+      "devanagari": 0.3601
+     }
+    },
+    "500": {
+     "avgAdvance": 0.5413,
+     "upperAvgAdvance": 0.6435,
+     "digitAdvance": 0.556,
+     "classes": {
+      "upper": 0.6435,
+      "lower": 0.5413,
+      "digit": 0.556,
+      "space": 0.26,
+      "punctNarrow": 0.3562,
+      "punctWide": 0.6901,
+      "latinExt": 0.5478,
+      "devanagari": 0.3703
+     }
+    },
+    "700": {
+     "avgAdvance": 0.5681,
+     "upperAvgAdvance": 0.665,
+     "digitAdvance": 0.567,
+     "classes": {
+      "upper": 0.665,
+      "lower": 0.5681,
+      "digit": 0.567,
+      "space": 0.26,
+      "punctNarrow": 0.3757,
+      "punctWide": 0.7049,
+      "latinExt": 0.5699,
+      "devanagari": 0.3947
+     }
+    },
+    "900": {
+     "avgAdvance": 0.5923,
+     "upperAvgAdvance": 0.6845,
+     "digitAdvance": 0.578,
+     "classes": {
+      "upper": 0.6845,
+      "lower": 0.5923,
+      "digit": 0.578,
+      "space": 0.26,
+      "punctNarrow": 0.3932,
+      "punctWide": 0.7181,
+      "latinExt": 0.5897,
+      "devanagari": 0.4169
+     }
+    }
+   }
+  }
+ ]
+}
