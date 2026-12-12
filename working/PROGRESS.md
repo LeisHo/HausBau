@@ -41,3 +41,5 @@ Live logs the person can read during the build:
 - 2026-12-12 02:18 — audio agent done (24 tests, not listened to by ear); committed. TODO integration: pass colourHex on collision events.
 - 2026-12-12 02:22 — generator agent: composition/styles/posterPlan done (14 tests); puzzle stage still on HOLD; committed.
 - 2026-12-12 02:24 — text agent done (35 tests, full suite 149/149); committed. Devpanel agent still running (owns main.js/eslint/rulesAdapter/archive edits).
+- 2026-12-12 02:27 — devpanel agent done; text→posterPlan wiring (src/text/posterText.js) added + tested; committed. All objective-independent modules done; generator puzzle stage awaits Leis's final objective.
+- 2026-12-12 02:51 — REV04 (prompt v2, final) received; plan in working/REV04_PLAN.md; spawning gen (Opus), copy, audio, runtime (Sonnet).

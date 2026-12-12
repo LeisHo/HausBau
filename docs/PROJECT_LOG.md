@@ -303,6 +303,20 @@ win condition exact and testable; lets the validator use the very same physics +
 - Checked the text and devpanel agents' work: full suite 151/151, lint clean, `vite build` OK. Committed 5a54d37 and 7127df5.
 - Every module that does not depend on the objective is done. The generator's puzzle stage, solver and win logic wait for Leis's final objective.
 
+### [02:55] Lead: Revision 04 received (prompt v2, final)
+- Leis sent the rewritten prompt, saved as `reference/2026-12-12_prompt-v2-rev04.md`. It is the single source of truth and supersedes the original prompt, Rev03 and conflicting earlier instructions. This ends the objective hold.
+- `working/REV04_PLAN.md` records the reconciliation of the built work against Rev04, the LevelData v2 delta and file ownership.
+- Main changes:
+  - The goal is now the bottom edge of the image frame.
+  - Progression table 0–40, as data.
+  - Difference mixing is removed.
+  - The Start button is a toggle; there is no Reset button.
+  - Same-colour shapes collide with each other.
+  - Target palettes from level 20, platforms from 21, live movement from 26.
+  - Fine-print rules and the copy sets are restructured.
+  - Audio is reworked to a quiet, organic, Ape Out-style score with no brass or woodwinds.
+- Usage budget is limited, so Sonnet runs most of the work and Opus only the generator and validator.
+
 ## Outstanding Issues
 
 - Exact mixing implementation depends on whether `spectral.js` supports N-colour mixing (colour agent decides).
