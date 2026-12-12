@@ -394,6 +394,20 @@ Start toggle, per-level controls (no Reset/Redo), same-colour collision + frame 
 - Row-end pan (ver 1): advance() now ensures views for completed posters in the rows the camera crosses so their cells are not empty during the pan.
 - Buttons (ver 1): glyph style and colour picked deterministically from the level seed; colours come from the poster palette and must keep >= 3:1 against the control backdrop (fallback to the old guarantee).
 - Archive view (both versions): prompt button opens a lazy-loaded scrollable dialog with src/data/prompts/v<N>.md (import.meta.glob); closes on outside press or Esc, returns focus.
+## 2026-12-12 — Game version 1 generator (generator agent)
+
+- `generateLevel` takes `opts.version` (default `LATEST_VERSION` = 1) and LevelData carries `version`. Ver 0 is byte-identical to `deliverable-v0`; `tests/fixtures/v0-snapshot.*` and `tests/generator-v1.test.js` check this.
+- Ver-1 builders live in `src/level/generatorV1.js`: shape vocabulary, framework rotations, sheared multi-piece band fields, an aspect cap of 5.5, decoys, and drag routes checked against `levelState`. Ver-1 validator checks live in `src/level/validatorV1.js`: start overlaps, long pieces, low-contrast text overlap, swatch gap, and the roll metric (at least 0.3 s of contact and at least 1.5 r of travel).
+- Judge (version-gated): in ver 1 a background-coloured shape is solid; only target-colour areas are passable. Same colours collide and different colours pass, as before. Tests cover this at judge level and with physics.
+- Composer (ver 1):
+  - thick border bands are more frequent;
+  - the title goes in a band with chance 0.85;
+  - the title size varies by 0.32–1.15×;
+  - the swatch keeps at least 0.6 em from all text;
+  - the controls are split into two groups 55% of the time (`controls.split`);
+  - `controls.backdrops` lists the colours behind the buttons, and button colours must reach 3:1 against each.
+- Outstanding: `solidInputs`/`arrangement` (polygon-clipping) can hang indefinitely on some piece arrangements. One was hit in the validator's move-only search (repro: `working/agent-notes/clip-hang-repro.json`, run `buildWorldForLevel(level, t, {mode:"allSolid"})`). It is not ver-1 specific and the runtime judge could hit it too.
+- Outstanding: some field levels (L15, L16, L30, L31) are slow because of retries (max measured 65.8 s for one level). Ver-1 L0–40 all validate on the sampled seeds.
 ## Outstanding Issues
 
 (Updated 2026-12-12, final documentation pass.)

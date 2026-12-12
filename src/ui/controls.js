@@ -6,7 +6,9 @@ import { GAME_VERSIONS, getGameVersion } from '../core/version.js';
 import { deriveSeed } from '../core/rng.js';
 
 /** ver >= 1: deterministic (from the level seed) glyph style and a poster-palette colour that keeps >= 3:1 against what is behind the buttons. */
+/** @param {string|string[]} bg the backdrop colour(s) behind the buttons; the colour must reach 3:1 against every one. */
 export function pickV1Look(level, seed, bg, hexOf, style0, fg0) {
+  const backs = Array.isArray(bg) ? bg : [bg];
   const pick = (tag, n) => parseInt(deriveSeed(String(seed), tag).slice(0, 6), 16) % n;
   const styles = ['solid', 'line', 'block', 'cutout', 'solid', 'line'];
   const style = styles[pick('btnStyle', styles.length)] || style0;
@@ -16,10 +18,12 @@ export function pickV1Look(level, seed, bg, hexOf, style0, fg0) {
   for (const id of ids) {
     let h;
     try { h = hexOf ? hexOf(id) : null; } catch { h = null; }
-    if (h && /^#/.test(h) && !cands.includes(h) && contrastHex(h, bg) >= 3) cands.push(h);
+    if (h && /^#/.test(h) && !cands.includes(h) && backs.every((k) => contrastHex(h, k) >= 3)) cands.push(h);
   }
-  const fg = cands.length ? cands[pick('btnColour', cands.length)] : fg0;
-  return { style, fg };
+  if (cands.length) return { style, fg: cands[pick('btnColour', cands.length)] };
+  // No palette colour clears every backdrop: the neutral with the best worst-case contrast.
+  const worst = (h) => Math.min(...backs.map((k) => contrastHex(h, k)));
+  return { style, fg: [fg0, '#111111', '#f6f4ef'].filter(Boolean).sort((a, b) => worst(b) - worst(a))[0] };
 }
 
 const MIN_PX = 32;
@@ -58,6 +62,26 @@ export function layoutButtons(slot, n, orientation, opt = {}) {
       : { x: Math.round(cx + off), y: Math.round(cy - size / 2), size });
   }
   return out;
+}
+
+/**
+ * ver 1 split groups (composer controls.split): map each group's poster slot into px with the same transform as slot -> slotPx.
+ * Returns null when there is no split or slotPx is not a plain mapping of slot (a fallback strip). Pure, for tests.
+ */
+export function splitPositions(c, slotPx, n, opt, vw, vh) {
+  const sp = c?.split, sl = c?.slot;
+  if (!sp?.length || !sl || !sl.w || !sl.h) return null;
+  const kx = slotPx.w / sl.w, ky = slotPx.h / sl.h;
+  if (Math.abs(kx / ky - 1) > 0.02) return null;
+  const out = [];
+  sp.forEach((g, i) => {
+    const count = i === sp.length - 1 ? n - out.length : Math.min(g.count, n - out.length);
+    if (count <= 0) return;
+    const r = { x: slotPx.x + (g.slot.x - sl.x) * kx, y: slotPx.y + (g.slot.y - sl.y) * ky, w: g.slot.w * kx, h: g.slot.h * ky };
+    out.push(...clampIntoViewport(layoutButtons(r, count, g.orientation === 'column' ? 'column' : 'row', opt), vw, vh));
+  });
+  const size = Math.min(...out.map((p) => p.size));
+  return out.map((p) => ({ ...p, x: p.x + (p.size - size) / 2, y: p.y + (p.size - size) / 2, size }));
 }
 
 /** Keep a run of buttons fully on screen. */
@@ -104,6 +128,8 @@ export function createControls(o) {
   let fg = '#111', bg = '#fff', style = 'solid';
   let muted = false;
   let seed = '';
+  /** @type {any} */
+  let ctl = {};
   const version = getGameVersion();
   let muteLabels = { on: 'Mute sound', off: 'Turn sound on' };
   let startLabels = { start: 'Start', restart: 'Restart' };
@@ -113,13 +139,14 @@ export function createControls(o) {
   function configure({ level, strings, mode, bgHex, levelNo = 0 }) {
     root.textContent = '';
     const c = level.controls || {};
+    ctl = c;
     seed = String(level.seed ?? '');
     orientation = c.orientation === 'column' ? 'column' : 'row';
     style = c.iconStyle || level.style?.iconStyle || 'solid';
     fg = c.colour || '#111111';
     bg = c.bg || c.localBg || bgHex || '#ffffff';
-    if (version >= 1) ({ style, fg } = pickV1Look(level, seed, bg, o.hex, style, fg));
-    if (contrastHex(fg, bg) < 3) fg = contrastHex('#111111', bg) > contrastHex('#f6f4ef', bg) ? '#111111' : '#f6f4ef';
+    if (version >= 1) ({ style, fg } = pickV1Look(level, seed, c.backdrops?.length ? c.backdrops : bg, o.hex, style, fg));
+    if (!(version >= 1 && c.backdrops?.length) && contrastHex(fg, bg) < 3) fg = contrastHex('#111111', bg) > contrastHex('#f6f4ef', bg) ? '#111111' : '#f6f4ef';
     root.style.setProperty('--hb-fg', fg);
     root.style.setProperty('--hb-bg', bg);
     root.setAttribute('aria-label', strings.fmt('poster', { n: level.level }));
@@ -174,7 +201,8 @@ export function createControls(o) {
     place(slotPx, vw, vh) {
       if (!slotPx) { root.hidden = true; return; }
       root.hidden = false;
-      const pos = clampIntoViewport(layoutButtons(slotPx, buttons.length, orientation, { version, seed }), vw, vh);
+      const pos = splitPositions(ctl, slotPx, buttons.length, { version, seed }, vw, vh)
+        || clampIntoViewport(layoutButtons(slotPx, buttons.length, orientation, { version, seed }), vw, vh);
       buttons.forEach(({ el }, i) => {
         const p = pos[i];
         el.style.transform = `translate(${p.x}px, ${p.y}px)`;

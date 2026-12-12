@@ -3,12 +3,16 @@
 // with a kinked rolling channel. Called from generator.js when opts.version >= 1.
 // see docs/GENERATION_RULES.md § Version 1
 import { objectPolygon } from '../rules/judge.js';
+import { createLevelState } from '../game/levelState.js';
 import { pointInPolygon } from '../core/geometry.js';
 import { getColour } from '../colour/colourIndex.js';
 import { GENERATION } from './difficulty.js';
 import { piece, r2, splitLength, polyNearPoint, polysOverlap, buildPlatform, buildLive } from './generator.js';
 
 const G = GENERATION;
+/** Last build-failure line (diagnostics only). */
+export const v1Diag = { counts: /** @type {Record<string, number>} */ ({}) };
+const nope = (line) => { v1Diag.counts[line] = (v1Diag.counts[line] || 0) + 1; return null; };
 const DEG = Math.PI / 180;
 /** Longest/shortest dimension cap for movable pieces (Leis item 5: no single obvious long piece). */
 export const V1_MAX_ASPECT = 5.5;
@@ -128,7 +132,7 @@ export function lowContrastTextRects(texts, colourId, pad = 0) {
   const out = [];
   for (const t of texts || []) {
     if (!t.box || !t.colourId || !colourId) continue;
-    let c = 21;
+    let c;
     try { c = contrastIds(t.colourId, colourId); } catch { c = 21; }
     if (c < V1_TEXT_CONTRAST) out.push({ x0: t.box.x - pad, y0: t.box.y - pad, x1: t.box.x + t.box.w + pad, y1: t.box.y + t.box.h + pad });
   }
@@ -203,7 +207,7 @@ function placeExtras(b, rng, ids, placed, { role, size, blockers = [], fixed = f
       const pose = parkPoseV1(rng, { F: b.F, ball: b.ball, shape: s.shape, rots: frameworkRots(b, rng), others: placed, blockers, rects: b.rects, texts: b.texts, colourId: id, parking: b.parking, gap: b.r * 0.12 });
       if (pose) ok = piece(id, s.shape, pose.x, pose.y, pose.rot, fixed ? 'fixed' : 'movable', role);
     }
-    if (!ok) return null;
+    if (!ok) return nope(206);
     if (fixed) { ok.movable = false; ok.rotatable = false; ok.interactive = false; }
     out.push(ok);
     placed.push(ok);
@@ -218,13 +222,13 @@ function placeExtras(b, rng, ids, placed, { role, size, blockers = [], fixed = f
  * A kinked channel (one parallelogram per band, continuous at band edges) runs from under the ball to the floor.
  * @returns {null|{ball:any, tiles:number[][][], tileRot:number[], channel:{poly:number[][], rot:number, band:number}[], widen:(i:number, e:number)=>number[][], seam:number}}
  */
-function bandField(b, { fieldFrac, wpR, open = false }) {
+function bandField(b, { fieldFrac, wpR, open = false, maxBands = 3 }) {
   const { F, r, floor, rects, rng, spec, texts } = b;
   const fieldH = Math.min(F.h - 3.2 * r, F.h * rng.float(fieldFrac[0], fieldFrac[1]));
   const fieldTop = floor - fieldH;
-  const nb = fieldH > 15 * r ? 3 : 2;
-  const fa = (b.plan.composition.gameplayRegions?.angles || []).map(Math.abs).find((a) => a > 0.45 && a < 0.72);
-  const phi = fa ?? rng.float(28, 40) * DEG;
+  const nb = fieldH > 15 * r && maxBands >= 3 ? 3 : 2;
+  const fa = (b.plan.composition.gameplayRegions?.angles || []).map(Math.abs).find((a) => a > 0.66 && a < 0.84);
+  const phi = fa ?? rng.float(38, 48) * DEG;
   const k = Math.tan(phi);
   const s0 = rng.chance(0.5) ? 1 : -1;
   const wp = r * rng.float(wpR[0], wpR[1]);
@@ -236,29 +240,31 @@ function bandField(b, { fieldFrac, wpR, open = false }) {
   for (let i = 0; i < nb; i++) yb.push(yb[i] + (fieldH * w[i]) / ws);
   yb[nb] = floor;
   const sg = (i) => s0 * (i % 2 ? -1 : 1);
-  const lowText = lowContrastTextRects(texts, b.fieldColour, r * 0.2);
+  const lowText = (b.fieldColours || [b.fieldColour]).flatMap((c) => lowContrastTextRects(texts, c, r * 0.2));
   const chanPoly = (cl, i, e = 0) => {
     const ka = sg(i) * k, h = yb[i + 1] - yb[i];
-    const t = i > 0 ? 0.2 : 0, bo = i < nb - 1 ? 0.2 : 0;
+    // The last band stops 1.5 short of the frame bottom so its piece's rounded pose stays inside the drag clamp.
+    const t = i > 0 ? 0.2 : 0, bo = i < nb - 1 ? 0.2 : 1.5;
     const xa = (y) => cl - e + ka * (y - yb[i]);
-    const y0 = yb[i] + t, y1 = yb[i + 1] - bo;
+    // A widened (e > 0) copy is offset vertically too: edges collinear with the channel tile can stall polygon clipping.
+    const y0 = yb[i] + t + (e > 0 ? (i === 0 ? 0.15 : -0.1) : 0), y1 = yb[i + 1] - bo + (e > 0 ? 0.1 : 0);
     void h;
     return [[xa(y0), y0], [xa(y0) + bw + 2 * e, y0], [xa(y1) + bw + 2 * e, y1], [xa(y1), y1]];
   };
   // Channel position: inside the frame with margin, clear of protected zones and low-contrast text.
   const cands = [];
-  const margin = 1.7 * r;
-  for (let x = F.x + margin; x <= F.x + F.w - margin - bw; x += r * 0.4) {
+  const margin = 1.2 * r;
+  for (let x = F.x + margin; x <= F.x + F.w - margin - bw; x += r * 0.25) {
     const cls = [x];
     for (let i = 0; i < nb; i++) cls.push(cls[i] + sg(i) * k * (yb[i + 1] - yb[i]));
     if (cls.some((c) => c < F.x + margin || c + bw > F.x + F.w - margin)) continue;
-    const polys = cls.slice(0, nb).map((c, i) => chanPoly(c, i, r * 0.3));
+    const polys = cls.slice(0, nb).map((c, i) => chanPoly(c, i, r * 0.1));
     const ballBox = { x0: x + bw / 2 - 1.3 * r, y0: fieldTop - 2.3 * r, x1: x + bw / 2 + 1.3 * r, y1: fieldTop };
     const hit = (q) => polys.some((p) => boxHit(q, bboxPoly(p))) || boxHit(q, ballBox);
     if (rects.some(hit) || lowText.some(hit)) continue;
     cands.push(cls);
   }
-  if (!cands.length) return null;
+  if (!cands.length) return nope(261);
   const cls = cands[rng.int(0, cands.length - 1)];
   const ball = { x: r2(cls[0] + bw / 2), y: r2(fieldTop - r), r };
   const channel = [];
@@ -286,12 +292,14 @@ function bandField(b, { fieldFrac, wpR, open = false }) {
           const y0 = yb[i] + y0r, y1 = yb[i] + y1r;
           const X = (u, y) => u + ka * (y - yb[i]);
           const p = clipX([[X(u0, y0), y0], [X(u1, y0), y0], [X(u1, y1), y1], [X(u0, y1), y1]], F.x, F.x + F.w);
-          if (p.length < 3 || areaOf(p) < 1.4 * r * r) continue;
+          if (p.length < 3 || areaOf(p) < 1.4 * r * r) { nope('t-area'); continue; }
           const d = shapeDims({ type: 'polygon', points: p });
-          if (d.width < 0.9 * r || d.length / d.width > V1_MAX_ASPECT) continue;
+          if (d.width < 0.9 * r || d.length / d.width > V1_MAX_ASPECT) { nope('t-shape'); continue; }
           const bb = bboxPoly(p);
-          if (rects.some((q) => boxHit(q, bb)) || lowText.some((q) => boxHit(q, bb))) continue;
-          if (ci > 0 && rv.chance(0.22)) continue;
+          if (rects.some((q) => boxHit(q, bb))) { nope('t-rect'); continue; }
+          if (lowText.some((q) => boxHit(q, bb))) { nope('t-text'); continue; }
+          if (ci > 0 && rv.chance(0.22)) { nope('t-void'); continue; }
+          nope('t-kept');
           tiles.push(p.map(([x, y]) => [r2(x), r2(y)]));
           tileRot.push(-Math.atan(ka));
         }
@@ -304,8 +312,109 @@ function bandField(b, { fieldFrac, wpR, open = false }) {
 
 /* ---------------- builders ---------------- */
 
+/** Replay drag steps from base transforms the way the runtime constrains them; the end transforms, or null if a step is blocked. */
+function stepsLand(level, steps, base = null) {
+  const st = createLevelState(level, base ? { transforms: base } : null);
+  for (const s of steps) {
+    if (Math.abs(s.rot - st.get(s.objectId).rot) > 1e-6) {
+      st.begin('rotate', [s.objectId]);
+      st.setLive(s.objectId, st.constrainRotation(s.objectId, s.rot));
+      st.commit();
+    }
+    st.begin('move', [s.objectId]);
+    const q = st.constrain(s.objectId, s.x, s.y, st.get(s.objectId).rot);
+    st.setLive(s.objectId, { ...q, rot: st.get(s.objectId).rot });
+    st.commit();
+    const g = st.get(s.objectId);
+    if (Math.hypot(g.x - s.x, g.y - s.y) > 1.2 || Math.abs(g.rot - s.rot) > 0.01) return null;
+  }
+  return st.snapshot();
+}
+
+/** Drag routes the runtime accepts: greedily move whichever remaining piece has a clear route (around the ball, L-shapes, direct, over the top). */
+function routeAllV1(b, objects, pieces, steps) {
+  const level = { version: 1, collisionMode: 'byColour', frame: b.F, ball: b.ball, objects };
+  const out = [];
+  const left = pieces.slice();
+  let base = null;
+  while (left.length) {
+    let done = -1;
+    for (let i = 0; i < left.length && done < 0; i++) {
+      for (const c of routeCands(b, left[i], steps)) {
+        const end = stepsLand(level, c, base);
+        if (end) { out.push(...c); base = end; done = i; break; }
+      }
+    }
+    if (done < 0) return null;
+    left.splice(done, 1);
+  }
+  return out;
+}
+
+function routeCands(b, p, steps) {
+  const own = steps.filter((s) => s.objectId === p.id);
+  const to = own[own.length - 1];
+  const from = { x: p.x, y: p.y, rot: p.rot };
+  const fin = { objectId: p.id, x: to.x, y: to.y, rot: to.rot };
+  const at = (x, y, rot) => ({ objectId: p.id, x: r2(x), y: r2(y), rot });
+  const cands = [own, [...routeSteps(p, from, to, b, true), fin], [fin],
+    [at(to.x, from.y, to.rot), fin], [at(from.x, to.y, to.rot), fin],
+    [at(to.x, from.y, from.rot), at(to.x, to.y, from.rot), fin], [at(from.x, to.y, from.rot), at(to.x, to.y, from.rot), fin]];
+  for (const rot of [from.rot, to.rot]) {
+    const top = b.F.y - bboxPoly(objectPolygon(p, { x: 0, y: 0, rot })).y0 + 1;
+    cands.push([at(from.x, top, rot), at(to.x, top, rot), at(to.x, to.y, rot), fin]);
+  }
+  return cands;
+}
+
+/** [xmin, xmax] where the horizontal line y crosses a convex polygon, or null. */
+function spanAt(poly, y) {
+  const xs = [];
+  for (let i = 0; i < poly.length; i++) {
+    const [ax, ay] = poly[i], [bx, by] = poly[(i + 1) % poly.length];
+    if ((ay - y) * (by - y) > 0 || ay === by) continue;
+    xs.push(ax + ((y - ay) * (bx - ax)) / (by - ay));
+  }
+  return xs.length >= 2 ? [Math.min(...xs), Math.max(...xs)] : null;
+}
+
+/**
+ * Drag route as player gestures that never sweep through the ball start: (turn and) slide sideways clear of the ball
+ * column, then vertically, then horizontally onto the target. outward=true reverses it (leave sideways first, then up).
+ */
+function routeSteps(p, from, to, b, outward = false) {
+  const { F, ball, r } = b;
+  const bb = bboxPoly(objectPolygon(p, { x: 0, y: 0, rot: to.rot }));
+  const ext = Math.max(-bb.x0, bb.x1);
+  const ref = outward ? to : from;
+  const lo = F.x + ext + 1, hi = F.x + F.w - ext - 1;
+  const clearL = ball.x - ext - r - 4, clearR = ball.x + ext + r + 4;
+  // Pass the ball on the piece's own side unless the frame edge leaves no room there.
+  let side = ref.x < ball.x ? -1 : 1;
+  if (side < 0 && clearL < lo) side = 1;
+  else if (side > 0 && clearR > hi) side = -1;
+  let wx = side < 0 ? Math.min(ref.x, clearL) : Math.max(ref.x, clearR);
+  wx = r2(Math.min(hi, Math.max(lo, wx)));
+  const id = p.id;
+  if (outward) return [{ objectId: id, x: wx, y: r2(from.y), rot: from.rot }, { objectId: id, x: wx, y: r2(to.y), rot: from.rot }, { objectId: id, x: r2(to.x), y: r2(to.y), rot: from.rot }];
+  return [{ objectId: id, x: wx, y: r2(from.y), rot: to.rot }, { objectId: id, x: wx, y: r2(to.y), rot: to.rot }, { objectId: id, x: r2(to.x), y: r2(to.y), rot: to.rot }];
+}
+
+/** Protected rects for ver 1: controls, swatch and small text always; large text only blocks low-contrast shapes (lowContrastTextRects). */
+function rectsV1(plan, pad) {
+  const out = [];
+  for (const z of plan.composition.zones.protected) {
+    if (z.source === 'ball') continue;
+    if (z.source.startsWith('text:') && !['text:fine', 'text:level'].includes(z.source)) continue;
+    const bb = bboxPoly(z.poly);
+    out.push({ x0: bb.x0 - pad, y0: bb.y0 - pad, x1: bb.x1 + pad, y1: bb.y1 + pad });
+  }
+  return out;
+}
+
 const ctxV1 = (b) => ({
   ...b,
+  rects: rectsV1(b.plan, b.r * G.field.protectPadR),
   texts: b.plan.composition.textSlots,
   parking: (b.plan.composition.gameplayRegions?.parking || []),
 });
@@ -316,16 +425,17 @@ export function buildFieldV1(family, b0) {
   const { r, rng, cplan, spec } = b;
   const A = /** @type {string} */ (cplan.field);
   b.fieldColour = A;
-  const wpR = spec.level >= 30 ? [2.5, 2.75] : [2.6, 2.95];
-  const bf = bandField(b, { fieldFrac: [0.48, 0.6], wpR });
-  if (!bf) return null;
+  const wpR = spec.level >= 30 ? [2.45, 2.65] : [2.5, 2.8];
+  const mixN0 = family === 'field-mixN';
+  const bf = bandField(b, { fieldFrac: mixN0 ? [0.42, 0.52] : [0.48, 0.6], wpR, maxBands: mixN0 ? 2 : 3 });
+  if (!bf) return nope(321);
   b.ball = bf.ball;
   const objects = [];
   // Channel tiles first (the band-0 tile sits under the ball).
   const chanObjs = bf.channel.map((c) => polyPiece(A, c.poly, c.rot, 'movable', 'channel'));
   objects.push(...chanObjs);
   bf.tiles.forEach((p, i) => objects.push(polyPiece(A, p, bf.tileRot[i], 'movable', 'field')));
-  if (objects.length < 6) return null;
+  if (objects.length < 6) return nope(328);
   // Ingredient pieces: each band covered by every recipe colour it needs.
   const e = bf.seam * 0.8;
   /** @type {{band:number, colour:string}[]} */
@@ -337,7 +447,7 @@ export function buildFieldV1(family, b0) {
     else if (family === 'field-pairs' || family === 'field-palette') need.push({ band: i, colour: ids[i % ids.length] });
     else need.push({ band: i, colour: ids[0] });
   }
-  if ((family === 'field-pairs' || family === 'field-palette') && bf.nb < 2) return null;
+  if ((family === 'field-pairs' || family === 'field-palette') && bf.nb < 2) return nope(340);
   const rotReq = spec.require.rotation === 'always' || (spec.require.rotation === 'some' && rng.chance(0.5));
   const pieces = [];
   const steps = [];
@@ -350,18 +460,38 @@ export function buildFieldV1(family, b0) {
     const p = polyPiece(n.colour, bf.widen(n.band, e), c.rot, 'movable', 'ingredient');
     const target = { x: p.x, y: p.y, rot: p.rot };
     const off = rotReq ? (rng.chance(0.5) ? 1 : -1) * rng.float(55, 120) * DEG : 0;
-    const rots = rotReq ? [c.rot + off, c.rot - off] : [c.rot];
-    const pose = parkPoseV1(rng, { F: b.F, ball: b.ball, shape: p.shape, rots, others: placed, blockers: solved, rects: b.rects, texts: b.texts, colourId: n.colour, parking: b.parking, spin: rotReq, gap: r * 0.1 });
-    if (!pose) return null;
+    let rots = rotReq ? [c.rot + off, c.rot - off] : [c.rot];
+    if (rotReq && mixN) {
+      // mixN: park lying flat (short vertical extent), so unrotated pieces cannot span a band and open field tiles.
+      const tp = objectPolygon(p, target), hb = bboxPoly(tp).y1 - bboxPoly(tp).y0;
+      const ext = [];
+      for (let d = 40; d <= 140; d += 5) for (const sg of [1, -1]) {
+        const rr = c.rot + sg * d * DEG, q = bboxPoly(objectPolygon(p, { x: 0, y: 0, rot: rr }));
+        ext.push({ rr, h: q.y1 - q.y0 });
+      }
+      const hMin = Math.min(...ext.map((x) => x.h));
+      if (hMin > hb * 0.85) return nope('mixN-flat');
+      const flat = ext.filter((x) => x.h <= Math.max(hb * 0.72, hMin * 1.08)).map((x) => x.rr);
+      rots = flat;
+    }
+    const pose = parkPoseV1(rng, { F: b.F, ball: b.ball, shape: p.shape, rots, others: placed, blockers: solved, rects: b.rects, texts: b.texts, colourId: n.colour, parking: b.parking, spin: rotReq, gap: r * 0.1, tries: mixN ? 500 : 260 });
+    if (!pose) return nope(355);
     Object.assign(p, { x: pose.x, y: pose.y, rot: Math.round(pose.rot * 1e4) / 1e4 });
     pieces.push(p);
     placed.push(p);
     solved.push(objectPolygon(p, target));
-    steps.push({ objectId: p.id, x: target.x, y: target.y, rot: target.rot });
+    steps.push(...routeSteps(p, pose, target, b));
   }
   const decoyObjs = placeExtras(b, rng.fork('decoys'), cplan.decoys, placed, { role: 'decoy', size: [1.6, 3.2], blockers: solved });
-  if (!decoyObjs) return null;
-  objects.push(...pieces, ...decoyObjs);
+  if (!decoyObjs) return nope(363);
+  // Routes are checked with the runtime's drag rules; decoys that block every route are dropped (pieces keep priority).
+  let routed = routeAllV1(b, [...objects, ...pieces, ...decoyObjs], pieces, steps);
+  let kept = decoyObjs;
+  if (!routed && decoyObjs.length) { kept = []; routed = routeAllV1(b, [...objects, ...pieces], pieces, steps); }
+  if (!routed) return nope('route');
+  objects.push(...pieces, ...kept);
+  steps.length = 0;
+  steps.push(...routed);
   const byColour = new Map();
   for (const p of pieces) { if (!byColour.has(p.colourId)) byColour.set(p.colourId, []); byColour.get(p.colourId).push(p.id); }
   const groups = family === 'field-mix' ? [pieces.map((p) => p.id)] : [...byColour.values()];
@@ -385,44 +515,47 @@ export function buildTrapV1(b0) {
   const ang = rng.float(26, 34) * DEG;
   const gap = r * 0.9;
   const half = gap / 2 + (L / 2) * Math.cos(ang);
-  const span = half + L * 0.6 + 2 * r;
+  const span = half + L * 0.6;
   const xs = [];
-  for (let x = F.x + span; x <= F.x + F.w - span; x += r) if (!rects.some((q) => boxHit(q, { x0: x - span, y0: F.y, x1: x + span, y1: floor }))) xs.push(x);
-  if (!xs.length) return null;
+  for (let x = F.x + span + r; x <= F.x + F.w - span - r; x += r * 0.5) if (!rects.some((q) => boxHit(q, { x0: x - span, y0: F.y, x1: x + span, y1: F.y + F.h * 0.6 }))) xs.push(x);
+  if (!xs.length) return nope(391);
   const cx = xs[rng.int(0, xs.length - 1)];
   const vy = F.y + F.h * rng.float(0.3, 0.42);
   const cyBar = vy - (L / 2) * Math.sin(ang);
   const shape = SHAPES.rect(L, th);
   const left = piece(A, shape, cx - half, cyBar, ang, 'movable', 'trap');
   const right = piece(A, shape, cx + half, cyBar, -ang, 'movable', 'trap');
-  b.ball = { x: cx, y: F.y + r * 1.6, r };
+  // The ball lands on the upper half of one bar and rolls into the V; moving the other bar lets it roll right off.
+  const keepLeft = rng.chance(0.5);
+  const sd = keepLeft ? -1 : 1;
+  b.ball = { x: r2(cx + sd * (half + L * 0.18)), y: r2(F.y + r * 1.3), r };
   const objects = [left, right];
-  const fall = [[cx - span, F.y], [cx + span, F.y], [cx + span, floor], [cx - span, floor]];
+  const fall = [[cx - span - r, F.y], [cx + span + r, F.y], [cx + span + r, floor], [cx - span - r, floor]];
   const extras = placeExtras(b, rng.fork('extra'), rng.chance(0.5) ? [A, A] : [A], objects.slice(), { role: 'extra', size: [1.5, 2.6], blockers: [fall] });
   if (extras) objects.push(...extras);
-  const keepLeft = rng.chance(0.5);
   const mover = keepLeft ? right : left;
-  const tx = keepLeft ? F.x + F.w - L * 0.6 - r : F.x + L * 0.6 + r;
-  if (Math.abs(tx - cx) < half + L * 0.5 + r) return null;
-  const ty = F.y + F.h * 0.1 + th;
-  const steps = [{ objectId: mover.id, x: tx, y: ty, rot: mover.rot }];
+  const tx = cx - sd * (half + r * 1.4);
+  const ty = Math.max(F.y + (L / 2) * Math.sin(ang) + th, cyBar - r * 2.6);
+  if (tx - L / 2 < F.x || tx + L / 2 > F.x + F.w) return nope(406);
+  const steps = [{ objectId: mover.id, x: r2(tx), y: r2(ty), rot: mover.rot }];
   return { ball: b.ball, objects, collisionMode: 'allSolid', steps, actions: [], requirements: { noPlainWin: false, groups: [], rotationIds: [], roll: true }, meta: { v1: 'v-trap', cx } };
 }
 
 /** Levels 2-4: lids over an open kinked channel through a sheared field; the ball rolls down the channel once cleared. */
 export function buildLidsV1(b0) {
   const b = ctxV1(b0);
-  const { F, r, rng, cplan, spec } = b;
+  const { r, rng, cplan, spec } = b;
   const rotate = spec.level >= 3;
   b.fieldColour = cplan.others[0];
+  b.fieldColours = cplan.others;
   const bf = bandField(b, { fieldFrac: [0.5, 0.62], wpR: [2.7, 3.0], open: true });
-  if (!bf) return null;
+  if (!bf) return nope(419);
   const th = r * rng.float(0.9, 1.05);
   const objects = bf.tiles.map((p, i) => polyPiece(cplan.others[i % cplan.others.length], p, bf.tileRot[i], 'movable', 'field'));
-  if (objects.length < 6) return null;
+  if (objects.length < 6) return nope(422);
   const c0 = bf.channel[0];
   const lidLen = Math.min(th * 5.3, bf.bw + r * 1.3);
-  if (lidLen < bf.bw + r * 0.6) return null;
+  if (lidLen < bf.bw + r * 0.6) return nope(425);
   const lx = bf.channel[0].cl + bf.bw / 2;
   const ly = bf.fieldTop - th / 2 - 0.6;
   const ball = { x: r2(lx), y: r2(ly - th / 2 - r - 0.4), r };
@@ -433,16 +566,23 @@ export function buildLidsV1(b0) {
   lids.push(lid1);
   objects.push(lid1);
   const cs = th * 1.2;
-  for (const side of [-1, 1]) objects.push(piece(col1, SHAPES.rect(cs, cs), lx + side * (lidLen / 2 + cs / 2 + 0.6), ly, 0, 'movable', 'collar'));
+  for (const side of [-1, 1]) objects.push(piece(col1, SHAPES.rect(cs, cs), lx + side * (lidLen / 2 + cs / 2 + 0.6), bf.fieldTop - cs / 2 - 0.6, 0, 'movable', 'collar'));
   if (cplan.lids.length > 1) {
     // Second lid: across the channel at the first band edge, short enough to sit inside the channel.
     const c1 = bf.channel[1];
     const yk = c1.poly[0][1] + th / 2 + 1;
-    const xL = c1.cl + 0.6, len = bf.bw - 1.2 - (0.15 * r);
-    if (len < 2.3 * r) return null;
-    const lid2 = piece(cplan.lids[1], SHAPES.rect(len, th), xL + len / 2 + (0.075 * r), yk, 0, 'movable', 'lid');
+    // The channel is sheared: the lid must fit the span common to its top and bottom edges.
+    const s0 = spanAt(c1.poly, yk - th / 2), s1 = spanAt(c1.poly, yk + th / 2);
+    if (!s0 || !s1) return nope(442);
+    const x0 = Math.max(s0[0], s1[0]) + 0.8, x1 = Math.min(s0[1], s1[1]) - 0.8, len = x1 - x0;
+    if (len < 2.3 * r) return nope(442);
+    const lid2 = piece(cplan.lids[1], SHAPES.rect(len, th), (x0 + x1) / 2, yk, 0, 'movable', 'lid');
     lids.push(lid2);
     objects.push(lid2);
+  }
+  for (const o of objects.filter((x) => x.designRole === 'lid' || x.designRole === 'collar')) {
+    const bb = bboxPoly(objectPolygon(o));
+    if (lowContrastTextRects(b.texts, o.colourId, r * 0.1).some((q) => boxHit(q, bb))) return nope('lid-text');
   }
   // Solution: lower each lid into the field, slide it clear of the channel, park it in the open top area (turned on 3-4).
   const steps = [];
@@ -450,9 +590,9 @@ export function buildLidsV1(b0) {
   for (const lid of lids) {
     const down = lid === lid1 ? { x: lx, y: ly + th * 2.2 } : { x: lid.x, y: lid.y };
     const pose = parkPoseV1(rng, { F: b.F, ball, shape: lid.shape, rots: rotate ? frameworkRots(b, rng).filter((a) => Math.abs(Math.sin(a)) > 0.15) : [0], others: objects.filter((o) => o !== lid), blockers: [...bf.channel.map((c) => bf.widen(c.band, r * 0.4)), ...placedEnds], rects: b.rects, texts: b.texts, colourId: lid.colourId, parking: b.parking, gap: r * 0.15, spin: rotate });
-    if (!pose) return null;
+    if (!pose) return nope(453);
     if (lid === lid1) steps.push({ objectId: lid.id, x: down.x, y: down.y, rot: 0 });
-    steps.push({ objectId: lid.id, x: pose.x, y: pose.y, rot: 0 });
+    steps.push(...routeSteps(lid, { x: down.x, y: down.y, rot: 0 }, { x: pose.x, y: pose.y, rot: 0 }, b, true));
     if (rotate) steps.push({ objectId: lid.id, x: pose.x, y: pose.y, rot: Math.round(pose.rot * 1e4) / 1e4 });
     placedEnds.push(objectPolygon(lid, { x: pose.x, y: pose.y, rot: rotate ? pose.rot : 0 }));
   }
@@ -473,7 +613,7 @@ export function buildTitleV1(b0) {
   const ang = rng.float(20, 30) * DEG * (rng.chance(0.5) ? 1 : -1);
   const xs = [];
   for (let x = F.x + L; x <= F.x + F.w - L; x += r) if (!rects.some((q) => boxHit(q, { x0: x - L * 0.7, y0: F.y, x1: x + L * 0.7, y1: F.y + F.h * 0.7 }))) xs.push(x);
-  if (!xs.length) return null;
+  if (!xs.length) return nope(476);
   const bx = xs[rng.int(0, xs.length - 1)];
   b.ball = { x: bx, y: F.y + r * 1.6, r };
   const by = F.y + F.h * rng.float(0.3, 0.5);
@@ -487,7 +627,7 @@ export function buildTitleV1(b0) {
   const want = 2 + (ids.length > 2 ? 1 : 0) + rng.int(0, 1);
   const cols = Array.from({ length: want }, (_, i) => ids[(i + 1) % ids.length]);
   const extras = placeExtras(b, rng.fork('decor'), cols, objects.slice(), { role: 'decor', size: [1.6, 3.6], blockers: [lane], fixed: true });
-  if (!extras) return null;
+  if (!extras) return nope(490);
   objects.push(...extras);
   for (const o of objects) { o.movable = false; o.rotatable = false; o.interactive = false; }
   return { ball: b.ball, objects, collisionMode: 'allSolid', steps: [], actions: [], requirements: { selfWin: true, touchId: bar.id, groups: [], rotationIds: [], roll: true }, meta: { v1: 'title' } };
@@ -497,7 +637,7 @@ export function buildTitleV1(b0) {
 export function buildPlatformV1(b0) {
   const b = ctxV1(b0);
   const z = buildPlatform({ ...b, v1: true });
-  if (!z) return null;
+  if (!z) return nope(500);
   b.ball = z.ball;
   // Split each bar in two at different points so no single long piece is the answer; the P1∩P2 platform stays continuous.
   const rng = b.rng.fork('split');
@@ -522,7 +662,7 @@ export function buildPlatformV1(b0) {
   });
   for (const h of halves) {
     const pose = parkPoseV1(rng, { F: b.F, ball: b.ball, shape: h.p.shape, rots: [0], others: placed, blockers: solved, rects: b.rects, texts: b.texts, colourId: h.p.colourId, parking: b.parking, spin: true, gap: b.r * 0.1 });
-    if (!pose) return null;
+    if (!pose) return nope(525);
     Object.assign(h.p, { x: pose.x, y: pose.y, rot: 0 });
     placed.push(h.p);
     solved.push(objectPolygon(h.p, h.target));
@@ -539,7 +679,7 @@ export function buildPlatformV1(b0) {
 export function buildLiveV1(b0) {
   const b = ctxV1(b0);
   const z = buildLive({ ...b, v1: true });
-  if (!z) return null;
+  if (!z) return nope(542);
   return finishFixedV1(b, z);
 }
 
@@ -551,10 +691,12 @@ function finishFixedV1(b, z) {
   const decoyIds = z.objects.filter((o) => o.designRole === 'decoy').map((o) => o.colourId);
   const route = z.steps.map((s) => { const o = z.objects.find((q) => q.id === s.objectId); return objectPolygon(o, s); });
   const extras = placeExtras(b, rng, decoyIds, keep.slice(), { role: 'decoy', size: [1.4, 2.6], blockers: route });
-  if (!extras) return null;
+  if (!extras) return nope(554);
   z.objects = [...keep, ...extras];
   const polys = z.objects.map((o) => objectPolygon(o));
-  for (let i = 0; i < polys.length; i++) for (let j = i + 1; j < polys.length; j++) if (polysOverlap(polys[i], polys[j])) return null;
+  for (let i = 0; i < polys.length; i++) for (let j = i + 1; j < polys.length; j++) if (polysOverlap(polys[i], polys[j])) return nope(557);
   z.requirements = { ...z.requirements, roll: true };
+  // The live deflector must span cup B as a sloped lid, so it keeps its v0 length (documented exception to the aspect cap).
+  if (z.requirements.liveId) z.requirements.longOk = [z.requirements.liveId];
   return z;
 }

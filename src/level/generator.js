@@ -47,6 +47,7 @@ export function generateLevel(a, b, c = {}) {
       palette: () => cplan.palette,
       textsFor: (rr, { style }) => textsFor(rr, { sessionSeed, level, lang, spec, cplan, style }),
       gameplay: { swatch: level >= 5, controlCount: controlCountFor(level, spec.controls) },
+      version,
     });
     if (!plan) { log.push(`${k}:${family}:poster`); continue; }
     for (let p = 0; p < G.attempts.puzzlesPerComposition; p++) {
@@ -63,7 +64,9 @@ export function generateLevel(a, b, c = {}) {
       log.push(`${k}.${p}:${family}:${v.reasons[0]}`);
     }
   }
-  throw new Error(`generateLevel(${level}): no valid level in ${attempts} attempts [${log.slice(-6).join(' | ')}]`);
+  const err = new Error(`generateLevel(${level}): no valid level in ${attempts} attempts [${log.slice(-6).join(' | ')}]`);
+  Object.assign(err, { log });
+  throw err;
 }
 
 /** Buttons a poster shows (mirrors buttonNames in ui/controls.js); the composer reserves a slot for them all. */
@@ -633,7 +636,16 @@ function buildTitle(b) {
 }
 
 /** U-shaped cup as three fixed rectangles. */
-function cup(colourId, cx, topY, inner, wall, depth) {
+function cup(colourId, cx, topY, inner, wall, depth, v1 = false) {
+  if (v1) {
+    // Walls stop on the base so the three pieces touch without overlapping.
+    const hw = depth - wall - 0.4;
+    return [
+      piece(colourId, rectShape(inner + 2 * wall, wall), cx, topY + depth - wall / 2, 0, 'fixed', 'cup'),
+      piece(colourId, rectShape(wall, hw), cx - inner / 2 - wall / 2, topY + hw / 2, 0, 'fixed', 'cup'),
+      piece(colourId, rectShape(wall, hw), cx + inner / 2 + wall / 2, topY + hw / 2, 0, 'fixed', 'cup'),
+    ];
+  }
   return [
     piece(colourId, rectShape(inner + 2 * wall, wall), cx, topY + depth - wall / 2, 0, 'fixed', 'cup'),
     piece(colourId, rectShape(wall, depth), cx - inner / 2 - wall / 2, topY + depth / 2, 0, 'fixed', 'cup'),
@@ -668,7 +680,7 @@ export function buildPlatform(b) {
   const cupTop = Math.max(F.y + F.h * rng.float(0.42, 0.55), yU + L * Math.sin(a) + 2 * r);
   if (cupTop + depth > floor - 2 * r) return null;
   if (Math.abs(ux0 + side * L * Math.cos(a) - cx) < inner / 2 + wall + r * 1.3) return null;
-  const objects = cup(X, cx, cupTop, inner, wall, depth);
+  const objects = cup(X, cx, cupTop, inner, wall, depth, !!b.v1);
   const bar1 = piece(P1, rectShape(L, th), 0, 0, 0, 'movable', 'platform');
   const bar2 = piece(P2, rectShape(L, th), 0, 0, 0, 'movable', 'platform');
   const placed = objects.slice();
@@ -710,7 +722,7 @@ export function buildLive(b) {
   const ballX = ux(rng.float(0.42, 0.5));
   const ball = { x: ballX, y: F.y + r * 1.4, r };
   const cupATop = F.y + F.h * 0.26;
-  const objects = cup(X, ballX, cupATop, inner, wall, depth);
+  const objects = cup(X, ballX, cupATop, inner, wall, depth, !!b.v1);
   // Shelf: below cup A, sloping back toward the start side, ending at the gap.
   const shelfAng = rng.float(G.live.shelfAngleDeg[0], G.live.shelfAngleDeg[1]) * DEG * Math.min(1.25, Math.max(1, 2 - spec.difficulty.timeWindow));
   const sx1 = ux(0.86);
@@ -729,8 +741,8 @@ export function buildLive(b) {
   const gapX = sx0 - dir * r * 1.2;
   const cupBTop = sy0 + r * 2.4;
   if (cupBTop + depth > floor - r) return null;
-  objects.push(...cup(X, gapX, cupBTop, inner, wall, depth));
-  const L = r * 6, th = r * (b.v1 ? 1.15 : 0.85);
+  objects.push(...cup(X, gapX, cupBTop, inner, wall, depth, !!b.v1));
+  const L = r * 6, th = r * 0.85;
   const deflector = piece(S, rectShape(L, th), 0, 0, 0, 'movable', 'deflector');
   const parkX = ux(0.9);
   deflector.x = r2(Math.min(Math.max(parkX, F.x + L / 2 + 2), F.x + F.w - L / 2 - 2));

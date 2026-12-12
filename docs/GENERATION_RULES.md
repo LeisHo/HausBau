@@ -149,6 +149,48 @@ The ~2 s target is met for the title, trap, field-clear and platform levels, but
 
 Validation dominates. For level 6: replay and solution 116 ms, move-only search 1,780 ms, fuzz 844 ms. The searches drag pieces through the runtime's `levelState.constrain` (a swept placement), which costs about 5–12 ms per configuration.
 
+## Version 1 (`opts.version`, default 1 = `LATEST_VERSION`)
+
+`generateLevel(seed, level, { version })` writes `version` into LevelData. Version 0 is byte-identical to tag `deliverable-v0` (`tests/fixtures/v0-snapshot.*`, checked in `tests/generator-v1.test.js`). Every ver-1 change is gated on `version >= 1`.
+
+Builders (`src/level/generatorV1.js`), one per family:
+- Shapes come from a vocabulary: rect/square, circle, semicircle, quarter-circle, right/isosceles/scalene triangles, trapezoid. All are convex polygons or circles.
+- Rotations come from the composition's framework angles and their perpendiculars.
+- Fields are sheared bands (2, or 3 when the field is taller than 15 r). The shear is 38–48° (or a framework angle in 0.66–0.84 rad). The channel is built from one tile per band, so the route needs several pieces. About 22% of off-channel tiles are left empty.
+- No movable piece is longer than 5.5× its width. The one exception is the live-level deflector, listed in `requirements.longOk`.
+- Level 1 is a V of two bars. The ball lands on the upper half of one bar; moving the other bar lets it roll off.
+- Levels 2–4 are lids over an open sheared channel.
+- Platform bars are split into two halves each.
+- Pieces are parked clear of every object, of the ball, and of low-contrast text (WCAG < 3).
+- Solutions are dragged in steps that go around the ball start.
+- On mixN levels, pieces are parked lying flat, so an unrotated piece cannot span a band.
+
+Validator (`src/level/validatorV1.js`, ver 1 only):
+- Static checks: no start overlap between any two shapes (area > 0.5); no over-long movable piece; no shape overlapping text whose colour contrast with it is < 3; swatch at least 0.6 × text size away from every text block.
+- Roll metric on the solution run (and the untouched title run): the ball must touch a non-boundary solid for at least 0.3 s and travel at least 1.5 r horizontally while touching it.
+
+Judge (ver 1):
+- Only target-colour areas are passable (palette colours count from level 20). A background-coloured shape is solid; in ver 0 it was passable.
+- allSolid levels (0–4) stay all-solid.
+- Same colours collide and different colours pass through each other. This rule is unchanged.
+
+Composition (ver 1):
+- Posters without a thick border band get one half the time.
+- The main text goes to a thick band with chance 0.85 (ver 0: 0.45).
+- The main text's maximum size is scaled by a factor drawn from 0.32–1.15.
+- The controls are split into two groups on different sides 55% of the time. The data is `controls.split = [{slot, orientation, from, count}]`; `slot` is the first group's slot. The second group must sit on the same background colours as the first. `src/ui/controls.js` `splitPositions` lays the groups out at one shared button size (at least 44 px).
+- `controls.backdrops` lists the hex colours behind every button (from the border art or the frame decor at level start). `pickV1Look` only picks a palette colour with at least 3:1 contrast against each of them. If no palette colour qualifies, it uses whichever of the two neutrals has the better worst-case contrast.
+- Field solutions are checked against the runtime's drag rules (`levelState.constrain`) inside the builder. Pieces are moved greedily, each along the first route that works: around the ball, an L-shape, a direct drag, or over the top. If no route works, decoys that block every route are dropped.
+
+Measured ver-1 timing, seed 5eed…, landscape, levels 0–40, all 41 valid, before the last routing change:
+
+| Measure | Median | p90 | Max |
+|---|---|---|---|
+| `generateLevel`, including retries | 2,190 ms | 16,733 ms | 65,803 ms (L31) |
+| Validation of the accepted attempt | 1,114 ms | 3,356 ms | 35,063 ms |
+
+The slow levels are field levels that retry several times (L31 took 9 attempts).
+
 ## Previews
 
 `node scripts/render-svg.js [seedHex] [levels] [landscape|portrait] [--zones]` writes `working/previews/<seed8>-<level>.svg`.

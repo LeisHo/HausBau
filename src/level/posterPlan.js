@@ -52,6 +52,7 @@ export function planPoster(opts) {
       gameplay: defaultNeeds(poster, { objectDensity: Math.min(0.9, 0.25 + diff.params.objects * 0.07), ...(opts.gameplay || {}) }),
       history: { strategies: history.strategies, borders: history.borders },
       candidates: opts.candidates ?? GENERATION.composition.candidates,
+      ...(opts.version >= 1 ? { version: opts.version } : {}),
     });
     if (!composition) continue;
     return { seed, level: opts.level, poster, style, palette, difficulty: diff, texts, composition, attempts: a + 1 };

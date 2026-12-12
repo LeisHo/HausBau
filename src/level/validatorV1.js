@@ -26,7 +26,7 @@ export function v1StaticChecks(level) {
     }
   }
   for (const { o } of items) {
-    if (o.role !== 'movable') continue;
+    if (o.role !== 'movable' || (level.requirements?.longOk || []).includes(o.id)) continue;
     const d = shapeDims(o.shape);
     if (d.length / d.width > V1_MAX_ASPECT + 1e-6) return `long-piece ${o.id}`;
   }

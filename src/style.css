@@ -175,3 +175,7 @@ html.dev-mode .hb-global-mute { bottom: calc(46px + env(safe-area-inset-bottom))
 .hb-prompt-panel p { margin: 0 0 1em; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 78ch; }
 .hb-prompt-h { margin: 1.4em 0 0.5em; font-weight: 700; }
 .hb-prompt-h1 { font-size: 24px; } .hb-prompt-h2 { font-size: 20px; } .hb-prompt-h3 { font-size: 18px; }
+
+.hb-global-reset { bottom: calc(54px + env(safe-area-inset-bottom)); }
+html.dev-mode .hb-global-reset { bottom: calc(94px + env(safe-area-inset-bottom)); }
+.hb-global-reset.is-armed { opacity: 0.95; }

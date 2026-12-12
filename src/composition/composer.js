@@ -165,7 +165,7 @@ function buildCandidateWith(rng, input, structural, minBottom) {
   const pass = passableIds(palette);
   const notes = [];
 
-  const border = chooseBorder(rng.fork('border'), poster, style, palette, minBottom);
+  const border = chooseBorder(rng.fork('border'), poster, style, palette, minBottom, input.version ?? 0);
   const F = border.frame;
   const fmd = Math.min(F.w, F.h);
 
@@ -175,7 +175,7 @@ function buildCandidateWith(rng, input, structural, minBottom) {
     margin: r2(fmd * style.margin * 0.75),
     framework: null, decor: [], textAreas: [], controlHints: [], anchors: [], angles: [0],
     focusPoints: [], claimedCorners: [], overlapPairs: [], route: null, routeSide: 'left',
-    ballXs: [], bigPrimary: false, rhythm: null,
+    ballXs: [], bigPrimary: false, rhythm: null, version: input.version ?? 0,
   };
   STRATEGIES[structural].build(plan, rng.fork('structural'));
   const mods = [];
@@ -231,9 +231,11 @@ function buildCandidateWith(rng, input, structural, minBottom) {
 
   const swatchSlot = needs.swatch ? placeSwatch(plan, rng.fork('swatch'), typo.blocks, zones, bAreas) : null;
   if (swatchSlot) zones.protected.push({ poly: rectPoly(swatchSlot), source: 'swatch' });
-  const controls = placeControls(plan, rng.fork('controls'), zones, swatchSlot, bAreas, borderArt, border.colour);
+  let controls = placeControls(plan, rng.fork('controls'), zones, swatchSlot, bAreas, borderArt, border.colour);
   if (!controls) return reject(input, structural, 'controls');
+  if (plan.version >= 1) controls = splitControlsV1(plan, rng.fork('v1split'), zones, controls, bAreas, borderArt, border.colour);
   zones.protected.push({ poly: rectPoly(controls.slot), source: 'controls' });
+  for (const g of controls.split || []) if (g.slot !== controls.slot) zones.protected.push({ poly: rectPoly(g.slot), source: 'controls' });
 
   // Free space inside the frame for parking interactive pieces, and open zones.
   const cell = md / 48;
@@ -465,7 +467,10 @@ function typesetAll(plan, rng, texts, bAreas) {
     if (bigBands.includes(band)) bigBands[bigBands.indexOf(band)] = bands[i];
   }
   const bandArea = band ? bands.find((b) => b.id === band.id) : null;
-  const primaryHome = bandArea && bigBands.includes(bandArea) && rng.chance(0.45) ? bandArea : main;
+  const v1 = (plan.version ?? 0) >= 1;
+  const primaryHome = bandArea && bigBands.includes(bandArea) && (v1 ? rng.fork('v1home').chance(0.85) : rng.chance(0.45)) ? bandArea : main;
+  // ver 1: the main text size varies much more between posters (Leis item b).
+  const primaryScale = v1 ? rng.fork('v1psize').pick([0.32, 0.45, 0.6, 0.8, 1, 1.15]) : 1;
   const otherBig = primaryHome === bandArea ? main : bandArea;
 
   /** @type {Map<any, typeof items>} */
@@ -494,7 +499,7 @@ function typesetAll(plan, rng, texts, bAreas) {
       // The level number must stay legible: never in a thin edge row; only areas that can hold it at a real size.
       const roomy = [aux, otherBig, column].filter((a) => a && Math.min(a.rect.w, a.rect.h) >= md * 0.09);
       put(rng.pick([primaryHome, ...roomy]), it);
-    } else if (it.tier === 'tertiary') put(column && rng.chance(0.5) ? column : rng.pick([aux, otherBig].filter(Boolean)) || primaryHome, it);
+    } else if (it.tier === 'tertiary') put(column && rng.chance(0.5) ? column : (aux || otherBig ? rng.pick([aux, otherBig].filter(Boolean)) : primaryHome), it);
     else if (it.role === 'fine' && fineHome) put(fineHome, it);
     else if (it.role !== 'fine' && edgeQueue.length) put(edgeQueue.shift(), it);
     else put(rng.pick([aux, otherBig, ...edgeQueue.slice(0, 1)].filter(Boolean)) || main, it);
@@ -512,7 +517,7 @@ function typesetAll(plan, rng, texts, bAreas) {
     seen.add(area);
     const list = byArea.get(area);
     if (!list || !list.length) continue;
-    const res = stackInArea(plan, area, list, { sizeOf, weights, lineH, ls, upperAll, caseText, lang: texts.lang, fontId: texts.fontId, md, primaryMode: primary, fineMaxLines: texts.fineMaxLines });
+    const res = stackInArea(plan, area, list, { sizeOf, weights, lineH, ls, upperAll, caseText, lang: texts.lang, fontId: texts.fontId, md, primaryMode: primary, fineMaxLines: texts.fineMaxLines, primaryScale });
     if (!res) {
       const required = list.filter((i) => i.tier === 'primary' || i.tier === 'secondary');
       if (required.length) { typesetAll.lastFail = `${area.use}${area.side ? '-' + area.side : ''}:${list.map((i) => i.tier[0] + ':' + i.text.length).join(',')}:${Math.round(area.rect.w)}x${Math.round(area.rect.h)}@${Math.round((area.rotation || 0) * 57)} ${stackFit.fail}`; return null; }
@@ -606,7 +611,7 @@ function stackFit(plan, area, list, aw, ah, o) {
     const sSize = o.sizeOf.secondary || placed.find((p) => p.item.tier === 'secondary')?.size;
     const tSize = o.sizeOf.tertiary || placed.find((p) => p.item.tier === 'tertiary')?.size;
     if (tier === 'primary') {
-      maxS = md * 0.45 * (area.scaleBoost || 1);
+      maxS = md * 0.45 * (area.scaleBoost || 1) * (o.primaryScale ?? 1);
       if (o.primaryMode === 'both' && pSize) { maxS = pSize * 1.15; minS = pSize * 0.6; } else minS = md * 0.045;
       maxLines = area.primaryLines ?? (text.length > 10 ? 2 : 1);
     } else if (tier === 'secondary') {
@@ -805,7 +810,8 @@ function placeSwatch(plan, rng, blocks, zones, bAreas) {
   const size = r2(Math.max(md * 0.05, Math.min(md * rng.pick([0.07, 0.09, 0.11]), colourBlock && colourBlock.layer === 'border' ? colourBlock.box.h * 1.1 : Infinity)));
   const cands = [];
   if (colourBlock) {
-    const b = colourBlock.box, g = md * 0.018, rot = colourBlock.rotation;
+    const b = colourBlock.box, rot = colourBlock.rotation;
+    const g = (plan.version ?? 0) >= 1 ? Math.max(md * 0.018, (colourBlock.size || 0) * SWATCH_GAP_LETTERS + 1) : md * 0.018;
     const c = Math.cos(rot), s = Math.sin(rot);
     const cx = b.x + b.w / 2, cy = b.y + b.h / 2;
     for (const [lu, lv] of [[-b.w / 2 - g - size / 2, 0], [b.w / 2 + g + size / 2, 0], [0, -b.h / 2 - g - size / 2], [0, b.h / 2 + g + size / 2]]) {
@@ -819,9 +825,18 @@ function placeSwatch(plan, rng, blocks, zones, bAreas) {
   const F = plan.frame, m = md * 0.03;
   for (const [cx, cy] of [[1, 1], [0, 1], [1, 0], [0, 0]]) cands.push(rect(cx ? F.x + F.w - m - size : F.x + m, cy ? F.y + F.h - m - size : F.y + m, size, size));
   const shape = ['bauhaus', 'abstraction', 'op-rhythm'].includes(plan.style.familyId) && rng.chance(0.6) ? 'circle' : 'square';
-  for (const r of cands) if (slotFree(plan, r, zones, 0)) return { ...r, shape, layer: inFrame(plan, r) ? 'frame' : 'border' };
+  // ver 1: a clear gap of one letter width (of that text) between the swatch and every text block (Leis item d).
+  const gapOk = (r) => (plan.version ?? 0) < 1 || blocks.every((t) => {
+    const dx = Math.max(0, t.box.x - (r.x + r.w), r.x - (t.box.x + t.box.w));
+    const dy = Math.max(0, t.box.y - (r.y + r.h), r.y - (t.box.y + t.box.h));
+    return Math.hypot(dx, dy) >= (t.size || 0) * SWATCH_GAP_LETTERS;
+  });
+  for (const r of cands) if (gapOk(r) && slotFree(plan, r, zones, 0)) return { ...r, shape, layer: inFrame(plan, r) ? 'frame' : 'border' };
   return null;
 }
+
+/** Swatch-to-text gap in letter widths (ver 1); one letter ≈ 0.6 em. */
+export const SWATCH_GAP_LETTERS = 0.6;
 
 /** Controls: icon-only row/column in a thick border band, near the swatch, at a strategy hint, or a frame corner. */
 function placeControls(plan, rng, zones, swatch, bAreas, borderArt, borderColour) {
@@ -887,6 +902,44 @@ function placeControls(plan, rng, zones, swatch, bAreas, borderArt, borderColour
 }
 
 /** No free slot gives 3:1 against a mixed background: draw the glyph on a solid disc so its contrast is guaranteed. */
+/**
+ * ver 1: sometimes split the buttons into two groups on different sides (Leis item c). split[i] = {slot, orientation, from, count}
+ * over the button order; slot stays the first group's slot. The second group needs the same backgrounds, so contrast holds.
+ */
+function splitControlsV1(plan, rng, zones, c0, bAreas, borderArt, borderColour) {
+  const n = plan.needs.controlCount ?? 4;
+  const under = (r, layer) => underColours(layer === 'frame' ? plan.decor : borderArt, r, layer === 'frame' ? plan.palette.background : borderColour);
+  // Backdrop colours behind the buttons (hex), so the runtime picks a button colour with 3:1 against each.
+  const c = { ...c0, backdrops: [...new Set(under(c0.slot, c0.layer).map(hexOf))] };
+  if (n < 2 || c.plated || !rng.chance(0.55)) return c;
+  const s = c.iconSize, gap = c.gap;
+  const n1 = rng.chance(0.5) ? 1 : Math.ceil(n / 2), n2 = n - n1;
+  const len = (k) => k * s + (k - 1) * gap;
+  const o = c.slot;
+  const g1 = c.orientation === 'column'
+    ? rect(o.x, o.y + o.h - len(n1), s, len(n1))
+    : rect(o.x + (o.x + o.w / 2 > plan.W / 2 ? o.w - len(n1) : 0), o.y, len(n1), s);
+  const L = len(n2), cands = [];
+  for (const a of bAreas.filter((x) => x.canHoldControls)) {
+    const R = a.rect;
+    if (a.side === 'top' || a.side === 'bottom') for (const f of [0, 0.5, 1]) cands.push({ r: rect(R.x + (R.w - L) * f, R.y + (R.h - s) / 2, L, s), o: 'row' });
+    else for (const f of [0, 0.5, 1]) cands.push({ r: rect(R.x + (R.w - s) / 2, R.y + (R.h - L) * f, s, L), o: 'column' });
+  }
+  const F = plan.frame, m = plan.md * 0.025;
+  for (const [cx, cy] of [[0, 1], [1, 1], [0, 0], [1, 0]]) cands.push({ r: rect(cx ? F.x + F.w - m - L : F.x + m, cy ? F.y + F.h - m - s : F.y + m, L, s), o: 'row' });
+  const under1 = underColours(c.layer === 'frame' ? plan.decor : borderArt, g1, c.layer === 'frame' ? plan.palette.background : borderColour);
+  const far = (r) => Math.hypot(r.x + r.w / 2 - (g1.x + g1.w / 2), r.y + r.h / 2 - (g1.y + g1.h / 2)) > plan.md * 0.3;
+  const clear = (r) => r.x > g1.x + g1.w + s || g1.x > r.x + r.w + s || r.y > g1.y + g1.h + s || g1.y > r.y + r.h + s;
+  for (const t of rng.shuffle(cands)) {
+    if (!far(t.r) || !clear(t.r) || !slotFree(plan, t.r, zones, plan.md * 0.006)) continue;
+    const layer = inFrame(plan, t.r) ? 'frame' : 'border';
+    const unders = underColours(layer === 'frame' ? plan.decor : borderArt, t.r, layer === 'frame' ? plan.palette.background : borderColour);
+    if (!unders.every((u) => under1.includes(u))) continue;
+    return { ...c, slot: g1, backdrops: [...new Set([...under1, ...unders].map(hexOf))], split: [{ slot: g1, orientation: c.orientation, from: 0, count: n1 }, { slot: t.r, orientation: t.o, from: n1, count: n2 }] };
+  }
+  return c;
+}
+
 function platedControls(c) {
   const { pickHex: chip, ...rest } = c;
   const glyph = ['#111111', '#f6f4ef'].sort((a, b) => contrastRatio(hexToRgb(chip), hexToRgb(b)) - contrastRatio(hexToRgb(chip), hexToRgb(a)))[0];

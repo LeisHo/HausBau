@@ -22,6 +22,7 @@ import { TUNABLES } from './devpanel/tunables.js';
 import * as judgeMod from './rules/judge.js';
 import { createLevelClient, languageFor } from './level/levelWorkerCore.js';
 import { getGameVersion } from './core/version.js';
+import { createGlobalReset } from './ui/globalReset.js';
 import { createPaperBackground } from './render/paperBackground.js';
 
 // Modules owned by other build agents are loaded optionally so the shell runs while they are in progress.
@@ -121,6 +122,7 @@ let layout = archiveLayout({ posterW: 1, posterH: 1, cols: 4 });
 
 const controls = createControls({ host: uiHost, onAction, hex });
 const globalMute = VERSION >= 1 ? createGlobalMute({ host: uiHost, onToggle: () => toggleMute() }) : null;
+const globalReset = VERSION >= 1 ? createGlobalReset({ host: uiHost, onReset: () => void doResetProgress() }) : null;
 const chrome = createArchiveChrome({ host: uiHost, onResetProgress: () => void doResetProgress(), onReturn: () => focusCurrent() });
 chrome.setVisible(false);
 
@@ -342,6 +344,7 @@ function bindGame(level, as) {
   controls.configure({ level: rec.levelData, strings: uiStrings(lang), mode: as, levelNo: levelNoOf(level), bgHex: hex(rec.levelData.palette.background) });
   controls.setMuted(!!prefs.muted);
   globalMute?.setMuted(!!prefs.muted);
+  globalReset?.setStrings(uiStrings(lang));
   controls.setVisible(true);
   chrome.setVisible(false);
   audio.setLevelContext({ level, seed: rec.levelData.seed, style: rec.levelData.style, difficulty: rec.levelData.difficulty, mechanics: rec.levelData.mechanics, replay: as === 'replay' });
