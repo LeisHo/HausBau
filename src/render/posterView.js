@@ -11,7 +11,7 @@ import { zOrder } from '../game/interaction.js';
 import { contrastHex } from './colourUtil.js';
 import { disposeTree } from './app3d.js';
 
-const Z = { bg: 0, misreg: 5, decor: 10, text: 300, rail: 380, gel: 400, solid: 500, mark: 550, swatch: 560, ball: 700, grain: 800 };
+const Z = { bg: 0, decor: 10, text: 300, rail: 380, gel: 400, solid: 500, mark: 550, swatch: 560, ball: 700, grain: 800 };
 
 const flatMat = (hex, extra = {}) => new THREE.MeshBasicMaterial({ color: new THREE.Color(hex), depthTest: false, depthWrite: false, side: THREE.DoubleSide, ...extra });
 
@@ -44,28 +44,30 @@ export function decorGeometry(shape) {
   return polyGeometry(shape.points);
 }
 
-const HALFTONE_FRAG = `
-uniform vec3 uColor; uniform float uPitch; uniform float uAngle; uniform float uDot;
-varying vec2 vPos;
-void main() {
-  float c = cos(uAngle), s = sin(uAngle);
-  vec2 p = mat2(c, -s, s, c) * vPos / uPitch;
-  float d = length(fract(p) - 0.5);
-  float aa = fwidth(d) * 0.75;
-  float a = 1.0 - smoothstep(uDot - aa, uDot + aa, d);
-  if (a <= 0.0) discard;
-  gl_FragColor = vec4(uColor, a);
-  #include <colorspace_fragment>
-}`;
 const POS_VERT = `varying vec2 vPos; void main(){ vPos = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
-const GRAIN_FRAG = `
-uniform float uSeed; uniform float uCell; uniform float uAmount;
+// Uniform print texture over the whole poster (shapes, type, ball alike). uMode: 0 grain, 1 halftone screen, 2 fibre.
+const PRINT_FRAG = `
+uniform float uSeed; uniform float uCell; uniform float uAmount; uniform float uMode; uniform float uPitch;
 varying vec2 vPos;
 float h(vec2 p){ p = fract(p * vec2(123.34, 456.21) + uSeed); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float vnoise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }
 void main() {
-  float n = h(floor(vPos / uCell));
-  float a = abs(n - 0.5) * 2.0 * uAmount;
-  gl_FragColor = vec4(vec3(n > 0.5 ? 1.0 : 0.0), a);
+  float a; vec3 col;
+  if (uMode < 0.5) {
+    float n = vnoise(vPos / uCell);
+    a = abs(n - 0.5) * 2.0 * uAmount; col = vec3(n > 0.5 ? 1.0 : 0.0);
+  } else if (uMode < 1.5) {
+    float c = 0.7071;
+    vec2 p = mat2(c, -c, c, c) * vPos / uPitch;
+    float d = length(fract(p) - 0.5);
+    float aa = fwidth(d);
+    a = (1.0 - smoothstep(0.3 - aa, 0.3 + aa, d)) * uAmount; col = vec3(0.0);
+  } else {
+    float n = vnoise(vec2(vPos.x / (uCell * 6.0), vPos.y / (uCell * 0.8)));
+    a = abs(n - 0.5) * 2.0 * uAmount; col = vec3(n > 0.5 ? 1.0 : 0.0);
+  }
+  gl_FragColor = vec4(col, a);
 }`;
 
 function seedFloat(hex) { return (parseInt(String(hex || '0').slice(0, 6), 16) % 1000) / 1000; }
@@ -99,31 +101,12 @@ export function createPosterView(o) {
   const decor = (level.composition?.decor || []).slice().sort((a, b) => (a.z ?? 0) - (b.z ?? 0));
   /** @type {{poly:[number,number][], hex:string}[]} */
   const decorPolys = [];
-  let halftoneTargets = new Set(decor.filter((d) => d.texture === 'halftone').map((d) => d.id));
-  if (texture === 'halftone' && !halftoneTargets.size && decor.length) {
-    const areaOf = (d) => (d.shape.type === 'circle' ? Math.PI * d.shape.r * d.shape.r : bboxArea(d.shape.points));
-    const big = decor.filter((d) => d.role !== 'field').sort((a, b) => areaOf(b) - areaOf(a))[0];
-    if (big) halftoneTargets = new Set([big.id]);
-  }
-  const misregHex = hexOf(pal.accent || pal.ink);
   decor.forEach((d, i) => {
     const colour = hexOf(d.colour);
     const geo = decorGeometry(d.shape);
-    let mesh;
-    if (halftoneTargets.has(d.id)) {
-      mesh = new THREE.Mesh(geo, new THREE.ShaderMaterial({
-        vertexShader: POS_VERT, fragmentShader: HALFTONE_FRAG, transparent: true, depthTest: false, depthWrite: false, side: THREE.DoubleSide,
-        uniforms: { uColor: { value: new THREE.Color(colour) }, uPitch: { value: W / 90 }, uAngle: { value: Math.PI / 4 }, uDot: { value: 0.36 } },
-      }));
-    } else mesh = new THREE.Mesh(geo, flatMat(colour));
+    const mesh = new THREE.Mesh(geo, flatMat(colour));
     mesh.renderOrder = Z.decor + i;
     group.add(mesh);
-    if ((texture === 'misregister' || d.texture === 'misregister') && contrastHex(colour, misregHex) > 1.15) {
-      const off = new THREE.Mesh(geo, flatMat(misregHex));
-      off.position.set(W * 0.0035, H * 0.0028, 0);
-      off.renderOrder = Z.misreg + i * 0.001;
-      group.add(off);
-    }
     const poly = d.shape.type === 'circle'
       ? objectWorldPolygon({ shape: { type: 'circle', r: d.shape.r } }, { x: d.shape.cx ?? d.shape.x, y: d.shape.cy ?? d.shape.y, rot: 0 }, 32)
       : d.shape.points;
@@ -138,7 +121,8 @@ export function createPosterView(o) {
   let textJob = Promise.resolve();
   function renderText(pxPerUnit) {
     if (!textCanvas || !level.texts?.length) return Promise.resolve();
-    if (Math.abs(pxPerUnit - textPx) / Math.max(textPx, 1e-6) < 0.15 && textMesh) return textJob;
+    // never keep a canvas drawn below the needed resolution (that is what blurs type); allow some headroom above
+    if (textMesh && textPx >= pxPerUnit && textPx <= pxPerUnit * 1.6) return textJob;
     textPx = pxPerUnit;
     textJob = textJob.then(async () => {
       await loadPosterFonts(level.texts, o.fonts);
@@ -258,13 +242,17 @@ export function createPosterView(o) {
     }
   }
 
-  // grain overlay
-  if (texture === 'grain') {
+  // uniform print texture overlay
+  if (texture !== 'none') {
     const geo = new THREE.PlaneGeometry(W, H);
     geo.translate(W / 2, H / 2, 0);
     const grain = new THREE.Mesh(geo, new THREE.ShaderMaterial({
-      vertexShader: POS_VERT, fragmentShader: GRAIN_FRAG, transparent: true, depthTest: false, depthWrite: false, side: THREE.DoubleSide,
-      uniforms: { uSeed: { value: seedFloat(level.seed) }, uCell: { value: W / 900 }, uAmount: { value: 0.085 } },
+      vertexShader: POS_VERT, fragmentShader: PRINT_FRAG, transparent: true, depthTest: false, depthWrite: false, side: THREE.DoubleSide,
+      uniforms: {
+        uSeed: { value: seedFloat(level.seed) }, uCell: { value: W / 700 }, uPitch: { value: W / 160 },
+        uMode: { value: texture === 'halftone' ? 1 : texture === 'misregister' ? 2 : 0 },
+        uAmount: { value: texture === 'halftone' ? 0.07 : 0.06 },
+      },
     }));
     grain.renderOrder = Z.grain;
     group.add(grain);
@@ -308,8 +296,3 @@ export function createPosterView(o) {
 }
 
 function rectRing(x, y, w, h) { return [[x, y], [x + w, y], [x + w, y + h], [x, y + h], [x, y]]; }
-function bboxArea(pts) {
-  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-  for (const [x, y] of pts) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
-  return (x1 - x0) * (y1 - y0);
-}

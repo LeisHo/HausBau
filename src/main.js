@@ -285,7 +285,8 @@ function textPxFor(level, focused) {
   const p = rec.levelData.poster;
   const view = focused ? posterFit(level) : gridView(layout, wallCount(), app.width / app.height);
   const screenH = (p.height / view.h) * app.height;
-  return textResolution(p, screenH, app.dpr);
+  const cap = Math.min(8192, app.renderer.capabilities.maxTextureSize || 4096);
+  return textResolution(p, screenH, app.dpr, focused ? cap : 2048);
 }
 
 // ---------- game binding ----------

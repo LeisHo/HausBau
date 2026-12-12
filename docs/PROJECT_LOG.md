@@ -379,6 +379,11 @@ Start toggle, per-level controls (no Reset/Redo), same-colour collision + frame 
 - Final checks run by the lead: `npx vitest run` passed 224/224 in 15 files; `npx eslint src tests scripts` was clean; `npx vite build` succeeded.
 - Pushed to github.com/LeisHo/HausBau (local `master` to remote `main`). The repo is ready for Vercel: the Vite preset, `npm run build` and the `dist` output, with no env vars.
 
+### [05:55] Lead: blurry text and uneven texture (Leis's feedback)
+- Cause 1: the text canvas could be drawn up to 15% below the on-screen resolution (re-render hysteresis), so the type was upscaled and blurred. Fix: the canvas is never kept below the needed resolution, and it is supersampled ×1.5 (`TEXT_SUPERSAMPLE`). The cap is raised to the GPU limit (≤ 8192) for the focused poster.
+- Cause 2: texture was applied to some elements only. Halftone went on the single largest decor shape, and misregister added offset ghost copies to decor only; grain was already uniform. Fix: one uniform print overlay covers the whole poster, including shapes, type, ball and controls area. It is grain (value noise), a halftone screen, or fibre (for the former misregister styles). The per-element halftone and misregister code is removed.
+- Checked in headless Chromium at the grain, halftone and none styles. Screenshots are `working/screenshots/quality/tex-L*.png`. Tests 224/224, lint clean, build OK.
+
 ## Outstanding Issues
 
 (Updated 2026-12-12, final documentation pass.)

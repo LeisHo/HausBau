@@ -150,9 +150,10 @@ function drawSpaced(ctx, s, x, y, spacing) {
   for (const ch of s) { ctx.fillText(ch, x, y); x += ctx.measureText(ch).width + spacing; }
 }
 
-/** Resolution for a poster's text canvas: matches on-screen size × DPR, capped to bound GPU memory. */
+/** Resolution for a poster's text canvas: on-screen size × DPR, supersampled so mipmapped type stays sharp; capped for GPU memory. */
+export const TEXT_SUPERSAMPLE = 1.5;
 export function textResolution(poster, screenPxForPosterHeight, dpr, cap = 4096) {
-  const target = screenPxForPosterHeight * dpr / poster.height;
+  const target = screenPxForPosterHeight * dpr * TEXT_SUPERSAMPLE / poster.height;
   const maxByCap = cap / Math.max(poster.width, poster.height);
   return Math.max(0.05, Math.min(target, maxByCap));
 }
