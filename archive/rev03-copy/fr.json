@@ -1,0 +1,592 @@
+{
+  "lang": "fr",
+  "_format": "Entries are a string or {t, f, d, req, form, v, code, after, m, tags}. Defaults: see src/text/copy.js normaliseEntry().",
+  "refs": {
+    "swatch": ["la couleur indiquée", "cette couleur", "la couleur de la pastille", "la couleur de l’échantillon"],
+    "bg": ["la couleur du fond", "la couleur du papier", "la couleur de fond"]
+  },
+  "mechanics": {
+    "reach": {
+      "objective": [
+        "Atteindre le bas", "Faire descendre la bille", "Gagner le bord inférieur", "Trouver le chemin du bas",
+        "Guider la bille vers le bas", "Toucher le bas de l’image", "Finir sur le bord inférieur",
+        { "t": "La bille en bas", "form": "noun" }, { "t": "De haut en bas", "form": "fragment" },
+        { "t": "Jusqu’en bas", "form": "fragment" }, "Laisser tomber jusqu’en bas", "Réussir la chute"
+      ],
+      "elaboration": [
+        "La bille tombe dès le départ", "Elle doit se poser sur le bord inférieur",
+        "Le bas de l’image est l’arrivée", "La gravité fait le reste", "Chaque rebond change sa course",
+        "Une chute, un parcours", "Rien ne guide la bille, sauf l’affiche",
+        "Elle doit s’arrêter tout en bas",
+        { "t": "puis laisser faire la gravité", "after": "imperative", "form": "continuation" },
+        "Depuis le haut, un seul sens : le bas", "La géométrie se charge du reste"
+      ],
+      "instruction": [
+        { "t": "DÉPART lâche la bille", "f": ["onb"] },
+        { "t": "Cliquer sur DÉPART pour lâcher la bille", "f": ["onb"], "d": "pointer" },
+        { "t": "Toucher DÉPART pour lâcher la bille", "f": ["onb"], "d": "touch" },
+        { "t": "Appuyer sur DÉPART quand la voie est libre", "f": ["onb"] },
+        "Placer les formes, puis lancer", "Ouvrir la voie, puis lâcher",
+        { "t": "Toucher départ quand le parcours est prêt", "d": "touch" },
+        { "t": "Cliquer sur départ quand le parcours est prêt", "d": "pointer" },
+        "Raté ? Ajuster et relancer", "Annuler revient d’un coup en arrière",
+        { "t": "Lâcher quand tout est prêt", "f": ["int", "adv"] },
+        { "t": "Prévoir la chute, puis lâcher", "f": ["int", "adv"] },
+        { "t": "Lancer à coup sûr", "f": ["adv"] }
+      ],
+      "explanation": [
+        "La bille doit atteindre le bord inférieur de l’image et s’y arrêter",
+        "La bordure de l’affiche n’est pas l’arrivée ; c’est le bas de l’image",
+        "Sans obstacle, la bille tombe tout droit", "La bille rebondit sur les formes pleines",
+        "Elle roule sur les pentes et tombe à leur extrémité", "Les bords de l’image font office de murs",
+        "Un petit changement en haut en fait un grand en bas", "Chaque rebond lui fait perdre de la vitesse",
+        "Si la bille s’arrête, ajuster et réessayer", "Un essai s’achève quand la bille s’immobilise",
+        "Le texte est imprimé, ce n’est pas un obstacle", "Le parcours reste à inventer"
+      ]
+    },
+    "route": {
+      "objective": [
+        "Tracer un parcours", "Construire une descente", "Ouvrir un chemin continu", "Poser le parcours",
+        "Fixer la trajectoire", "Composer la chute", "Combler l’écart", "Aligner la chute",
+        { "t": "Un parcours continu", "form": "noun" }, { "t": "Un passage", "form": "noun" },
+        "Relier le haut et le bas", "Dessiner la descente"
+      ],
+      "elaboration": [
+        "Un seul parcours continu suffit", "Inutile de tout déplacer", "Chaque espace compte",
+        "L’affiche est la machine", "Les angles décident du rebond", "Un léger décalage change tout",
+        "Penser en lignes et en angles", "Chaque forme guide la suivante", "Profiter des pentes",
+        { "t": "puis regarder la bille filer", "after": "imperative", "form": "continuation" },
+        { "t": "Ligne, angle, chute", "form": "fragment" }
+      ],
+      "instruction": [
+        { "t": "DÉPLACER les formes jusqu’à libérer la descente", "f": ["onb"] },
+        { "t": "FAIRE GLISSER les formes pour ouvrir un parcours", "f": ["onb"], "req": ["drag"] },
+        { "t": "FAIRE GLISSER les formes du doigt pour ouvrir la voie", "f": ["onb"], "d": "touch", "req": ["drag"] },
+        { "t": "Cliquer et FAIRE GLISSER les formes pour ouvrir la voie", "f": ["onb"], "d": "pointer", "req": ["drag"] },
+        "Chercher d’abord les espaces libres", "{V:move} les formes en chaîne de pentes",
+        "Incliner chaque forme vers la suivante",
+        { "t": "Toucher une superposition pour la forme du dessous", "d": "touch" },
+        { "t": "Cliquer une superposition pour changer de forme", "d": "pointer" },
+        { "t": "Construire, puis lâcher", "f": ["int", "adv"] },
+        { "t": "Trouver l’ouverture", "f": ["int", "adv"] },
+        { "t": "Tracer", "f": ["adv"] }
+      ],
+      "explanation": [
+        "Un parcours est tout chemin où la bille peut tomber ou rouler", "Les pentes déportent la bille",
+        "Une pente raide l’accélère", "Les formes à plat retiennent la bille",
+        "Les espaces entre les formes la laissent tomber", "Un seul parcours doit fonctionner",
+        "Certaines formes aident déjà : les laisser en place",
+        "Réinitialiser remet chaque forme à son point de départ", "Annuler remonte chaque coup, un par un",
+        "La disposition reste telle quelle tant qu’on n’y touche pas",
+        "Les bords de l’image gardent la bille en jeu"
+      ]
+    },
+    "obstacle": {
+      "objective": [
+        "Dégager le chemin", "Libérer la voie", "Ouvrir une descente", "Faire de la place",
+        "Débloquer le passage", "Écarter l’obstacle", "Pousser le bloc", "Déplacer le bloc",
+        { "t": "Hors du chemin", "form": "fragment" }, { "t": "Plus rien en travers", "form": "fragment" },
+        "Dégager la chute", "Ouvrir la voie vers le bas"
+      ],
+      "elaboration": [
+        "Quelque chose barre la route", "Une forme bloque la ligne",
+        "La bille ne traverse pas les formes pleines", "Quelque chose doit bouger",
+        "Une forme pleine arrête net la bille", "Le chemin évident est bloqué",
+        "Faire de la place avant de lâcher", "Une forme n’est pas à sa place",
+        { "t": "puis laisser passer la bille", "after": "imperative", "form": "continuation" },
+        "La descente est presque libre"
+      ],
+      "instruction": [
+        { "t": "DÉPLACER la forme qui bloque la bille", "f": ["onb"] },
+        { "t": "DÉPLACER le bloc hors du chemin", "f": ["onb"] },
+        { "t": "FAIRE GLISSER le bloc du doigt", "f": ["onb"], "d": "touch", "req": ["drag"] },
+        { "t": "FAIRE GLISSER le bloc sur le côté", "f": ["onb"], "d": "pointer", "req": ["drag"] },
+        "{V:move} l’obstacle sur le côté", "Décaler le bloc, ouvrir la voie",
+        "Repérer la forme qui bloque la chute", "Pousser le bloc hors du parcours",
+        { "t": "{V:move} ce qui gêne", "f": ["int", "adv"] },
+        { "t": "Dégager d’abord, lâcher ensuite", "f": ["int", "adv"] },
+        { "t": "Faire place", "f": ["adv"] }, { "t": "Déplacer", "f": ["adv"] }
+      ],
+      "explanation": [
+        "Les formes pleines bloquent la bille", "La bille rebondit sur tout ce qui est plein",
+        "Une bille bloquée s’arrête avant le bas", "Certaines formes sont fixes, d’autres mobiles",
+        "Une forme peut aussi servir le parcours", "Dégager la voie peut changer le rebond",
+        "Une forme qui ferme un chemin peut en ouvrir un autre", "La bille ne pousse pas les formes",
+        "Si la bille s’arrête trop tôt, quelque chose gêne",
+        "Une forme gênante peut être déplacée, tournée ou recolorée",
+        "Seules les formes bloquent, jamais le texte"
+      ]
+    },
+    "drag": {
+      "objective": [
+        "Déplacer les formes", "Replacer les formes", "Réarranger l’affiche", "Placer les pièces",
+        "Décaler les formes", "Mettre en place", "Trouver la bonne place",
+        { "t": "Chaque forme à sa place", "form": "noun" }, { "t": "Les formes en place", "form": "noun" },
+        "Déplacer, puis lâcher", "Déplacer ce qui bloque"
+      ],
+      "elaboration": [
+        "Les formes vont partout dans l’image", "Rien n’est figé avant le départ",
+        "La disposition initiale n’est qu’une proposition", "Certaines formes sont presque en place",
+        "Déplacer librement, annuler librement", "Tout est dans le placement",
+        "Un peu à côté, c’est beaucoup à côté",
+        { "t": "puis appuyer sur départ", "after": "imperative", "form": "continuation" },
+        "Toutes les formes n’ont pas à bouger", "La mise en page est à vous"
+      ],
+      "instruction": [
+        { "t": "FAIRE GLISSER une forme pour la DÉPLACER", "f": ["onb"] },
+        { "t": "DÉPLACER les formes en les faisant glisser", "f": ["onb"] },
+        { "t": "FAIRE GLISSER les formes à la souris", "f": ["onb"], "d": "pointer" },
+        { "t": "FAIRE GLISSER les formes du doigt", "f": ["onb"], "d": "touch" },
+        "{V:move} les formes en place",
+        { "t": "Toucher, maintenir, glisser", "d": "touch" }, { "t": "Cliquer, maintenir, glisser", "d": "pointer" },
+        { "t": "Toucher un espace vide pour désélectionner", "d": "touch" },
+        { "t": "Cliquer dans le vide pour désélectionner", "d": "pointer" },
+        "Annuler reprend un déplacement",
+        { "t": "{V:move} ce qu’il faut", "f": ["int", "adv"] },
+        { "t": "Replacer, puis lâcher", "f": ["int", "adv"] },
+        { "t": "Déplacer", "f": ["adv"] }
+      ],
+      "explanation": [
+        "Les formes mobiles vont partout dans l’image", "Les formes restent là où on les laisse",
+        "Les formes superposées se choisissent une à une", "La bille ne bouge qu’après le départ",
+        "Réinitialiser remet tout en place", "Annuler revient en arrière, un coup à la fois",
+        "Une forme sélectionnée est entourée d’un contour", "Les formes ne quittent pas l’image",
+        "Seules les formes bougent, le texte reste", "Faire glisser ne lance jamais la bille",
+        "La bille elle-même ne se déplace pas", "Déplacer une forme peut changer ses superpositions"
+      ]
+    },
+    "rotate": {
+      "objective": [
+        "Faire pivoter les formes", "Tourner les formes", "Trouver l’angle", "Régler l’angle",
+        "Incliner la trajectoire", "En faire une pente", "Orienter la chute",
+        { "t": "Le bon angle", "form": "noun" }, "Tourner, puis lâcher", "Changer la pente",
+        "Tourner pour dévier", "Diriger par l’angle"
+      ],
+      "elaboration": [
+        "L’angle décide du rebond", "Quelques degrés font toute la différence",
+        "Plus c’est raide, plus c’est rapide", "Chaque pente l’envoie ailleurs",
+        "Tourner jusqu’à montrer le chemin", "Même forme, nouvelle direction",
+        "À plat, elle retient ; inclinée, elle laisse filer", "Petits gestes, grands effets",
+        { "t": "puis la laisser rouler", "after": "imperative", "form": "continuation" },
+        "Une barre dressée laisse un passage"
+      ],
+      "instruction": [
+        { "t": "FAIRE PIVOTER les formes avec la commande de rotation", "f": ["onb"] },
+        { "t": "FAIRE PIVOTER une forme avec la molette", "f": ["onb"], "d": "pointer" },
+        { "t": "FAIRE PIVOTER avec les touches Q et E", "f": ["onb"], "d": "pointer" },
+        { "t": "FAIRE PIVOTER : tourner deux doigts sur une forme", "f": ["onb"], "d": "touch" },
+        { "t": "La molette tourne la forme sélectionnée", "d": "pointer" },
+        { "t": "Tourner deux doigts pour pivoter", "d": "touch" },
+        { "t": "Q et E pour incliner", "d": "pointer" }, "{V:rotate} la forme pour en faire une pente",
+        "Dresser une barre pour ouvrir un passage",
+        { "t": "{V:rotate} pour un meilleur angle", "f": ["int", "adv"] },
+        { "t": "Trouver l’inclinaison", "f": ["int", "adv"] },
+        { "t": "Tourner", "f": ["adv"] }
+      ],
+      "explanation": [
+        "Tourner une forme change la course de la bille", "Les formes tournent autour de leur centre",
+        "À plat, une forme arrête la bille ; inclinée, elle la fait rouler",
+        "Plus la pente est raide, plus la bille roule vite", "Annuler rétablit l’angle précédent",
+        "Une forme tournée garde sa place", "La rotation change la portée autant que la pente",
+        "Un faible angle donne un roulement doux", "Tourner et déplacer vont de pair",
+        "Tourner une forme peut ouvrir un passage",
+        { "t": "Q et E font tourner la forme sélectionnée", "d": "pointer" },
+        { "t": "Deux doigts font tourner la forme sélectionnée", "d": "touch" }
+      ]
+    },
+    "mix": {
+      "objective": [
+        { "t": "Obtenir la couleur {target}", "code": true }, "Superposer pour obtenir {swatch}",
+        "Mélanger pour passer", "Percer avec la couleur", "Trouver le bon mélange",
+        "Descendre par le mélange", { "t": "La couleur comme porte", "form": "noun" },
+        { "t": "Viser la couleur {target}", "code": true }, "Dissoudre le bloc par la couleur",
+        { "t": "Superposer, mélanger, passer", "form": "fragment" }, "Ouvrir par la couleur"
+      ],
+      "elaboration": [
+        "Là où les couleurs se superposent, elles se mélangent", "La superposition montre le mélange",
+        "Mélanger la couleur cible, et la bille passe", "Un mélange peut changer un mur en porte",
+        "Comme la peinture, pas comme la lumière", "Deux formes font une troisième couleur",
+        "La réponse est dans la superposition", "Seule la couleur exacte ouvre la voie",
+        "Presque, ce n’est pas assez",
+        { "t": "puis faire passer la bille", "after": "imperative", "form": "continuation" },
+        "La couleur est la clé"
+      ],
+      "instruction": [
+        { "t": "MÉLANGER deux formes pour obtenir la couleur {target}", "f": ["onb"], "code": true },
+        { "t": "FAIRE GLISSER une forme sur une autre pour MÉLANGER", "f": ["onb"], "req": ["drag"] },
+        { "t": "Du doigt, glisser une forme sur une autre pour MÉLANGER", "f": ["onb"], "req": ["drag"], "d": "touch" },
+        { "t": "Glisser une forme sur une autre pour MÉLANGER", "f": ["onb"], "req": ["drag"], "d": "pointer" },
+        "{V:mix} les formes jusqu’à obtenir {swatch}", "Superposer les couleurs sur le parcours",
+        "Comparer la superposition à la pastille", "Rapprocher les couleurs",
+        { "t": "{V:mix} vers la cible", "f": ["int", "adv"] },
+        { "t": "Empiler le nécessaire", "f": ["int", "adv"] },
+        { "t": "Superposer", "f": ["adv"] }, { "t": "Mélanger", "f": ["adv"] }
+      ],
+      "explanation": [
+        "Là où les formes se superposent, on voit leur mélange", "Deux couleurs ensemble en font une nouvelle",
+        "Le mélange fonctionne comme la peinture", "Une superposition de la couleur cible est franchissable",
+        "Un mélange de toute autre couleur est plein", "Chaque couleur ajoutée déplace le résultat",
+        "Les couleurs claires adoucissent un mélange", "Les couleurs sombres dominent un mélange",
+        "L’ordre ne change jamais le mélange", "Le mélange est ramené à la couleur nommée la plus proche",
+        "Une même couleur deux fois n’ajoute rien", "Certains mélanges sont subtils : comparer à la pastille"
+      ]
+    },
+    "passTarget": {
+      "objective": [
+        { "t": "La couleur {target} laisse passer", "code": true },
+        { "t": "Traverser la couleur {target}", "code": true }, "Tomber à travers {swatch}",
+        "Utiliser la couleur cible", { "t": "La couleur {target} est ouverte", "form": "statement", "code": true },
+        { "t": "Passage : {target}", "form": "fragment", "code": true }, "Se fier à {swatch}",
+        "Suivre la couleur cible", "Trouver la couleur ouverte", { "t": "La couleur ouverte", "form": "noun" },
+        "Passer par {swatch}", { "t": "Créer la couleur {target}", "code": true }
+      ],
+      "elaboration": [
+        "La couleur cible n’est pas pleine", "Tout ce qui a la couleur cible est une porte",
+        "Même une grande forme de la couleur cible laisse passer", "Chercher la couleur de la pastille sur le parcours",
+        "La pastille indique la couleur franchissable", "Les formes de la couleur cible ne bloquent pas",
+        "Seule la couleur cible exacte ouvre", "La créer, puis la traverser",
+        "Une superposition de la couleur cible est un trou", "Recolorer un mur, et il s’ouvre",
+        { "t": "puis passer tout droit", "after": "imperative", "form": "continuation" },
+        "La couleur cible est toujours ouverte"
+      ],
+      "instruction": [
+        { "t": "La bille TRAVERSE la couleur {target}", "f": ["onb"], "form": "statement", "code": true },
+        { "t": "Les formes de {swatch} laissent PASSER la bille", "f": ["onb"], "form": "statement" },
+        { "t": "FAIRE PASSER la bille par la couleur cible", "f": ["onb"] },
+        { "t": "Chercher la couleur {target} sur la descente", "code": true },
+        "Utiliser les formes de la couleur cible comme passages",
+        { "t": "Superposer pour obtenir la couleur {target}", "code": true },
+        { "t": "Traverser la couleur {target}", "f": ["int", "adv"], "code": true },
+        { "t": "Utiliser la couleur ouverte", "f": ["int", "adv"] },
+        { "t": "À travers, pas autour", "f": ["adv"], "form": "fragment" },
+        { "t": "Cible : {target}", "f": ["adv"], "form": "fragment", "code": true }
+      ],
+      "explanation": [
+        "Les formes de la couleur cible sont franchissables", "La couleur cible laisse passer, les autres bloquent",
+        "Une forme qui prend la couleur cible cesse de bloquer", "Si elle change encore, elle bloque à nouveau",
+        "Le passage suit la couleur visible", "Les superpositions de la couleur cible sont franchissables aussi",
+        "Couleur cible veut dire ouvert, quelle que soit la taille", "La pastille montre la couleur franchissable",
+        "La couleur décide de ce qui est plein",
+        "Obtenir la couleur ne suffit pas : il faut atteindre le bas",
+        "Seule la couleur cible exacte est franchissable", "Une couleur approchante reste pleine"
+      ]
+    },
+    "passBackground": {
+      "objective": [
+        "Le fond laisse passer", "Traverser {bg}", "Utiliser le fond", "Suivre le fond",
+        "Se fondre dans le fond", { "t": "Le fond est ouvert", "form": "statement" }, "Disparaître dans {bg}",
+        { "t": "À travers le fond", "form": "fragment" }, "Changer le mur en fond", "Trouver les vides du fond",
+        "Passer à travers le papier", "Tomber par la couleur du fond"
+      ],
+      "elaboration": [
+        "Les formes couleur du fond ne bloquent pas", "Si elle a la couleur du fond, elle est ouverte",
+        "Une forme couleur du fond est dessinée, pas pleine", "Certains murs ne sont que du fond",
+        "Chercher les formes couleur papier", "La couleur du fond est toujours ouverte",
+        "Une superposition couleur du fond est un trou", "Ce qui ressemble à un mur peut être ouvert",
+        { "t": "puis la laisser traverser", "after": "imperative", "form": "continuation" },
+        "L’espace négatif est un espace libre", "Le papier ne bloque jamais"
+      ],
+      "instruction": [
+        { "t": "La bille TRAVERSE {bg}", "f": ["onb"], "form": "statement" },
+        { "t": "Les formes couleur du fond laissent PASSER la bille", "f": ["onb"], "form": "statement" },
+        { "t": "FAIRE PASSER la bille par les formes couleur du fond", "f": ["onb"] },
+        "Utiliser les formes couleur du fond comme passages", "Chercher les formes de {bg}",
+        "Tomber à travers la couleur du fond",
+        { "t": "Utiliser le fond", "f": ["int", "adv"] },
+        { "t": "Lire le fond", "f": ["int", "adv"] },
+        { "t": "Le fond passe", "f": ["adv"], "form": "statement" }
+      ],
+      "explanation": [
+        "Les formes de la couleur du fond sont franchissables", "Le fond laisse passer, les autres couleurs bloquent",
+        "La couleur du fond et la couleur cible laissent passer la bille", "Une forme couleur papier n’est pas pleine",
+        "Recolorer une forme à la couleur du fond l’ouvre", "Le passage suit la couleur visible",
+        "Même une grande forme couleur du fond est ignorée", "Seule la couleur exacte du fond est franchissable",
+        "L’espace négatif compte comme ouvert", "La couleur décide de ce qui est plein",
+        "Toute autre couleur est pleine", "Une couleur approchante reste pleine"
+      ]
+    },
+    "difference": {
+      "objective": [
+        { "t": "Objectif : {target}", "form": "fragment", "code": true }, "Utiliser la différence",
+        "Trouver la différence", "Soustraire une couleur", "Retirer l’excès", "Ôter une couleur",
+        { "t": "Différence, pas mélange", "form": "fragment" }, { "t": "Couleur moins couleur", "form": "noun" },
+        "Ouvrir par différence", "Soustraire pour passer", "Soustraire vers {swatch}",
+        { "t": "Atteindre la couleur {target}", "code": true }
+      ],
+      "elaboration": [
+        "Cette forme soustrait, elle ne mélange pas", "Une forme différence noire ne change rien",
+        "Deux couleurs identiques s’annulent en noir", "La soustraction vient après le mélange",
+        "L’ordre de soustraction ne compte jamais", "La différence compare canal par canal",
+        "Clair moins clair peut donner sombre", "Comme un négatif photo",
+        "Mélanger d’abord, soustraire ensuite",
+        { "t": "puis comparer à la pastille", "after": "imperative", "form": "continuation" },
+        "La soustraction atteint des couleurs hors du mélange"
+      ],
+      "instruction": [
+        { "t": "SUPERPOSER une forme DIFFÉRENCE pour SOUSTRAIRE sa couleur", "f": ["onb"] },
+        { "t": "FAIRE GLISSER la forme différence pour SOUSTRAIRE", "f": ["onb"], "req": ["drag"] },
+        { "t": "Du doigt, glisser la forme différence pour SOUSTRAIRE", "f": ["onb"], "req": ["drag"], "d": "touch" },
+        { "t": "Glisser la forme différence sur une forme pour SOUSTRAIRE", "f": ["onb"], "req": ["drag"], "d": "pointer" },
+        { "t": "{V:difference} une couleur pour obtenir la couleur {target}", "code": true },
+        "Mélanger d’abord, soustraire ensuite", "Utiliser la différence pour assombrir ou inverser",
+        "Comparer la différence à la pastille",
+        { "t": "{V:difference} l’excès", "f": ["int", "adv"] },
+        { "t": "Utiliser le négatif", "f": ["int", "adv"] },
+        { "t": "Soustraire", "f": ["adv"] }, { "t": "Annuler la couleur", "f": ["adv"] }
+      ],
+      "explanation": [
+        "La différence soustrait les couleurs canal par canal ; ce n’est pas un mélange",
+        "Une forme différence compare les couleurs au lieu de les mêler",
+        "Des couleurs identiques s’annulent en noir", "Une forme différence blanche inverse la couleur dessous",
+        "Une forme différence noire laisse la couleur intacte", "La différence s’applique après tout mélange",
+        "L’ordre des formes différence n’a aucune importance",
+        "La différence est un mode de fusion, comme un négatif photo",
+        "La différence mesure l’écart entre deux couleurs",
+        "La différence est la plus forte entre des couleurs très éloignées",
+        "Un résultat de la couleur cible est franchissable", "La différence agit sur le mélange final"
+      ]
+    },
+    "decoy": {
+      "objective": [
+        "Ignorer les mauvaises couleurs", "Écarter les leurres", "Laisser le superflu de côté",
+        "Choisir avec soin", { "t": "Le strict nécessaire", "form": "noun" }, "Résister à la tentation",
+        { "t": "Toute couleur n’aide pas", "form": "statement" }, "Se méfier des extras",
+        "Choisir, pas empiler", { "t": "Les bonnes couleurs seulement", "form": "noun" },
+        "Repérer les leurres", "Mélanger avec soin", "Trier les couleurs utiles"
+      ],
+      "elaboration": [
+        "Certaines couleurs sont des leurres", "Une mauvaise couleur gâche le mélange",
+        "Plus de couleurs, plus de pièges", "Les formes en trop ont l’air utiles",
+        "Toute couleur n’est pas un ingrédient", "Certaines couleurs ne donnent jamais la cible",
+        "Bien choisir ses ingrédients", "La pastille dit quoi laisser de côté",
+        "Les leurres se cachent à la vue de tous", "Une mauvaise couleur dans le mélange reste pleine",
+        { "t": "et garder le mélange pur", "after": "imperative", "form": "continuation" },
+        "Certaines formes ne sont là que pour tenter"
+      ],
+      "instruction": [
+        { "t": "ÉVITER les couleurs qui ne donnent pas la couleur {target}", "f": ["onb"], "code": true },
+        { "t": "ÉCARTER les mauvaises couleurs de la superposition", "f": ["onb"], "req": ["drag"] },
+        { "t": "FAIRE GLISSER les leurres hors du mélange", "f": ["onb"], "d": "touch", "req": ["drag"] },
+        { "t": "FAIRE GLISSER les leurres hors de la superposition", "f": ["onb"], "d": "pointer", "req": ["drag"] },
+        "Ne mélanger que les ingrédients", { "t": "{V:move} les leurres à l’écart", "req": ["drag"] },
+        "Comparer chaque couleur à la pastille", "Vérifier chaque couleur de la superposition",
+        { "t": "{V:avoid} les couleurs en trop", "f": ["int", "adv"] },
+        { "t": "Laisser le superflu", "f": ["int", "adv"] },
+        { "t": "Choisir", "f": ["adv"] }, { "t": "Laisser de côté", "f": ["adv"] }
+      ],
+      "explanation": [
+        "Un leurre n’aide jamais à obtenir la cible", "Ajouter un leurre change le résultat du mélange",
+        "Les leurres ressemblent à des ingrédients, sans en être", "Un leurre peut être proche de la couleur cible",
+        "Une superposition contenant un leurre reste pleine",
+        "Laisser une couleur de côté compte autant qu’en ajouter une",
+        "Un leurre peut être déplacé à l’écart", "Le bon mélange omet au moins une couleur",
+        "Seule la couleur cible exacte ouvre la voie", "Certaines formes sont là pour tromper",
+        "Chaque couleur d’une superposition compte"
+      ]
+    },
+    "separate": {
+      "objective": [
+        "Séparer les couleurs", "Écarter les formes", "Défaire la superposition", "Dissocier les formes",
+        "Désempiler les couleurs", "Espacer les formes", "Démêler les couleurs", "Isoler la bonne couleur",
+        { "t": "Écartées, pas mêlées", "form": "fragment" }, { "t": "Une à une", "form": "fragment" },
+        "Garder les couleurs à part", "Séparer pour ouvrir la voie"
+      ],
+      "elaboration": [
+        "Trop de couleurs se touchent", "La superposition est le problème", "Un mélange s’est fait par erreur",
+        "Toute superposition n’aide pas", "Ce mélange est plein", "Moins de couleur, meilleure couleur",
+        "Une forme est en mauvaise compagnie", "Trop de choses au même endroit",
+        "Trouver quelle forme retirer",
+        { "t": "puis choisir le parcours", "after": "imperative", "form": "continuation" },
+        "Certaines couleurs ont besoin d’espace"
+      ],
+      "instruction": [
+        { "t": "SÉPARER les formes superposées", "f": ["onb"] },
+        { "t": "FAIRE GLISSER les formes superposées pour les SÉPARER", "f": ["onb"], "req": ["drag"] },
+        { "t": "Du doigt, ÉCARTER une forme de l’autre", "f": ["onb"], "d": "touch", "req": ["drag"] },
+        { "t": "FAIRE GLISSER la forme du dessus hors de la pile", "f": ["onb"], "d": "pointer", "req": ["drag"] },
+        "Défaire la pile", "{V:separate} les formes superposées",
+        { "t": "Toucher encore pour atteindre la forme du dessous", "d": "touch" },
+        { "t": "Cliquer encore pour atteindre la forme du dessous", "d": "pointer" },
+        "Retirer la couleur en trop",
+        { "t": "{V:separate} le superflu", "f": ["int", "adv"] },
+        { "t": "Séparer, puis tracer", "f": ["int", "adv"] },
+        { "t": "Écarter", "f": ["adv"] }
+      ],
+      "explanation": [
+        "Les formes superposées se mélangent là où elles se touchent",
+        "Une superposition de couleur pleine bloque la bille", "Séparer supprime la zone mélangée",
+        "Toucher plusieurs fois une superposition fait passer d’une forme à l’autre",
+        "Retirer une forme de la pile change la couleur de la superposition",
+        "Une forme séparée garde sa propre couleur",
+        "Un parcours peut longer une superposition au lieu de la traverser",
+        "Séparer peut servir autant qu’assembler", "Des formes empilées montrent une seule couleur combinée",
+        "La forme du dessus est sélectionnée en premier", "L’espace entre les formes est un espace pour la bille"
+      ]
+    },
+    "rail": {
+      "objective": [
+        "Glisser le long du rail", "Suivre le rail", "Régler le curseur", "Glisser en place",
+        "Trouver l’arrêt sur le rail", "Glisser pour ouvrir", "Placer sur le rail",
+        { "t": "Sur les rails", "form": "fragment" }, { "t": "Le long de la ligne", "form": "fragment" },
+        { "t": "Le bon arrêt", "form": "noun" }, "Glisser, puis lâcher", "Glisser hors du chemin"
+      ],
+      "elaboration": [
+        "Certaines formes ne glissent que dans un sens", "Le rail fixe la direction",
+        "Un rail n’autorise qu’une ligne de course", "Aller et retour, rien d’autre",
+        "La rainure décide du trajet", "Le bon point est quelque part sur la ligne",
+        "Elle ne peut pas quitter son rail", "La contrainte simplifie tout",
+        { "t": "puis lâcher", "after": "imperative", "form": "continuation" },
+        "Le rail est l’indice"
+      ],
+      "instruction": [
+        { "t": "FAIRE GLISSER la forme le long de son rail", "f": ["onb"] },
+        { "t": "DÉPLACER les formes sur rail le long de la ligne", "f": ["onb"] },
+        { "t": "Du doigt, FAIRE GLISSER la forme sur son rail", "f": ["onb"], "d": "touch" },
+        { "t": "FAIRE GLISSER le long du rail à la souris", "f": ["onb"], "d": "pointer" },
+        "La glisser jusqu’au bon arrêt", "{V:rail} la forme le long de son rail", "Suivre la rainure",
+        "Tirer n’importe où : elle reste sur le rail",
+        { "t": "Trouver le point sur le rail", "f": ["int", "adv"] },
+        { "t": "La glisser en ligne", "f": ["int", "adv"] },
+        { "t": "Glisser", "f": ["adv"] }, { "t": "Fixer l’arrêt", "f": ["adv"] }
+      ],
+      "explanation": [
+        "Les formes sur rail ne bougent que le long du rail", "Même tirée de côté, elle reste sur le rail",
+        "Le rail montre toute la course possible", "Chaque rail a deux extrémités",
+        "Le rail lui-même ne bouge jamais", "Un rail peut porter une forme de n’importe quelle couleur",
+        "Glisser change les superpositions en chemin", "Le bon arrêt peut être n’importe où sur la ligne",
+        "Le bout du rail est une butée", "La direction du rail ne change jamais",
+        "Une forme sur rail peut encore gêner"
+      ]
+    },
+    "pivot": {
+      "objective": [
+        "Tourner sur le pivot", "Pivoter en place", "Faire basculer le bras", "Trouver l’angle du pivot",
+        "Tourner sur place", "Tourner autour de l’axe", "Pivoter pour dévier", "Régler la charnière",
+        { "t": "Fixe, mais mobile", "form": "fragment" }, { "t": "Un axe, mille angles", "form": "noun" },
+        "Tourner sans déplacer", { "t": "La bonne inclinaison", "form": "noun" }
+      ],
+      "elaboration": [
+        "Certaines formes ne font que tourner", "Fixée en place, libre de tourner",
+        "Son centre ne bouge jamais", "Seul l’angle est à régler", "Comme une porte sur ses gonds",
+        "Elle tourne mais reste en place", "L’axe la retient, l’angle reste libre",
+        "La tourner pour ouvrir ou fermer la voie",
+        { "t": "puis lâcher la bille", "after": "imperative", "form": "continuation" },
+        "Point fixe, pente mobile", "La tourner comme un cadran"
+      ],
+      "instruction": [
+        { "t": "FAIRE PIVOTER les pivots avec la commande de rotation", "f": ["onb"] },
+        { "t": "Un pivot ne se déplace pas : le FAIRE PIVOTER", "f": ["onb"] },
+        { "t": "FAIRE PIVOTER le pivot avec la molette", "f": ["onb"], "d": "pointer" },
+        { "t": "Tourner deux doigts pour FAIRE PIVOTER le pivot", "f": ["onb"], "d": "touch" },
+        { "t": "Q et E font tourner le pivot", "d": "pointer" },
+        { "t": "Tourner deux doigts pour le faire basculer", "d": "touch" },
+        "{V:pivot} pour former une pente", "Tourner le pivot pour ouvrir la voie",
+        { "t": "{V:pivot} jusqu’au bon angle", "f": ["int", "adv"] },
+        { "t": "Le faire basculer", "f": ["int", "adv"] },
+        { "t": "Tourner", "f": ["adv"] }, { "t": "Pivoter", "f": ["adv"] }
+      ],
+      "explanation": [
+        "Les pivots tournent autour d’un axe fixe", "Un pivot ne se déplace pas, il tourne seulement",
+        "L’axe marque son centre", "Un pivot peut bloquer à un angle et ouvrir à un autre",
+        "Un pivot peut être de n’importe quelle couleur", "Sa position est fixée d’avance",
+        "Tourner change la pente et la portée", "Un pivot à plat retient la bille",
+        "Un pivot plus raide envoie la bille plus loin", "Annuler rétablit l’angle précédent",
+        "Un pivot tourne sans limite", "L’angle est son seul réglage"
+      ]
+    }
+  },
+  "fine": [
+    "Une bille. Un parcours.", "Gravité fournie", "Du haut jusqu’au bord inférieur", "Annulations illimitées",
+    "Réinitialiser remet chaque forme en place", "Placer, lâcher, observer", "La gravité pour seul moteur",
+    "Lire l’affiche, puis la jouer", "Composée pour l’œil, réglée pour la bille",
+    { "t": "Fond et couleur cible sont ouverts", "m": ["passTarget", "passBackground"] },
+    { "t": "La couleur décide de ce qui est plein", "m": ["passTarget", "passBackground", "mix"] },
+    { "t": "Les superpositions montrent le mélange", "m": ["mix"] },
+    { "t": "La différence n’est pas un mélange", "m": ["difference"] },
+    { "t": "Une étude en soustraction", "m": ["difference"] },
+    { "t": "Attention aux leurres", "m": ["decoy"] },
+    { "t": "Les rails guident, les pivots tournent", "m": ["rail", "pivot"] },
+    { "t": "Rotation libre", "m": ["rotate"] },
+    { "t": "Certaines couleurs ne sont là que pour la forme", "m": ["decoy"] },
+    { "t": "Chaque forme glisse, tourne ou attend", "m": ["drag", "rotate"] },
+    { "t": "Les formes pleines dévient, les couleurs ouvertes laissent passer", "m": ["passTarget"] }
+  ],
+  "editorial": {
+    "nouns": [
+      { "w": "Ligne", "a": "la ligne", "tags": ["swiss", "bauhaus", "abstraction"] },
+      { "w": "Cercle", "a": "le cercle", "tags": ["bauhaus", "abstraction"] },
+      { "w": "Carré", "a": "le carré", "tags": ["bauhaus", "constructivist"] },
+      { "w": "Triangle", "a": "le triangle", "tags": ["bauhaus", "constructivist"] },
+      { "w": "Plan", "a": "le plan", "tags": ["swiss", "abstraction"] },
+      { "w": "Grille", "a": "la grille", "tags": ["swiss", "editorial"] },
+      { "w": "Axe", "a": "l’axe", "tags": ["constructivist", "swiss"] },
+      { "w": "Arc", "a": "l’arc", "tags": ["bass", "abstraction"] },
+      { "w": "Gravité", "a": "la gravité", "tags": ["bass", "constructivist"] },
+      { "w": "Chute", "a": "la chute", "tags": ["bass", "editorial"] },
+      { "w": "Équilibre", "a": "l’équilibre", "tags": ["bauhaus", "editorial"] },
+      { "w": "Rythme", "a": "le rythme", "tags": ["swiss", "bass"] },
+      { "w": "Couleur", "a": "la couleur", "tags": ["bauhaus", "abstraction"] },
+      { "w": "Contraste", "a": "le contraste", "tags": ["swiss", "bass"] },
+      { "w": "Structure", "a": "la structure", "tags": ["constructivist", "swiss"] },
+      { "w": "Mouvement", "a": "le mouvement", "tags": ["bass", "constructivist"] },
+      { "w": "Forme", "a": "la forme", "tags": ["bauhaus", "editorial"] },
+      { "w": "Espace", "a": "l’espace", "tags": ["abstraction", "editorial"] },
+      { "w": "Ordre", "a": "l’ordre", "tags": ["swiss", "editorial"] },
+      { "w": "Proportion", "a": "la proportion", "tags": ["swiss", "bauhaus"] },
+      { "w": "Construction", "a": "la construction", "tags": ["constructivist"] },
+      { "w": "Tension", "a": "la tension", "tags": ["bass", "abstraction"] },
+      { "w": "Lumière", "a": "la lumière", "tags": ["abstraction", "editorial"] },
+      { "w": "Mesure", "a": "la mesure", "tags": ["swiss", "editorial"] }
+    ],
+    "headlineTemplates": [
+      { "t": "{N} et {N}" }, { "t": "Études sur {NA}" }, { "t": "Sur {NA}" }, { "t": "{N}, {N}, {N}" },
+      { "t": "Notes sur {NA}" }, { "t": "{N} / {N}" }, { "t": "Exercices sur {NA}" },
+      { "t": "Penser {NA}", "tags": ["swiss", "editorial"] },
+      { "t": "Le problème : {N}", "tags": ["editorial", "bass"] },
+      { "t": "{N} en mouvement", "tags": ["bass", "constructivist"] },
+      { "t": "{N} sans fin", "tags": ["abstraction"] }
+    ],
+    "headlines": [
+      { "t": "La forme suit la chute", "tags": ["bauhaus"] }, { "t": "La nouvelle typographie", "tags": ["swiss"] },
+      { "t": "Tout tombe", "tags": ["bass"] }, { "t": "Travailleurs de la grille", "tags": ["constructivist"] },
+      { "t": "Moins, mais plus bas", "tags": ["swiss"] }, { "t": "La longue chute", "tags": ["bass"] },
+      { "t": "Machine à tomber", "tags": ["constructivist"] }, { "t": "Couleurs primaires", "tags": ["bauhaus"] },
+      { "t": "Composition ouverte", "tags": ["abstraction"] }, { "t": "Après le carré", "tags": ["abstraction"] },
+      { "t": "L’affiche objective", "tags": ["swiss"] }, { "t": "Poids et mesure", "tags": ["editorial"] },
+      { "t": "Anatomie d’une chute", "tags": ["bass"] }, { "t": "Construire l’avenir", "tags": ["constructivist"] },
+      { "t": "La couleur est une porte", "tags": ["bauhaus", "abstraction"] }, { "t": "Vers le bas", "tags": ["editorial"] }
+    ],
+    "subheads": [
+      { "t": "Une exposition de géométrie appliquée", "tags": ["bauhaus", "swiss"] },
+      { "t": "Conférences sur la couleur et la forme", "tags": ["bauhaus", "editorial"] },
+      { "t": "Une saison d’affiches expérimentales", "tags": ["editorial", "abstraction"] },
+      { "t": "Travaux récents sur la ligne et le plan", "tags": ["swiss", "abstraction"] },
+      { "t": "Un film sur la chute", "tags": ["bass"] }, { "t": "Constructions pour la rue", "tags": ["constructivist"] },
+      { "t": "Dessins, maquettes et estampes", "tags": ["editorial", "bauhaus"] },
+      { "t": "Depuis l’atelier de la forme", "tags": ["bauhaus"] }, { "t": "Douze études sur l’équilibre", "tags": ["swiss", "editorial"] },
+      { "t": "Un programme de formes ouvertes", "tags": ["abstraction"] }, { "t": "Vernissage : entrée libre", "tags": ["bass", "editorial"] },
+      { "t": "Des affiches pour un monde en mouvement", "tags": ["constructivist", "bass"] }
+    ],
+    "captions": [
+      "Fig. {n}", "Planche {n}", "Étude {n} : {N}", "Composition : {N}", "Feuille {n} sur {k}", "Détail, {N}",
+      "Exercice {n}", "{N}, d’après un dessin", "Spécimen {n}"
+    ],
+    "organisations": [
+      "Atelier de la forme", "Institut de la couleur appliquée", "Société de la ligne et du plan", "École de design",
+      "Studio de recherche visuelle", "Galerie de l’affiche nouvelle", "Presses de la grille ouverte", "Salle d’art moderne"
+    ],
+    "cities": ["Weimar", "Dessau", "Ulm", "Zurich", "Bâle", "Moscou", "Milan", "Paris", "New York", "Tokyo", "Séoul", "Bombay"],
+    "months": ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"],
+    "dateFormats": ["{d} {M} {Y}", "{d}.{m}.{Y}", "{M} {Y}", "{d}–{d2} {M} {Y}", "{d} {M} – {d2} {M2} {Y}", "du {d} au {d2} {M} {Y}"],
+    "editionFormats": ["Édition {n}", "N° {n}", "{n}/{k}", "Vol. {v}, N° {n}", "Tirage à {k} exemplaires", "Série {v} · N° {n}"],
+    "metaTemplates": ["{city} · {date}", "{org}", "{org} · {city}", "Imprimé à {city}", "{city}, {Y}", "{org} · {date}"],
+    "smallprint": [
+      "Imprimé en aplats de couleur", "Fait de formes et de hasard", "Chaque affiche est propre à cette session",
+      "Pas deux affiches pareilles", "Encre, papier, gravité", "Étude de couleur et de chute",
+      "Après le Bauhaus, avant le rebond", "Tirage unique", "Composé dans une seule famille de caractères",
+      "Imprimé pour mains oisives", "Expérience de couleur appliquée", "Les archives gardent chaque affiche",
+      "Série originale, numérotée", "Entrée libre", "Ouverture des portes à 19 h", "Lithographie sur papier non couché",
+      "Sérigraphie, trois couleurs", "Ne peut être vendu", "Prière de ne pas plier", "Conçu sur une grille modulaire"
+    ]
+  }
+}

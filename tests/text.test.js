@@ -1,19 +1,19 @@
 // @ts-check
 import { describe, it, expect } from 'vitest';
-import { createRng } from '../src/core/rng.js';
+import { createRng as rawRng, deriveSeed } from '../src/core/rng.js';
+/** rng seeds must be hex; derive one from a label */
+const createRng = (label) => rawRng(deriveSeed('text-test', label));
 import {
   MORSE_DIGITS, toRoman, toBinary, toMorse, formatLevelNumber, chooseNumberFormat, visualLength, LANGUAGE_INDEPENDENT_FORMATS,
   availableFormats,
 } from '../src/text/numerals.js';
 import { LANGS, chooseLanguage, languageWeights, uiStrings, UI_KEYS, colourDisplay } from '../src/text/i18n.js';
 import {
-  assembleCopy, assembleEditorial, allComponents, libraryStats, COPY_MECHANICS, mechanicsForGame, SLOT_LIMITS, isRedundant,
-  instructionStage, koParticle,
+  assembleEditorial, assembleFinePrint, primarySecondaryText, paletteName, paletteCharacter, copySets, libraryStats, SET_SIZES,
+  SET_IDS, koParticle, fillCopy, gridCueLevel, availableSets,
 } from '../src/text/copy.js';
-import VOCAB from '../src/data/vocabulary.json';
-
-const GAME_MECHANICS = ['drag', 'mix', 'rotate', 'obstacle', 'difference', 'decoy', 'rail', 'separate', 'pivot'];
-const TIERS = ['onboarding', 'beginner', 'easy', 'intermediate', 'advanced', 'expert'];
+import { allColours } from '../src/colour/colourIndex.js';
+import PAL from '../src/data/palette-names.json';
 
 describe('numerals', () => {
   it('uses the exact 5-symbol Morse digit codes', () => {
@@ -105,152 +105,251 @@ describe('colourDisplay', () => {
   });
 });
 
-describe('vocabulary', () => {
-  it('has the required group sizes and fields', () => {
-    expect(VOCAB.groups.move.words.length).toBeGreaterThanOrEqual(30);
-    expect(VOCAB.groups.mix.words.length).toBeGreaterThanOrEqual(30);
-    expect(VOCAB.groups.difference.words.length).toBeGreaterThanOrEqual(10);
-    for (const g of Object.values(VOCAB.groups)) {
-      for (const w of g.words) {
-        for (const k of ['word', 'kind', 'familiarity', 'poster', 'meaning', 'nuance']) expect(w[k]).toBeDefined();
-      }
-    }
-    const banned = ['collect', 'absorb', 'soak up'];
-    for (const w of VOCAB.groups.mix.words) expect(banned).not.toContain(w.word);
-  });
-});
-
-describe('copy library', () => {
-  it('meets the size targets', () => {
-    const stats = libraryStats();
+describe('copy sets (section 7)', () => {
+  it('meets every set size in both bands in all six languages', () => {
     for (const lang of LANGS) {
-      for (const m of COPY_MECHANICS) {
-        const s = stats[lang].mechanics[m];
-        const min = lang === 'en' ? { objective: 12, elaboration: 10, instruction: 9, explanation: 10 } : { objective: 6, elaboration: 6, instruction: 6, explanation: 6 };
-        for (const [slot, n] of Object.entries(min)) expect(s[slot], `${lang}.${m}.${slot}`).toBeGreaterThanOrEqual(n);
+      const stats = libraryStats(lang);
+      for (const id of SET_IDS) {
+        expect(stats[id], `${lang} ${id}`).toBeTruthy();
+        expect(stats[id].entries, `${lang} ${id} entries`).toBeGreaterThanOrEqual(SET_SIZES[id]);
+        expect(stats[id].short, `${lang} ${id} distinct short`).toBe(stats[id].entries);
+        expect(stats[id].long, `${lang} ${id} distinct long`).toBe(stats[id].entries);
+        for (const e of copySets(lang)[id]) {
+          expect(e.short.length, `${lang} ${e.id} short`).toBeGreaterThan(0);
+          expect(e.long.length, `${lang} ${e.id} long`).toBeGreaterThan(0);
+        }
       }
-      expect(stats[lang].fine).toBeGreaterThanOrEqual(8);
     }
   });
-  it('gives every mechanic an explicit device-neutral instruction in every language', () => {
+  it('has no unknown placeholders, no "coloured", no difference wording', () => {
     for (const lang of LANGS) {
-      for (const m of COPY_MECHANICS) {
-        const ex = allComponents(lang).filter((c) => c.mechanic === m && c.slot === 'instruction' && c.explicit && c.device === 'any' && !c.req.length);
-        expect(ex.length, `${lang}.${m}`).toBeGreaterThan(0);
+      for (const s of Object.values(copySets(lang)).flatMap((l) => l.flatMap((e) => [e.short, e.long]))) {
+        const stripped = s.replace(/\{(colour|palette)(:[^}]+)?\}/g, '');
+        expect(stripped, `${lang}: ${s}`).not.toMatch(/[{}]/);
+        if (lang === 'en') expect(s.toLowerCase(), s).not.toMatch(/coloured|difference|blend mode/);
+        if (lang === 'hi') expect(s, s).not.toMatch(/\{(colour|palette)\}\s*(को|से|में|के लिए|का|की|के|पर)(\s|$|[।,.])/);
       }
     }
   });
-  it('never frames the ball as collecting colour', () => {
-    const en = allComponents('en').map((c) => c.text.toLowerCase());
-    for (const t of en) expect(t).not.toMatch(/collect|pick(s)? up colou?r|absorb|soak/);
+  it('has device variants for touch and mouse in the cue sets', () => {
+    for (const lang of LANGS) {
+      for (const id of ['pressStart', 'undo', 'grid', 'live']) {
+        const devs = new Set(copySets(lang)[id].map((e) => e.device));
+        expect(devs.has('touch') || devs.has('mouse'), `${lang} ${id}`).toBe(true);
+      }
+    }
   });
   it('picks Korean particles by final sound', () => {
     expect(koParticle('주홍', '을')).toBe('을');
-    expect(koParticle('파랑', '이')).toBe('이');
-    expect(koParticle('노랑', '으로')).toBe('으로');
     expect(koParticle('보라', '을')).toBe('를');
     expect(koParticle('#FA8072', '은')).toBe('는');
     expect(koParticle('250, 128, 114', '을')).toBe('를');
     expect(koParticle('빨강', '으로')).toBe('으로');
     expect(koParticle('파일', '으로')).toBe('로');
+    expect(fillCopy('{colour:을} 만드세요', 'ko', { colour: '보라' })).toBe('보라를 만드세요');
+  });
+  it('fills placeholders and reports a missing value', () => {
+    expect(fillCopy('make {colour}', 'en', { colour: 'salmon' })).toBe('Make salmon');
+    expect(fillCopy('make {colour}', 'en', {})).toBeNull();
   });
 });
 
-/** @param {any} r */
-const parts = (r) => ['objective', 'elaboration', 'instruction', 'explanation', 'fine'].filter((s) => r[s]).map((s) => [s, r[s]])
-  .concat(r.extraInstructions.map((x) => ['instruction', x]));
+const rngFor = (s) => createRng(s);
+const DISPLAY = { mode: 'name', text: 'salmon' };
+/** @param {number} level @param {string} lang @param {string} seed @param {any} [extra] */
+const fine = (level, lang, seed, extra = {}) => assembleFinePrint(rngFor(`${seed}|${level}|${lang}`), { level, lang, targetDisplay: DISPLAY, paletteDisplay: 'Sunset Tones', ...extra });
+const ids = (r) => r.lines.map((l) => l.setId);
 
-describe('assembleCopy', () => {
-  it('produces valid copy across mechanics × tiers × languages', () => {
-    const rng = createRng('assemble-all');
+describe('assembleFinePrint', () => {
+  it('level 0 carries only the objective then press-start', () => {
+    for (const lang of LANGS) for (let i = 0; i < 20; i++) {
+      const r = fine(0, lang, `s${i}`);
+      expect(ids(r), lang).toEqual(['objective', 'pressStart']);
+      expect(r.mandatorySetIds).toEqual(['objective', 'pressStart']);
+    }
+  });
+  it('level 1 and 2 mandatory lines come first, in order', () => {
+    for (const lang of LANGS) for (let i = 0; i < 15; i++) {
+      const a = ids(fine(1, lang, `a${i}`));
+      expect(a.slice(0, 4), lang).toEqual(['objective', 'drag', 'sameCollide', 'resetPlay']);
+      expect(a).not.toContain('diffPass');
+      const b = ids(fine(2, lang, `b${i}`));
+      expect(b.slice(0, 4), lang).toEqual(['drag', 'sameCollide', 'diffPass', 'resetPlay']);
+    }
+  });
+  it('level 3-5 mandatory rules (rotate, undo, explicit mix + path)', () => {
+    for (const lang of LANGS) for (let i = 0; i < 15; i++) {
+      for (const l of [3, 4]) expect(ids(fine(l, lang, `c${i}`)).slice(0, 2)).toEqual(['rotate', 'undo']);
+      const five = ids(fine(5, lang, `d${i}`));
+      expect(five.slice(0, 3)).toEqual(['explicitMix', 'mixPath', 'undo']);
+    }
+  });
+  it('level 5 explicit mix names the target colour, never a code, and the line cap holds', () => {
     for (const lang of LANGS) {
-      for (const tier of TIERS) {
-        for (const g of GAME_MECHANICS) {
-          for (const isNew of [true, false]) {
-            const mechanics = g === 'drag' ? ['drag'] : ['drag', g];
-            const target = rng.chance(0.5) ? { mode: 'name', text: lang === 'ko' ? '주홍' : 'vermilion' } : { mode: 'hex', text: '#FA8072' };
-            const r = assembleCopy(rng, {
-              mechanics, newMechanics: isNew ? [g] : [], tier, lang, device: /** @type {any} */ (rng.pick(['any', 'touch', 'pointer'])),
-              familiarity: isNew ? {} : { drag: 20, [g]: 8 }, targetDisplay: target, levelText: '25',
-            });
-            const active = mechanicsForGame(mechanics);
-            expect(r.objective.text.length).toBeGreaterThan(0);
-            const ps = parts(r);
-            for (const [slot, p] of ps) {
-              expect(p.text.trim().length).toBeGreaterThan(0);
-              expect(p.text).not.toMatch(/[{}]/);
-              expect(visualLength(p.text)).toBeLessThanOrEqual(SLOT_LIMITS[slot]);
-              for (const m of p.meta.mechanic === 'any' ? [] : [p.meta.mechanic]) expect(active).toContain(m);
-            }
-            for (let i = 0; i < ps.length; i++) {
-              for (let j = i + 1; j < ps.length; j++) {
-                expect(isRedundant({ ...ps[i][1], verbs: ps[i][1].meta.verbs }, { ...ps[j][1], verbs: ps[j][1].meta.verbs }, lang),
-                  `${ps[i][1].text} / ${ps[j][1].text}`).toBe(false);
-              }
-            }
-            const targetUses = ps.filter(([, p]) => p.text.includes(target.text)).length;
-            expect(targetUses).toBeLessThanOrEqual(1);
-            if (isNew) {
-              expect(ps.some(([, p]) => p.meta.explicit && p.meta.mechanic === (g === 'mix' ? 'mix' : g)), `${lang} ${tier} new ${g}`).toBe(true);
-            }
-          }
+      const r = fine(5, lang, 'e', { maxLines: 4 });
+      expect(r.lines[0].text.length).toBeGreaterThan(0);
+      expect(r.text).not.toMatch(/[{}]/);
+    }
+    const r = fine(5, 'en', 'e', { targetDisplay: { mode: 'hex', text: '#FA8072' } });
+    expect(r.text).not.toContain('#FA8072');
+  });
+  it('levels 6-9 carry the path/mix copy; 9 needs one of the two', () => {
+    for (let i = 0; i < 30; i++) {
+      for (const l of [6, 7, 8]) expect(ids(fine(l, 'en', `f${i}`))).toContain('mixPath');
+      const nine = ids(fine(9, 'en', `g${i}`));
+      expect(nine.includes('mixPath') || nine.includes('explicitMix')).toBe(true);
+      expect(nine[0] === 'mixPath' || nine[0] === 'explicitMix').toBe(true);
+    }
+  });
+  it('mandatory new-mechanic copy: palette 20, platform 21, live 26-29', () => {
+    for (const lang of LANGS) for (let i = 0; i < 10; i++) {
+      expect(ids(fine(20, lang, `h${i}`))[0]).toBe('palette');
+      expect(ids(fine(21, lang, `h${i}`))[0]).toBe('platform');
+      for (const l of [26, 27, 28, 29]) expect(ids(fine(l, lang, `h${i}`))[0]).toBe('live');
+    }
+  });
+  it('a newly introduced mechanic is always addressed after level 10', () => {
+    for (let i = 0; i < 20; i++) {
+      expect(ids(fine(15, 'en', `n${i}`, { newMechanics: ['rotate'] }))).toContain('rotate');
+      expect(ids(fine(17, 'en', `n${i}`, { newMechanics: ['mixing'] }))).toContain('explicitMix');
+      expect(ids(fine(12, 'en', `n${i}`, { mustInclude: ['drag'] }))).toContain('drag');
+    }
+  });
+  it('button cues never appear after level 5 and level 0 has no mechanic copy', () => {
+    const retired = ['pressStart', 'resetPlay', 'undo', 'grid'];
+    for (const lang of LANGS) for (let i = 0; i < 25; i++) for (const l of [6, 8, 9, 10, 15, 20, 26, 40]) {
+      for (const s of ids(fine(l, lang, `r${i}`, { requiredMechanics: ['rotate', 'mix'] }))) expect(retired, `${lang} L${l}`).not.toContain(s);
+    }
+    for (const lang of LANGS) for (let i = 0; i < 10; i++) {
+      for (const s of ids(fine(0, lang, `z${i}`))) expect(['drag', 'rotate', 'undo', 'grid']).not.toContain(s);
+    }
+  });
+  it('only copy for mechanics available on the level', () => {
+    for (let i = 0; i < 40; i++) {
+      for (const s of ids(fine(1, 'en', `m${i}`))) expect(availableSets(1)).toContain(s);
+      expect(ids(fine(12, 'en', `m${i}`))).not.toContain('palette');
+      expect(ids(fine(12, 'en', `m${i}`))).not.toContain('live');
+      expect(ids(fine(22, 'en', `m${i}`))).not.toContain('live');
+    }
+  });
+  it('the grid cue appears at least once in levels 1-5 for every session seed', () => {
+    for (let s = 0; s < 60; s++) {
+      const seed = `session-${s}`;
+      const gl = gridCueLevel(seed);
+      expect(gl).toBeGreaterThanOrEqual(1);
+      expect(gl).toBeLessThanOrEqual(5);
+      for (const lang of ['en', 'ja']) {
+        const hit = ids(fine(gl, lang, `grid${s}`, { sessionSeed: seed }));
+        expect(hit, `${seed} ${lang}`).toContain('grid');
+      }
+    }
+  });
+  it('respects the line cap with a real measure function', () => {
+    const measure = (t) => Math.ceil(visualLength(t) / 40);
+    for (const lang of LANGS) for (let i = 0; i < 20; i++) for (let l = 0; l <= 12; l++) {
+      const cap = l <= 8 ? 4 : 6;
+      const r = fine(l, lang, `cap${i}`, { measure, maxLines: cap, sessionSeed: `q${i}` });
+      if (!r.overflow) expect(measure(r.text), `${lang} L${l}`).toBeLessThanOrEqual(cap);
+    }
+  });
+  it('mandatory lines fit the 4-line cap in every language at levels 1-8 (no overflow)', () => {
+    const measure = (t) => Math.ceil(visualLength(t) / 44);
+    for (const lang of LANGS) for (let i = 0; i < 25; i++) for (let l = 0; l <= 8; l++) {
+      expect(fine(l, lang, `ov${i}`, { measure, maxLines: 4, sessionSeed: `w${i}` }).overflow, `${lang} L${l}`).toBe(false);
+    }
+  });
+  it('never leaks placeholders and respects device wording', () => {
+    for (const lang of LANGS) for (let l = 0; l <= 40; l += 1) {
+      for (const device of ['mouse', 'touch']) {
+        const r = fine(l, lang, `p${l}`, { device });
+        expect(r.text, `${lang} L${l}`).not.toMatch(/[{}]/);
+        for (const ln of r.lines) {
+          const e = copySets(lang)[ln.setId].find((x) => x.id === ln.entryId);
+          expect(e && (e.device === 'any' || e.device === device)).toBe(true);
         }
       }
     }
   });
-  it('always explains several new mechanics explicitly', () => {
-    const rng = createRng('multi-new');
-    for (const lang of LANGS) {
-      for (let i = 0; i < 30; i++) {
-        const r = assembleCopy(rng, { mechanics: ['drag', 'rotate', 'mix', 'difference'], newMechanics: ['rotate', 'difference', 'mix'], tier: 'intermediate', lang });
-        const explicit = new Set(parts(r).filter(([, p]) => p.meta.explicit).map(([, p]) => p.meta.mechanic));
-        for (const m of ['rotate', 'difference', 'mix']) expect(explicit.has(m), `${lang} ${m}`).toBe(true);
-      }
-    }
-  });
-  it('follows the progressive instruction policy', () => {
-    expect(instructionStage('drag', { familiarity: { drag: 0 }, tier: 'easy' })).toBe('onb');
-    expect(instructionStage('drag', { familiarity: { drag: 4 }, tier: 'beginner' })).toBe('dev');
-    expect(instructionStage('drag', { familiarity: { drag: 30 }, tier: 'advanced' })).toBe('adv');
-    expect(instructionStage('drag', { familiarity: { drag: 30 }, tier: 'expert', level: 120 })).toBe('end');
-    expect(instructionStage('drag', { familiarity: { drag: 30 }, tier: 'expert', newMechanics: ['drag'] })).toBe('onb');
-    const rate = (opts) => {
-      const rng = createRng('rate');
-      let n = 0;
-      for (let i = 0; i < 2000; i++) if (assembleCopy(rng, { mechanics: ['drag', 'rotate'], lang: 'en', ...opts }).instruction) n++;
-      return n / 2000;
-    };
-    const early = rate({ tier: 'beginner', familiarity: { drag: 4, rotate: 4 } });
-    const late = rate({ tier: 'expert', familiarity: { drag: 40, rotate: 40 }, level: 150 });
-    expect(early).toBeGreaterThan(0.5);
-    expect(late).toBeLessThan(0.15);
-  });
-  it('is deterministic by seed and avoids recent combinations', () => {
-    const opts = { mechanics: ['drag', 'mix'], newMechanics: [], tier: 'easy', lang: /** @type {any} */ ('fr'), familiarity: { drag: 5, mix: 5 } };
-    const a = assembleCopy(createRng('same'), opts);
-    const b = assembleCopy(createRng('same'), opts);
+  it('is deterministic and avoids a recent combination', () => {
+    const a = fine(10, 'en', 'det');
+    const b = fine(10, 'en', 'det');
     expect(a).toEqual(b);
-    const rng = createRng('recent');
-    const recent = [];
-    let repeats = 0;
-    for (let i = 0; i < 200; i++) {
-      const r = assembleCopy(rng, { ...opts, recent: recent.slice(-20) });
-      if (recent.slice(-20).includes(r.comboKey)) repeats++;
-      recent.push(r.comboKey);
-    }
-    expect(repeats).toBe(0);
+    const c = assembleFinePrint(rngFor('det|10|en'), { level: 10, lang: 'en', targetDisplay: DISPLAY, recent: [a.comboKey] });
+    expect(c.comboKey).not.toBe(a.comboKey);
   });
-  it('only uses colour-name templates with a colour name, unless marked code-safe', () => {
-    const rng = createRng('codes');
-    for (let i = 0; i < 400; i++) {
-      const r = assembleCopy(rng, { mechanics: ['drag', 'mix'], tier: 'easy', lang: 'en', targetDisplay: { mode: 'rgb', text: '250, 128, 114' } });
-      for (const [, p] of parts(r)) {
-        if (p.text.includes('250, 128, 114')) {
-          const c = allComponents('en').find((x) => x.id === p.meta.id);
-          expect(c?.codeOk).toBe(true);
-        }
+});
+
+describe('primarySecondaryText (3.5)', () => {
+  const ps = (level, lang, seed, extra = {}) => primarySecondaryText(rngFor(`${seed}|${level}`), { level, lang, targetDisplay: DISPLAY, ...extra });
+  it('level 0: a fall/drop title word and the level number', () => {
+    for (const lang of LANGS) {
+      const titles = new Set(copySets(lang).title.map((e) => e.short));
+      const r = ps(0, lang, 'a', { levelText: '0' });
+      expect(titles.has(r.primary.text)).toBe(true);
+      expect(r.secondary?.text).toBe('0');
+    }
+  });
+  it('levels 1-4: number and an interaction word, either order', () => {
+    const kinds = new Set();
+    for (let i = 0; i < 40; i++) {
+      const r = ps(2, 'en', `b${i}`, { levelText: '2' });
+      kinds.add(r.primary.kind);
+      expect(new Set([r.primary.kind, r.secondary?.kind])).toEqual(new Set(['level', 'word']));
+    }
+    expect(kinds.size).toBe(2);
+  });
+  it('levels 5-8: colour name primary, mix cue word secondary', () => {
+    for (const l of [5, 6, 7, 8]) for (const lang of LANGS) {
+      const r = ps(l, lang, 'c');
+      expect(r.primary).toEqual({ text: 'salmon', kind: 'colour' });
+      expect(r.secondary?.kind).toBe('word');
+    }
+  });
+  it('level 9+: about half colour, half level number; new mechanic word appears', () => {
+    let colour = 0;
+    for (let i = 0; i < 400; i++) if (ps(12, 'en', `d${i}`).primary.kind === 'colour') colour++;
+    expect(colour).toBeGreaterThan(150);
+    expect(colour).toBeLessThan(250);
+    for (let i = 0; i < 20; i++) {
+      const r = ps(26, 'en', `e${i}`, { newMechanic: 'live' });
+      expect([r.primary.kind, r.secondary?.kind]).toContain('word');
+    }
+  });
+  it('palette levels may name the palette', () => {
+    let named = 0;
+    for (let i = 0; i < 200; i++) {
+      const r = ps(22, 'en', `p${i}`, { paletteName: 'Forest Greens' });
+      if ([r.primary.text, r.secondary?.text].includes('Forest Greens')) named++;
+    }
+    expect(named).toBeGreaterThan(10);
+  });
+});
+
+describe('palette names (5.5)', () => {
+  it('has a name in every language for every character', () => {
+    for (const [id, n] of Object.entries(PAL.names)) for (const lang of LANGS) expect(n[lang], `${id} ${lang}`).toBeTruthy();
+  });
+  it('names a palette from its measured character, in plain language', () => {
+    const all = allColours();
+    const byId = (id) => all.find((c) => c.id === id);
+    expect(paletteCharacter(['forest-green', 'hunter-green'].filter(byId))).toMatch(/^green-/);
+    expect(paletteName(null, ['navy', 'midnight-blue'].filter(byId), 'en')).toMatch(/Blue|Teal|Purple|Mix|Grey|Charcoal/);
+    const rng = createRng('pal');
+    for (let i = 0; i < 200; i++) {
+      const pick = [rng.pick(all).id, rng.pick(all).id, rng.pick(all).id];
+      for (const lang of LANGS) {
+        const n = paletteName(rng, pick, lang);
+        expect(n.length).toBeGreaterThan(1);
+        expect(n).not.toMatch(/[#{}\d]/);
       }
     }
+  });
+  it('covers many distinct characters over random palettes', () => {
+    const rng = createRng('pal2');
+    const all = allColours();
+    const seen = new Set();
+    for (let i = 0; i < 600; i++) seen.add(paletteCharacter([rng.pick(all).id, rng.pick(all).id]));
+    expect(seen.size).toBeGreaterThan(15);
   });
 });
 

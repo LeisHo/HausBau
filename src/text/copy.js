@@ -1,205 +1,101 @@
 // @ts-check
-// Modular poster copy: normalises the per-language component libraries and assembles validated combinations.
+// Rev04 poster copy: set library (short/long bands, 6 languages), fine-print assembly, primary/secondary
+// text and palette names. Editorial furniture (headline, dates, small print) is optional decoration.
 import EN from '../data/copy/en.json';
 import FR from '../data/copy/fr.json';
 import ES from '../data/copy/es.json';
 import JA from '../data/copy/ja.json';
 import KO from '../data/copy/ko.json';
 import HI from '../data/copy/hi.json';
-import VOCAB from '../data/vocabulary.json';
+import SEN from '../data/copy/sets-en.json';
+import SFR from '../data/copy/sets-fr.json';
+import SES from '../data/copy/sets-es.json';
+import SJA from '../data/copy/sets-ja.json';
+import SKO from '../data/copy/sets-ko.json';
+import SHI from '../data/copy/sets-hi.json';
+import PAL from '../data/palette-names.json';
+import { getColour } from '../colour/colourIndex.js';
 import { visualLength } from './numerals.js';
 
 /** @typedef {"en"|"fr"|"es"|"ja"|"ko"|"hi"} Lang */
-/** @typedef {"onb"|"dev"|"int"|"adv"|"end"} Stage */
-/** @typedef {"objective"|"elaboration"|"instruction"|"explanation"|"fine"} Slot */
 /**
- * @typedef {Object} Component
- * @property {string} id
- * @property {Lang} lang
- * @property {string} mechanic       copy mechanic, or "any" for generic fine print
- * @property {string[]} mechanics    fine print may name several (all must be active)
- * @property {Slot} slot
- * @property {string} text           template with {target} {swatch} {bg} {V:group} {level} placeholders
- * @property {Stage[]} fam           instruction stages it suits
- * @property {"any"|"touch"|"pointer"} device
- * @property {string[]} req          game mechanics that must be active
- * @property {string} form           imperative | noun | statement | fragment | continuation
- * @property {string[]} tags         grammar tags
- * @property {string[]} verbs        verb lemmas, for redundancy checks
- * @property {boolean} codeOk        reads well when {target} is a colour code
- * @property {string|null} after     form the objective must have (continuations)
- * @property {boolean} explicit      an explicit onboarding-grade instruction
- * @property {string} tier           default TextBlock tier
- * @property {number[]} difficulty   [min,max] difficulty-tier index band
+ * @typedef {Object} CopyEntry
+ * @property {string} id         "<setId>:<index>"
+ * @property {string} setId
+ * @property {string} short
+ * @property {string} long
+ * @property {"any"|"mouse"|"touch"} device
  */
+/** @typedef {{ mode: string, text: string }} Display */
 
 const LIBS = /** @type {Record<Lang, any>} */ ({ en: EN, fr: FR, es: ES, ja: JA, ko: KO, hi: HI });
-
-/** Copy mechanics, in the order they are documented. */
-export const COPY_MECHANICS = Object.freeze(['reach', 'route', 'obstacle', 'drag', 'rotate', 'mix', 'passTarget',
-  'passBackground', 'difference', 'decoy', 'separate', 'rail', 'pivot']);
-/** Always available: every level is about reaching the bottom along a route. */
-export const UNIVERSAL_MECHANICS = Object.freeze(['reach', 'route']);
-/** Game mechanic (LevelData.mechanics) → copy mechanics it brings into play. */
-export const GAME_TO_COPY = Object.freeze({
-  drag: ['drag', 'obstacle'], rotate: ['rotate'], obstacle: ['obstacle'], mix: ['mix', 'passTarget', 'passBackground'],
-  difference: ['difference', 'passTarget', 'passBackground'], decoy: ['decoy'], rail: ['rail'], separate: ['separate'],
-  pivot: ['pivot'], passable: ['passTarget', 'passBackground'], colour: ['passTarget', 'passBackground'],
-  target: ['passTarget'], background: ['passBackground'],
-});
-/** Copy mechanics a NEWLY introduced game mechanic must be explained through (primary first). */
-export const NEW_TO_COPY = Object.freeze({
-  drag: ['drag'], rotate: ['rotate'], obstacle: ['obstacle'], mix: ['mix', 'passTarget'], difference: ['difference'],
-  decoy: ['decoy'], rail: ['rail'], separate: ['separate'], pivot: ['pivot'], passable: ['passTarget', 'passBackground'],
-  colour: ['passTarget', 'passBackground'], target: ['passTarget'], background: ['passBackground'],
-});
-/** Copy mechanics that need explicit introduction this level. @param {string[]} newMechanics @param {string[]} active */
-export function newCopyMechanics(newMechanics, active) {
-  const out = [];
-  for (const g of newMechanics || []) {
-    for (const m of NEW_TO_COPY[g] || (COPY_MECHANICS.includes(g) ? [g] : [])) {
-      if (!out.includes(m) && active.includes(m)) out.push(m);
-    }
-  }
-  return out;
-}
-export const SLOTS = Object.freeze(['objective', 'elaboration', 'instruction', 'explanation', 'fine']);
-/** Max visual length (Latin-char units; CJK counts 2) per slot. */
-export const SLOT_LIMITS = Object.freeze({ objective: 34, elaboration: 60, instruction: 64, explanation: 96, fine: 110 });
-const SLOT_TIER = { objective: 'secondary', elaboration: 'tertiary', instruction: 'tertiary', explanation: 'fine', fine: 'fine' };
-const DEFAULT_FORM = { objective: 'imperative', elaboration: 'statement', instruction: 'imperative', explanation: 'statement', fine: 'fragment' };
-const STAGE_ORDER = { onb: 0, dev: 1, int: 2, adv: 3, end: 4 };
-const TIER_INDEX = { onboarding: 0, beginner: 1, easy: 2, intermediate: 3, advanced: 4, expert: 5 };
-const TIER_STAGE = /** @type {Record<string,Stage>} */ ({ onboarding: 'onb', beginner: 'dev', easy: 'dev', intermediate: 'int', advanced: 'adv', expert: 'adv' });
-/** Chance an explicit instruction appears for the most-needed (non-new) mechanic, by stage. */
-export const INSTRUCTION_RATE = Object.freeze({ onb: 1, dev: 0.65, int: 0.3, adv: 0.12, end: 0.05 });
-const ELABORATION_RATE = { onb: 0.5, dev: 0.45, int: 0.35, adv: 0.3, end: 0.25 };
-const EXPLANATION_RATE = { onb: 0.5, dev: 0.35, int: 0.25, adv: 0.15, end: 0.1 };
-const FINE_RATE = 0.35;
-/** Familiarity count thresholds: fewer than N prior appearances → stage. */
-const FAMILIARITY_STAGES = [[2, 'onb'], [6, 'dev'], [14, 'int']];
-export const ENDLESS_FROM_LEVEL = 60;
-
-const FAM_CODES = { onb: 'onb', dev: 'dev', int: 'int', adv: 'adv' };
+const SETS = /** @type {Record<Lang, any>} */ ({ en: SEN, fr: SFR, es: SES, ja: SJA, ko: SKO, hi: SHI });
 const LATIN = new Set(['en', 'fr', 'es']);
 
-/** @param {any} raw @param {Lang} lang @param {string} mechanic @param {Slot} slot @param {number} i @returns {Component} */
-function normaliseEntry(raw, lang, mechanic, slot, i) {
-  const e = typeof raw === 'string' ? { t: raw } : raw;
-  const text = String(e.t);
-  /** @type {Stage[]} */
-  let fam;
-  if (e.f) fam = e.f.map((x) => FAM_CODES[x] || x);
-  else fam = slot === 'instruction' ? ['dev', 'int', 'adv'] : ['onb', 'dev', 'int', 'adv'];
-  if (fam.includes('adv') && !fam.includes('end')) fam = [...fam, 'end'];
-  const form = e.form || e.after && 'continuation' || DEFAULT_FORM[slot];
-  const tags = [];
-  if (/\{target(:[^}]+)?\}/.test(text)) tags.push('takes-colour-name');
-  if (text.includes('{swatch}')) tags.push('takes-swatch-reference');
-  if (text.includes('{bg}')) tags.push('takes-background-reference');
-  if (/\{V:\w+\}/.test(text)) tags.push('needs-object', 'takes-verb');
-  if (text.includes('{level}')) tags.push('takes-level');
-  tags.push(form === 'continuation' ? 'continuation' : form === 'imperative' ? 'imperative-verb-phrase' : form === 'noun' ? 'noun-phrase' : form);
-  let verbs = e.v ? e.v.slice() : [];
-  if (!e.v && LATIN.has(lang) && (form === 'imperative' || form === 'continuation')) {
-    const first = text.replace(/^(then|and|puis|et|y luego|y)\s+/i, '').split(/[\s:,]+/)[0].toLowerCase();
-    if (first && !first.startsWith('{')) verbs.push(first);
-  }
-  const explicit = slot === 'instruction' && fam.includes('onb');
-  const mechanics = e.m ? e.m.slice() : (mechanic === 'any' ? [] : [mechanic]);
-  return {
-    id: `${lang}.${mechanic}.${slot}.${i}`, lang, mechanic, mechanics, slot, text, fam, device: e.d || 'any',
-    req: e.req ? e.req.slice() : [], form, tags, verbs, codeOk: !!e.code || !tags.includes('takes-colour-name'),
-    after: e.after || null, explicit, tier: SLOT_TIER[slot], difficulty: e.difficulty || [0, 5],
-  };
-}
+/** Editorial library for a language (headline/dates/small print). @param {Lang} lang */
+export const copyLibrary = (lang) => LIBS[lang];
 
-/** @type {Map<Lang, Component[]>} */
+/** Every set id and the minimum size the spec requires (section 7). */
+export const SET_SIZES = Object.freeze({
+  title: 15, objective: 15, pressStart: 10, resetPlay: 10, undo: 10, grid: 10, drag: 30, rotate: 30, mix: 30,
+  sameCollide: 10, diffPass: 10, mixPath: 15, explicitMix: 15, palette: 15, platform: 10, live: 10,
+});
+export const SET_IDS = Object.freeze(/** @type {(keyof typeof SET_SIZES)[]} */ (Object.keys(SET_SIZES)));
+const VOCAB_SETS = ['drag', 'rotate', 'mix'];
+
+// ---- library ----------------------------------------------------------------------------------
+
+/** @type {Map<string, Record<string, CopyEntry[]>>} */
 const CACHE = new Map();
+const DEVICE = { m: 'mouse', t: 'touch' };
 
-/** All normalised components of one language (or every language). @param {Lang} [lang] @returns {Component[]} */
-export function allComponents(lang) {
-  if (!lang) return /** @type {Lang[]} */ (Object.keys(LIBS)).flatMap((l) => allComponents(l));
-  if (CACHE.has(lang)) return /** @type {Component[]} */ (CACHE.get(lang));
-  const lib = LIBS[lang];
-  if (!lib) throw new Error(`copy: no library for ${lang}`);
-  /** @type {Component[]} */
-  const out = [];
-  for (const [m, slots] of Object.entries(lib.mechanics)) {
-    for (const slot of ['objective', 'elaboration', 'instruction', 'explanation']) {
-      (slots[slot] || []).forEach((raw, i) => out.push(normaliseEntry(raw, lang, m, /** @type {Slot} */ (slot), i)));
-    }
+/** Expand a language's sets (vocab verbs x frames) into entries. @param {Lang} lang @returns {Record<string, CopyEntry[]>} */
+export function copySets(lang) {
+  const hit = CACHE.get(lang);
+  if (hit) return hit;
+  const src = SETS[lang];
+  /** @type {Record<string, CopyEntry[]>} */
+  const out = {};
+  for (const [setId, list] of Object.entries(src.sets)) {
+    out[setId] = /** @type {any[]} */ (list).map((e, i) => ({
+      id: `${setId}:${i}`, setId, short: e[0], long: e[1], device: DEVICE[e[2]] || 'any',
+    }));
   }
-  (lib.fine || []).forEach((raw, i) => {
-    const c = normaliseEntry(raw, lang, 'any', 'fine', i);
-    c.id = `${lang}.fine.${i}`;
-    if (c.mechanics.length) c.mechanic = c.mechanics[0];
-    out.push(c);
-  });
+  for (const setId of VOCAB_SETS) {
+    const { verbs, frames } = src.vocab[setId];
+    out[setId] = verbs.map((v, i) => {
+      const f = frames[i % frames.length];
+      return { id: `${setId}:${i}`, setId, short: f[0].replace('{V}', v), long: f[1].replace('{V}', v), device: 'any' };
+    });
+  }
   CACHE.set(lang, out);
   return out;
 }
 
-/** Raw library data (refs, editorial) for a language. @param {Lang} lang */
-export const copyLibrary = (lang) => LIBS[lang];
+/** Key words for headline text, by key (drag/rotate/mix/palette/platform/live). @param {Lang} lang */
+export const keyWords = (lang) => SETS[lang].words;
 
-/** Counts per language → mechanic → slot. */
-export function libraryStats() {
-  /** @type {Record<string, any>} */
-  const stats = {};
-  for (const lang of /** @type {Lang[]} */ (Object.keys(LIBS))) {
-    const s = { total: 0, fine: 0, mechanics: {} };
-    for (const c of allComponents(lang)) {
-      s.total++;
-      if (c.slot === 'fine') { s.fine++; continue; }
-      s.mechanics[c.mechanic] ??= { objective: 0, elaboration: 0, instruction: 0, explanation: 0 };
-      s.mechanics[c.mechanic][c.slot]++;
-    }
-    stats[lang] = s;
-  }
-  return stats;
+/** Every string a poster can show in a language (for font coverage), placeholders left in. @param {Lang} lang */
+export function allCopyStrings(lang) {
+  /** @type {string[]} */
+  const out = [];
+  for (const list of Object.values(copySets(lang))) for (const e of list) out.push(e.short, e.long);
+  for (const list of Object.values(keyWords(lang))) out.push(.../** @type {string[]} */ (list));
+  for (const n of Object.values(PAL.names)) out.push(n[lang]);
+  const walk = (x) => { if (typeof x === 'string') out.push(x); else if (Array.isArray(x)) x.forEach(walk); else if (x && typeof x === 'object') Object.values(x).forEach(walk); };
+  walk(LIBS[lang].editorial);
+  return out;
 }
 
-/** Copy mechanics active for a set of game mechanics. @param {string[]} gameMechanics */
-export function mechanicsForGame(gameMechanics) {
-  const out = new Set(UNIVERSAL_MECHANICS);
-  for (const g of gameMechanics || []) {
-    for (const m of GAME_TO_COPY[g] || (COPY_MECHANICS.includes(g) ? [g] : [])) out.add(m);
-  }
-  return [...out];
-}
-
-/**
- * Instruction stage for one mechanic (prompt §3.6). New or escalated mechanics are always "onb" (explicit).
- * @param {string} mechanic
- * @param {{ newMechanics?: string[], familiarity?: Record<string,number>, tier?: string, level?: number }} opts
- * @returns {Stage}
- */
-export function instructionStage(mechanic, opts) {
-  const newCopy = newCopyMechanics(opts.newMechanics || [], COPY_MECHANICS);
-  if (newCopy.includes(mechanic) || (opts.newMechanics || []).includes(mechanic)) return 'onb';
-  const count = familiarityCount(mechanic, opts.familiarity || {});
-  /** @type {Stage} */
-  let byCount = 'adv';
-  for (const [n, st] of FAMILIARITY_STAGES) { if (count < /** @type {number} */ (n)) { byCount = /** @type {Stage} */ (st); break; } }
-  const byTier = TIER_STAGE[opts.tier || ''] || 'dev';
-  let stage = STAGE_ORDER[byCount] <= STAGE_ORDER[byTier] ? byCount : byTier;
-  if (stage === 'adv' && (opts.level ?? 0) >= ENDLESS_FROM_LEVEL) stage = 'end';
-  return stage;
-}
-
-/** Familiarity is keyed by game mechanic; copy mechanics inherit the max of their sources. */
-function familiarityCount(mechanic, fam) {
-  if (fam[mechanic] != null) return fam[mechanic];
-  let best = 0, found = false;
-  for (const [g, ms] of Object.entries(GAME_TO_COPY)) {
-    if (ms.includes(mechanic) && fam[g] != null) { best = Math.max(best, fam[g]); found = true; }
-  }
-  if (!found && UNIVERSAL_MECHANICS.includes(mechanic)) return Math.max(0, ...Object.values(fam));
-  return best;
+/** @returns {Record<string, {entries:number, short:number, long:number}>} per set counts, for a language */
+export function libraryStats(lang) {
+  const out = {};
+  for (const [k, list] of Object.entries(copySets(lang))) out[k] = { entries: list.length, short: new Set(list.map((e) => e.short)).size, long: new Set(list.map((e) => e.long)).size };
+  return out;
 }
 
 // ---- placeholders -------------------------------------------------------------------------------
+
 
 /** Korean particle choice by final sound (batchim). @param {string} word @param {string} p */
 export function koParticle(word, p) {
@@ -217,299 +113,293 @@ export function koParticle(word, p) {
   return jong ? pair[0] : pair[1];
 }
 
-/** @param {number} x */
-const stageIdx = (x) => STAGE_ORDER[x];
-const FAMILIARITY_STAGE = { onboarding: 'onb', developing: 'dev', intermediate: 'int', advanced: 'adv' };
 
 /**
- * Pick a vocabulary word for a verb slot, constrained by the instruction stage.
- * onb → canonical words only; dev → exact synonyms; int → + contextual; adv/end → all incl. evocative.
- * @param {import('../core/rng.js').Rng} rng @param {Lang} lang @param {string} group @param {Stage} stage
- * @param {Set<string>} usedVerbs
+ * Fill {colour}/{palette} (optionally with a Korean particle arg) and sentence-case Latin text.
+ * @param {string} text @param {Lang} lang @param {{ colour?: string, palette?: string }} vals
+ * @returns {string|null} null when a needed value is missing
  */
-export function pickVerb(rng, lang, group, stage, usedVerbs = new Set()) {
-  if (lang === 'en') {
-    const g = VOCAB.groups[group];
-    if (!g) return null;
-    const ok = g.words.filter((w) => {
-      if (w.word === 'difference') return false; // noun only
-      if (usedVerbs.has(w.word.split(' ')[0])) return false;
-      const f = FAMILIARITY_STAGE[w.familiarity];
-      if (stage === 'onb') return !!w.canonical;
-      if (stageIdx(f) > stageIdx(stage === 'end' ? 'adv' : stage)) return false;
-      if (stage === 'dev') return w.kind === 'exact';
-      if (stage === 'int') return w.kind !== 'evocative';
-      return true;
-    });
-    if (!ok.length) return null;
-    return rng.weighted(ok, (w) => w.poster).word;
-  }
-  const list = VOCAB.byLang[lang]?.[group];
-  if (!list) return null;
-  const ok = list.filter(([w, f]) => !usedVerbs.has(w) && stageIdx(FAMILIARITY_STAGE[f]) <= stageIdx(stage === 'end' ? 'adv' : stage)
-    && (stage !== 'onb' || f === 'onboarding'));
-  if (!ok.length) return null;
-  return rng.pick(ok)[0];
-}
-
-/**
- * Fill a component's placeholders. Returns null when a required value is missing.
- * @param {import('../core/rng.js').Rng} rng
- * @param {Component} c
- * @param {{ lang: Lang, stage: Stage, targetDisplay?: {mode:string,text:string}|null, backgroundDisplay?: {mode:string,text:string}|null, levelText?: string, usedVerbs: Set<string> }} ctx
- */
-export function fillTemplate(rng, c, ctx) {
-  const lib = LIBS[ctx.lang];
-  /** @type {string[]} */
-  const verbs = [];
-  let failed = false;
-  let text = c.text.replace(/\{(\w+)(?::([^}]+))?\}/g, (whole, key, arg) => {
-    switch (key) {
-      case 'target': {
-        if (!ctx.targetDisplay) { failed = true; return whole; }
-        const t = ctx.targetDisplay.text;
-        return arg ? t + (ctx.lang === 'ko' ? koParticle(t, arg) : '') : t;
-      }
-      case 'swatch': return rng.pick(lib.refs.swatch);
-      case 'bg': {
-        if (ctx.backgroundDisplay && ctx.backgroundDisplay.mode === 'name' && ctx.lang === 'en') return `the ${ctx.backgroundDisplay.text}`;
-        return rng.pick(lib.refs.bg);
-      }
-      case 'level': {
-        if (ctx.levelText == null) { failed = true; return whole; }
-        return ctx.levelText;
-      }
-      case 'V': {
-        const w = pickVerb(rng, ctx.lang, arg, ctx.stage, ctx.usedVerbs);
-        if (!w) { failed = true; return whole; }
-        verbs.push(w.split(' ')[0].toLowerCase());
-        return w;
-      }
-      default: return whole;
-    }
+export function fillCopy(text, lang, vals) {
+  let missing = false;
+  let out = text.replace(/\{(colour|palette)(?::([^}]+))?\}/g, (_w, key, arg) => {
+    const v = vals[key];
+    if (v == null) { missing = true; return ''; }
+    return arg && lang === 'ko' ? v + koParticle(v, arg) : v;
   });
-  if (failed) return null;
-  if (LATIN.has(ctx.lang) && c.form !== 'continuation') text = text.charAt(0).toUpperCase() + text.slice(1);
-  return { text, verbs };
-}
-
-// ---- validation helpers -------------------------------------------------------------------------
-
-const STOP = {
-  en: 'a an the to of in on at by for and or but it its it’s is are be as so then than with into onto from this that what you your one not no only every each all can can’t don’t doesn’t up out off'.split(' '),
-  fr: 'le la les l un une des de du d à au aux et ou en sur par pour dans ce cette ces se sa son ses qui que ne pas plus est sont puis tout toute tous chaque'.split(' '),
-  es: 'el la los las lo un una unos unas de del al a y o en con por para que se su sus es son no más cada todo toda luego'.split(' '),
-  hi: 'को में से की का के और है हैं पर ही तक एक यह वह भी नहीं फिर हर कि'.split(' '),
-};
-/** Words that appear in most parts by nature; sharing them is not redundancy. */
-const UBIQUITOUS = {
-  en: ['ball', 'shape', 'colour', 'color', 'piece'], fr: ['bille', 'balle', 'forme', 'couleur'],
-  es: ['bola', 'forma', 'color'], ja: ['ボール', '図', '形', '色'], ko: ['공', '도형', '색'], hi: ['गेंद', 'आकृति', 'आकृतियों', 'आकृतियाँ', 'रंग'],
-};
-
-/** Content tokens used for redundancy checks. @param {string} text @param {Lang} lang */
-export function contentTokens(text, lang) {
-  const t = text.toLowerCase();
-  if (lang === 'ja') {
-    const out = new Set();
-    for (const ch of t.match(/[\u3400-\u9fff]/g) || []) if (!UBIQUITOUS.ja.includes(ch)) out.add(ch);
-    for (const run of t.match(/[\u30a0-\u30ffー]{2,}/g) || []) if (!UBIQUITOUS.ja.includes(run)) out.add(run);
-    return out;
-  }
-  const words = t.split(/[\s,.:;!?¿¡()«»"'’/·—–-]+/).filter(Boolean);
-  const out = new Set();
-  for (let w of words) {
-    if (lang === 'ko') { if (w.length < 2) continue; w = w.slice(0, 2); }
-    else if (lang !== 'hi') {
-      if ((STOP[lang] || []).includes(w)) continue;
-      if (w.length > 3 && w.endsWith('s')) w = w.slice(0, -1);
-    } else if (STOP.hi.includes(w)) continue;
-    if ((UBIQUITOUS[lang] || []).includes(w)) continue;
-    out.add(w);
-  }
+  if (missing) return null;
+  if (LATIN.has(lang)) out = out.charAt(0).toUpperCase() + out.slice(1);
   return out;
 }
 
-/** True when two assembled parts say the same thing. */
-export function isRedundant(a, b, lang) {
-  if (a.verbs.some((v) => b.verbs.includes(v))) return true;
-  const ta = contentTokens(a.text, lang), tb = contentTokens(b.text, lang);
-  let shared = 0;
-  for (const x of ta) if (tb.has(x)) shared++;
-  const min = Math.min(ta.size, tb.size);
-  return shared >= 2 || (min > 0 && shared / min >= 0.5);
+// ---- fine print (3.6, 5.1-5.3, 7) -----------------------------------------------------------------
+
+/** Default line estimator: visual length over chars-per-line (CJK counts double). @param {string} text */
+export const estimateLines = (text, charsPerLine = 44) => Math.max(1, Math.ceil(visualLength(text) / charsPerLine));
+
+const RECENT_WEIGHT = 0.15;
+const GRID_LEVELS = [3, 4, 5];
+const ALIAS = { rotation: 'rotate', rotate: 'rotate', mixing: 'mix', mix: 'mix', mix3: 'mix', palette: 'palette', platform: 'platform', live: 'live', liveMovement: 'live', 'live-movement': 'live' };
+
+/** Deterministic hash of the session seed. @param {string} s */
+function hash(s) {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
+  return h >>> 0;
 }
 
-// ---- assembly ----------------------------------------------------------------------------------
+/**
+ * Level on which the grid cue is guaranteed (one of 3-5, from the session seed): levels 1 and 2 already carry
+ * four mandatory lines in a 4-line block, so the guaranteed grid cue sits where there is room. Levels 1-2 may
+ * still show it by chance.
+ * @param {string} sessionSeed
+ */
+export const gridCueLevel = (sessionSeed) => GRID_LEVELS[hash(`grid|${sessionSeed}`) % GRID_LEVELS.length];
 
 /**
- * @typedef {Object} CopyOptions
- * @property {string[]} mechanics            active game mechanics (LevelData.mechanics)
- * @property {string[]} [newMechanics]       introduced or substantially escalated this level
- * @property {string} [tier]                 difficulty tier
- * @property {number} [level]
- * @property {Lang} [lang]
- * @property {"any"|"touch"|"pointer"} [device]
- * @property {Record<string,number>} [familiarity]   prior levels featuring each game mechanic
- * @property {string[]} [recent]             recent comboKeys
- * @property {{mode:string,text:string}|null} [targetDisplay]
- * @property {{mode:string,text:string}|null} [backgroundDisplay]
- * @property {string} [levelText]
- * @property {Partial<Record<Slot,number>>} [maxChars]
- * @property {Partial<Record<Slot,boolean>>} [slots]  force (true) or suppress (false) optional slots
+ * Sets available on a level (only copy for mechanics that exist there).
+ * @param {number} level @param {string[]} [required] canonical mechanics required on the level
  */
-
-/**
- * Assemble poster copy for a level. Deterministic for a given rng state.
- * @param {import('../core/rng.js').Rng} rng
- * @param {CopyOptions} opts
- * @returns {{ objective: {text:string,meta:any}, elaboration?: {text:string,meta:any}, instruction?: {text:string,meta:any},
- *   explanation?: {text:string,meta:any}, fine?: {text:string,meta:any}, extraInstructions: {text:string,meta:any}[],
- *   comboKey: string, stages: Record<string,Stage> }}
- */
-export function assembleCopy(rng, opts) {
-  const recent = new Set(opts.recent || []);
-  let best = null;
-  for (let attempt = 0; attempt < 8; attempt++) {
-    const out = assembleOnce(rng, opts);
-    if (!recent.has(out.comboKey)) return out;
-    best ??= out;
+export function availableSets(level, required = []) {
+  if (level <= 0) return new Set(['objective', 'pressStart']);
+  const s = new Set(['objective', 'drag', 'sameCollide']);
+  if (level <= 5) for (const x of ['pressStart', 'resetPlay', 'grid']) s.add(x);
+  if (level >= 2) s.add('diffPass');
+  if (level >= 3) s.add('rotate');
+  if (level >= 3 && level <= 5) s.add('undo');
+  if (level >= 5) { s.add('mix'); s.add('explicitMix'); }
+  if (level >= 5 && level <= 9) s.add('mixPath');
+  if (level >= 20) s.add('palette');
+  if (level >= 21) s.add('platform');
+  if (level >= 26) s.add('live');
+  for (const r of required) {
+    if (r === 'rotate') s.add('rotate');
+    if (r === 'mix') { s.add('mix'); s.add('explicitMix'); }
+    if (r === 'palette') s.add('palette');
+    if (r === 'platform') s.add('platform');
+    if (r === 'live') { s.add('live'); }
   }
-  return /** @type {any} */ (best);
+  return s;
 }
 
-/** @param {import('../core/rng.js').Rng} rng @param {CopyOptions} opts */
-function assembleOnce(rng, opts) {
-  const lang = /** @type {Lang} */ (LIBS[opts.lang || 'en'] ? opts.lang || 'en' : 'en');
-  const device = opts.device || 'any';
-  const game = new Set(opts.mechanics || []);
-  const active = mechanicsForGame([...game]);
-  const newCopy = newCopyMechanics(opts.newMechanics || [], active);
-  const stageOpts = { newMechanics: opts.newMechanics, familiarity: opts.familiarity, tier: opts.tier, level: opts.level };
-  /** @type {Record<string,Stage>} */
-  const stages = {};
-  for (const m of active) stages[m] = instructionStage(m, stageOpts);
-  const tierStage = TIER_STAGE[opts.tier || ''] || 'dev';
-  const globalStage = /** @type {Stage} */ (tierStage === 'adv' && (opts.level ?? 0) >= ENDLESS_FROM_LEVEL ? 'end' : tierStage);
-  const tierIdx = TIER_INDEX[opts.tier || ''] ?? 1;
-  const limits = { ...SLOT_LIMITS, ...(opts.maxChars || {}) };
-  const recentIds = new Set((opts.recent || []).flatMap((k) => k.split('|')));
-  const comps = allComponents(lang);
+/**
+ * Mandatory set ids for a level, in priority/display order, plus per-set chance of optional appearance.
+ * @param {number} level @param {() => boolean} coin 50/50 draw (level 9)
+ * @returns {{ mandatory: string[], chance: Record<string, number> }}
+ */
+export function finePlan(level, coin) {
+  const lvl = Math.max(0, Math.floor(level));
+  if (lvl === 0) return { mandatory: ['objective', 'pressStart'], chance: {} };
+  if (lvl === 1) return { mandatory: ['objective', 'drag', 'sameCollide', 'resetPlay'], chance: { pressStart: 0.6 } };
+  if (lvl === 2) return { mandatory: ['drag', 'sameCollide', 'diffPass', 'resetPlay'], chance: { objective: 0.6, pressStart: 0.6 } };
+  if (lvl <= 4) return { mandatory: ['rotate', 'undo'], chance: { pressStart: 0.6, drag: 0.6, objective: 0.35, resetPlay: 0.35, sameCollide: 0.25, diffPass: 0.25 } };
+  if (lvl === 5) return { mandatory: ['explicitMix', 'mixPath', 'undo'], chance: { pressStart: 0.6, resetPlay: 0.3, drag: 0.3, objective: 0.3, diffPass: 0.2 } };
+  if (lvl <= 8) return { mandatory: ['mixPath'], chance: { explicitMix: 0.6, mix: 0.35, drag: 0.4, objective: 0.3, sameCollide: 0.2, diffPass: 0.25 } };
+  const base = { objective: 0.3, drag: 0.3, rotate: 0.25, mix: 0.25, explicitMix: 0.3, sameCollide: 0.2, diffPass: 0.2, palette: 0.3, platform: 0.1 };
+  if (lvl === 9) return { mandatory: [coin() ? 'mixPath' : 'explicitMix'], chance: { ...base, rotate: 0.15 } };
+  if (lvl === 20) return { mandatory: ['palette'], chance: { ...base, palette: 0 } };
+  if (lvl >= 21 && lvl <= 25) return { mandatory: lvl === 21 ? ['platform'] : [], chance: { ...base, platform: lvl === 21 ? 0 : 0.5 } };
+  if (lvl >= 26 && lvl <= 29) return { mandatory: ['live'], chance: { ...base, live: 0 } };
+  return { mandatory: [], chance: base };
+}
 
-  /** @type {Record<string, {text:string,meta:any,verbs:string[]}>} */
-  const chosen = {};
-  const usedVerbs = new Set();
-  /** @type {{text:string,meta:any,verbs:string[]}[]} */
-  const extraInstructions = [];
-  let targetUses = 0, swatchUses = 0;
+/**
+ * Assemble the fine-print lines for a poster.
+ *
+ * Mandatory copy comes first in the level's listed order, then optional lines by chance (only copy for mechanics
+ * available on the level). Each entry is one line item; `maxLines` is checked against the joined paragraph with
+ * `measure` (defaults to a character estimate), choosing short bands first and upgrading to long bands only when
+ * the block still fits. Mandatory lines are never dropped: if they cannot fit even in short bands the result has
+ * `overflow: true`.
+ * @param {import('../core/rng.js').Rng} rng
+ * @param {{ level: number, lang: Lang, device?: 'desktop'|'touch'|'mouse', newMechanics?: string[], requiredMechanics?: string[],
+ *   mustInclude?: string[], targetDisplay?: Display|null, paletteDisplay?: string|null, maxLines?: number,
+ *   recent?: string[], sessionSeed?: string, measure?: (text: string) => number }} opts
+ * @returns {{ lines: {text:string, setId:string, band:'short'|'long', entryId:string}[], mandatorySetIds: string[],
+ *   comboKey: string, overflow: boolean, text: string, lineCount: number }}
+ */
+export function assembleFinePrint(rng, opts) {
+  const recent = (opts.recent || []).map(String);
+  let best = null;
+  for (let attempt = 0; attempt < 6; attempt++) {
+    const r = assembleOnce(rng, opts, new Set(recent.flatMap((k) => k.split('|'))));
+    best = r;
+    if (!recent.includes(r.comboKey)) break;
+  }
+  return /** @type {NonNullable<typeof best>} */ (best);
+}
 
-  const deviceOk = (c) => c.device === 'any' || c.device === device;
-  const reqOk = (c) => c.req.every((r) => game.has(r));
-  const mechOk = (c) => c.mechanics.every((m) => active.includes(m));
+/** @param {import('../core/rng.js').Rng} rng @param {Parameters<typeof assembleFinePrint>[1]} opts @param {Set<string>} recentIds */
+function assembleOnce(rng, opts, recentIds) {
+  const { level, lang } = opts;
+  const lvl = Math.max(0, Math.floor(level));
+  const maxLines = opts.maxLines ?? (lvl <= 8 ? 4 : 6);
+  const measure = opts.measure || estimateLines;
+  const device = opts.device === 'touch' ? 'touch' : 'mouse';
+  const sets = copySets(lang);
+  const required = (opts.requiredMechanics || []).map((m) => ALIAS[m] || m);
+  const fresh = (opts.newMechanics || []).map((m) => ALIAS[m] || m);
+  const avail = availableSets(lvl, [...required, ...fresh]);
+  const plan = finePlan(lvl, () => rng.chance(0.5));
+  const joiner = lang === 'ja' ? '' : ' ';
 
-  /**
-   * @param {Slot} outSlot
-   * @param {Component[]} pool
-   * @param {Stage} stage
-   * @param {(c:Component)=>number} [weight]
-   * @param {boolean} [register] false = extra line, not stored in its slot
-   * @param {boolean} [strict] false = skip the redundancy check (last resort for mandatory explicit lines)
-   */
-  const choose = (outSlot, pool, stage, weight = () => 1, register = true, strict = true) => {
-    const cands = pool.filter((c) => {
-      if (!deviceOk(c) || !reqOk(c) || !mechOk(c)) return false;
-      if (c.difficulty[0] > tierIdx || c.difficulty[1] < tierIdx) return false;
-      if (!c.codeOk && opts.targetDisplay && opts.targetDisplay.mode !== 'name') return false;
-      if (c.tags.includes('takes-colour-name') && (!opts.targetDisplay || targetUses >= 1)) return false;
-      if (c.tags.includes('takes-swatch-reference') && swatchUses >= 1) return false;
-      if (c.after && chosen.objective?.meta.form !== c.after) return false;
+  /** mandatory sets: the level table, newly introduced mechanics (level 10+ rule applies to all levels), must-include */
+  const mandatory = [...plan.mandatory];
+  const FRESH_SET = { rotate: 'rotate', mix: 'explicitMix', palette: 'palette', platform: 'platform', live: 'live' };
+  if (lvl > 0) for (const m of fresh) { const s = FRESH_SET[m]; if (s && !mandatory.includes(s)) mandatory.push(s); }
+  for (const s of opts.mustInclude || []) if (!mandatory.includes(s)) mandatory.push(s);
+  if (lvl >= 1 && lvl <= 5 && gridCueLevel(opts.sessionSeed || '') === lvl && !mandatory.includes('grid')) mandatory.push('grid');
+  for (const s of mandatory) avail.add(s);
+
+  const colourOk = !!opts.targetDisplay && opts.targetDisplay.mode === 'name';
+  const vals = { colour: opts.targetDisplay?.text, palette: opts.paletteDisplay || undefined };
+  const used = new Set();
+
+  /** pick an entry of a set that fits the context */
+  const pickEntry = (setId) => {
+    const list = (sets[setId] || []).filter((e) => {
+      if (used.has(e.id)) return false;
+      if (e.device !== 'any' && e.device !== device) return false;
+      const t = e.short + e.long;
+      if (/\{colour/.test(t) && !colourOk) return false;
+      if (/\{palette/.test(t) && !vals.palette) return false;
       return true;
     });
-    let remaining = cands.slice();
-    for (let tries = 0; tries < 24 && remaining.length; tries++) {
-      const c = rng.weighted(remaining, (x) => weight(x) * (recentIds.has(x.id) ? 0.15 : 1));
-      remaining = remaining.filter((x) => x !== c);
-      const filled = fillTemplate(rng, c, { lang, stage, targetDisplay: opts.targetDisplay, backgroundDisplay: opts.backgroundDisplay, levelText: opts.levelText, usedVerbs });
-      if (!filled) continue;
-      if (visualLength(filled.text) > limits[outSlot]) continue;
-      const part = { text: filled.text, verbs: [...c.verbs, ...filled.verbs], meta: null };
-      if (strict && [...Object.values(chosen), ...extraInstructions].some((p) => isRedundant(part, /** @type {any} */ (p), lang))) continue;
-      part.meta = {
-        id: c.id, lang, mechanic: c.mechanic, slot: outSlot, sourceSlot: c.slot, tier: c.tier, form: c.form, tags: c.tags,
-        verbs: part.verbs, device: c.device, fam: c.fam, explicit: c.explicit, stage,
-      };
-      for (const v of part.verbs) usedVerbs.add(v);
-      if (c.tags.includes('takes-colour-name')) targetUses++;
-      if (c.tags.includes('takes-swatch-reference')) swatchUses++;
-      if (register) chosen[outSlot] = part;
-      return part;
-    }
-    return null;
+    if (!list.length) return null;
+    return rng.weighted(list, (e) => (recentIds.has(e.id) ? RECENT_WEIGHT : 1));
   };
-  const famOk = (stage) => (c) => c.fam.includes(stage);
-  const bySlot = (slot, m) => comps.filter((c) => c.slot === slot && (!m || c.mechanic === m));
-  const explicitPool = (m) => bySlot('instruction', m).filter((c) => c.explicit);
 
-  // Explicit instructions for every new mechanic (instruction, then explanation, then elaboration slots).
-  const explicitSlots = /** @type {Slot[]} */ (['instruction', 'explanation', 'elaboration']);
-  newCopy.forEach((m, i) => {
-    const slot = explicitSlots[i];
-    if (slot && choose(slot, explicitPool(m), 'onb')) return;
-    // no free slot (or none fitted): keep it as an extra explicit line
-    const extra = choose('instruction', explicitPool(m), 'onb', undefined, false)
-      || choose('instruction', explicitPool(m), 'onb', undefined, false, false);
-    if (extra) extraInstructions.push(extra);
-  });
+  /** @type {{ entry: CopyEntry, band: 'short'|'long', setId: string, texts: Record<'short'|'long', string> }[]} */
+  const chosen = [];
+  const paragraph = (items) => items.map((c) => c.texts[c.band]).join(joiner);
+  const linesOf = (items) => (items.length ? measure(paragraph(items)) : 0);
+  const add = (setId, mandatoryFlag) => {
+    const entry = pickEntry(setId);
+    if (!entry) return false;
+    used.add(entry.id);
+    const texts = { short: fillCopy(entry.short, lang, vals), long: fillCopy(entry.long, lang, vals) };
+    if (texts.short == null || texts.long == null) return false;
+    const item = { entry, band: /** @type {'short'|'long'} */ ('short'), setId, texts: /** @type {any} */ (texts) };
+    if (!mandatoryFlag && linesOf([...chosen, item]) > maxLines) { used.delete(entry.id); return false; }
+    chosen.push(item);
+    return true;
+  };
 
-  // Objective: weighted toward new mechanics, reach, and the colour rule when it is in play.
-  const objWeight = (c) => (newCopy.includes(c.mechanic) ? 4 : 1) * (c.mechanic === 'reach' ? 1.4 : 1)
-    * (c.mechanic === 'passTarget' ? 1.3 : 1) * (c.mechanic === 'route' ? 1.1 : 1);
-  const objStage = newCopy.length ? 'onb' : globalStage;
-  const objective = choose('objective', bySlot('objective').filter((c) => active.includes(c.mechanic) && famOk(objStage === 'end' ? 'adv' : objStage)(c)), objStage, objWeight)
-    || choose('objective', bySlot('objective', 'reach'), 'onb');
-  if (!objective) throw new Error('assembleCopy: no objective available');
+  const mandatoryDone = [];
+  for (const s of mandatory) if (add(s, true)) mandatoryDone.push(s);
 
-  // Instruction for the most-needed familiar mechanic, per the progressive policy.
-  const forced = opts.slots || {};
-  if (!chosen.instruction && forced.instruction !== false) {
-    const nonUniversal = active.filter((m) => !UNIVERSAL_MECHANICS.includes(m));
-    const candidates = (nonUniversal.length ? nonUniversal : active).slice()
-      .sort((a, b) => STAGE_ORDER[stages[a]] - STAGE_ORDER[stages[b]] || a.localeCompare(b));
-    const m = candidates[0];
-    const st = stages[m] || globalStage;
-    if (forced.instruction || rng.chance(INSTRUCTION_RATE[st])) {
-      const pool = st === 'onb' ? explicitPool(m) : bySlot('instruction', m).filter(famOk(st));
-      choose('instruction', pool, st) || choose('instruction', explicitPool(m), 'onb');
-    }
-  }
-  if (!chosen.elaboration && forced.elaboration !== false && (forced.elaboration || rng.chance(ELABORATION_RATE[globalStage]))) {
-    choose('elaboration', bySlot('elaboration').filter((c) => active.includes(c.mechanic)), globalStage,
-      (c) => (c.mechanic === objective.meta.mechanic ? 2 : 1));
-  }
-  if (!chosen.explanation && forced.explanation !== false) {
-    const wantNewExplain = newCopy.some((m) => ['difference', 'decoy', 'passTarget', 'passBackground', 'mix'].includes(m));
-    if (forced.explanation || wantNewExplain || rng.chance(EXPLANATION_RATE[globalStage])) {
-      choose('explanation', bySlot('explanation').filter((c) => active.includes(c.mechanic)), globalStage,
-        (c) => (newCopy.includes(c.mechanic) ? 5 : 1));
-    }
-  }
-  if (forced.fine !== false && (forced.fine || rng.chance(FINE_RATE))) {
-    choose('fine', bySlot('fine'), globalStage, (c) => (c.mechanics.length ? 2 : 1));
+  // optional lines, in a random order, each only if its set is available on this level and the block still fits
+  const optional = rng.shuffle(Object.keys(plan.chance)).filter((s) => avail.has(s) && !mandatory.includes(s));
+  const chance = { ...plan.chance };
+  if (lvl >= 1 && lvl <= 5 && avail.has('grid') && !mandatory.includes('grid')) { chance.grid = 0.25; optional.push('grid'); }
+  for (const s of required) if (avail.has(s) && !mandatory.includes(s)) { chance[s] = Math.max(chance[s] || 0, 0.6); if (!optional.includes(s)) optional.push(s); }
+  if (lvl >= 10) { /* mostly chance: a second mix cue is never forced */ }
+  for (const s of optional) if (rng.chance(chance[s] || 0)) add(s, false);
+
+  // upgrade some lines to the long band while the block still fits
+  for (const i of rng.shuffle(chosen.map((_, k) => k))) {
+    if (!rng.chance(lvl <= 8 ? 0.4 : 0.5)) continue;
+    chosen[i].band = 'long';
+    if (linesOf(chosen) > maxLines) chosen[i].band = 'short';
   }
 
-  /** @type {any} */
-  const result = { extraInstructions, stages };
-  const ids = [];
-  for (const s of SLOTS) {
-    if (chosen[s]) { result[s] = { text: chosen[s].text, meta: chosen[s].meta }; ids.push(chosen[s].meta.id); }
-  }
-  result.extraInstructions = extraInstructions.map((x) => ({ text: x.text, meta: x.meta }));
-  for (const x of extraInstructions) ids.push(x.meta.id);
-  result.comboKey = ids.join('|');
-  return result;
+  const lines = chosen.map((c) => ({ text: c.texts[c.band], setId: c.setId, band: c.band, entryId: c.entry.id }));
+  const text = lines.map((l) => l.text).join(joiner);
+  const lineCount = lines.length ? measure(text) : 0;
+  return { lines, mandatorySetIds: mandatoryDone, comboKey: lines.map((l) => l.entryId).join('|'), overflow: lineCount > maxLines, text, lineCount };
 }
 
-// ---- editorial poster copy ----------------------------------------------------------------------
+// ---- primary and secondary text (3.5) ----------------------------------------------------------------
+
+/** @param {import('../core/rng.js').Rng} rng @param {Lang} lang @param {string} key */
+function keyWord(rng, lang, key) {
+  const list = keyWords(lang)[key];
+  return list && list.length ? rng.pick(list) : null;
+}
+
+/**
+ * Primary and secondary poster text for a level.
+ * @param {import('../core/rng.js').Rng} rng
+ * @param {{ level: number, lang: Lang, targetDisplay?: Display|null, levelText?: string, newMechanic?: string|null, paletteName?: string|null }} o
+ * @returns {{ primary: {text:string, kind:string}, secondary: {text:string, kind:string}|null }}
+ */
+export function primarySecondaryText(rng, o) {
+  const { level, lang } = o;
+  const lvl = Math.max(0, Math.floor(level));
+  const levelText = o.levelText ?? String(lvl);
+  const mech = o.newMechanic ? ALIAS[o.newMechanic] || o.newMechanic : null;
+  const colour = o.targetDisplay?.text;
+  const mechWord = mech ? keyWord(rng, lang, mech) : null;
+  const L = { text: levelText, kind: 'level' };
+
+  if (lvl === 0) {
+    const t = rng.pick(copySets(lang).title);
+    return { primary: { text: fillCopy(t.short, lang, {}) ?? t.short, kind: 'title' }, secondary: L };
+  }
+  if (lvl <= 4) {
+    const key = mech === 'rotate' || (lvl >= 3 && rng.chance(0.4)) ? 'rotate' : 'drag';
+    const word = { text: keyWord(rng, lang, key) ?? '', kind: 'word' };
+    return rng.chance(0.5) ? { primary: L, secondary: word } : { primary: word, secondary: L };
+  }
+  if (lvl <= 8) {
+    const mixWord = { text: keyWord(rng, lang, 'mix') ?? '', kind: 'word' };
+    return { primary: { text: colour ?? levelText, kind: colour ? 'colour' : 'level' }, secondary: mixWord };
+  }
+  const palette = lvl >= 20 && o.paletteName ? { text: o.paletteName, kind: 'palette' } : null;
+  const colourItem = colour ? { text: colour, kind: 'colour' } : null;
+  const target = palette && rng.chance(0.4) ? palette : colourItem;
+  const wantColourPrimary = !!target && rng.chance(0.5);
+  const word = mechWord ? { text: mechWord, kind: 'word' } : null;
+  if (wantColourPrimary) return { primary: /** @type {any} */ (target), secondary: word ?? L };
+  return { primary: L, secondary: word ?? target ?? null };
+}
+
+// ---- palette names (5.5) ------------------------------------------------------------------------------
+
+const SECTORS = PAL.sectors;
+const sectorOf = (h) => {
+  const x = ((h % 360) + 360) % 360;
+  for (const [id, a, b] of SECTORS) if ((x >= a && x < b) || (x + 360 >= a && x + 360 < b)) return id;
+  return 'red';
+};
+
+/**
+ * The id of the palette's measured character: hue sector (or neutral/mixed) crossed with lightness.
+ * @param {string[]} colourIds
+ */
+export function paletteCharacter(colourIds) {
+  const recs = colourIds.map((id) => getColour(id)).filter(Boolean);
+  if (!recs.length) return 'mixed-soft';
+  const L = recs.reduce((a, c) => a + c.oklch[0], 0) / recs.length;
+  const C = recs.reduce((a, c) => a + c.oklch[1], 0) / recs.length;
+  const band = L > PAL.lightness.light ? 'light' : L < PAL.lightness.dark ? 'dark' : 'mid';
+  const chromatic = recs.filter((c) => c.oklch[1] >= PAL.neutralChroma);
+  if (C < PAL.neutralChroma || !chromatic.length) return `neutral-${band}`;
+  let x = 0; let y = 0;
+  for (const c of chromatic) { x += Math.cos((c.oklch[2] * Math.PI) / 180); y += Math.sin((c.oklch[2] * Math.PI) / 180); }
+  const R = Math.hypot(x, y) / chromatic.length;
+  if (chromatic.length >= 2 && R < 0.55) {
+    if (C > 0.14) return 'mixed-bright';
+    if (L > 0.8) return 'mixed-soft';
+    if (L < 0.42) return 'mixed-deep';
+    const warm = recs.filter((c) => c.temperature === 'warm').length / recs.length;
+    const cool = recs.filter((c) => c.temperature === 'cool').length / recs.length;
+    return warm > 0.6 ? 'mixed-warm' : cool > 0.6 ? 'mixed-cool' : 'mixed-bright';
+  }
+  const hue = ((Math.atan2(y, x) * 180) / Math.PI + 360) % 360;
+  return `${sectorOf(hue)}-${band}`;
+}
+
+/**
+ * Plain-language palette name in a language, chosen from the palette's colours.
+ * @param {import('../core/rng.js').Rng|null} _rng reserved (names are deterministic per palette)
+ * @param {string[]} colourIds @param {Lang} lang
+ */
+export function paletteName(_rng, colourIds, lang) {
+  const id = paletteCharacter(colourIds);
+  const entry = /** @type {Record<string, Record<string,string>>} */ (PAL.names)[id];
+  return entry[lang] || entry.en;
+}
+
 
 /** Chance of each optional editorial line. */
 export const EDITORIAL_RATES = Object.freeze({ subhead: 0.55, caption: 0.45, meta: 0.8, date: 0.75, edition: 0.6, smallprint: 0.5 });

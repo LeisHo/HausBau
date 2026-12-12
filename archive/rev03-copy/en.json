@@ -1,0 +1,557 @@
+{
+  "lang": "en",
+  "_format": "Entries are a string or {t, f, d, req, form, v, code, after, m, tags}. Defaults: see src/text/copy.js normaliseEntry().",
+  "refs": {
+    "swatch": ["the colour shown", "this colour", "the swatch colour", "the colour in the swatch"],
+    "bg": ["the background colour", "the paper colour", "the ground colour"]
+  },
+  "mechanics": {
+    "reach": {
+      "objective": [
+        "Reach the bottom", "Bring the ball down", "Get the ball to the bottom edge", "Find the way down",
+        "Guide the ball down", "Make it to the base", "Let it fall through", "Finish at the baseline",
+        { "t": "Ball to the bottom", "form": "noun" }, { "t": "Top to bottom", "form": "fragment" },
+        { "t": "All the way down", "form": "fragment" }, "Drop it to the frame's edge", "Land on the baseline",
+        "Get it down", "Clear the fall"
+      ],
+      "elaboration": [
+        "The ball drops the moment you start", "It has to settle on the bottom edge",
+        "The bottom of the frame is the finish line", "Gravity does the rest", "Every bounce changes its course",
+        "One drop, one route", "It must come to rest at the bottom", "Nothing steers the ball but the poster",
+        "The frame's lower edge is home",
+        { "t": "then let gravity finish it", "after": "imperative", "form": "continuation" },
+        "From the top, there is only down", "Let the geometry do the steering"
+      ],
+      "instruction": [
+        { "t": "START drops the ball", "f": ["onb"] },
+        { "t": "Click START to release the ball", "f": ["onb"], "d": "pointer" },
+        { "t": "Tap START to release the ball", "f": ["onb"], "d": "touch" },
+        { "t": "Press START when the way is open", "f": ["onb"] },
+        "Set the shapes, then start", "Open the way, then release",
+        { "t": "Tap start when the route is ready", "d": "touch" },
+        { "t": "Click start when the route is ready", "d": "pointer" },
+        "Missed? Adjust and drop again", "Undo steps back one move",
+        { "t": "Release when ready", "f": ["int", "adv"] },
+        { "t": "Plan the fall, then let go", "f": ["int", "adv"] },
+        { "t": "Start when sure", "f": ["adv"] }
+      ],
+      "explanation": [
+        "The ball must reach the bottom edge of the frame and settle",
+        "The border is not the finish; the frame's lower edge is",
+        "With nothing in the way, the ball falls straight down", "The ball bounces off solid shapes",
+        "It can roll along slopes and drop off their ends", "The edges of the frame act as walls",
+        "Small changes at the top make big changes below", "Speed is lost with every bounce",
+        "If the ball stalls, adjust and try again", "A run ends when the ball comes to rest",
+        "The type is printed matter, not an obstacle", "The route is yours to make"
+      ]
+    },
+    "route": {
+      "objective": [
+        "Make a route", "Build a way down", "Open a continuous path", "Lay the route", "Set the course",
+        "Compose the fall", "Shape the descent", "Link the gaps", "Bridge the gap", "Line up the fall",
+        { "t": "One continuous route", "form": "noun" }, { "t": "A way through", "form": "noun" },
+        "Design the descent", "Connect top and bottom", "Trace a path down"
+      ],
+      "elaboration": [
+        "One unbroken route is enough", "You don't have to move everything", "Every gap counts",
+        "The poster is the machine", "Angles decide the bounce", "A small shift changes everything",
+        "Think in lines and angles", "Gaps let the ball through", "Each shape guides the next",
+        "Use the slopes",
+        { "t": "then watch it run", "after": "imperative", "form": "continuation" },
+        { "t": "Line, angle, drop", "form": "fragment" }
+      ],
+      "instruction": [
+        { "t": "MOVE shapes until there is a clear way down", "f": ["onb"] },
+        { "t": "DRAG shapes to open a route", "f": ["onb"], "req": ["drag"] },
+        { "t": "DRAG shapes with a finger to open a route", "f": ["onb"], "d": "touch", "req": ["drag"] },
+        { "t": "Click and DRAG shapes to open a route", "f": ["onb"], "d": "pointer", "req": ["drag"] },
+        "Look for the gaps first", "{V:move} shapes into a chain of slopes", "Angle each shape toward the next",
+        { "t": "Tap where shapes overlap to reach the one below", "d": "touch" },
+        { "t": "Click where shapes overlap to cycle through them", "d": "pointer" },
+        { "t": "Build it, then drop", "f": ["int", "adv"] },
+        { "t": "Find the gap", "f": ["int", "adv"] },
+        { "t": "Route it", "f": ["adv"] }
+      ],
+      "explanation": [
+        "A route is any path the ball can fall or roll along", "Slopes carry the ball sideways",
+        "Steep angles speed it up", "Flat shapes catch the ball", "Gaps between shapes let it fall",
+        "The ball rolls along slopes and drops off edges", "Only one route has to work",
+        "Some shapes help the route; leave them be", "Reset returns every shape to its start",
+        "Undo steps back through every move", "The arrangement stays until you change it",
+        "Walls at the frame's edges keep the ball in play"
+      ]
+    },
+    "obstacle": {
+      "objective": [
+        "Clear a path", "Clear the way", "Open a way down", "Make way", "Free the route", "Unblock the path",
+        "Clear the line", "Open the gap", "Move the block", "Push it aside", "Get past the block",
+        { "t": "Out of the way", "form": "fragment" }, "Clear the fall", "Clear a path to the bottom",
+        { "t": "Nothing in the way", "form": "fragment" }
+      ],
+      "elaboration": [
+        "Something stands in the way", "A shape sits on the line", "The ball can't pass through solid shapes",
+        "Something has to move", "Solid shapes stop the ball cold", "The obvious route is blocked",
+        "Make room before you drop", "Not every shape belongs where it is", "One shape is in the wrong place",
+        { "t": "then let the ball through", "after": "imperative", "form": "continuation" },
+        "Give the ball room to fall", "The way down is almost open"
+      ],
+      "instruction": [
+        { "t": "MOVE the shape that blocks the ball", "f": ["onb"] },
+        { "t": "MOVE the block out of the ball's path", "f": ["onb"] },
+        { "t": "DRAG the block aside with a finger", "f": ["onb"], "d": "touch", "req": ["drag"] },
+        { "t": "DRAG the block aside", "f": ["onb"], "d": "pointer", "req": ["drag"] },
+        "{V:move} the obstacle aside", "Shift the block, open the way", "Find the shape that blocks the fall",
+        "Push the block clear of the route",
+        { "t": "{V:move} what's in the way", "f": ["int", "adv"] },
+        { "t": "Clear first, then drop", "f": ["int", "adv"] },
+        { "t": "Make room", "f": ["adv"] }, { "t": "Move it", "f": ["adv"] }
+      ],
+      "explanation": [
+        "Solid shapes block the ball", "The ball bounces off anything solid",
+        "A blocked ball stalls before the bottom", "Some shapes are fixed; others can move",
+        "Shapes can be part of the route, too", "Clearing the way may change the bounce",
+        "A shape that closes one path can open another", "Movable shapes can go anywhere in the frame",
+        "The ball can't push shapes out of the way", "If the ball stops early, something is in the way",
+        "A blocking shape can be moved, turned or recoloured", "Only shapes block; the type does not"
+      ]
+    },
+    "drag": {
+      "objective": [
+        "Move the shapes", "Reposition the shapes", "Rearrange the poster", "Place the pieces", "Shift the shapes",
+        "Move into place", "Put things right", "Find their places", "Slide into position",
+        { "t": "Shapes in place", "form": "noun" }, { "t": "Everything in its place", "form": "noun" },
+        "Move, then drop", "Make the moves", "Reposition and release", "Move what blocks"
+      ],
+      "elaboration": [
+        "Shapes go anywhere in the frame", "Nothing is fixed until you start",
+        "The starting layout is just a suggestion", "Some shapes are already close", "Move freely; undo freely",
+        "Start from the obvious", "The layout is yours", "Placement is everything",
+        "Off by a little is off by a lot",
+        { "t": "then press start", "after": "imperative", "form": "continuation" },
+        "The obstructions are there to be moved", "Not every shape needs to move"
+      ],
+      "instruction": [
+        { "t": "DRAG a shape to MOVE it", "f": ["onb"] },
+        { "t": "MOVE shapes by dragging them", "f": ["onb"] },
+        { "t": "DRAG shapes with the mouse", "f": ["onb"], "d": "pointer" },
+        { "t": "DRAG shapes with a finger", "f": ["onb"], "d": "touch" },
+        "{V:move} shapes into place",
+        { "t": "Touch, hold, slide", "d": "touch" }, { "t": "Click, hold, drag", "d": "pointer" },
+        { "t": "Tap an empty spot to deselect", "d": "touch" },
+        { "t": "Click an empty spot to deselect", "d": "pointer" },
+        "Undo takes back a move",
+        { "t": "{V:move} what you need", "f": ["int", "adv"] },
+        { "t": "Reposition, then release", "f": ["int", "adv"] },
+        { "t": "Move", "f": ["adv"] }
+      ],
+      "explanation": [
+        "Movable shapes can go anywhere in the frame", "Shapes stay where you leave them",
+        "Overlapping shapes can be picked one by one", "The ball only moves after you start",
+        "Reset puts everything back", "Undo steps back one move at a time", "A selected shape shows an outline",
+        "Shapes can't leave the frame", "Only shapes move; the type stays", "Dragging never starts the ball",
+        "The ball itself can't be dragged", "Moving a shape can change what it overlaps"
+      ]
+    },
+    "rotate": {
+      "objective": [
+        "Rotate the shapes", "Turn the shapes", "Find the angle", "Set the angle", "Tilt the course",
+        "Spin it right", "Turn it into a slope", "Angle the fall", "Twist into place",
+        { "t": "The right angle", "form": "noun" }, "Turn and drop", "Change the slope", "Rotate to redirect",
+        "Steer by angle", "Turn it aside"
+      ],
+      "elaboration": [
+        "The angle decides the bounce", "A few degrees make all the difference", "Steeper means faster",
+        "Every slope sends it somewhere new", "Turn it until it points the way", "The same shape, a new direction",
+        "Angles are routes", "Level shapes catch; tilted shapes shed", "Small turns, big changes",
+        { "t": "then let it roll", "after": "imperative", "form": "continuation" },
+        "Point the slope where you want to go", "A long bar on its end leaves a gap"
+      ],
+      "instruction": [
+        { "t": "ROTATE shapes with the turn control", "f": ["onb"] },
+        { "t": "ROTATE a shape with the scroll wheel", "f": ["onb"], "d": "pointer" },
+        { "t": "ROTATE with the Q and E keys", "f": ["onb"], "d": "pointer" },
+        { "t": "ROTATE: twist two fingers on a shape", "f": ["onb"], "d": "touch" },
+        { "t": "Scroll to turn the selected shape", "d": "pointer" }, { "t": "Twist to turn", "d": "touch" },
+        { "t": "Use Q and E to tilt", "d": "pointer" }, "{V:rotate} the shape into a slope",
+        "Turn a bar upright to open a gap",
+        { "t": "{V:rotate} for a better angle", "f": ["int", "adv"] },
+        { "t": "Find the tilt", "f": ["int", "adv"] },
+        { "t": "Turn it", "f": ["adv"] }
+      ],
+      "explanation": [
+        "Rotating a shape changes where the ball goes", "Shapes turn around their own centre",
+        "A flat shape stops the ball; a tilted one sends it rolling", "The steeper the slope, the faster the roll",
+        "Undo returns the last angle", "A rotated shape keeps its place", "Rotation changes reach as well as slope",
+        "Small angles give gentle rolls", "Rotate and move work together", "Turning a shape can open a gap",
+        { "t": "Q and E turn the selected shape", "d": "pointer" },
+        { "t": "Two fingers turn the selected shape", "d": "touch" }
+      ]
+    },
+    "mix": {
+      "objective": [
+        "Mix {target} to open a way", "Make {target} where shapes overlap", "Overlap to make {swatch}",
+        "Mix a way through", "Carve a hole with colour", "Mix the passable colour", "Open it with colour",
+        "Find the right mix", "Mix your way down", { "t": "Colour as a door", "form": "noun" },
+        "Layer to make {target}", "Make {swatch} and pass", "Mix to dissolve the block",
+        { "t": "Overlap, mix, pass", "form": "fragment" }, "Mix toward {target}"
+      ],
+      "elaboration": [
+        "Where colours overlap, they mix", "The overlap shows the mixed colour",
+        "Mix the target colour and the ball passes through", "A mix can turn a wall into a door",
+        "Paint-like, not light-like", "Two shapes make a third colour where they meet", "The overlap is the answer",
+        "Find the shapes that make it", "Only the exact colour opens the way", "Close is not enough",
+        { "t": "then send the ball through", "after": "imperative", "form": "continuation" },
+        "Colour is the key"
+      ],
+      "instruction": [
+        { "t": "MIX colours: overlap two shapes to make {target}", "f": ["onb"] },
+        { "t": "DRAG one shape over another to MIX them", "f": ["onb"], "req": ["drag"] },
+        { "t": "Drag a shape onto another to MIX them", "f": ["onb"], "req": ["drag"], "d": "touch" },
+        { "t": "Drag a shape over another to MIX them", "f": ["onb"], "req": ["drag"], "d": "pointer" },
+        "{V:mix} shapes until the overlap matches {swatch}", "Overlap colours across the route",
+        "Compare the overlap with the swatch", "Slide colours together",
+        { "t": "{V:mix} for the target", "f": ["int", "adv"] },
+        { "t": "Stack what you need", "f": ["int", "adv"] },
+        { "t": "Layer it", "f": ["adv"] }, { "t": "Mix it", "f": ["adv"] }
+      ],
+      "explanation": [
+        "Where shapes overlap, you see their mixed colour", "Two colours together make a new one",
+        "Mixing works like paint", "An overlap in the target colour is passable",
+        "A mixed overlap in any other colour is solid", "Extra colours shift the result",
+        "Lighter colours soften a mix", "Darker colours dominate a mix", "Order never changes the mix",
+        "Mixes are matched to the nearest named colour", "The same colour twice adds nothing new",
+        "Some mixes are subtle: compare with the swatch"
+      ]
+    },
+    "passTarget": {
+      "objective": [
+        "{target} lets it through", "Pass through {target}", "Fall through {swatch}", "Use the target colour",
+        "Go through {target}", { "t": "{target} is open", "form": "statement", "code": true },
+        { "t": "{target} passes", "form": "statement", "code": true }, "Trust {swatch}",
+        { "t": "Through {target}", "form": "fragment" }, "Make {target} and fall through",
+        "Follow the target colour", "Find the open colour", { "t": "The open colour", "form": "noun" },
+        "Turn the wall {target}", "Ride {swatch} down"
+      ],
+      "elaboration": [
+        "The target colour is not solid", "Anything in the target colour is a door",
+        "Even a large {target} shape lets the ball by", "Look for the swatch colour on the route",
+        "The swatch marks the passable colour", "Target-coloured shapes don't block",
+        "Only the exact target colour opens", "Make it, then fall through it",
+        "A target-coloured overlap is a hole", "Recolour a wall and it opens",
+        { "t": "then fall straight through", "after": "imperative", "form": "continuation" },
+        "The target colour is always open"
+      ],
+      "instruction": [
+        { "t": "The ball passes through {target}", "f": ["onb"], "form": "statement" },
+        { "t": "Shapes in {swatch} let the ball through", "f": ["onb"], "form": "statement" },
+        { "t": "Route the ball through the target colour", "f": ["onb"] },
+        "Look for {target} on the way down", "Use target-coloured shapes as gaps",
+        "Make an overlap in {target}",
+        { "t": "Fall through {target}", "f": ["int", "adv"] },
+        { "t": "Use the open colour", "f": ["int", "adv"] },
+        { "t": "Through, not around", "f": ["adv"], "form": "fragment" },
+        { "t": "Find {target}", "f": ["adv"] }
+      ],
+      "explanation": [
+        "Shapes in the target colour are passable", "Target colour passes; other colours block",
+        "A shape that becomes the target colour stops blocking", "Change it back and it blocks again",
+        "Passability follows the colour you see", "Overlaps in the target colour are passable too",
+        "Target colour means open, whatever its size", "The swatch shows the passable colour",
+        "Colour decides what is solid", "Matching the colour alone doesn't win; reaching the bottom does",
+        "Only the exact target colour is passable", "A near match is still solid"
+      ]
+    },
+    "passBackground": {
+      "objective": [
+        "Background colour lets it through", "Fall through {bg}", "Use the background", "Follow the ground",
+        "Match the background", { "t": "{bg} is open", "form": "statement" }, "Blend into the background",
+        "Disappear into {bg}", { "t": "Through the ground", "form": "fragment" }, "Use the empty colour",
+        "Turn the wall into background", "Find the background gaps", { "t": "Ground is open", "form": "statement" },
+        "Pass through the paper", "Fall through the ground colour"
+      ],
+      "elaboration": [
+        "Shapes in the background colour don't block", "If it matches the ground, it's open",
+        "Background-coloured shapes are only drawn, not solid", "Some walls are just background",
+        "Look for shapes that match the paper", "The ground colour is always open",
+        "A background-coloured overlap is a hole", "What looks like a wall may be open",
+        { "t": "then let it fall through", "after": "imperative", "form": "continuation" },
+        "Negative space is open space", "The paper colour never blocks", "The ground passes"
+      ],
+      "instruction": [
+        { "t": "The ball passes through {bg}", "f": ["onb"], "form": "statement" },
+        { "t": "Shapes in the background colour let the ball through", "f": ["onb"], "form": "statement" },
+        { "t": "Route the ball through background-coloured shapes", "f": ["onb"] },
+        "Use background-coloured shapes as gaps", "Look for shapes in {bg}", "Fall through the ground colour",
+        { "t": "Use the ground", "f": ["int", "adv"] },
+        { "t": "Read the background", "f": ["int", "adv"] },
+        { "t": "Ground passes", "f": ["adv"], "form": "statement" }
+      ],
+      "explanation": [
+        "Shapes in the background colour are passable", "Background colour passes; other colours block",
+        "Background and target colours both let the ball through", "A shape matching the paper is not solid",
+        "Recolouring a shape to the background opens it", "Passability follows the colour you see",
+        "Even a large background-coloured shape is ignored", "Only the exact background colour is passable",
+        "Negative space counts as open", "Colour decides what is solid",
+        "Every other colour is solid", "A near match is still solid"
+      ]
+    },
+    "difference": {
+      "objective": [
+        "Subtract to {target}", "Use difference", "Find the difference", "Make {target} by subtraction",
+        "Knock it back to {target}", "Cancel your way to {target}", { "t": "Difference, not mix", "form": "fragment" },
+        "Subtract a colour", "Take away to reach {target}", "Remove the excess", "Strip a colour out",
+        { "t": "Colour minus colour", "form": "noun" }, { "t": "The difference is {target}", "form": "statement" },
+        "Subtract a way through", "Open it by difference"
+      ],
+      "elaboration": [
+        "This shape subtracts; it doesn't mix", "A black difference shape changes nothing",
+        "Identical colours cancel to black", "Subtraction happens after mixing",
+        "The order of subtraction never matters", "Difference compares channel by channel",
+        "Bright minus bright can go dark", "It works like a photo negative", "Mix first, subtract last",
+        "Difference reveals the gap between two colours",
+        { "t": "then compare with the swatch", "after": "imperative", "form": "continuation" },
+        "Subtraction can reach colours mixing can't"
+      ],
+      "instruction": [
+        { "t": "Overlap a DIFFERENCE shape to SUBTRACT its colour", "f": ["onb"] },
+        { "t": "DRAG the difference shape over a colour to SUBTRACT", "f": ["onb"], "req": ["drag"] },
+        { "t": "Drag the difference shape onto another shape", "f": ["onb"], "req": ["drag"], "d": "touch" },
+        { "t": "Drag the difference shape across another shape", "f": ["onb"], "req": ["drag"], "d": "pointer" },
+        "{V:difference} a colour to reach {target}", "Mix first, then subtract",
+        "Use difference to darken or invert", "Compare the difference with the swatch",
+        { "t": "{V:difference} the excess", "f": ["int", "adv"] },
+        { "t": "Use the negative", "f": ["int", "adv"] },
+        { "t": "Subtract", "f": ["adv"] }, { "t": "Cancel it out", "f": ["adv"] }
+      ],
+      "explanation": [
+        "Difference subtracts colours channel by channel; it is not mixing",
+        "A difference shape compares colours instead of blending them", "Matching colours cancel to black",
+        "A white difference shape inverts the colour beneath", "A black difference shape leaves a colour unchanged",
+        "Difference is applied after all mixing", "Which difference shape comes first does not matter",
+        "Difference is a compositing mode, like a photo negative", "Difference measures the gap between two colours",
+        "Difference is strongest between very different colours",
+        "A difference overlap in the target colour is passable", "Difference works on the finished mix"
+      ]
+    },
+    "decoy": {
+      "objective": [
+        "Ignore the wrong colours", "Skip the decoys", "Leave the extras out", "Choose carefully",
+        { "t": "Only what you need", "form": "noun" }, "Ignore the temptation",
+        { "t": "Not every colour helps", "form": "statement" }, "Beware the extras", "Leave some colours out",
+        "Pick, don't pile on", { "t": "Only the right colours", "form": "noun" }, "Take only what makes {target}",
+        "Find the useful colours", "Spot the decoys", "Mix with care"
+      ],
+      "elaboration": [
+        "Some colours are decoys", "One wrong colour spoils the mix", "More colours, more traps",
+        "The extra shapes look useful", "Not every colour is an ingredient", "Some colours never make the target",
+        "Choose your ingredients", "The swatch tells you what to leave out", "Decoys hide in plain sight",
+        "A wrong colour in the mix stays solid",
+        { "t": "and keep the mix clean", "after": "imperative", "form": "continuation" },
+        "Some shapes are only there to tempt"
+      ],
+      "instruction": [
+        { "t": "AVOID mixing colours that don't make {target}", "f": ["onb"] },
+        { "t": "MOVE the wrong colours away from the overlap", "f": ["onb"], "req": ["drag"] },
+        { "t": "DRAG decoy shapes out of the mix", "f": ["onb"], "d": "touch", "req": ["drag"] },
+        { "t": "DRAG decoy shapes off the overlap", "f": ["onb"], "d": "pointer", "req": ["drag"] },
+        "Mix only the ingredients", { "t": "{V:move} the decoys aside", "req": ["drag"] },
+        "Compare each colour with the swatch", "Check every colour in the overlap",
+        { "t": "{V:avoid} the extra colours", "f": ["int", "adv"] },
+        { "t": "Leave the extras out", "f": ["int", "adv"] },
+        { "t": "Choose", "f": ["adv"] }, { "t": "Leave it out", "f": ["adv"] }
+      ],
+      "explanation": [
+        "A decoy colour never helps make the target", "Adding a decoy to a mix changes the result",
+        "Decoys look like ingredients but aren't", "A decoy may sit close to the target colour",
+        "An overlap with a decoy in it stays solid", "Leaving a colour out is as important as adding one",
+        "A decoy can be moved out of the way", "Some decoys are close cousins of the target",
+        "The right mix skips at least one colour", "Only the exact target colour opens a way",
+        "Some shapes are there to mislead", "Every colour in an overlap counts"
+      ]
+    },
+    "separate": {
+      "objective": [
+        "Separate the colours", "Pull them apart", "Split the overlap", "Part the shapes", "Unstack the colours",
+        "Space them out", "Untangle the colours", "Give each colour room", "Isolate the right colour",
+        "Break up the overlap", { "t": "Apart, not together", "form": "fragment" },
+        { "t": "One at a time", "form": "fragment" }, "Spread the shapes", "Keep the colours apart",
+        "Separate to open a way"
+      ],
+      "elaboration": [
+        "Too many colours are touching", "The overlap is the problem", "Something is mixed that shouldn't be",
+        "Not every overlap helps", "That mix is solid", "Less colour, better colour",
+        "One shape is in the wrong company", "Too much in one place", "Clear overlaps make clear choices",
+        "Find which shape to pull away",
+        { "t": "then choose your route", "after": "imperative", "form": "continuation" },
+        "Some colours need space"
+      ],
+      "instruction": [
+        { "t": "MOVE overlapping shapes apart", "f": ["onb"] },
+        { "t": "DRAG overlapping shapes apart", "f": ["onb"], "req": ["drag"] },
+        { "t": "DRAG one shape away from the other", "f": ["onb"], "d": "touch", "req": ["drag"] },
+        { "t": "DRAG the top shape off the stack", "f": ["onb"], "d": "pointer", "req": ["drag"] },
+        "Pull the stack apart", "{V:separate} the overlapping shapes",
+        { "t": "Tap the overlap again to reach the shape below", "d": "touch" },
+        { "t": "Click the overlap again to reach the shape below", "d": "pointer" },
+        "Lift the extra colour away",
+        { "t": "{V:separate} what you don't need", "f": ["int", "adv"] },
+        { "t": "Split, then route", "f": ["int", "adv"] },
+        { "t": "Pull apart", "f": ["adv"] }
+      ],
+      "explanation": [
+        "Overlapping shapes mix where they meet", "A mixed overlap in a solid colour blocks the ball",
+        "Separating removes the mixed region", "Repeated taps on an overlap cycle through the shapes",
+        "Moving a shape off the stack changes the overlap colour", "A separated shape keeps its own colour",
+        "A route can pass beside an overlap instead of through it", "Separating can be as useful as combining",
+        "Stacked shapes show one combined colour", "The top shape is selected first",
+        "Not every overlap is meant to stay", "Space between shapes is space for the ball"
+      ]
+    },
+    "rail": {
+      "objective": [
+        "Slide along the track", "Ride the rail", "Set the slider", "Slide it into place", "Find the stop on the track",
+        "Slide to open", "Track it down", "Run it along the line", "Position on the rail", "Glide into line",
+        { "t": "On track", "form": "fragment" }, { "t": "Along the line", "form": "fragment" },
+        { "t": "The right stop", "form": "noun" }, "Slide, then drop", "Slide it clear"
+      ],
+      "elaboration": [
+        "Some shapes only slide one way", "The track sets the direction", "A rail allows one line of travel",
+        "Back and forth, nothing else", "The groove decides the path", "Somewhere on the line is the right spot",
+        "It can't leave its track", "Constraint makes it simple",
+        { "t": "then let go", "after": "imperative", "form": "continuation" },
+        "Rails mark the only way it moves", "Pick a point on the line", "The track is the clue"
+      ],
+      "instruction": [
+        { "t": "SLIDE the shape along its track", "f": ["onb"] },
+        { "t": "MOVE rail shapes along the line", "f": ["onb"] },
+        { "t": "DRAG the shape along its rail", "f": ["onb"], "d": "touch" },
+        { "t": "DRAG along the rail to SLIDE it", "f": ["onb"], "d": "pointer" },
+        "Slide it to the right stop", "{V:rail} the shape along its track", "Follow the groove",
+        "Drag anywhere; it stays on the track",
+        { "t": "Find the spot on the rail", "f": ["int", "adv"] },
+        { "t": "Glide it into line", "f": ["int", "adv"] },
+        { "t": "Slide", "f": ["adv"] }, { "t": "Set the stop", "f": ["adv"] }
+      ],
+      "explanation": [
+        "Rail shapes move only along their track", "Dragging sideways still keeps it on the rail",
+        "The track shows the full range of travel", "Each rail has two ends", "The rail itself never moves",
+        "Rails can carry any colour of shape", "Sliding changes overlaps along the way",
+        "The right stop can be anywhere on the line", "The end of the rail is a hard stop",
+        "Rails keep their shapes aligned", "Track direction never changes", "A rail shape can still be in the way"
+      ]
+    },
+    "pivot": {
+      "objective": [
+        "Turn on the pivot", "Pivot into place", "Swing the arm", "Find the pivot angle", "Turn it in place",
+        "Rotate on the pin", "Swivel to steer", "Pivot to redirect", "Set the hinge", "Angle the pivot",
+        { "t": "Fixed, but turning", "form": "fragment" }, { "t": "One pin, many angles", "form": "noun" },
+        "Turn, don't move", "Swing it round", { "t": "The right tilt", "form": "noun" }
+      ],
+      "elaboration": [
+        "Some shapes only turn", "Pinned in place, free to spin", "Its centre never moves",
+        "Only the angle is yours", "Like a gate on a hinge", "It turns but stays put",
+        "The pin holds it; you turn it", "Spin it to open or close the way", "One position, every direction",
+        { "t": "then release the ball", "after": "imperative", "form": "continuation" },
+        "Fixed point, moving slope", "Turn it like a dial"
+      ],
+      "instruction": [
+        { "t": "ROTATE pivoting shapes with the turn control", "f": ["onb"] },
+        { "t": "Pivots can't move: ROTATE them instead", "f": ["onb"] },
+        { "t": "ROTATE the pivot with the scroll wheel", "f": ["onb"], "d": "pointer" },
+        { "t": "Twist two fingers to ROTATE the pivot", "f": ["onb"], "d": "touch" },
+        { "t": "Q and E turn the pivot", "d": "pointer" }, { "t": "Twist to swing it", "d": "touch" },
+        "{V:pivot} it into a slope", "Turn the pivot to open the way",
+        { "t": "{V:pivot} for the angle", "f": ["int", "adv"] },
+        { "t": "Swing it round", "f": ["int", "adv"] },
+        { "t": "Turn", "f": ["adv"] }, { "t": "Pivot it", "f": ["adv"] }
+      ],
+      "explanation": [
+        "Pivoting shapes turn around a fixed pin", "A pivot cannot be dragged, only turned",
+        "The pin marks its centre", "A pivot can block at one angle and open at another",
+        "Pivots can be any colour", "Its position is fixed by design", "Turning changes both slope and reach",
+        "A pivot set flat will catch the ball", "Steeper pivots throw the ball further",
+        "Undo restores the previous angle", "Pivots turn as far as you like", "A pivot's angle is its only setting"
+      ]
+    }
+  },
+  "fine": [
+    "One ball. One route.", "Gravity provided", "Top edge to baseline", "Undo is unlimited",
+    "Reset returns every shape", "Arrange, release, observe", "Gravity is the only engine",
+    "Read the poster, then play it", "Composed for the eye, tuned for the ball",
+    { "t": "Background and target colours are open", "m": ["passTarget", "passBackground"] },
+    { "t": "Colour decides what is solid", "m": ["passTarget", "passBackground", "mix"] },
+    { "t": "Overlaps preview the mix", "m": ["mix"] },
+    { "t": "Difference is not mixing", "m": ["difference"] },
+    { "t": "A study in subtraction", "m": ["difference"] },
+    { "t": "Mind the decoys", "m": ["decoy"] },
+    { "t": "Rails guide; pivots turn", "m": ["rail", "pivot"] },
+    { "t": "Rotate freely", "m": ["rotate"] },
+    { "t": "Some colours are only for show", "m": ["decoy"] },
+    { "t": "Every shape slides, turns or waits", "m": ["drag", "rotate"] },
+    { "t": "Solid shapes deflect; open colours let go", "m": ["passTarget"] }
+  ],
+  "editorial": {
+    "nouns": [
+      { "w": "Line", "tags": ["swiss", "bauhaus", "abstraction"] }, { "w": "Circle", "tags": ["bauhaus", "abstraction"] },
+      { "w": "Square", "tags": ["bauhaus", "constructivist"] }, { "w": "Triangle", "tags": ["bauhaus", "constructivist"] },
+      { "w": "Plane", "tags": ["swiss", "abstraction"] }, { "w": "Grid", "tags": ["swiss", "editorial"] },
+      { "w": "Axis", "tags": ["constructivist", "swiss"] }, { "w": "Arc", "tags": ["bass", "abstraction"] },
+      { "w": "Gravity", "tags": ["bass", "constructivist"] }, { "w": "Descent", "tags": ["bass", "editorial"] },
+      { "w": "Balance", "tags": ["bauhaus", "editorial"] }, { "w": "Rhythm", "tags": ["swiss", "bass"] },
+      { "w": "Colour", "tags": ["bauhaus", "abstraction"] }, { "w": "Contrast", "tags": ["swiss", "bass"] },
+      { "w": "Structure", "tags": ["constructivist", "swiss"] }, { "w": "Motion", "tags": ["bass", "constructivist"] },
+      { "w": "Form", "tags": ["bauhaus", "editorial"] }, { "w": "Space", "tags": ["abstraction", "editorial"] },
+      { "w": "Order", "tags": ["swiss", "editorial"] }, { "w": "Proportion", "tags": ["swiss", "bauhaus"] },
+      { "w": "Construction", "tags": ["constructivist"] }, { "w": "Tension", "tags": ["bass", "abstraction"] },
+      { "w": "Light", "tags": ["abstraction", "editorial"] }, { "w": "Measure", "tags": ["swiss", "editorial"] }
+    ],
+    "headlineTemplates": [
+      { "t": "{N} and {N}" }, { "t": "Studies in {N}" }, { "t": "On {N}" }, { "t": "{N}, {N}, {N}" },
+      { "t": "Notes on {N}" }, { "t": "{N} / {N}" }, { "t": "Exercises in {N}" }, { "t": "Theory of {N}" },
+      { "t": "The {N} Problem", "tags": ["editorial", "bass"] }, { "t": "{N} in Motion", "tags": ["bass", "constructivist"] },
+      { "t": "A Grammar of {N}", "tags": ["swiss", "editorial"] }, { "t": "{N} Without End", "tags": ["abstraction"] }
+    ],
+    "headlines": [
+      { "t": "Form Follows Fall", "tags": ["bauhaus"] }, { "t": "The New Typography", "tags": ["swiss"] },
+      { "t": "Everything Falls", "tags": ["bass"] }, { "t": "Workers of the Grid", "tags": ["constructivist"] },
+      { "t": "Less, But Down", "tags": ["swiss"] }, { "t": "The Long Drop", "tags": ["bass"] },
+      { "t": "Machine for Falling", "tags": ["constructivist"] }, { "t": "Primary Matters", "tags": ["bauhaus"] },
+      { "t": "Open Composition", "tags": ["abstraction"] }, { "t": "After the Square", "tags": ["abstraction"] },
+      { "t": "Objective Poster", "tags": ["swiss"] }, { "t": "Weight and Measure", "tags": ["editorial"] },
+      { "t": "Anatomy of a Fall", "tags": ["bass"] }, { "t": "Building the Future", "tags": ["constructivist"] },
+      { "t": "Colour Is a Door", "tags": ["bauhaus", "abstraction"] }, { "t": "The Shape of Down", "tags": ["editorial"] }
+    ],
+    "subheads": [
+      { "t": "An exhibition of applied geometry", "tags": ["bauhaus", "swiss"] },
+      { "t": "Lectures on colour and form", "tags": ["bauhaus", "editorial"] },
+      { "t": "A season of experimental posters", "tags": ["editorial", "abstraction"] },
+      { "t": "New work in line and plane", "tags": ["swiss", "abstraction"] },
+      { "t": "A film about falling", "tags": ["bass"] }, { "t": "Constructions for the street", "tags": ["constructivist"] },
+      { "t": "Drawings, models and prints", "tags": ["editorial", "bauhaus"] },
+      { "t": "From the workshop for form", "tags": ["bauhaus"] }, { "t": "Twelve studies in balance", "tags": ["swiss", "editorial"] },
+      { "t": "A programme of open forms", "tags": ["abstraction"] }, { "t": "Opening night: all welcome", "tags": ["bass", "editorial"] },
+      { "t": "Posters for a moving world", "tags": ["constructivist", "bass"] }
+    ],
+    "captions": [
+      "Fig. {n}", "Plate {n}", "Study {n}: {N}", "Composition with {N}", "Sheet {n} of {k}", "Detail, {N}",
+      "Exercise {n}", "{N}, after a drawing", "Specimen {n}"
+    ],
+    "organisations": [
+      "Workshop for Form", "Institute of Applied Colour", "Society for Line and Plane", "School of Design",
+      "Studio for Visual Research", "Gallery of the New Poster", "Press of the Open Grid", "Hall of Modern Art"
+    ],
+    "cities": ["Weimar", "Dessau", "Ulm", "Zurich", "Basel", "Moscow", "Milan", "Paris", "New York", "Tokyo", "Seoul", "Mumbai"],
+    "months": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+    "dateFormats": ["{d} {M} {Y}", "{d}.{m}.{Y}", "{M} {Y}", "{d}–{d2} {M} {Y}", "{d} {M} – {d2} {M2} {Y}"],
+    "editionFormats": ["Edition {n}", "No. {n}", "{n}/{k}", "Vol. {v}, No. {n}", "Edition of {k}", "Series {v} · No. {n}"],
+    "metaTemplates": ["{city} · {date}", "{org}", "{org} · {city}", "Printed in {city}", "{city}, {Y}", "{org} · {date}"],
+    "smallprint": [
+      "Printed in flat colour", "Made of shape and chance", "Every poster is unique to this session",
+      "No two posters alike", "Ink, paper, gravity", "Study in colour and descent",
+      "After the Bauhaus, before the bounce", "Edition of one", "Set in a single type family",
+      "Printed matter for idle hands", "Experiment in applied colour", "The archive keeps every poster",
+      "Original series, numbered", "Admission free", "Doors open at seven", "Lithograph on uncoated paper",
+      "Silkscreen, three colours", "Not for sale", "Please do not fold", "Designed on a modular grid"
+    ]
+  }
+}

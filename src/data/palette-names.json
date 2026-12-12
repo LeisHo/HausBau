@@ -1,0 +1,308 @@
+{
+ "_note": "Plain-language palette names chosen from a palette's measured character: mean OKLCH lightness, chroma, circular-mean hue sector, hue spread. Keys: <sector>-<light|mid|dark>, neutral-*, mixed-*.",
+ "sectors": [
+  [
+   "red",
+   12,
+   45
+  ],
+  [
+   "orange",
+   45,
+   85
+  ],
+  [
+   "yellow",
+   85,
+   120
+  ],
+  [
+   "green",
+   120,
+   170
+  ],
+  [
+   "teal",
+   170,
+   225
+  ],
+  [
+   "blue",
+   225,
+   285
+  ],
+  [
+   "violet",
+   285,
+   330
+  ],
+  [
+   "pink",
+   330,
+   372
+  ]
+ ],
+ "lightness": {
+  "light": 0.76,
+  "dark": 0.48
+ },
+ "neutralChroma": 0.04,
+ "names": {
+  "red-light": {
+   "en": "Rose Tones",
+   "fr": "Tons Rosés",
+   "es": "Tonos Rosados",
+   "ja": "薔薇色",
+   "ko": "장밋빛",
+   "hi": "गुलाब की आभा"
+  },
+  "red-mid": {
+   "en": "Poppy Reds",
+   "fr": "Rouges Coquelicot",
+   "es": "Rojos Amapola",
+   "ja": "ポピーの赤",
+   "ko": "양귀비 레드",
+   "hi": "पोस्ते के लाल"
+  },
+  "red-dark": {
+   "en": "Wine Reds",
+   "fr": "Rouges Bordeaux",
+   "es": "Rojos Vino",
+   "ja": "ワインレッド",
+   "ko": "와인 레드",
+   "hi": "मदिरा-से लाल"
+  },
+  "orange-light": {
+   "en": "Peach Tones",
+   "fr": "Tons Pêche",
+   "es": "Tonos Melocotón",
+   "ja": "桃色",
+   "ko": "복숭아빛",
+   "hi": "आड़ू-सी आभा"
+  },
+  "orange-mid": {
+   "en": "Warm Earth",
+   "fr": "Terres Chaudes",
+   "es": "Tierras Cálidas",
+   "ja": "大地の暖色",
+   "ko": "따뜻한 흙빛",
+   "hi": "गर्म मिट्टी"
+  },
+  "orange-dark": {
+   "en": "Autumn Browns",
+   "fr": "Bruns d'Automne",
+   "es": "Marrones de Otoño",
+   "ja": "秋の茶色",
+   "ko": "가을 갈색",
+   "hi": "पतझड़ के भूरे"
+  },
+  "yellow-light": {
+   "en": "Butter Yellows",
+   "fr": "Jaunes Beurre",
+   "es": "Amarillos Mantequilla",
+   "ja": "バターイエロー",
+   "ko": "버터 옐로",
+   "hi": "मक्खन-से पीले"
+  },
+  "yellow-mid": {
+   "en": "Sunny Yellows",
+   "fr": "Jaunes Soleil",
+   "es": "Amarillos Solares",
+   "ja": "日だまりの黄色",
+   "ko": "햇살 노랑",
+   "hi": "धूप-से पीले"
+  },
+  "yellow-dark": {
+   "en": "Olive Golds",
+   "fr": "Ors d'Olive",
+   "es": "Dorados Oliva",
+   "ja": "オリーブゴールド",
+   "ko": "올리브 골드",
+   "hi": "जैतूनी सुनहरे"
+  },
+  "green-light": {
+   "en": "Mint Greens",
+   "fr": "Verts Menthe",
+   "es": "Verdes Menta",
+   "ja": "ミントグリーン",
+   "ko": "민트 그린",
+   "hi": "पुदीने जैसे हरे"
+  },
+  "green-mid": {
+   "en": "Meadow Greens",
+   "fr": "Verts de Prairie",
+   "es": "Verdes de Prado",
+   "ja": "草原の緑",
+   "ko": "초원 초록",
+   "hi": "चरागाह के हरे"
+  },
+  "green-dark": {
+   "en": "Forest Greens",
+   "fr": "Verts de Forêt",
+   "es": "Verdes de Bosque",
+   "ja": "森の緑",
+   "ko": "숲속 초록",
+   "hi": "जंगल के हरे"
+  },
+  "teal-light": {
+   "en": "Seafoam Tones",
+   "fr": "Tons Écume",
+   "es": "Tonos Espuma de Mar",
+   "ja": "海泡のブルーグリーン",
+   "ko": "바다 거품빛",
+   "hi": "झाग-सी हरी-नीली आभा"
+  },
+  "teal-mid": {
+   "en": "Lagoon Teals",
+   "fr": "Turquoises du Lagon",
+   "es": "Turquesas de Laguna",
+   "ja": "ラグーンの青緑",
+   "ko": "라군 청록",
+   "hi": "लैगून के हरे-नीले"
+  },
+  "teal-dark": {
+   "en": "Deep Teals",
+   "fr": "Turquoises Profonds",
+   "es": "Turquesas Profundos",
+   "ja": "深い青緑",
+   "ko": "깊은 청록",
+   "hi": "गहरे हरे-नीले"
+  },
+  "blue-light": {
+   "en": "Sky Blues",
+   "fr": "Bleus Ciel",
+   "es": "Azules Cielo",
+   "ja": "空の青",
+   "ko": "하늘색",
+   "hi": "आसमानी नीले"
+  },
+  "blue-mid": {
+   "en": "Ocean Blues",
+   "fr": "Bleus Océan",
+   "es": "Azules Océano",
+   "ja": "海の青",
+   "ko": "바다 파랑",
+   "hi": "समंदर के नीले"
+  },
+  "blue-dark": {
+   "en": "Midnight Blues",
+   "fr": "Bleus de Minuit",
+   "es": "Azules Medianoche",
+   "ja": "真夜中の青",
+   "ko": "한밤 남색",
+   "hi": "आधी रात के नीले"
+  },
+  "violet-light": {
+   "en": "Lavender Tones",
+   "fr": "Tons Lavande",
+   "es": "Tonos Lavanda",
+   "ja": "ラベンダー色",
+   "ko": "라벤더빛",
+   "hi": "लैवेंडर आभा"
+  },
+  "violet-mid": {
+   "en": "Plum Purples",
+   "fr": "Violets Prune",
+   "es": "Morados Ciruela",
+   "ja": "プラムの紫",
+   "ko": "자두 보라",
+   "hi": "बैंगनी बेर"
+  },
+  "violet-dark": {
+   "en": "Twilight Purples",
+   "fr": "Violets du Crépuscule",
+   "es": "Morados del Crepúsculo",
+   "ja": "黄昏の紫",
+   "ko": "황혼 보라",
+   "hi": "साँझ के बैंगनी"
+  },
+  "pink-light": {
+   "en": "Blush Pinks",
+   "fr": "Roses Pâles",
+   "es": "Rosas Suaves",
+   "ja": "ほんのりピンク",
+   "ko": "연분홍",
+   "hi": "हल्की गुलाबी झलक"
+  },
+  "pink-mid": {
+   "en": "Berry Pinks",
+   "fr": "Roses Baie",
+   "es": "Rosas Mora",
+   "ja": "ベリーピンク",
+   "ko": "베리 핑크",
+   "hi": "बेरी गुलाबी"
+  },
+  "pink-dark": {
+   "en": "Raspberry Tones",
+   "fr": "Tons Framboise",
+   "es": "Tonos Frambuesa",
+   "ja": "ラズベリー色",
+   "ko": "라즈베리빛",
+   "hi": "रसभरी आभा"
+  },
+  "neutral-light": {
+   "en": "Soft Greys",
+   "fr": "Gris Doux",
+   "es": "Grises Suaves",
+   "ja": "やさしいグレー",
+   "ko": "연한 회색",
+   "hi": "कोमल स्लेटी"
+  },
+  "neutral-mid": {
+   "en": "Stone Greys",
+   "fr": "Gris Pierre",
+   "es": "Grises Piedra",
+   "ja": "石のグレー",
+   "ko": "돌 회색",
+   "hi": "पत्थर जैसे स्लेटी"
+  },
+  "neutral-dark": {
+   "en": "Charcoal Tones",
+   "fr": "Tons Charbon",
+   "es": "Tonos Carbón",
+   "ja": "炭の色",
+   "ko": "숯빛",
+   "hi": "कोयले की आभा"
+  },
+  "mixed-warm": {
+   "en": "Sunset Tones",
+   "fr": "Tons Coucher de Soleil",
+   "es": "Tonos de Atardecer",
+   "ja": "夕焼けの色",
+   "ko": "노을빛",
+   "hi": "सूर्यास्त की आभा"
+  },
+  "mixed-cool": {
+   "en": "Cool Waters",
+   "fr": "Eaux Fraîches",
+   "es": "Aguas Frescas",
+   "ja": "涼しい水辺",
+   "ko": "시원한 물빛",
+   "hi": "ठंडे जल की आभा"
+  },
+  "mixed-bright": {
+   "en": "Bright Mix",
+   "fr": "Mélange Vif",
+   "es": "Mezcla Viva",
+   "ja": "ブライトミックス",
+   "ko": "선명한 믹스",
+   "hi": "चटक मेल"
+  },
+  "mixed-soft": {
+   "en": "Soft Mix",
+   "fr": "Mélange Doux",
+   "es": "Mezcla Suave",
+   "ja": "やわらかミックス",
+   "ko": "부드러운 믹스",
+   "hi": "कोमल मेल"
+  },
+  "mixed-deep": {
+   "en": "Deep Mix",
+   "fr": "Mélange Profond",
+   "es": "Mezcla Profunda",
+   "ja": "ディープミックス",
+   "ko": "깊은 믹스",
+   "hi": "गहरा मेल"
+  }
+ }
+}

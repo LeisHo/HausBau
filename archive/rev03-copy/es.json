@@ -1,0 +1,595 @@
+{
+  "lang": "es",
+  "_format": "Entries are a string or {t, f, d, req, form, v, code, after, m, tags}. Defaults: see src/text/copy.js normaliseEntry().",
+  "refs": {
+    "swatch": ["el color indicado", "el color de la muestra", "el color de referencia", "el color señalado"],
+    "bg": ["el color del fondo", "el color del papel", "el color de base"]
+  },
+  "mechanics": {
+    "reach": {
+      "objective": [
+        "Llega al fondo", "Baja la bola", "Lleva la bola al borde inferior", "Encuentra el camino abajo",
+        "Guía la bola hacia abajo", "Llega a la base", "Déjala caer", "Termina en la línea de base",
+        { "t": "La bola, abajo", "form": "noun" }, { "t": "De arriba abajo", "form": "fragment" },
+        { "t": "Hasta el fondo", "form": "fragment" }, "Aterriza en el borde", "Bájala",
+        "Despeja la caída"
+      ],
+      "elaboration": [
+        "La bola cae en cuanto empiezas", "Debe quedarse quieta en el borde inferior",
+        "El borde inferior de la imagen es la meta", "La gravedad hace el resto",
+        "Cada rebote cambia su rumbo", "Una caída, un recorrido", "Debe detenerse abajo del todo",
+        "Solo el cartel dirige la bola", "El borde inferior es su destino",
+        { "t": "y luego deja que la gravedad termine", "after": "imperative", "form": "continuation" },
+        "Desde arriba, solo queda bajar", "Deja que la geometría la guíe"
+      ],
+      "instruction": [
+        { "t": "EMPEZAR suelta la bola", "f": ["onb"] },
+        { "t": "Haz clic en EMPEZAR para soltar la bola", "f": ["onb"], "d": "pointer" },
+        { "t": "Toca EMPEZAR para soltar la bola", "f": ["onb"], "d": "touch" },
+        { "t": "Pulsa EMPEZAR cuando el camino esté libre", "f": ["onb"] },
+        "Coloca las formas y empieza", "Abre el camino y suelta",
+        { "t": "Toca empezar cuando el camino esté listo", "d": "touch" },
+        { "t": "Haz clic en empezar cuando todo esté listo", "d": "pointer" },
+        "¿Fallaste? Ajusta y vuelve a soltar", "Deshacer retrocede un movimiento",
+        { "t": "Suelta cuando quieras", "f": ["int", "adv"] },
+        { "t": "Planea la caída y suelta", "f": ["int", "adv"] },
+        { "t": "Empieza cuando lo tengas", "f": ["adv"] }
+      ],
+      "explanation": [
+        "La bola debe llegar al borde inferior de la imagen y quedarse quieta",
+        "El margen no es la meta; lo es el borde inferior de la imagen",
+        "Sin nada en medio, la bola cae en línea recta", "La bola rebota en las formas sólidas",
+        "Puede rodar por las pendientes y caer por sus extremos", "Los bordes de la imagen hacen de paredes",
+        "Un cambio pequeño arriba es uno grande abajo", "La bola pierde velocidad con cada rebote",
+        "Si la bola se detiene, ajusta y prueba otra vez", "La partida acaba cuando la bola se para",
+        "El texto es impresión, no un obstáculo", "El camino lo construyes tú"
+      ]
+    },
+    "route": {
+      "objective": [
+        "Traza una ruta", "Construye un camino", "Abre un camino continuo", "Marca el recorrido",
+        "Fija el rumbo", "Compón la caída", "Da forma al descenso", "Une los huecos", "Salva el hueco",
+        "Alinea la caída", { "t": "Una ruta continua", "form": "noun" }, { "t": "Un paso libre", "form": "noun" },
+        "Diseña el descenso", "Une arriba y abajo", "Dibuja un camino"
+      ],
+      "elaboration": [
+        "Basta con una ruta sin cortes", "No hace falta moverlo todo", "Cada hueco cuenta",
+        "El cartel es la máquina", "Los ángulos deciden el rebote", "Un leve cambio lo cambia todo",
+        "Piensa en líneas y ángulos", "Los huecos dejan pasar la bola", "Cada forma guía a la siguiente",
+        "Aprovecha las pendientes",
+        { "t": "y luego mira cómo corre", "after": "imperative", "form": "continuation" },
+        { "t": "Línea, ángulo, caída", "form": "fragment" }
+      ],
+      "instruction": [
+        { "t": "MUEVE las formas hasta abrir un camino", "f": ["onb"] },
+        { "t": "ARRASTRA las formas para abrir una ruta", "f": ["onb"], "req": ["drag"] },
+        { "t": "ARRASTRA las formas con el dedo", "f": ["onb"], "d": "touch", "req": ["drag"] },
+        { "t": "Haz clic y ARRASTRA las formas", "f": ["onb"], "d": "pointer", "req": ["drag"] },
+        "Busca primero los huecos", "{V:move} las formas en cadena de pendientes",
+        "Inclina cada forma hacia la siguiente",
+        { "t": "Toca donde se solapan para elegir la de abajo", "d": "touch" },
+        { "t": "Haz clic en un solape para alternar formas", "d": "pointer" },
+        { "t": "Constrúyelo y suelta", "f": ["int", "adv"] },
+        { "t": "Busca el hueco", "f": ["int", "adv"] },
+        { "t": "Traza la ruta", "f": ["adv"] }
+      ],
+      "explanation": [
+        "Una ruta es cualquier camino por el que la bola caiga o ruede",
+        "Las pendientes llevan la bola de lado", "Los ángulos pronunciados la aceleran",
+        "Las formas planas la detienen", "Los huecos entre formas la dejan caer",
+        "La bola rueda por las pendientes y cae por los bordes", "Basta con que funcione una ruta",
+        "Algunas formas ya ayudan; déjalas donde están", "Reiniciar devuelve cada forma a su sitio",
+        "Deshacer recorre hacia atrás cada movimiento", "La disposición se mantiene hasta que la cambies",
+        "Los bordes de la imagen mantienen la bola en juego"
+      ]
+    },
+    "obstacle": {
+      "objective": [
+        "Despeja el camino", "Abre paso", "Abre un camino abajo", "Haz sitio", "Libera la ruta",
+        "Desbloquea el paso", "Despeja la línea", "Abre el hueco", "Mueve el bloque", "Apártalo",
+        "Supera el bloqueo", { "t": "Fuera de en medio", "form": "fragment" }, "Despeja la caída",
+        "Abre camino hasta el fondo", { "t": "Vía libre", "form": "fragment" }
+      ],
+      "elaboration": [
+        "Algo se interpone", "Una forma corta el paso", "La bola no atraviesa formas sólidas",
+        "Algo tiene que moverse", "Las formas sólidas la frenan en seco", "El camino obvio está cerrado",
+        "Haz sitio antes de soltar", "No todas las formas están donde deben", "Hay una forma fuera de lugar",
+        { "t": "y luego deja pasar la bola", "after": "imperative", "form": "continuation" },
+        "Dale espacio a la bola para caer", "El camino está casi abierto"
+      ],
+      "instruction": [
+        { "t": "MUEVE la forma que bloquea la bola", "f": ["onb"] },
+        { "t": "MUEVE el bloque fuera del camino", "f": ["onb"] },
+        { "t": "ARRASTRA el bloque a un lado con el dedo", "f": ["onb"], "d": "touch", "req": ["drag"] },
+        { "t": "ARRASTRA el bloque a un lado", "f": ["onb"], "d": "pointer", "req": ["drag"] },
+        "{V:move} el obstáculo a un lado", "Desplaza el bloque y abre paso",
+        "Encuentra la forma que corta la caída", "Saca el bloque de la ruta",
+        { "t": "{V:move} lo que estorba", "f": ["int", "adv"] },
+        { "t": "Despeja y luego suelta", "f": ["int", "adv"] },
+        { "t": "Haz sitio", "f": ["adv"] }, { "t": "Muévelo", "f": ["adv"] }
+      ],
+      "explanation": [
+        "Las formas sólidas bloquean la bola", "La bola rebota en todo lo sólido",
+        "Una bola bloqueada se detiene antes del fondo", "Algunas formas son fijas; otras se mueven",
+        "Las formas también pueden ser parte de la ruta", "Despejar el paso puede cambiar el rebote",
+        "Una forma que cierra un camino puede abrir otro", "Las formas móviles van a cualquier parte de la imagen",
+        "La bola no puede empujar las formas", "Si la bola se para pronto, algo estorba",
+        "Una forma que bloquea se puede mover, girar o cambiar de color", "Solo bloquean las formas; el texto no"
+      ]
+    },
+    "drag": {
+      "objective": [
+        "Mueve las formas", "Recoloca las formas", "Reordena el cartel", "Coloca las piezas",
+        "Desplaza las formas", "Ponlas en su sitio", "Pon orden", "Encuentra su lugar", "Deslízalas a su sitio",
+        { "t": "Formas en su sitio", "form": "noun" }, { "t": "Cada cosa en su lugar", "form": "noun" },
+        "Mueve y suelta", "Haz tus movimientos", "Recoloca y suelta", "Mueve lo que estorba"
+      ],
+      "elaboration": [
+        "Las formas van a cualquier parte de la imagen", "Nada es fijo hasta que empiezas",
+        "La disposición inicial es solo una sugerencia", "Algunas formas ya están cerca",
+        "Mueve sin miedo; deshaz sin miedo", "Empieza por lo evidente", "La composición es tuya",
+        "La colocación lo es todo", "Un poco desviado es muy desviado",
+        { "t": "y luego pulsa empezar", "after": "imperative", "form": "continuation" },
+        "Los obstáculos están para moverlos", "No hace falta mover todas las formas"
+      ],
+      "instruction": [
+        { "t": "ARRASTRA una forma para MOVERLA", "f": ["onb"] },
+        { "t": "MUEVE las formas arrastrándolas", "f": ["onb"] },
+        { "t": "ARRASTRA las formas con el ratón", "f": ["onb"], "d": "pointer" },
+        { "t": "ARRASTRA las formas con el dedo", "f": ["onb"], "d": "touch" },
+        "{V:move} las formas a su sitio",
+        { "t": "Toca, mantén, desliza", "d": "touch" }, { "t": "Clic, mantén, arrastra", "d": "pointer" },
+        { "t": "Toca un espacio vacío para deseleccionar", "d": "touch" },
+        { "t": "Haz clic en un espacio vacío para deseleccionar", "d": "pointer" },
+        "Deshacer anula un movimiento",
+        { "t": "{V:move} lo que necesites", "f": ["int", "adv"] },
+        { "t": "Recoloca y suelta", "f": ["int", "adv"] },
+        { "t": "Mueve", "f": ["adv"] }
+      ],
+      "explanation": [
+        "Las formas móviles van a cualquier parte de la imagen", "Las formas se quedan donde las dejas",
+        "Las formas solapadas se eligen una a una", "La bola solo se mueve cuando empiezas",
+        "Reiniciar lo devuelve todo a su sitio", "Deshacer retrocede de movimiento en movimiento",
+        "Una forma seleccionada muestra un contorno", "Las formas no pueden salir de la imagen",
+        "Solo se mueven las formas; el texto se queda", "Arrastrar nunca suelta la bola",
+        "La bola no se puede arrastrar", "Mover una forma puede cambiar sus solapes"
+      ]
+    },
+    "rotate": {
+      "objective": [
+        "Gira las formas", "Rota las formas", "Encuentra el ángulo", "Ajusta el ángulo", "Inclina el recorrido",
+        "Gíralo bien", "Conviértelo en pendiente", "Inclina la caída", "Gira hasta encajar",
+        { "t": "El ángulo justo", "form": "noun" }, "Gira y suelta", "Cambia la pendiente",
+        "Gira para desviar", "Dirige con el ángulo", "Gíralo a un lado"
+      ],
+      "elaboration": [
+        "El ángulo decide el rebote", "Unos grados lo cambian todo", "Más inclinación, más velocidad",
+        "Cada pendiente la manda a otro sitio", "Gírala hasta que señale el camino",
+        "La misma forma, otra dirección", "Los ángulos son rutas", "Lo plano detiene; lo inclinado deja ir",
+        "Giros pequeños, cambios grandes",
+        { "t": "y luego déjala rodar", "after": "imperative", "form": "continuation" },
+        "Apunta la pendiente hacia donde quieras ir", "Una barra en vertical deja un hueco"
+      ],
+      "instruction": [
+        { "t": "GIRA las formas con el control de giro", "f": ["onb"] },
+        { "t": "GIRA una forma con la rueda del ratón", "f": ["onb"], "d": "pointer" },
+        { "t": "GIRA con las teclas Q y E", "f": ["onb"], "d": "pointer" },
+        { "t": "GIRA: rota dos dedos sobre una forma", "f": ["onb"], "d": "touch" },
+        { "t": "Usa la rueda para girar la forma elegida", "d": "pointer" },
+        { "t": "Gira con dos dedos", "d": "touch" },
+        { "t": "Usa Q y E para inclinar", "d": "pointer" }, "{V:rotate} la forma hasta hacer una pendiente",
+        "Pon una barra en vertical para abrir un hueco",
+        { "t": "{V:rotate} para mejorar el ángulo", "f": ["int", "adv"] },
+        { "t": "Busca la inclinación", "f": ["int", "adv"] },
+        { "t": "Gíralo", "f": ["adv"] }
+      ],
+      "explanation": [
+        "Girar una forma cambia el rumbo de la bola", "Las formas giran sobre su propio centro",
+        "Una forma plana detiene la bola; una inclinada la hace rodar",
+        "Cuanto más inclinada, más rápido rueda", "Deshacer recupera el último ángulo",
+        "Una forma girada conserva su posición", "Girar cambia el alcance además de la pendiente",
+        "Los ángulos suaves dan rodadas suaves", "Girar y mover se complementan",
+        "Girar una forma puede abrir un hueco",
+        { "t": "Q y E giran la forma seleccionada", "d": "pointer" },
+        { "t": "Dos dedos giran la forma seleccionada", "d": "touch" }
+      ]
+    },
+    "mix": {
+      "objective": [
+        "Mezcla el color {target}", "Solapa para crear {swatch}", "Abre paso mezclando",
+        "Abre un hueco con color", "Mezcla el color que deja pasar", "Ábrelo con color",
+        "Encuentra la mezcla justa", "Baja a base de mezclas", { "t": "El color como puerta", "form": "noun" },
+        "Superpón para crear {swatch}", "Crea {swatch} y pasa", "Mezcla para disolver el muro",
+        { "t": "Solapa, mezcla, pasa", "form": "fragment" }, "Busca el color {target}"
+      ],
+      "elaboration": [
+        "Donde los colores se solapan, se mezclan", "El solape muestra el color mezclado",
+        "Mezcla el color objetivo y la bola pasa", "Una mezcla puede convertir un muro en puerta",
+        "Como la pintura, no como la luz", "Dos formas crean un tercer color al tocarse",
+        "El solape es la respuesta", "Encuentra las formas que lo forman",
+        "Solo el color exacto abre paso", "Parecido no basta",
+        { "t": "y luego haz pasar la bola", "after": "imperative", "form": "continuation" },
+        "El color es la llave"
+      ],
+      "instruction": [
+        { "t": "MEZCLA: solapa dos formas para el color {target}", "f": ["onb"] },
+        { "t": "ARRASTRA una forma sobre otra para MEZCLAR", "f": ["onb"], "req": ["drag"] },
+        { "t": "Arrastra una forma encima de otra para MEZCLAR", "f": ["onb"], "req": ["drag"], "d": "touch" },
+        { "t": "Arrastra una forma sobre otra para MEZCLAR", "f": ["onb"], "req": ["drag"], "d": "pointer" },
+        "{V:mix} formas hasta igualar {swatch}", "Solapa colores sobre la ruta",
+        "Compara el solape con la muestra", "Junta los colores deslizándolos",
+        { "t": "{V:mix} hasta el objetivo", "f": ["int", "adv"] },
+        { "t": "Superpón lo necesario", "f": ["int", "adv"] },
+        { "t": "Superpón", "f": ["adv"] }, { "t": "Mézclalo", "f": ["adv"] }
+      ],
+      "explanation": [
+        "Donde las formas se solapan, ves su color mezclado", "Dos colores juntos crean uno nuevo",
+        "La mezcla funciona como la pintura", "Un solape del color objetivo se puede atravesar",
+        "Un solape de cualquier otro color es sólido", "Cada color añadido desplaza el resultado",
+        "Los colores claros suavizan la mezcla", "Los colores oscuros dominan la mezcla",
+        "El orden no cambia la mezcla", "Cada mezcla se ajusta al color con nombre más cercano",
+        "El mismo color dos veces no aporta nada", "Hay mezclas sutiles: compáralas con la muestra"
+      ]
+    },
+    "passTarget": {
+      "objective": [
+        "El color {target} deja pasar", "Pasa por el color {target}", "Cae a través de {swatch}",
+        "Usa el color objetivo", { "t": "El color {target} está abierto", "form": "statement", "code": true },
+        { "t": "El color {target} se atraviesa", "form": "statement", "code": true }, "Confía en {swatch}",
+        { "t": "A través del objetivo", "form": "fragment" }, "Sigue el color objetivo",
+        "Encuentra el color abierto", { "t": "El color abierto", "form": "noun" },
+        "Cruza el color objetivo", "Baja por {swatch}"
+      ],
+      "elaboration": [
+        "El color objetivo no es sólido", "Todo lo del color objetivo es una puerta",
+        "Hasta una forma grande del color objetivo deja pasar", "Busca el color de la muestra en la ruta",
+        "La muestra marca el color atravesable", "Las formas del color objetivo no bloquean",
+        "Solo abre el color objetivo exacto", "Créalo y cae a través",
+        "Un solape del color objetivo es un hueco", "Cambia el color de un muro y se abre",
+        { "t": "y luego cae a través", "after": "imperative", "form": "continuation" },
+        "El color objetivo siempre está abierto"
+      ],
+      "instruction": [
+        { "t": "La bola atraviesa el color {target}", "f": ["onb"], "form": "statement" },
+        { "t": "Las formas en {swatch} dejan pasar la bola", "f": ["onb"], "form": "statement" },
+        { "t": "Lleva la bola por el color objetivo", "f": ["onb"] },
+        "Busca el color {target} en la bajada", "Usa las formas del color objetivo como huecos",
+        "Crea un solape del color {target}",
+        { "t": "Cae por el color {target}", "f": ["int", "adv"] },
+        { "t": "Usa el color abierto", "f": ["int", "adv"] },
+        { "t": "A través, no alrededor", "f": ["adv"], "form": "fragment" },
+        { "t": "Busca el objetivo", "f": ["adv"] }
+      ],
+      "explanation": [
+        "Las formas del color objetivo se pueden atravesar", "El color objetivo pasa; los demás bloquean",
+        "Una forma que toma el color objetivo deja de bloquear", "Si cambia de nuevo, vuelve a bloquear",
+        "Lo que cuenta es el color que ves", "Los solapes del color objetivo también se atraviesan",
+        "El color objetivo está abierto, sea cual sea su tamaño", "La muestra indica el color atravesable",
+        "El color decide qué es sólido", "Igualar el color no basta; hay que llegar al fondo",
+        "Solo el color objetivo exacto se atraviesa", "Un color parecido sigue siendo sólido"
+      ]
+    },
+    "passBackground": {
+      "objective": [
+        "El fondo deja pasar", "Cae a través de {bg}", "Usa el fondo", "Sigue el fondo",
+        "Iguala el fondo", { "t": "El fondo está abierto", "form": "statement" }, "Fúndete con el fondo",
+        "Desaparece en {bg}", { "t": "A través del fondo", "form": "fragment" }, "Usa el color vacío",
+        "Convierte el muro en fondo", "Busca los huecos del fondo",
+        { "t": "El papel no bloquea", "form": "statement" }, "Atraviesa el papel", "Cae por el color del fondo"
+      ],
+      "elaboration": [
+        "Las formas del color del fondo no bloquean", "Si coincide con el fondo, está abierto",
+        "Las formas del color del fondo solo están dibujadas", "Algunos muros son solo fondo",
+        "Busca formas del color del papel", "El color del fondo siempre está abierto",
+        "Un solape del color del fondo es un hueco", "Lo que parece un muro puede estar abierto",
+        { "t": "y luego déjala caer a través", "after": "imperative", "form": "continuation" },
+        "El espacio negativo es espacio libre", "El color del papel nunca bloquea", "El fondo se atraviesa"
+      ],
+      "instruction": [
+        { "t": "La bola atraviesa {bg}", "f": ["onb"], "form": "statement" },
+        { "t": "Las formas del color del fondo dejan pasar la bola", "f": ["onb"], "form": "statement" },
+        { "t": "Lleva la bola por las formas del color del fondo", "f": ["onb"] },
+        "Usa las formas del color del fondo como huecos", "Busca formas en {bg}", "Cae por el color del fondo",
+        { "t": "Usa el fondo", "f": ["int", "adv"] },
+        { "t": "Lee el fondo", "f": ["int", "adv"] },
+        { "t": "El fondo pasa", "f": ["adv"], "form": "statement" }
+      ],
+      "explanation": [
+        "Las formas del color del fondo se pueden atravesar", "El color del fondo pasa; los demás bloquean",
+        "Tanto el color del fondo como el objetivo dejan pasar la bola",
+        "Una forma igual al papel no es sólida", "Dar a una forma el color del fondo la abre",
+        "Lo que cuenta es el color que ves", "Hasta una forma grande del color del fondo se ignora",
+        "Solo el color del fondo exacto se atraviesa", "El espacio negativo cuenta como abierto",
+        "El color decide qué es sólido", "Cualquier otro color es sólido", "Un color parecido sigue siendo sólido"
+      ]
+    },
+    "difference": {
+      "objective": [
+        "Resta hasta el color {target}", "Usa la diferencia", "Encuentra la diferencia",
+        "Llega restando al color {target}", "Resta un color", "Quita lo que sobra",
+        { "t": "Diferencia, no mezcla", "form": "fragment" }, "Elimina el exceso", "Saca un color",
+        { "t": "Color menos color", "form": "noun" },
+        { "t": "La diferencia: {target}", "form": "statement", "code": true },
+        "Resta para abrir paso", "Ábrelo con la diferencia", "Anula colores hasta el objetivo"
+      ],
+      "elaboration": [
+        "Esta forma resta; no mezcla", "Una forma diferencia negra no cambia nada",
+        "Colores idénticos se anulan en negro", "La resta llega después de la mezcla",
+        "El orden de la resta no importa", "La diferencia compara canal a canal",
+        "Brillante menos brillante puede oscurecer", "Funciona como un negativo fotográfico",
+        "Mezcla primero, resta al final", "La diferencia revela la distancia entre dos colores",
+        { "t": "y luego compara con la muestra", "after": "imperative", "form": "continuation" },
+        "Restando se llega a colores que la mezcla no alcanza"
+      ],
+      "instruction": [
+        { "t": "Solapa una forma DIFERENCIA para RESTAR su color", "f": ["onb"] },
+        { "t": "ARRASTRA la forma diferencia sobre un color: RESTA", "f": ["onb"], "req": ["drag"] },
+        { "t": "Arrastra la forma diferencia encima de otra", "f": ["onb"], "req": ["drag"], "d": "touch" },
+        { "t": "Arrastra la forma diferencia sobre otra forma", "f": ["onb"], "req": ["drag"], "d": "pointer" },
+        "{V:difference} un color hasta el color {target}", "Mezcla primero y luego resta",
+        "Usa la diferencia para oscurecer o invertir", "Compara la diferencia con la muestra",
+        { "t": "{V:difference} lo que sobra", "f": ["int", "adv"] },
+        { "t": "Usa el negativo", "f": ["int", "adv"] },
+        { "t": "Resta", "f": ["adv"] }, { "t": "Anúlalo", "f": ["adv"] }
+      ],
+      "explanation": [
+        "La diferencia resta colores canal a canal; no es una mezcla",
+        "Una forma diferencia compara colores en lugar de fundirlos", "Los colores iguales se anulan en negro",
+        "Una forma diferencia blanca invierte el color de debajo",
+        "Una forma diferencia negra deja el color igual", "La diferencia se aplica después de toda mezcla",
+        "No importa qué forma diferencia vaya primero",
+        "La diferencia es un modo de fusión, como un negativo fotográfico",
+        "La diferencia mide la distancia entre dos colores",
+        "La diferencia es mayor entre colores muy distintos",
+        "Un solape por diferencia del color objetivo se atraviesa", "La diferencia actúa sobre la mezcla final"
+      ]
+    },
+    "decoy": {
+      "objective": [
+        "Ignora los colores falsos", "Evita los señuelos", "Deja fuera lo que sobra", "Elige con cuidado",
+        { "t": "Solo lo necesario", "form": "noun" }, "Resiste la tentación",
+        { "t": "No todo color ayuda", "form": "statement" }, "Cuidado con los extras",
+        "Deja algunos colores fuera", "Elige, no acumules", { "t": "Solo los colores justos", "form": "noun" },
+        "Usa solo lo que da el objetivo", "Encuentra los colores útiles", "Detecta los señuelos", "Mezcla con cuidado"
+      ],
+      "elaboration": [
+        "Algunos colores son señuelos", "Un color de más estropea la mezcla", "Más colores, más trampas",
+        "Las formas sobrantes parecen útiles", "No todo color es un ingrediente",
+        "Algunos colores nunca dan el objetivo", "Elige tus ingredientes",
+        "La muestra te dice qué dejar fuera", "Los señuelos están a la vista",
+        "Con un color equivocado, la mezcla sigue sólida",
+        { "t": "y mantén limpia la mezcla", "after": "imperative", "form": "continuation" },
+        "Algunas formas solo están para tentarte"
+      ],
+      "instruction": [
+        { "t": "EVITA los colores que no dan el color {target}", "f": ["onb"] },
+        { "t": "MUEVE los colores falsos lejos del solape", "f": ["onb"], "req": ["drag"] },
+        { "t": "ARRASTRA los señuelos fuera de la mezcla", "f": ["onb"], "d": "touch", "req": ["drag"] },
+        { "t": "ARRASTRA los señuelos fuera del solape", "f": ["onb"], "d": "pointer", "req": ["drag"] },
+        "Mezcla solo los ingredientes", { "t": "{V:move} los señuelos a un lado", "req": ["drag"] },
+        "Compara cada color con la muestra", "Revisa cada color del solape",
+        { "t": "{V:avoid} los colores de más", "f": ["int", "adv"] },
+        { "t": "Deja fuera lo que sobra", "f": ["int", "adv"] },
+        { "t": "Elige", "f": ["adv"] }, { "t": "Déjalo fuera", "f": ["adv"] }
+      ],
+      "explanation": [
+        "Un color señuelo nunca ayuda a crear el objetivo", "Añadir un señuelo cambia el resultado",
+        "Los señuelos parecen ingredientes pero no lo son", "Un señuelo puede parecerse al color objetivo",
+        "Un solape con un señuelo sigue siendo sólido", "Dejar fuera un color importa tanto como añadirlo",
+        "Un señuelo se puede apartar", "Algunos señuelos son primos cercanos del objetivo",
+        "La mezcla correcta deja fuera al menos un color", "Solo el color objetivo exacto abre paso",
+        "Algunas formas están para despistar", "Cada color del solape cuenta"
+      ]
+    },
+    "separate": {
+      "objective": [
+        "Separa los colores", "Sepáralos", "Divide el solape", "Aparta las formas", "Desapila los colores",
+        "Dales espacio", "Desenreda los colores", "Dale sitio a cada color", "Aísla el color justo",
+        "Deshaz el solape", { "t": "Separados, no juntos", "form": "fragment" },
+        { "t": "De uno en uno", "form": "fragment" }, "Reparte las formas", "Mantén los colores aparte",
+        "Separa para abrir paso"
+      ],
+      "elaboration": [
+        "Hay demasiados colores en contacto", "El problema es el solape", "Hay algo mezclado que no debería",
+        "No todo solape ayuda", "Esa mezcla es sólida", "Menos color, mejor color",
+        "Una forma está en mala compañía", "Demasiado en un mismo sitio",
+        "Solapes claros, decisiones claras", "Descubre qué forma apartar",
+        { "t": "y luego elige tu ruta", "after": "imperative", "form": "continuation" },
+        "Algunos colores necesitan espacio"
+      ],
+      "instruction": [
+        { "t": "SEPARA las formas que se solapan", "f": ["onb"] },
+        { "t": "ARRASTRA las formas solapadas para SEPARARLAS", "f": ["onb"], "req": ["drag"] },
+        { "t": "ARRASTRA una forma lejos de la otra", "f": ["onb"], "d": "touch", "req": ["drag"] },
+        { "t": "ARRASTRA la forma de arriba fuera de la pila", "f": ["onb"], "d": "pointer", "req": ["drag"] },
+        "Deshaz la pila", "{V:separate} las formas solapadas",
+        { "t": "Toca otra vez el solape para elegir la de abajo", "d": "touch" },
+        { "t": "Haz clic otra vez para elegir la de abajo", "d": "pointer" },
+        "Retira el color que sobra",
+        { "t": "{V:separate} lo que no necesitas", "f": ["int", "adv"] },
+        { "t": "Separa y traza", "f": ["int", "adv"] },
+        { "t": "Sepáralos", "f": ["adv"] }
+      ],
+      "explanation": [
+        "Las formas solapadas se mezclan donde se tocan", "Un solape de color sólido bloquea la bola",
+        "Separar elimina la zona mezclada", "Tocar varias veces un solape alterna entre las formas",
+        "Sacar una forma de la pila cambia el color del solape", "Una forma separada conserva su color",
+        "La ruta puede pasar junto a un solape en vez de atravesarlo",
+        "Separar puede ser tan útil como combinar", "Las formas apiladas muestran un color combinado",
+        "Primero se selecciona la forma de arriba", "No todo solape debe quedarse",
+        "El espacio entre formas es espacio para la bola"
+      ]
+    },
+    "rail": {
+      "objective": [
+        "Desliza por la guía", "Recorre el raíl", "Ajusta el deslizador", "Deslízala a su sitio",
+        "Encuentra el punto en la guía", "Desliza para abrir", "Sigue la guía", "Llévala por la línea",
+        "Colócala en el raíl", "Deslízala hasta alinear", { "t": "Sobre la guía", "form": "fragment" },
+        { "t": "A lo largo de la línea", "form": "fragment" }, { "t": "El punto justo", "form": "noun" },
+        "Desliza y suelta", "Deslízala fuera del paso"
+      ],
+      "elaboration": [
+        "Algunas formas solo se deslizan en una dirección", "La guía marca la dirección",
+        "Un raíl permite una sola línea de recorrido", "Adelante y atrás, nada más",
+        "La ranura decide el camino", "En algún punto de la línea está el sitio justo",
+        "No puede salir de su guía", "La restricción lo simplifica",
+        { "t": "y luego suelta", "after": "imperative", "form": "continuation" },
+        "Los raíles marcan su único movimiento", "Elige un punto de la línea", "La guía es la pista"
+      ],
+      "instruction": [
+        { "t": "DESLIZA la forma por su guía", "f": ["onb"] },
+        { "t": "MUEVE las formas de raíl a lo largo de la línea", "f": ["onb"] },
+        { "t": "ARRASTRA la forma por su raíl con el dedo", "f": ["onb"], "d": "touch" },
+        { "t": "ARRASTRA por el raíl para DESLIZAR la forma", "f": ["onb"], "d": "pointer" },
+        "Deslízala hasta el punto justo", "{V:rail} la forma por su guía", "Sigue la ranura",
+        "Arrastra donde quieras; no sale de la guía",
+        { "t": "Busca el punto en el raíl", "f": ["int", "adv"] },
+        { "t": "Deslízala hasta alinear", "f": ["int", "adv"] },
+        { "t": "Desliza", "f": ["adv"] }, { "t": "Fija el punto", "f": ["adv"] }
+      ],
+      "explanation": [
+        "Las formas de raíl solo se mueven por su guía", "Aunque arrastres de lado, sigue en el raíl",
+        "La guía muestra todo su recorrido", "Cada raíl tiene dos extremos", "El raíl nunca se mueve",
+        "Los raíles pueden llevar formas de cualquier color", "Deslizar cambia los solapes por el camino",
+        "El punto justo puede estar en cualquier parte de la línea", "El final del raíl es un tope fijo",
+        "Los raíles mantienen sus formas alineadas", "La dirección de la guía nunca cambia",
+        "Una forma de raíl también puede estorbar"
+      ]
+    },
+    "pivot": {
+      "objective": [
+        "Gira sobre el pivote", "Pivota hasta encajar", "Balancea el brazo", "Busca el ángulo del pivote",
+        "Gírala sin moverla", "Rota sobre el eje", "Gira para dirigir", "Pivota para desviar",
+        "Ajusta la bisagra", "Inclina el pivote", { "t": "Fijo, pero gira", "form": "fragment" },
+        { "t": "Un eje, muchos ángulos", "form": "noun" }, "Gira, no muevas", "Dale la vuelta",
+        { "t": "La inclinación justa", "form": "noun" }
+      ],
+      "elaboration": [
+        "Algunas formas solo giran", "Fija en su sitio, libre para girar", "Su centro nunca se mueve",
+        "Solo el ángulo depende de ti", "Como una puerta en su bisagra", "Gira pero no se mueve",
+        "El eje la sujeta; tú la giras", "Gírala para abrir o cerrar el paso",
+        "Una posición, todas las direcciones",
+        { "t": "y luego suelta la bola", "after": "imperative", "form": "continuation" },
+        "Punto fijo, pendiente móvil", "Gírala como un dial"
+      ],
+      "instruction": [
+        { "t": "GIRA las formas con pivote con el control de giro", "f": ["onb"] },
+        { "t": "Los pivotes no se mueven: GÍRALOS", "f": ["onb"] },
+        { "t": "GIRA el pivote con la rueda del ratón", "f": ["onb"], "d": "pointer" },
+        { "t": "Rota dos dedos para GIRAR el pivote", "f": ["onb"], "d": "touch" },
+        { "t": "Q y E giran el pivote", "d": "pointer" }, { "t": "Gira con dos dedos para moverlo", "d": "touch" },
+        "{V:pivot} hasta formar una pendiente", "Gira el pivote para abrir paso",
+        { "t": "{V:pivot} hasta dar con el ángulo", "f": ["int", "adv"] },
+        { "t": "Dale la vuelta", "f": ["int", "adv"] },
+        { "t": "Gira", "f": ["adv"] }, { "t": "Pivótalo", "f": ["adv"] }
+      ],
+      "explanation": [
+        "Las formas con pivote giran sobre un eje fijo", "Un pivote no se arrastra, solo gira",
+        "El eje marca su centro", "Un pivote puede bloquear en un ángulo y abrir en otro",
+        "Los pivotes pueden ser de cualquier color", "Su posición es fija por diseño",
+        "Girar cambia la pendiente y el alcance", "Un pivote horizontal detiene la bola",
+        "Los pivotes más inclinados lanzan la bola más lejos", "Deshacer recupera el ángulo anterior",
+        "Los pivotes giran todo lo que quieras", "El ángulo es el único ajuste de un pivote"
+      ]
+    }
+  },
+  "fine": [
+    "Una bola. Una ruta.", "Gravedad incluida", "Del borde superior a la base", "Deshacer ilimitado",
+    "Reiniciar devuelve cada forma", "Coloca, suelta, observa", "La gravedad es el único motor",
+    "Lee el cartel y luego juégalo", "Compuesto para el ojo, afinado para la bola",
+    { "t": "El fondo y el color objetivo están abiertos", "m": ["passTarget", "passBackground"] },
+    { "t": "El color decide qué es sólido", "m": ["passTarget", "passBackground", "mix"] },
+    { "t": "Los solapes anticipan la mezcla", "m": ["mix"] },
+    { "t": "La diferencia no es una mezcla", "m": ["difference"] },
+    { "t": "Un estudio sobre la resta", "m": ["difference"] },
+    { "t": "Ojo con los señuelos", "m": ["decoy"] },
+    { "t": "Los raíles guían; los pivotes giran", "m": ["rail", "pivot"] },
+    { "t": "Gira con libertad", "m": ["rotate"] },
+    { "t": "Algunos colores son solo decorado", "m": ["decoy"] },
+    { "t": "Cada forma se desliza, gira o espera", "m": ["drag", "rotate"] },
+    { "t": "Lo sólido desvía; lo abierto deja pasar", "m": ["passTarget"] }
+  ],
+  "editorial": {
+    "nouns": [
+      { "w": "Línea", "a": "la línea", "tags": ["swiss", "bauhaus", "abstraction"] },
+      { "w": "Círculo", "a": "el círculo", "tags": ["bauhaus", "abstraction"] },
+      { "w": "Cuadrado", "a": "el cuadrado", "tags": ["bauhaus", "constructivist"] },
+      { "w": "Triángulo", "a": "el triángulo", "tags": ["bauhaus", "constructivist"] },
+      { "w": "Plano", "a": "el plano", "tags": ["swiss", "abstraction"] },
+      { "w": "Retícula", "a": "la retícula", "tags": ["swiss", "editorial"] },
+      { "w": "Eje", "a": "el eje", "tags": ["constructivist", "swiss"] },
+      { "w": "Arco", "a": "el arco", "tags": ["bass", "abstraction"] },
+      { "w": "Gravedad", "a": "la gravedad", "tags": ["bass", "constructivist"] },
+      { "w": "Descenso", "a": "el descenso", "tags": ["bass", "editorial"] },
+      { "w": "Equilibrio", "a": "el equilibrio", "tags": ["bauhaus", "editorial"] },
+      { "w": "Ritmo", "a": "el ritmo", "tags": ["swiss", "bass"] },
+      { "w": "Color", "a": "el color", "tags": ["bauhaus", "abstraction"] },
+      { "w": "Contraste", "a": "el contraste", "tags": ["swiss", "bass"] },
+      { "w": "Estructura", "a": "la estructura", "tags": ["constructivist", "swiss"] },
+      { "w": "Movimiento", "a": "el movimiento", "tags": ["bass", "constructivist"] },
+      { "w": "Forma", "a": "la forma", "tags": ["bauhaus", "editorial"] },
+      { "w": "Espacio", "a": "el espacio", "tags": ["abstraction", "editorial"] },
+      { "w": "Orden", "a": "el orden", "tags": ["swiss", "editorial"] },
+      { "w": "Proporción", "a": "la proporción", "tags": ["swiss", "bauhaus"] },
+      { "w": "Construcción", "a": "la construcción", "tags": ["constructivist"] },
+      { "w": "Tensión", "a": "la tensión", "tags": ["bass", "abstraction"] },
+      { "w": "Luz", "a": "la luz", "tags": ["abstraction", "editorial"] },
+      { "w": "Medida", "a": "la medida", "tags": ["swiss", "editorial"] }
+    ],
+    "headlineTemplates": [
+      { "t": "{N} y {N}" }, { "t": "Estudios sobre {NA}" }, { "t": "Sobre {NA}" }, { "t": "{N}, {N}, {N}" },
+      { "t": "Notas sobre {NA}" }, { "t": "{N} / {N}" }, { "t": "Ejercicios de {N}" }, { "t": "Teoría de {NA}" },
+      { "t": "El problema de {NA}", "tags": ["editorial", "bass"] },
+      { "t": "{N} en movimiento", "tags": ["bass", "constructivist"] },
+      { "t": "Gramática de {NA}", "tags": ["swiss", "editorial"] },
+      { "t": "{N} sin fin", "tags": ["abstraction"] }
+    ],
+    "headlines": [
+      { "t": "La forma sigue a la caída", "tags": ["bauhaus"] }, { "t": "La nueva tipografía", "tags": ["swiss"] },
+      { "t": "Todo cae", "tags": ["bass"] }, { "t": "Obreros de la retícula", "tags": ["constructivist"] },
+      { "t": "Menos, pero abajo", "tags": ["swiss"] }, { "t": "La larga caída", "tags": ["bass"] },
+      { "t": "Máquina de caer", "tags": ["constructivist"] }, { "t": "Cuestiones primarias", "tags": ["bauhaus"] },
+      { "t": "Composición abierta", "tags": ["abstraction"] }, { "t": "Después del cuadrado", "tags": ["abstraction"] },
+      { "t": "Cartel objetivo", "tags": ["swiss"] }, { "t": "Peso y medida", "tags": ["editorial"] },
+      { "t": "Anatomía de una caída", "tags": ["bass"] }, { "t": "Construir el futuro", "tags": ["constructivist"] },
+      { "t": "El color es una puerta", "tags": ["bauhaus", "abstraction"] },
+      { "t": "La forma de bajar", "tags": ["editorial"] }
+    ],
+    "subheads": [
+      { "t": "Una exposición de geometría aplicada", "tags": ["bauhaus", "swiss"] },
+      { "t": "Lecciones sobre color y forma", "tags": ["bauhaus", "editorial"] },
+      { "t": "Una temporada de carteles experimentales", "tags": ["editorial", "abstraction"] },
+      { "t": "Obra nueva en línea y plano", "tags": ["swiss", "abstraction"] },
+      { "t": "Una película sobre la caída", "tags": ["bass"] },
+      { "t": "Construcciones para la calle", "tags": ["constructivist"] },
+      { "t": "Dibujos, maquetas y grabados", "tags": ["editorial", "bauhaus"] },
+      { "t": "Desde el taller de la forma", "tags": ["bauhaus"] },
+      { "t": "Doce estudios sobre el equilibrio", "tags": ["swiss", "editorial"] },
+      { "t": "Un programa de formas abiertas", "tags": ["abstraction"] },
+      { "t": "Inauguración: entrada libre", "tags": ["bass", "editorial"] },
+      { "t": "Carteles para un mundo en movimiento", "tags": ["constructivist", "bass"] }
+    ],
+    "captions": [
+      "Fig. {n}", "Lámina {n}", "Estudio {n}: {N}", "Composición con {N}", "Hoja {n} de {k}", "Detalle, {N}",
+      "Ejercicio {n}", "{N}, según un dibujo", "Muestra {n}"
+    ],
+    "organisations": [
+      "Taller de la Forma", "Instituto de Color Aplicado", "Sociedad de la Línea y el Plano",
+      "Escuela de Diseño", "Estudio de Investigación Visual", "Galería del Nuevo Cartel",
+      "Imprenta de la Retícula Abierta", "Sala de Arte Moderno"
+    ],
+    "cities": ["Weimar", "Dessau", "Ulm", "Zúrich", "Basilea", "Moscú", "Milán", "París", "Nueva York", "Tokio", "Seúl", "Bombay"],
+    "months": ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
+    "dateFormats": ["{d} de {M} de {Y}", "{d}.{m}.{Y}", "{M} de {Y}", "{d}–{d2} de {M} de {Y}", "{d} de {M} – {d2} de {M2} de {Y}"],
+    "editionFormats": ["Edición {n}", "N.º {n}", "{n}/{k}", "Vol. {v}, N.º {n}", "Tirada de {k}", "Serie {v} · N.º {n}"],
+    "metaTemplates": ["{city} · {date}", "{org}", "{org} · {city}", "Impreso en {city}", "{city}, {Y}", "{org} · {date}"],
+    "smallprint": [
+      "Impreso en tintas planas", "Hecho de forma y azar", "Cada cartel es único en esta sesión",
+      "No hay dos carteles iguales", "Tinta, papel, gravedad", "Estudio de color y descenso",
+      "Después de la Bauhaus, antes del rebote", "Ejemplar único", "Compuesto en una sola familia tipográfica",
+      "Impresos para manos ociosas", "Experimento de color aplicado", "El archivo guarda cada cartel",
+      "Serie original, numerada", "Entrada libre", "Puertas a las siete", "Litografía sobre papel sin estucar",
+      "Serigrafía a tres tintas", "No está a la venta", "Por favor, no doblar", "Diseñado sobre una retícula modular"
+    ]
+  }
+}

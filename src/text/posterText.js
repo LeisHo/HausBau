@@ -7,7 +7,7 @@ import { getColour } from '../colour/colourIndex.js';
 import { measureText } from './fonts.js';
 import { chooseNumberFormat, formatLevelNumber } from './numerals.js';
 import { colourDisplay } from './i18n.js';
-import { assembleCopy, assembleEditorial } from './copy.js';
+import { assembleFinePrint, assembleEditorial, primarySecondaryText, paletteName } from './copy.js';
 
 let wired = false;
 /** Register real font metrics with the typesetter (idempotent). */
@@ -27,29 +27,35 @@ export const posterTextFns = {
 };
 
 /**
- * planPoster `copy` option. Gameplay copy (objective/instruction) plus editorial furniture.
- * @param {{ mechanics?:string[], newMechanics?:string[], tier?:number, device?:'desktop'|'touch',
- *           familiarity?:Record<string,number>, recentCopy?:string[], recentEditorial?:string[] }} ctx
+ * planPoster `copy` option (Rev04). Primary/secondary text per 3.5, fine print per 3.6, optional editorial decoration.
+ * Hook call: (rng, { lang, level, styleId, targetName, targetDisplay?, paletteColourIds?, levelText?, maxLines?, measure? }).
+ * @param {{ maxLines?:number, measure?:(t:string)=>number, requiredMechanics?:string[], newMechanics?:string[], newMechanic?:string|null, device?:'desktop'|'touch'|'mouse',
+ *   recentCopy?:string[], recentEditorial?:string[], sessionSeed?:string, editorial?:boolean, mustInclude?:string[] }} ctx
  */
 export function makeCopyHook(ctx = {}) {
-  return (rng, { lang, level, styleId, targetName }) => {
-    const copy = assembleCopy(rng.fork('game'), {
-      mechanics: ctx.mechanics ?? [], newMechanics: ctx.newMechanics ?? [], tier: ctx.tier ?? 0,
-      lang, device: ctx.device ?? 'desktop', familiarity: ctx.familiarity ?? {}, recent: ctx.recentCopy ?? [],
-      targetDisplay: targetName, levelText: String(level), level,
+  return (rng, args) => {
+    const { lang, level, styleId } = args;
+    const targetDisplay = args.targetDisplay ?? (args.targetName ? (typeof args.targetName === 'string' ? { mode: 'name', text: args.targetName } : args.targetName) : null);
+    const pName = args.paletteColourIds && args.paletteColourIds.length ? paletteName(rng, args.paletteColourIds, lang) : null;
+    const news = ctx.newMechanics ?? (ctx.newMechanic ? [ctx.newMechanic] : []);
+    const ps = primarySecondaryText(rng.fork('ps'), {
+      level, lang, targetDisplay, levelText: args.levelText ?? String(level), newMechanic: news[0] ?? null, paletteName: pName,
     });
-    const ed = assembleEditorial(rng.fork('editorial'), {
-      lang, styleFamily: styleId, level, levelText: String(level), recent: ctx.recentEditorial ?? [],
+    const fine = assembleFinePrint(rng.fork('fine'), {
+      level, lang, device: ctx.device, newMechanics: news, requiredMechanics: ctx.requiredMechanics, mustInclude: ctx.mustInclude,
+      targetDisplay, paletteDisplay: pName, maxLines: args.maxLines ?? ctx.maxLines, recent: ctx.recentCopy, sessionSeed: ctx.sessionSeed, measure: args.measure ?? ctx.measure,
     });
-    const instruction = copy.instruction ?? copy.objective;
-    const meta = [ed.meta, ed.date, ed.edition].filter(Boolean).map((m) => ({ role: 'meta', text: m.text ?? m }));
+    const ed = ctx.editorial ? assembleEditorial(rng.fork('editorial'), { lang, styleFamily: styleId, level, levelText: String(level), recent: ctx.recentEditorial ?? [] }) : null;
+    const meta = ed ? [ed.meta, ed.date, ed.edition].filter(Boolean).map((m) => ({ role: 'meta', text: m.text ?? m })) : [];
     return {
-      secondary: ed.headline ? { role: 'title', text: ed.headline.text ?? ed.headline } : undefined,
-      tertiary: instruction ? { role: 'instruction', text: instruction.text } : undefined,
-      fine: copy.fine ? { text: copy.fine.text } : ed.smallprint ? { text: ed.smallprint.text ?? ed.smallprint } : undefined,
+      primaryText: ps.primary,
+      secondary: ps.secondary ? { role: ps.secondary.kind, text: ps.secondary.text } : undefined,
+      tertiary: undefined,
+      fine: { text: fine.text, lines: fine.lines, mandatorySetIds: fine.mandatorySetIds, overflow: fine.overflow },
       meta,
-      copyKeys: { game: copy.comboKey, editorial: ed.comboKey },
-      copy, editorial: ed,
+      paletteName: pName,
+      copyKeys: { game: fine.comboKey, editorial: ed?.comboKey },
+      copy: fine, editorial: ed,
     };
   };
 }

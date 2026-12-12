@@ -7,8 +7,7 @@ import { fontFaces, faceFor } from '../scripts/measure-fonts.js';
 import { FONTS, CSS_IMPORTS, fontsFor, fontForText, measureText, getFont, charClass, styleFonts } from '../src/text/fonts.js';
 import { LANGS, uiStrings, UI_KEYS, colourCodeText } from '../src/text/i18n.js';
 import { availableFormats, formatLevelNumber } from '../src/text/numerals.js';
-import { copyLibrary } from '../src/text/copy.js';
-import VOCAB from '../src/data/vocabulary.json';
+import { allCopyStrings } from '../src/text/copy.js';
 import STYLES from '../src/data/styles.json';
 
 const COLOURS_PATH = fileURLToPath(new URL('../src/data/colours.json', import.meta.url));
@@ -24,16 +23,9 @@ function stringsFor(lang) {
     out.add(clean);
     if (LATIN_LANGS.includes(lang)) out.add(clean.toUpperCase());
   };
-  const walk = (x, key) => {
-    if (typeof x === 'string') { if (!['f', 'd', 'form', 'after', 'm', 'req', 'tags', 'lang', '_format', 'v'].includes(key)) add(x); }
-    else if (Array.isArray(x)) x.forEach((y) => walk(y, key));
-    else if (x && typeof x === 'object') for (const [k, v] of Object.entries(x)) if (k !== 'tags') walk(v, k);
-  };
-  walk(copyLibrary(lang), '');
+  for (const t of allCopyStrings(lang)) add(t);
   const ui = uiStrings(lang);
   for (const k of UI_KEYS) add(ui[k]);
-  if (lang === 'en') for (const g of Object.values(VOCAB.groups)) for (const w of g.words) add(w.word);
-  else for (const list of Object.values(VOCAB.byLang[lang] || {})) for (const [w] of list) add(w);
   for (let n = 1; n <= 200; n++) for (const f of availableFormats(n, lang)) add(formatLevelNumber(n, f, lang));
   return out;
 }
