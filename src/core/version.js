@@ -1,7 +1,10 @@
 // @ts-check
-// Game version (feedback round). ver 0 = original deliverable, ver 1 = first edit round. Read once at boot from ?ver=.
-export const GAME_VERSIONS = Object.freeze([0, 1]);
-export const LATEST_VERSION = 1;
+// Game version (pushed batch). ver 0 = original deliverable, ver 1 = new look on the original levels, ver 2 = new levels. Read once at boot from ?ver=.
+export const GAME_VERSIONS = Object.freeze([0, 1, 2]);
+export const LATEST_VERSION = 2;
+
+/** Level-generator revision used by a game version (ver 1 keeps the original levels). @param {number} v */
+export const generatorVersionFor = (v) => (v >= 2 ? 1 : 0);
 
 /** Parse `?ver=` from a search string; unknown/invalid/missing falls back to the latest version. @param {string} [search] */
 export function versionFromSearch(search = '') {

@@ -11,7 +11,7 @@ import { specFor, difficultyFor, GENERATION } from './difficulty.js';
 import { planPoster } from './posterPlan.js';
 import { validateLevel } from './validator.js';
 import RECIPES from '../data/recipes.json' with { type: 'json' };
-import { LATEST_VERSION } from '../core/version.js';
+import { LATEST_VERSION, generatorVersionFor } from '../core/version.js';
 import { buildFieldV1, buildTrapV1, buildLidsV1, buildTitleV1, buildPlatformV1, buildLiveV1 } from './generatorV1.js';
 
 const G = GENERATION;
@@ -33,7 +33,7 @@ export function generateLevel(a, b, c = {}) {
   const rng = createRng(seed);
   const orientation = /** @type {'landscape'|'portrait'} */ (o.orientation === 'portrait' ? 'portrait' : 'landscape');
   const lang = o.lang ?? 'en';
-  const version = Number.isInteger(o.version) ? o.version : LATEST_VERSION;
+  const version = Number.isInteger(o.version) ? o.version : generatorVersionFor(LATEST_VERSION);
   const t0 = Date.now();
   const attempts = o.maxAttempts ?? 24;
   const log = [];

@@ -115,7 +115,7 @@ function seedFloat(hex) { return (parseInt(String(hex || '0').slice(0, 6), 16) %
 export function createPosterView(o) {
   const { level } = o;
   // ver >= 1: sharp text + uniform print texture; ver 0 keeps the original per-element look exactly.
-  const v1 = (o.version ?? level.version ?? getGameVersion()) >= 1;
+  const v1 = (o.version ?? getGameVersion()) >= 1;
   const W = level.poster.width, H = level.poster.height;
   const pal = level.palette;
   const group = new THREE.Group();

@@ -21,7 +21,7 @@ import { createControls, createArchiveChrome, createGlobalMute } from './ui/cont
 import { TUNABLES } from './devpanel/tunables.js';
 import * as judgeMod from './rules/judge.js';
 import { createLevelClient, languageFor } from './level/levelWorkerCore.js';
-import { getGameVersion } from './core/version.js';
+import { getGameVersion, generatorVersionFor } from './core/version.js';
 import { createGlobalReset } from './ui/globalReset.js';
 import { createPaperBackground } from './render/paperBackground.js';
 
@@ -215,7 +215,7 @@ function prefetchNext(level) {
 
 async function generate(level) {
   if (!USE_FIXTURE) {
-    return levelClient.generate({ sessionSeed: session.seed, level: levelNoOf(level), orientation: session.posterOrientation, lang: languageFor(session.seed, levelNoOf(level)), version: VERSION });
+    return levelClient.generate({ sessionSeed: session.seed, level: levelNoOf(level), orientation: session.posterOrientation, lang: languageFor(session.seed, levelNoOf(level)), version: generatorVersionFor(VERSION) });
   }
   const fixtures = Object.values(DEV_FIXTURES);
   if (import.meta.env.DEV && fixtures.length) {
